@@ -1,0 +1,85 @@
+{
+"title": "From coin flips to Brownian motion",
+"poster": [
+7,
+0.9
+],
+"lines": [
+[
+"Flip a coin. Heads, you step up. Tails, you step down. After a hundred flips, how far are you from the start?",
+0.6
+],
+[
+"About ten steps. The ups and downs undo each other, so the distance grows only with the square root of the number of flips.",
+0.4
+],
+[
+"This is the square root of time rule. Four times the horizon gives only twice the uncertainty.",
+0.4
+],
+[
+"That is why a daily volatility of one point three percent becomes about twenty-one percent a year. You multiply by the square root of the number of trading days.",
+0.9
+],
+[
+"Now flip faster. Put more and more flips into the same unit of time. How large should each step be?",
+0.35
+],
+[
+"If the steps keep their size, the path explodes. If they shrink too fast, the path freezes.",
+0.35
+],
+[
+"Only one size keeps it alive. One over the square root of n. Then the spread stays the same, however fast you flip.",
+0.5
+],
+[
+"Keep going, and the coin disappears. What is left is called Brownian motion.",
+0.9
+],
+[
+"It starts at zero. What happens next does not depend on the past. Every change is normal, with a variance equal to the time that passed. And the path never jumps.",
+0.8
+],
+[
+"It is a strange object. Zoom in, and it looks just as rough as before. There is no place where you could draw a slope.",
+0.4
+],
+[
+"Its length has no limit. The more closely you follow it, the longer it gets.",
+0.4
+],
+[
+"But one thing does settle down. Add up the squares of all the small changes, and you get the elapsed time. Stochastic calculus is built on that single fact.",
+0.9
+],
+[
+"Now a practical question. You have a stop-loss at some level. How likely is it that the path touches it before the end?",
+0.4
+],
+[
+"Look at a path that reaches the level. From that moment on, flip every step. You get a mirror path, and it is exactly as likely.",
+0.4
+],
+[
+"So every path that ends beyond the level has a twin, which touched the level and came back. The chance of touching is twice the chance of ending beyond.",
+0.4
+],
+[
+"Take a level at two standard deviations. About one walk in forty-four ends beyond it. But one in twenty-two touches it on the way.",
+0.9
+],
+[
+"Real prices jump, pause at night, and change their volatility. Brownian motion does none of that. It is the simplest honest starting point.",
+0.9
+],
+[
+"Remember this. Distance grows with the square root of time.",
+0.6
+],
+[
+"Now open the chapter, and flip faster yourself.",
+2.2
+]
+]
+}

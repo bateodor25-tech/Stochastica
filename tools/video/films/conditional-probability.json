@@ -1,0 +1,81 @@
+{
+"title": "Conditional probability",
+"poster": [
+6,
+0.95
+],
+"lines": [
+[
+"You test a thousand trading ideas on past data. One idea in twenty truly works. The rest are worthless.",
+0.35
+],
+[
+"Your test is decent. It recognises eighty percent of the real ideas, and it is fooled by only ten percent of the worthless ones.",
+0.35
+],
+[
+"Now an idea passes the test. What is the chance that it truly works?",
+0.8
+],
+[
+"Most people say something close to eighty percent. The right answer is below thirty.",
+0.8
+],
+[
+"Let's count. Out of a thousand ideas, fifty are real. The test finds forty of them.",
+0.35
+],
+[
+"But nine hundred and fifty are worthless, and ten percent of those pass as well. That is ninety-five false alarms.",
+0.4
+],
+[
+"Now throw away everything that failed. One hundred and thirty-five ideas are left, and only forty of them are real. That is about thirty percent.",
+0.9
+],
+[
+"This is what a conditional probability is. You learn that something happened, so the world shrinks. Then you count again, inside the smaller world.",
+0.8
+],
+[
+"The mistake was to mix up two questions. How often do real ideas pass? And how often are passes real?",
+0.4
+],
+[
+"Bayes' rule turns one into the other. The hit rate, times the base rate, divided by everything that passes.",
+0.4
+],
+[
+"The base rate is the part that people forget. The crowd of worthless ideas is so large that even a small error rate produces many false alarms.",
+0.4
+],
+[
+"Suppose only one idea in a hundred works. With the same test, more than nine passes in ten are false.",
+0.9
+],
+[
+"So how do you do better? Fewer false alarms help the most. Cut them from ten percent to one percent, and eight passes in ten are real.",
+0.5
+],
+[
+"Or test again. A pass multiplies the odds by eight. One to nineteen becomes eight to nineteen. After a second pass, it is sixty-four to nineteen. That is seventy-seven percent.",
+0.4
+],
+[
+"But the second test must be independent. It has to use fresh data, which the first test never saw.",
+0.8
+],
+[
+"And nobody hands you the base rate. For trading ideas it is unknown, and probably small. The rule is exact, but its answer is only as good as that guess.",
+0.9
+],
+[
+"So when something passes a test, first ask how rare the real ones are.",
+0.6
+],
+[
+"Now open the chapter, and move the base rate yourself.",
+2.2
+]
+]
+}

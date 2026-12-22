@@ -1,0 +1,85 @@
+{
+"title": "Gradient descent",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"A model learns by making its mistakes smaller. But most models have no formula for the best settings, and you cannot try them all.",
+0.35
+],
+[
+"With a million settings, and ten values for each, the number of combinations has a million zeros.",
+0.7
+],
+[
+"So think of a landscape. Every point is one choice of settings, and the height is the error. You are looking for the lowest point.",
+0.35
+],
+[
+"You cannot see the whole valley. But you can always tell which way is down, at the place where you stand. Take a step that way, and look again.",
+0.4
+],
+[
+"That is gradient descent. The new position is the old one, minus the step size, times the slope.",
+0.8
+],
+[
+"Everything depends on the step size. If it is too small, you hardly move.",
+0.35
+],
+[
+"If it is too large, you jump across the valley. A little larger still, and every jump lands higher than the last. The error explodes.",
+0.35
+],
+[
+"In one dimension there is a perfect step. One divided by the curvature, and you land on the bottom at once.",
+0.9
+],
+[
+"With two settings, there is a problem. The valley can be steep in one direction and flat in the other. And both have to share one step size.",
+0.4
+],
+[
+"The steep side forbids large steps. So the flat side has to live with a step that is far too small. That is why the path zigzags from wall to wall.",
+0.4
+],
+[
+"The steepest way down is rarely the way to the bottom.",
+0.9
+],
+[
+"What makes a valley so long? Often, it is just the units. One feature is a ratio, with a spread of one. Another is company size, with a spread of a hundred. Then one direction is ten thousand times steeper.",
+0.4
+],
+[
+"Divide each feature by its own spread, and the valley becomes a round bowl. Now one good step goes straight to the bottom.",
+0.9
+],
+[
+"The second trick is memory. Keep a part of the last step. Across the valley, the steps cancel. Along the valley, they add up. This is called momentum.",
+0.4
+],
+[
+"The gain is large. When one direction is a hundred times steeper than the other, plain descent needs three hundred and forty-five steps to shrink the error a thousand times. Momentum needs thirty-four.",
+0.8
+],
+[
+"And you do not need all the data for every step. A few examples give a noisy direction, which is right on average. Each step costs much less.",
+0.8
+],
+[
+"Where does it break? This valley is a perfect bowl. The landscape of a neural network has flat stretches and many valleys, and no single step size is right everywhere.",
+0.9
+],
+[
+"So scale your features first. Then choose the step.",
+0.6
+],
+[
+"Now open the chapter, and find the edge yourself.",
+2.2
+]
+]
+}

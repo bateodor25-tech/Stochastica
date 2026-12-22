@@ -1,0 +1,161 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:01.523
+Flip a coin.
+
+00:00:01.523 --> 00:00:02.825
+Heads, you step up.
+
+00:00:02.825 --> 00:00:04.264
+Tails, you step down.
+
+00:00:04.264 --> 00:00:07.966
+After a hundred flips, how far are you from the start?
+
+00:00:08.566 --> 00:00:09.652
+About ten steps.
+
+00:00:09.652 --> 00:00:13.046
+The ups and downs undo each other, so the distance
+
+00:00:13.046 --> 00:00:16.779
+grows only with the square root of the number of flips.
+
+00:00:17.179 --> 00:00:19.784
+This is the square root of time rule.
+
+00:00:19.784 --> 00:00:23.726
+Four times the horizon gives only twice the uncertainty.
+
+00:00:24.126 --> 00:00:26.643
+That is why a daily volatility of one
+
+00:00:26.643 --> 00:00:30.724
+point three percent becomes about twenty-one percent a year.
+
+00:00:30.724 --> 00:00:34.942
+You multiply by the square root of the number of trading days.
+
+00:00:35.842 --> 00:00:36.954
+Now flip faster.
+
+00:00:36.954 --> 00:00:40.500
+Put more and more flips into the same unit of time.
+
+00:00:40.500 --> 00:00:42.585
+How large should each step be?
+
+00:00:42.935 --> 00:00:46.075
+If the steps keep their size, the path explodes.
+
+00:00:46.075 --> 00:00:48.823
+If they shrink too fast, the path freezes.
+
+00:00:49.173 --> 00:00:51.254
+Only one size keeps it alive.
+
+00:00:51.254 --> 00:00:53.406
+One over the square root of n.
+
+00:00:53.406 --> 00:00:57.280
+Then the spread stays the same, however fast you flip.
+
+00:00:57.780 --> 00:01:00.192
+Keep going, and the coin disappears.
+
+00:01:00.192 --> 00:01:02.806
+What is left is called Brownian motion.
+
+00:01:03.706 --> 00:01:05.003
+It starts at zero.
+
+00:01:05.003 --> 00:01:08.317
+What happens next does not depend on the past.
+
+00:01:08.317 --> 00:01:13.361
+Every change is normal, with a variance equal to the time that passed.
+
+00:01:13.361 --> 00:01:15.162
+And the path never jumps.
+
+00:01:15.962 --> 00:01:17.517
+It is a strange object.
+
+00:01:17.517 --> 00:01:20.628
+Zoom in, and it looks just as rough as before.
+
+00:01:20.628 --> 00:01:23.807
+There is no place where you could draw a slope.
+
+00:01:24.207 --> 00:01:25.725
+Its length has no limit.
+
+00:01:25.725 --> 00:01:28.951
+The more closely you follow it, the longer it gets.
+
+00:01:29.350 --> 00:01:31.576
+But one thing does settle down.
+
+00:01:31.576 --> 00:01:33.659
+Add up the squares of all the
+
+00:01:33.659 --> 00:01:36.819
+small changes, and you get the elapsed time.
+
+00:01:36.819 --> 00:01:40.338
+Stochastic calculus is built on that single fact.
+
+00:01:41.238 --> 00:01:42.885
+Now a practical question.
+
+00:01:42.885 --> 00:01:45.191
+You have a stop-loss at some level.
+
+00:01:45.191 --> 00:01:48.947
+How likely is it that the path touches it before the end?
+
+00:01:49.347 --> 00:01:51.833
+Look at a path that reaches the level.
+
+00:01:51.833 --> 00:01:54.254
+From that moment on, flip every step.
+
+00:01:54.254 --> 00:01:57.591
+You get a mirror path, and it is exactly as likely.
+
+00:01:57.991 --> 00:02:00.844
+So every path that ends beyond the level has
+
+00:02:00.844 --> 00:02:03.827
+a twin, which touched the level and came back.
+
+00:02:03.827 --> 00:02:07.717
+The chance of touching is twice the chance of ending beyond.
+
+00:02:08.117 --> 00:02:10.970
+Take a level at two standard deviations.
+
+00:02:10.970 --> 00:02:14.109
+About one walk in forty-four ends beyond it.
+
+00:02:14.109 --> 00:02:17.248
+But one in twenty-two touches it on the way.
+
+00:02:18.148 --> 00:02:22.676
+Real prices jump, pause at night, and change their volatility.
+
+00:02:22.676 --> 00:02:25.159
+Brownian motion does none of that.
+
+00:02:25.159 --> 00:02:28.153
+It is the simplest honest starting point.
+
+00:02:29.053 --> 00:02:29.968
+Remember this.
+
+00:02:29.968 --> 00:02:32.843
+Distance grows with the square root of time.
+
+00:02:33.443 --> 00:02:36.506
+Now open the chapter, and flip faster yourself.
+

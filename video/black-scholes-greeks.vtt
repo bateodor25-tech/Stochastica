@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.629
+You own hundreds of options on the same share.
+
+00:00:03.629 --> 00:00:06.940
+The formula tells you what they are worth right now.
+
+00:00:06.940 --> 00:00:09.232
+But you want to know something else.
+
+00:00:09.232 --> 00:00:11.270
+What happens if something moves?
+
+00:00:11.670 --> 00:00:13.159
+The Greeks answer that.
+
+00:00:13.159 --> 00:00:15.684
+Each one takes a single input, moves it
+
+00:00:15.684 --> 00:00:18.597
+a little, and tells you how the price reacts.
+
+00:00:19.397 --> 00:00:20.632
+Start with delta.
+
+00:00:20.632 --> 00:00:25.354
+The share rises by one dollar, and the option gains a part of it.
+
+00:00:25.354 --> 00:00:27.461
+Here, about fifty-five cents.
+
+00:00:27.461 --> 00:00:29.786
+Delta is the slope of the price.
+
+00:00:30.136 --> 00:00:33.341
+Far below the strike, delta is close to zero.
+
+00:00:33.341 --> 00:00:35.905
+Far above it, delta is close to one,
+
+00:00:35.905 --> 00:00:38.968
+and the option moves like the share itself.
+
+00:00:39.768 --> 00:00:42.272
+But the slope changes along the way.
+
+00:00:42.272 --> 00:00:44.776
+How fast it changes is called gamma.
+
+00:00:44.776 --> 00:00:46.723
+It is the bend in the curve.
+
+00:00:47.123 --> 00:00:49.881
+The owner of an option likes that bend.
+
+00:00:49.881 --> 00:00:52.427
+If the share rises, the delta grows.
+
+00:00:52.427 --> 00:00:54.619
+If it falls, the delta shrinks.
+
+00:00:54.619 --> 00:00:58.579
+So a hedged owner gains from a move in either direction.
+
+00:00:59.379 --> 00:01:01.579
+Nobody gives that away for free.
+
+00:01:01.579 --> 00:01:03.298
+The cost is called theta.
+
+00:01:03.298 --> 00:01:07.698
+Every day that nothing happens, the option loses a little value.
+
+00:01:08.098 --> 00:01:09.976
+Theta is the rent for gamma.
+
+00:01:09.976 --> 00:01:15.074
+The two balance exactly when the share moves as much as the volatility says.
+
+00:01:15.974 --> 00:01:17.337
+Then there is vega.
+
+00:01:17.337 --> 00:01:22.647
+Volatility goes up by one point, and this option gains about twenty cents.
+
+00:01:22.647 --> 00:01:25.446
+Options with more time left react more.
+
+00:01:26.246 --> 00:01:28.733
+Now watch the expiry come closer.
+
+00:01:28.733 --> 00:01:32.050
+Gamma grows into a sharp peak at the strike.
+
+00:01:32.050 --> 00:01:33.256
+Vega fades away.
+
+00:01:33.256 --> 00:01:36.120
+With one week left, a small move takes
+
+00:01:36.120 --> 00:01:39.210
+the delta from almost zero to almost one.
+
+00:01:40.110 --> 00:01:42.750
+Here is one day in the life of a call.
+
+00:01:42.750 --> 00:01:48.238
+Overnight, the share rises by three dollars, and volatility falls by one point.
+
+00:01:48.638 --> 00:01:50.702
+Delta brings one sixty-five.
+
+00:01:50.702 --> 00:01:52.619
+Gamma adds fourteen cents.
+
+00:01:52.619 --> 00:01:56.453
+Vega takes away twenty cents, and theta takes three.
+
+00:01:56.453 --> 00:01:59.034
+Together, that makes one fifty-six.
+
+00:01:59.034 --> 00:02:02.057
+And that is the true change, to the cent.
+
+00:02:02.857 --> 00:02:05.666
+Because these are slopes, you can add them up.
+
+00:02:05.666 --> 00:02:09.513
+Five hundred options become a few numbers, which you can hedge.
+
+00:02:10.313 --> 00:02:12.506
+The limit is in the word little.
+
+00:02:12.506 --> 00:02:15.041
+Each Greek moves one thing at a time.
+
+00:02:15.041 --> 00:02:18.330
+In a crash, the share falls and volatility jumps
+
+00:02:18.330 --> 00:02:22.921
+together, and yesterday's numbers describe very little of the loss.
+
+00:02:23.821 --> 00:02:25.247
+So remember the deal.
+
+00:02:25.247 --> 00:02:27.419
+If you own gamma, you pay theta.
+
+00:02:28.019 --> 00:02:32.030
+Now open the chapter, and bring the expiry closer yourself.
+

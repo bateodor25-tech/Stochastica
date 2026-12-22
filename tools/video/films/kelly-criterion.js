@@ -22,7 +22,7 @@ V(0,end(2),o=>{const m=R(t,s(1)-.5,1.2),x=mix(960,520,m),y=470,r=mix(230,190,m),
  for(let i=0;i<30;i++){const a=R(t,1+i*.19,.3);if(a>0)dot(525+i*30,880,mix(4,10,a),F[i]?A:D,a);}
  if(m>0){const q=(t-s(1))/(e(1)-s(1)),f=.5-.46*Math.cos(cl(q,0,1.15)*2*Math.PI*1.15);tx(900,330,'How much on each flip?',{f:disp(76),a:m});box(900,430,840,64,'#1c1c1c',m);box(900,430,840*f,64,A,m);tx(900,560,'your stake',{f:body(38),col:A,a:m});tx(1740,560,'your money',{f:body(38),col:G,a:m,al:'right'});}});
 /* 2. two wrong answers */
-V(end(2),end(4),()=>{const pan=(x,ttl,a)=>{tx(x,260,ttl,{f:disp(64),a});ln([[x,860],[x+700,860]],D,2,a);tx(x,915,'flips',{f:body(36),col:G,a});};const a1=R(t,s(2)+1.6),a2=R(t,s(3)-.2);pan(170,'Everything',a1);
+V(end(2),end(4),()=>{const pan=(x,ttl,a)=>{tx(x,260,ttl,{f:disp(64),a});ln([[x,860],[x+700,860]],D,2,a);tx(x,915,'flips',{f:body(36),col:G,a});};const a1=R(t,s(2)-.1),a2=R(t,s(3)-.2);pan(170,'Everything',a1);
  const u=cl((t-at(2,.36))/3.6)*7,P=[1,2,4,8,16,32,0,0],yy=v=>860-v/32*480,q=[];for(let i=0;i<=Math.min(7,Math.floor(u));i++)q.push([170+i*100,yy(P[i])]);const i0=Math.floor(u);if(i0<7){const z=u-i0;q.push([170+u*100,yy(mix(P[i0],P[i0+1],z))]);}ln(q,A,6,a1);const l=q[q.length-1];dot(l[0],l[1],12,A,a1);tx(790,810,'one tails',{f:body(38),a:R(t,at(2,.36)+3.1,.5),al:'left'});
  pan(1050,'A token',a2);const z=R(t,s(3)+.3,3),qq=[];let w=1;for(let i=0;i<=200;i++){if(i/200<=z)qq.push([1050+i*3.5,yy(w)]);w*=F[i%200]?1.01:.99;}ln(qq,A,6,a2);const m=qq[qq.length-1];dot(m[0],m[1],12,A,a2);tx(1400,745,'your edge earns almost nothing',{f:body(38),a:R(t,at(3,.3),.6),al:'center'});});
 /* 3. money multiplies */

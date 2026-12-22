@@ -1,0 +1,167 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.836
+A model learns by making its mistakes smaller.
+
+00:00:03.836 --> 00:00:06.494
+But most models have no formula for the
+
+00:00:06.494 --> 00:00:09.425
+best settings, and you cannot try them all.
+
+00:00:09.775 --> 00:00:12.626
+With a million settings, and ten values for
+
+00:00:12.626 --> 00:00:16.141
+each, the number of combinations has a million zeros.
+
+00:00:16.841 --> 00:00:18.317
+So think of a landscape.
+
+00:00:18.317 --> 00:00:22.438
+Every point is one choice of settings, and the height is the error.
+
+00:00:22.438 --> 00:00:24.713
+You are looking for the lowest point.
+
+00:00:25.063 --> 00:00:27.004
+You cannot see the whole valley.
+
+00:00:27.004 --> 00:00:29.005
+But you can always tell which way
+
+00:00:29.005 --> 00:00:31.310
+is down, at the place where you stand.
+
+00:00:31.310 --> 00:00:33.554
+Take a step that way, and look again.
+
+00:00:33.954 --> 00:00:35.675
+That is gradient descent.
+
+00:00:35.675 --> 00:00:40.495
+The new position is the old one, minus the step size, times the slope.
+
+00:00:41.295 --> 00:00:43.669
+Everything depends on the step size.
+
+00:00:43.669 --> 00:00:46.043
+If it is too small, you hardly move.
+
+00:00:46.393 --> 00:00:49.528
+If it is too large, you jump across the valley.
+
+00:00:49.528 --> 00:00:53.864
+A little larger still, and every jump lands higher than the last.
+
+00:00:53.864 --> 00:00:55.131
+The error explodes.
+
+00:00:55.481 --> 00:00:58.155
+In one dimension there is a perfect step.
+
+00:00:58.155 --> 00:01:02.393
+One divided by the curvature, and you land on the bottom at once.
+
+00:01:03.293 --> 00:01:05.684
+With two settings, there is a problem.
+
+00:01:05.684 --> 00:01:09.648
+The valley can be steep in one direction and flat in the other.
+
+00:01:09.648 --> 00:01:11.976
+And both have to share one step size.
+
+00:01:12.376 --> 00:01:14.855
+The steep side forbids large steps.
+
+00:01:14.855 --> 00:01:16.838
+So the flat side has to live
+
+00:01:16.838 --> 00:01:19.247
+with a step that is far too small.
+
+00:01:19.247 --> 00:01:22.576
+That is why the path zigzags from wall to wall.
+
+00:01:22.976 --> 00:01:26.284
+The steepest way down is rarely the way to the bottom.
+
+00:01:27.184 --> 00:01:29.130
+What makes a valley so long?
+
+00:01:29.130 --> 00:01:31.075
+Often, it is just the units.
+
+00:01:31.075 --> 00:01:34.202
+One feature is a ratio, with a spread of one.
+
+00:01:34.202 --> 00:01:37.816
+Another is company size, with a spread of a hundred.
+
+00:01:37.816 --> 00:01:41.221
+Then one direction is ten thousand times steeper.
+
+00:01:41.621 --> 00:01:46.639
+Divide each feature by its own spread, and the valley becomes a round bowl.
+
+00:01:46.639 --> 00:01:49.716
+Now one good step goes straight to the bottom.
+
+00:01:50.616 --> 00:01:52.442
+The second trick is memory.
+
+00:01:52.442 --> 00:01:54.403
+Keep a part of the last step.
+
+00:01:54.403 --> 00:01:56.837
+Across the valley, the steps cancel.
+
+00:01:56.837 --> 00:01:58.865
+Along the valley, they add up.
+
+00:01:58.865 --> 00:02:00.488
+This is called momentum.
+
+00:02:00.888 --> 00:02:02.100
+The gain is large.
+
+00:02:02.100 --> 00:02:07.150
+When one direction is a hundred times steeper than the other, plain descent
+
+00:02:07.150 --> 00:02:12.403
+needs three hundred and forty-five steps to shrink the error a thousand times.
+
+00:02:12.403 --> 00:02:14.221
+Momentum needs thirty-four.
+
+00:02:15.021 --> 00:02:18.417
+And you do not need all the data for every step.
+
+00:02:18.417 --> 00:02:23.016
+A few examples give a noisy direction, which is right on average.
+
+00:02:23.016 --> 00:02:24.856
+Each step costs much less.
+
+00:02:25.656 --> 00:02:26.984
+Where does it break?
+
+00:02:26.984 --> 00:02:28.977
+This valley is a perfect bowl.
+
+00:02:28.977 --> 00:02:32.696
+The landscape of a neural network has flat stretches and
+
+00:02:32.696 --> 00:02:36.548
+many valleys, and no single step size is right everywhere.
+
+00:02:37.447 --> 00:02:39.406
+So scale your features first.
+
+00:02:39.406 --> 00:02:40.825
+Then choose the step.
+
+00:02:41.425 --> 00:02:44.625
+Now open the chapter, and find the edge yourself.
+

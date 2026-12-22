@@ -8,7 +8,7 @@ for(const f of files){let b=fs.readFileSync(path.join(S,f));if(f.endsWith('.html
     if(f==='index.html')b=b.replace(/puzzles-count\.js/,'puzzles-app.js');}put(f,b);}
 /* lesson videos: pictures and subtitles travel with the app, the films themselves are streamed from the site */
 const V0=path.join(S,'video');if(fs.existsSync(V0))for(const f of fs.readdirSync(V0))if(/\.(jpg|js)$/.test(f))put('video/'+f,fs.readFileSync(path.join(V0,f)));
-fs.appendFileSync(path.join(W,'assets/js/config.js'),"\nQ.filmHost='https://bateodor25-tech.github.io/Stochastica/video/';\n");
+fs.appendFileSync(path.join(W,'assets/js/config.js'),"\nQ.filmHost='https://bateodor25-tech.github.io/Stochastica/video/';\n/* films made after this app was installed */\ntry{Q.moreFilms=JSON.parse(localStorage.getItem('stochastica-films')||'{}');}catch(e){}\nif(navigator.onLine)fetch(Q.filmHost+'films.json').then(r=>r.ok?r.json():null).then(j=>{if(j)localStorage.setItem('stochastica-films',JSON.stringify(j));}).catch(()=>{});\n");
 /* the home screen shows a puzzle by name */
 const {load}=await import('../../tools/load.mjs');const{Q}=load();put('assets/js/puzzles-app.js','Q.puzzles='+JSON.stringify(Q.puzzles.map(p=>({id:p.id,title:p.title,tease:p.tease})))+';Q.sims='+JSON.stringify(Q.sims.map(s=>({id:s.id})))+';\n');
 for(const f of fs.readdirSync(path.join(A,'src')))put(f,fs.readFileSync(path.join(A,'src',f)));

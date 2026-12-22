@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.049
+A colleague shows you a strategy.
+
+00:00:03.049 --> 00:00:05.540
+Four years of data, a smooth curve,
+
+00:00:05.540 --> 00:00:08.173
+and a Sharpe ratio of one point four.
+
+00:00:08.173 --> 00:00:09.383
+Would you invest?
+
+00:00:09.783 --> 00:00:13.404
+One question decides it, and it is never on the slide.
+
+00:00:13.404 --> 00:00:16.824
+How many other versions were tried before this one?
+
+00:00:17.624 --> 00:00:19.425
+Let's see what luck can do.
+
+00:00:19.425 --> 00:00:22.094
+Here is a strategy with no skill at all.
+
+00:00:22.094 --> 00:00:23.228
+It is pure noise.
+
+00:00:23.578 --> 00:00:25.645
+Now here are a hundred of them.
+
+00:00:25.645 --> 00:00:27.045
+Every one is useless.
+
+00:00:27.045 --> 00:00:29.646
+But some go up, because some always do.
+
+00:00:30.046 --> 00:00:31.272
+Pick the best one.
+
+00:00:31.272 --> 00:00:35.633
+It has a Sharpe ratio of one point four, and a convincing curve.
+
+00:00:35.983 --> 00:00:37.449
+Now put your money in.
+
+00:00:37.449 --> 00:00:40.713
+The line turns ordinary at the moment you invest.
+
+00:00:40.713 --> 00:00:44.111
+The luck was in the choice, and the choice is over.
+
+00:00:45.011 --> 00:00:47.514
+A Sharpe ratio is only an estimate.
+
+00:00:47.514 --> 00:00:51.305
+With four years of data, its error is about one half.
+
+00:00:51.305 --> 00:00:56.240
+So a useless strategy shows more than one half about one time in six.
+
+00:00:56.640 --> 00:01:00.708
+One useless strategy almost never reaches one point four.
+
+00:01:00.708 --> 00:01:03.920
+The chance is about a quarter of one percent.
+
+00:01:03.920 --> 00:01:08.273
+But the best of a hundred gets there almost one time in four.
+
+00:01:09.073 --> 00:01:13.596
+So luck sets a bar, and the bar rises with every version you test.
+
+00:01:13.946 --> 00:01:16.303
+For a hundred tries and four years,
+
+00:01:16.303 --> 00:01:18.727
+the bar is at about one point three.
+
+00:01:18.727 --> 00:01:21.623
+Your colleague's result is hardly above it.
+
+00:01:22.023 --> 00:01:23.227
+Look at the shape.
+
+00:01:23.227 --> 00:01:26.302
+The first hundred tries do most of the damage.
+
+00:01:26.302 --> 00:01:28.576
+Going from a hundred to a thousand
+
+00:01:28.576 --> 00:01:30.983
+raises the bar by less than a third.
+
+00:01:31.383 --> 00:01:33.350
+What lowers the bar is time.
+
+00:01:33.350 --> 00:01:36.161
+Four times as many years cut it in half.
+
+00:01:36.961 --> 00:01:37.913
+Turn it round.
+
+00:01:37.913 --> 00:01:41.855
+With five years of data, forty-five versions are enough to
+
+00:01:41.855 --> 00:01:45.798
+make a Sharpe ratio of one the expected result of nothing.
+
+00:01:46.598 --> 00:01:48.259
+You can correct for this.
+
+00:01:48.259 --> 00:01:52.379
+Compare the result with the bar of luck, instead of with zero.
+
+00:01:52.379 --> 00:01:56.234
+Our winner drops from almost certain to sixty-two percent.
+
+00:01:56.234 --> 00:01:58.161
+That is close to a coin toss.
+
+00:01:58.561 --> 00:02:01.147
+But you need to know the number of tries.
+
+00:02:01.147 --> 00:02:04.427
+So write down every test, before you see its result.
+
+00:02:04.827 --> 00:02:06.454
+And hold some data back.
+
+00:02:06.454 --> 00:02:09.641
+Choose on one part, and test once on the other.
+
+00:02:09.641 --> 00:02:13.574
+If you look, adjust, and look again, that data is used up.
+
+00:02:14.474 --> 00:02:18.911
+A backtest means nothing until you know how many others were thrown away.
+
+00:02:19.511 --> 00:02:23.757
+Now open the chapter, and try a thousand strategies yourself.
+

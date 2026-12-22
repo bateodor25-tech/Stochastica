@@ -7,6 +7,8 @@ for id in sys.argv[1:]:
     d=f'{W}/{id}';J=json.loads(open(d+'/timing.js').read().split('=',1)[1]);T=J['total']
     parts=sorted(f for f in os.listdir(d) if re.fullmatch(r'p\d+\.mp4',f));open(d+'/l.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
     run('ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',d+'/l.txt','-i',d+'/voice.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad=whole_dur={T:.2f}','-ac','1','-c:a','aac','-b:a','72k','-movflags','+faststart',f'{out}/{id}.mp4')
+    if os.path.getsize(f'{out}/{id}.mp4')>9e6: # a scene where everything moves: encode the whole film once more, tighter
+        os.rename(f'{out}/{id}.mp4',d+'/big.mp4');run('ffmpeg','-v','error','-y','-i',d+'/big.mp4','-c:v','libx264','-crf','25','-preset','slow','-g','90','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',f'{out}/{id}.mp4')
     o='WEBVTT\n\n'
     for l in J['lines']:
         q=[]
@@ -24,4 +26,7 @@ for id in sys.argv[1:]:
     i,f=json.load(open(f'{here}/films/{id}.json'))['poster'];l=J['lines'][i];p=l['start']+(l['end']-l['start'])*f
     run('ffmpeg','-v','error','-y','-ss',f'{p:.2f}','-i',f'{out}/{id}.mp4','-frames:v','1','-vf','scale=640:-1','-q:v','4',f'{out}/{id}.jpg')
     dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{out}/{id}.mp4'],capture_output=True,text=True).stdout)
+    # an almost empty screen for more than a second and a half means a scene starts too late
+    e=subprocess.run(['ffmpeg','-hide_banner','-i',f'{out}/{id}.mp4','-an','-vf','scale=480:-1,blackdetect=d=1.5:pix_th=0.12:pic_th=0.9995','-f','null','-'],capture_output=True,text=True).stderr
+    for g in re.findall(r'black_start:([\d.]+) black_end:([\d.]+)',e):print('  empty screen in',id,'from',g[0],'to',g[1])
     print(id,round(dur,1),'of',round(T,1),'s',round(os.path.getsize(f'{out}/{id}.mp4')/1e6,1),'MB')

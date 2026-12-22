@@ -1,0 +1,81 @@
+{
+"title": "Backtest overfitting",
+"poster": [
+5,
+0.95
+],
+"lines": [
+[
+"A colleague shows you a strategy. Four years of data, a smooth curve, and a Sharpe ratio of one point four. Would you invest?",
+0.4
+],
+[
+"One question decides it, and it is never on the slide. How many other versions were tried before this one?",
+0.8
+],
+[
+"Let's see what luck can do. Here is a strategy with no skill at all. It is pure noise.",
+0.35
+],
+[
+"Now here are a hundred of them. Every one is useless. But some go up, because some always do.",
+0.4
+],
+[
+"Pick the best one. It has a Sharpe ratio of one point four, and a convincing curve.",
+0.35
+],
+[
+"Now put your money in. The line turns ordinary at the moment you invest. The luck was in the choice, and the choice is over.",
+0.9
+],
+[
+"A Sharpe ratio is only an estimate. With four years of data, its error is about one half. So a useless strategy shows more than one half about one time in six.",
+0.4
+],
+[
+"One useless strategy almost never reaches one point four. The chance is about a quarter of one percent. But the best of a hundred gets there almost one time in four.",
+0.8
+],
+[
+"So luck sets a bar, and the bar rises with every version you test.",
+0.35
+],
+[
+"For a hundred tries and four years, the bar is at about one point three. Your colleague's result is hardly above it.",
+0.4
+],
+[
+"Look at the shape. The first hundred tries do most of the damage. Going from a hundred to a thousand raises the bar by less than a third.",
+0.4
+],
+[
+"What lowers the bar is time. Four times as many years cut it in half.",
+0.8
+],
+[
+"Turn it round. With five years of data, forty-five versions are enough to make a Sharpe ratio of one the expected result of nothing.",
+0.8
+],
+[
+"You can correct for this. Compare the result with the bar of luck, instead of with zero. Our winner drops from almost certain to sixty-two percent. That is close to a coin toss.",
+0.4
+],
+[
+"But you need to know the number of tries. So write down every test, before you see its result.",
+0.4
+],
+[
+"And hold some data back. Choose on one part, and test once on the other. If you look, adjust, and look again, that data is used up.",
+0.9
+],
+[
+"A backtest means nothing until you know how many others were thrown away.",
+0.6
+],
+[
+"Now open the chapter, and try a thousand strategies yourself.",
+2.2
+]
+]
+}

@@ -1,0 +1,73 @@
+{
+"title": "The Greeks",
+"poster": [
+4,
+0.95
+],
+"lines": [
+[
+"You own hundreds of options on the same share. The formula tells you what they are worth right now. But you want to know something else. What happens if something moves?",
+0.4
+],
+[
+"The Greeks answer that. Each one takes a single input, moves it a little, and tells you how the price reacts.",
+0.8
+],
+[
+"Start with delta. The share rises by one dollar, and the option gains a part of it. Here, about fifty-five cents. Delta is the slope of the price.",
+0.35
+],
+[
+"Far below the strike, delta is close to zero. Far above it, delta is close to one, and the option moves like the share itself.",
+0.8
+],
+[
+"But the slope changes along the way. How fast it changes is called gamma. It is the bend in the curve.",
+0.4
+],
+[
+"The owner of an option likes that bend. If the share rises, the delta grows. If it falls, the delta shrinks. So a hedged owner gains from a move in either direction.",
+0.8
+],
+[
+"Nobody gives that away for free. The cost is called theta. Every day that nothing happens, the option loses a little value.",
+0.4
+],
+[
+"Theta is the rent for gamma. The two balance exactly when the share moves as much as the volatility says.",
+0.9
+],
+[
+"Then there is vega. Volatility goes up by one point, and this option gains about twenty cents. Options with more time left react more.",
+0.8
+],
+[
+"Now watch the expiry come closer. Gamma grows into a sharp peak at the strike. Vega fades away. With one week left, a small move takes the delta from almost zero to almost one.",
+0.9
+],
+[
+"Here is one day in the life of a call. Overnight, the share rises by three dollars, and volatility falls by one point.",
+0.4
+],
+[
+"Delta brings one sixty-five. Gamma adds fourteen cents. Vega takes away twenty cents, and theta takes three. Together, that makes one fifty-six. And that is the true change, to the cent.",
+0.8
+],
+[
+"Because these are slopes, you can add them up. Five hundred options become a few numbers, which you can hedge.",
+0.8
+],
+[
+"The limit is in the word little. Each Greek moves one thing at a time. In a crash, the share falls and volatility jumps together, and yesterday's numbers describe very little of the loss.",
+0.9
+],
+[
+"So remember the deal. If you own gamma, you pay theta.",
+0.6
+],
+[
+"Now open the chapter, and bring the expiry closer yourself.",
+2.2
+]
+]
+}
