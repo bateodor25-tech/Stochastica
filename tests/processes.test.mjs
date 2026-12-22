@@ -78,4 +78,15 @@ console.log('\n4.9 change of measure');
  {const r=mk(16),x=[];for(let i=0;i<10000;i++){const y=4+r.g();x.push(y>4?exp(-4*y+8):0);}const z=stat(x);ok('importance sampling of a 4-sigma event',z.m/N(-4),1,4*.0213);ok('its relative error',z.se/N(-4),.0213,.001);}
  {/* maximum of a drifting Brownian motion, simulated with the bridge correction */const r=mk(17),nu=-.25,a=-log(.8)/.2,x=[];for(let i=0;i<60000;i++){let v=0,alive=1;for(let j=0;j<32&&alive>0;j++){const y=v+nu/32+r.g()/sqrt(32);alive*=y>=a?0:1-exp(-2*(a-v)*(a-y)*32);v=y;}x.push(1-alive);}const z=stat(x),F=T=>N((nu*T-a)/sqrt(T))+exp(2*nu*a)*N((-a-nu*T)/sqrt(T));ok('maximum with drift, one year',z.m,F(1),4*z.se);ok('quoted in the text',F(1),.197,5e-4);ok('for ever: the martingale answer',F(1e5),exp(-2*.05*-log(.8)/.04),1e-9);}}
 
+console.log('\nNumbers added in the text');
+{ok('stop two deviations away: one in 44 ends beyond',1/N(-2),44,.1);ok('and one in 22 touches it',1/(2*N(-2)),22,.05);
+ /* chance of still waiting for level 1, from the density of the first touch */const fp=t=>exp(-1/(2*t))/sqrt(2*PI*t*t*t);const wait=T=>1-integ(x=>2*x*fp(x*x),1e-6,sqrt(T),400000);ok('still waiting after 100',wait(100),.0797,1e-4);ok('still waiting after 10,000',wait(1e4),.00798,1e-4);
+ {/* unfair doubling evening: average = edge × staked at the roulette table */const e=evening('dbl',50,63,0,18/37);ok('roulette, cost per 100 staked',-100*e.m/e.stake,2.7027,1e-3);}
+ {const v=[.25],up=.5*1+.5*0;ok('forecast kept up to date, two coins',.5*up+.5*0,v[0],1e-12);}
+ ok('exp(W-t/2) is fair, by integration',EZ(z=>exp(.8+sqrt(.6)*z-.5)),exp(.8-.2),1e-9);
+ {const m=-.08,d=.05,s=.15,l=3,T=.25,k=exp(m+d*d/2)-1,V=.0492;let w=exp(-l*T),p=0;for(let n=0;n<25;n++){if(n)w*=l*T/n;const a=(-l*k-s*s/2)*T+n*m,q=sqrt(s*s*T+n*d*d);p+=w*EZ(z=>Math.max(80-100*exp(a+q*z),0));}
+  ok('put 80 with jumps, mixture by integration',p,.198,5e-4);const r=mk(21),x=[];for(let i=0;i<4e5;i++){const n=r.p(l*T);x.push(Math.max(80-100*exp((-l*k-s*s/2)*T+s*sqrt(T)*r.g()+n*m+sqrt(n)*d*r.g()),0));}const z=stat(x);ok('put 80 with jumps, simulation',z.m,p,4*z.se);ok('put 80, lognormal with the same volatility',EZ(y=>Math.max(80-100*exp(-V*T/2+sqrt(V*T)*y),0)),.0815,5e-4);}
+ {const V=.04/252,s=sqrt(.02*V+.1*.0016+.88*V);ok('one day in twenty after the fall',1.645*s,.0286,5e-5);ok('and before it',1.645*sqrt(V),.0207,5e-5);let c=.1*(1-.088-.7744)/(1-.176-.7744);for(let i=1;i<21;i++)c*=.98;ok('correlation of squares after 21 days',c,.185,5e-4);}
+ ok('call: average payoff under Q',integ(z=>exp(-.45*z-.10125)*(100*exp(.1+.2*z)-100)*phi(z),-.5,12),9.70,.005);}
+
 console.log(`\n${n-bad} of ${n} checks passed`);process.exit(bad?1:0);

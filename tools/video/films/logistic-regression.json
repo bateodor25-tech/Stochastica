@@ -1,0 +1,81 @@
+{
+ "title": "Logistic regression",
+ "poster": [
+  6,
+  0.95
+ ],
+ "lines": [
+  [
+   "A bank asks one question about every borrower. Will this company default within a year? The answer is yes or no. But what a lender needs is a probability.",
+   0.5
+  ],
+  [
+   "Here are five hundred loans. The top row defaulted, the bottom row paid. Debt rises from left to right.",
+   0.4
+  ],
+  [
+   "The obvious idea is a straight line. But for the safest companies, it predicts a probability below zero. And nothing stops a line from passing one hundred percent.",
+   0.8
+  ],
+  [
+   "So we change the scale. The odds are the number of defaults for each loan that is paid. A probability of ten percent means odds of one to nine.",
+   0.4
+  ],
+  [
+   "The logarithm of the odds can be any number, positive or negative. And a straight line can also be any number.",
+   0.8
+  ],
+  [
+   "So the line describes the log-odds. They are a constant, plus a slope times the debt.",
+   0.4
+  ],
+  [
+   "Turned back into a probability, the line bends into an S. It comes close to zero and to one, but it never crosses them.",
+   0.8
+  ],
+  [
+   "How do you read it? In our example, every ten points of debt double the odds.",
+   0.4
+  ],
+  [
+   "At fifty percent debt, the probability of default is ten percent. At seventy percent debt, it is almost thirty-one. At thirty percent debt, it is less than three.",
+   0.4
+  ],
+  [
+   "The odds change by the same factor. The probability does not. Debt hardly matters for a very safe company, and matters a lot for a doubtful one.",
+   0.9
+  ],
+  [
+   "To fit the curve, every forecast pays a fine. If you said fifty percent and it happens, you pay about zero point seven. If you said one percent, four point six. If you called it impossible, the fine is infinite.",
+   0.4
+  ],
+  [
+   "The average fine has one valley only. So the search finds the best answer from any start.",
+   0.8
+  ],
+  [
+   "Now the decision. The model gives a probability, but the threshold comes from the costs. A default costs ten, and a good loan earns one.",
+   0.4
+  ],
+  [
+   "So the bank should refuse above one in eleven, about nine percent. That rule earns almost twenty-three per hundred applications. The usual fifty percent rule loses forty-two.",
+   0.9
+  ],
+  [
+   "One warning. When two percent of firms default, saying that nobody defaults is ninety-eight percent correct, and worthless.",
+   0.8
+  ],
+  [
+   "And count the defaults, not the loans. Ten thousand loans with thirty defaults hold roughly as much information as the thirty defaults do.",
+   0.9
+  ],
+  [
+   "So let the model give the probability. Let the costs decide.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and change the cost of a default yourself.",
+   2.2
+  ]
+ ]
+}

@@ -44,20 +44,8 @@ $$100(1+x)^2+850(1+x)=800$$
 <p>The sum is $1.40+0.75-0.45=1.70$. Most of the success came from the sectors: more technology, less energy. The picks in technology were poor, and the overweight made them count more. If the manager’s claim is about picking companies, the evidence is 0.75 minus 0.45.</p></div>
 <p>What to do with the interaction is a matter of taste. Many reports add it to selection, arguing that the person who picks the shares works with the money that was allocated. State your choice. Moving a term from one column to another has decided many a bonus.</p>
 
-<h3>Step three: factors instead of sectors</h3>
-<p>Sectors are one way to cut. {{factor-models}} offers another. Regress the fund’s return above cash on the returns of known factors, such as market, size and value. Take averages on both sides, and since a regression with a constant passes through the averages,</p>
-$$\overline{R_p-r_f}=\hat\alpha+\hat\beta_1\bar f_1+\hat\beta_2\bar f_2+\cdots$$
-<p>Each product is the part earned by an exposure that could have been bought cheaply. What is left is alpha, the return that no known factor explains. Jensen (1968) used this idea to judge 115 mutual funds and found hardly any that beat a simple mix of market and bills.</p>
-<div class="eg"><p><b>An example.</b> A fund earns 9.0% above cash per year. The regression gives a market beta of 1.1, a size exposure of 0.4 and a value exposure of $-0.2$. The factors earned 6%, 2% and 3%.</p>
-<p>Market $1.1\times6=6.6$. Size $0.4\times2=0.8$. Value $-0.2\times3=-0.6$. Together 6.8. Alpha is $9.0-6.8=2.2\%$. Against a plain market index the fund looked 3 points better. A quarter of that was leverage and small companies.</p></div>
-
-<h3>Step four: where did the risk come from?</h3>
-<p>A return should be compared with the risk that produced it. Let $a_i=w_i-b_i$ be the active weights and $\Sigma$ the covariance matrix of the sectors. The <b>tracking error</b> is the volatility of the difference to the benchmark, $\text{TE}=\sqrt{a^\top\Sigma a}$. It scales with the size of the bets, so Euler’s theorem from {{risk-parity}} applies unchanged:</p>
-$$\text{TE}=\sum_ia_i\,\frac{(\Sigma a)_i}{\text{TE}}$$
-<p>For the fund above, with sector volatilities of 25%, 22% and 30% and all correlations 0.6, the tracking error is 1.97%. Technology causes 60% of it, banks 14% and energy 25%. So a quarter of the risk comes from a sector in which the fund holds <em>less</em> than the benchmark. Compared with a benchmark, not owning something is a position. Put this next to the allocation column: technology earned 0.79 for 60% of the risk, energy 0.56 for 25%. The small bet was the better one.</p>
-
-<h3>Step five: several periods</h3>
-<p>Suppose the second year brings $-4\%$ for the fund and $-7\%$ for the benchmark. The active returns are $1.7$ and $3.0$. They add up to 4.7. But over two years the fund made $1.088\times0.96-1=4.45\%$ and the benchmark $1.071\times0.93-1=-0.40\%$, a difference of 4.85. Returns multiply while effects add, so 0.15 points belong to nobody.</p>
+<h3>Step three: from one year to several</h3>
+<p>The table closes exactly for one year. A client stays longer. Suppose the second year brings $-4\%$ for the fund and $-7\%$ for the benchmark. The active returns are $1.7$ and $3.0$. They add up to 4.7. But over two years the fund made $1.088\times0.96-1=4.45\%$ and the benchmark $1.071\times0.93-1=-0.40\%$, a difference of 4.85. Returns multiply while effects add, so 0.15 points belong to nobody.</p>
 <p>Logarithms turn products into sums, and Cariño (1999) used that to distribute the rest fairly.</p>
 <ol class="steps">
 <li><p><b>In logs the active returns add up exactly:</b> $\ln(1+R_p)-\ln(1+R_b)=\sum_t\big[\ln(1+R_{p,t})-\ln(1+R_{b,t})\big]$.</p></li>
@@ -66,10 +54,22 @@ $$\text{TE}=\sum_ia_i\,\frac{(\Sigma a)_i}{\text{TE}}$$
 <li><p><b>Divide by $k$.</b> Multiply every effect of period $t$ by $k_t/k$, and they add up to the total difference.</p></li></ol>
 <p>Here $k_1=0.926$, $k_2=1.058$, $k=0.980$. The first year counts $1.7\times0.945=1.61$, the second $3.0\times1.080=3.24$, together 4.85. The allocation effect of the first year becomes 1.32. The scaling has no deeper meaning. It is bookkeeping that closes without a remainder.</p>
 
+<h3>Step four: factors instead of sectors</h3>
+<p>A sector table can still flatter. A manager who always buys small companies looks like a good picker in every sector while small companies do well. {{factor-models}} offers a cut that shows this. Regress the fund’s return above cash on the returns of known factors, such as market, size and value. Take averages on both sides, and since a regression with a constant passes through the averages,</p>
+$$\overline{R_p-r_f}=\hat\alpha+\hat\beta_1\bar f_1+\hat\beta_2\bar f_2+\cdots$$
+<p>Each product is the part earned by an exposure that could have been bought cheaply. What is left is alpha, the return that no known factor explains. Jensen (1968) used this idea to judge 115 mutual funds and found hardly any that beat a simple mix of market and bills.</p>
+<div class="eg"><p><b>An example.</b> A fund earns 9.0% above cash per year. The regression gives a market beta of 1.1, a size exposure of 0.4 and a value exposure of $-0.2$. The factors earned 6%, 2% and 3%.</p>
+<p>Market $1.1\times6=6.6$. Size $0.4\times2=0.8$. Value $-0.2\times3=-0.6$. Together 6.8. Alpha is $9.0-6.8=2.2\%$. Against a plain market index the fund looked 3 points better. A quarter of that was leverage and small companies.</p></div>
+
+<h3>Step five: where did the risk come from?</h3>
+<p>A return should be compared with the risk that produced it. Let $a_i=w_i-b_i$ be the active weights and $\Sigma$ the covariance matrix of the sectors. The <b>tracking error</b> is the volatility of the difference to the benchmark, $\text{TE}=\sqrt{a^\top\Sigma a}$. It scales with the size of the bets, so Euler’s theorem from {{risk-parity}} applies unchanged:</p>
+$$\text{TE}=\sum_ia_i\,\frac{(\Sigma a)_i}{\text{TE}}$$
+<p>For the fund of the chart, with sector volatilities of 25%, 22% and 30% and all correlations 0.6, the tracking error is 1.97%. Technology causes 60% of it, banks 14% and energy 25%. So a quarter of the risk comes from a sector in which the fund holds <em>less</em> than the benchmark. Compared with a benchmark, not owning something is a position. Put this next to the allocation column: technology earned 0.79 for 60% of the risk, energy 0.56 for 25%. The small bet was the better one.</p>
+
 <h3>Skill or luck?</h3>
 <p>Everything so far describes the past without error. The interesting quantity is the average $\alpha$ the manager would earn for ever, and the record is a sample of it. If the yearly active return has mean $\alpha$ and standard deviation TE, then after $Y$ years ({{estimation}})</p>
 $$\text{SE}(\hat\alpha)=\frac{\text{TE}}{\sqrt Y},\qquad t=\frac{\hat\alpha}{\text{SE}}=\text{IR}\cdot\sqrt Y$$
-<p>where $\text{IR}=\hat\alpha/\text{TE}$ is the <b>information ratio</b>, the Sharpe ratio of the active return. If alpha comes from a regression, the error is larger by the factor $\sqrt{1+s^2}$, where $s$ is the Sharpe ratio of the market per observation, because the beta is uncertain too. With monthly data and a yearly Sharpe ratio of 0.4, $s=0.4/\sqrt{12}=0.12$ and the factor is 1.007. You can ignore it.</p>
+<p>where $\text{IR}=\hat\alpha/\text{TE}$ is the <b>information ratio</b>, the Sharpe ratio of the active return. The fund of the chart gained 1.70 points in one year with a tracking error of 1.97%, so $t=\frac{1.70}{1.97}=0.86$. That is well inside what luck alone produces. If alpha comes from a regression, the error is larger by the factor $\sqrt{1+s^2}$, where $s$ is the Sharpe ratio of the market per observation, because the beta is uncertain too. With monthly data and a yearly Sharpe ratio of 0.4, $s=0.4/\sqrt{12}=0.12$ and the factor is 1.007. You can ignore it.</p>
 <p>To make a true $\alpha$ equal to 1.96 standard errors you need $Y=\big(\frac{1.96\,\text{TE}}\alpha\big)^2$ years.</p>
 <table><tr><th>Years needed</th><th>TE 2%</th><th>TE 4%</th><th>TE 8%</th></tr>
 <tr><td>$\alpha=1\%$</td><td>15</td><td>61</td><td>246</td></tr><tr><td>$\alpha=2\%$</td><td>4</td><td>15</td><td>61</td></tr><tr><td>$\alpha=4\%$</td><td>1</td><td>4</td><td>15</td></tr></table>
@@ -78,7 +78,10 @@ $$\text{SE}(\hat\alpha)=\frac{\text{TE}}{\sqrt Y},\qquad t=\frac{\hat\alpha}{\te
 <p>So the record of a single fund says little. One can still look at the whole crowd: are there more extreme records than luck alone would produce? Fama and French (2010) did this for American funds. Taken together the funds were close to the market before costs, and few had enough skill to earn back their fees.</p>
 <div class="trap"><p><b>Common mistake: “asset allocation explains 94% of returns”.</b> Brinson, Hood and Beebower (1986) found that the policy mix explained on average 93.6% of the <em>variation over time</em> of the returns of 91 pension funds. In plain words: when markets move, a fund moves with them. It does not say that 94% of the level of return, or of the difference between two funds, comes from allocation.</p></div>
 <div class="trap"><p><b>Common mistake: a convenient benchmark.</b> A fund of small companies measured against large ones shows “skill” whenever small companies do well. Choose the benchmark before the period, make sure that it can be bought, and include dividends in it.</p></div>
-<div class="trap"><p><b>Common mistake: attributing until something shines.</b> With 11 sectors, 5 factors and 20 quarters, some cell of the table will look brilliant. This is the multiple testing of {{confidence-and-tests}} in a suit.</p></div>`,
+<div class="trap"><p><b>Common mistake: attributing until something shines.</b> With 11 sectors, 5 factors and 20 quarters, some cell of the table will look brilliant. This is the multiple testing of {{confidence-and-tests}} in a suit.</p></div>
+
+<h3>Are they good at finding companies?</h3>
+<p>The fund beat its benchmark by 1.70 points, and arithmetic says exactly how: 1.40 from the choice of sectors, 0.75 from the choice of companies, and 0.45 lost because the fund held more where its picks were poor and less where they were good. So the manager is praised for the wrong thing. Whether any of it will return is another matter. With a tracking error of 4%, a true skill of 1% a year needs 61 years to show. The honest report states what happened, what it cost in risk, and how little one record can prove.</p>`,
 ex:[
 [String.raw`<p>A benchmark holds half Europe and half Asia. They return 4% and 8%. Your fund holds 60% Europe and 40% Asia, and your shares return 2% and 10%. Compute all three effects. What is the story?</p>`,
  String.raw`<p>Benchmark $0.5(4)+0.5(8)=6\%$. Fund $0.6(2)+0.4(10)=5.2\%$. Difference $-0.8$.</p><p>Allocation: $0.1(4-6)+(-0.1)(8-6)=-0.4$. You held more of the weaker region.</p><p>Selection: $0.5(2-4)+0.5(10-8)=-1+1=0$.</p><p>Interaction: $0.1(-2)+(-0.1)(2)=-0.4$.</p><p>The sum is $-0.8$. As a stock picker you were neutral: bad in Europe, good in Asia, in equal measure. Half of the loss arises only because you gave more money to the region in which you pick badly. No column of the usual two-way report would show this if the interaction had been silently added to selection.</p>`],

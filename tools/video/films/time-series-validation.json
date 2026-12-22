@@ -1,0 +1,23 @@
+{
+"title": "Validation in time",
+"poster": [5, 0.95],
+"lines": [
+["You want to test a model honestly. So you cut the days into five random parts, train on four, test on the fifth, and rotate. The textbook says so.", 0.4],
+["Forecast and outcome have a correlation of zero point seven. You trade it, and it knows nothing.", 0.4],
+["The model is innocent, and so is the software. The test broke its only promise, that the hidden days are new.", 0.85],
+["Here is why. Each row of the data belongs to one day. But its answer is the return over the next twenty days.", 0.4],
+["Now take the row of tomorrow. Its answer is almost the same, because nineteen of the twenty days are shared.", 0.4],
+["So count the shared days, and divide by the length of the answer. Nineteen over twenty gives a correlation of zero point nine five, even when the returns are pure noise.", 0.9],
+["Now shuffle. When a day is hidden at random, a neighbour nearly always stays in the training data. The model only has to find that neighbour, and copy its answer.", 0.45],
+["It does not know the date. But slow features, such as a valuation ratio, hardly move overnight, and they give the date away.", 0.8],
+["The first repair is to hide whole blocks, in time order. On pure noise, the average score falls from zero point seven to zero point zero seven. Only the edges still leak.", 0.8],
+["The second repair is called the purge. Every training row whose answer overlaps with the test block must go.", 0.4],
+["Take three hundred days, and test on days one hundred and twenty-one to one hundred and eighty. Nineteen rows go before the block, and nineteen after it. An embargo removes five more, as a safety margin.", 0.4],
+["That leaves one hundred and ninety-seven training rows, instead of two hundred and forty. And now the average score is zero, which is the truth.", 0.85],
+["Another honest design is walk forward. You train on the past, test on the next period, and move on. It shows what you would have earned, but there is only one path through history.", 0.8],
+["Some leaks survive every split. If you scale a feature with the average of the whole history, the future is already inside every row.", 0.8],
+["And if you try fifty settings and keep the best, its score is partly luck. So keep the most recent data in a drawer, and open it once.", 0.9],
+["Do not ask how much you have tested. Ask what the model had already seen.", 0.6],
+["Now open the chapter, and switch from shuffled to purged yourself.", 2.2]
+]
+}

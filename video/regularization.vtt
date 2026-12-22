@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.815
+You have eight signals for next month's return.
+
+00:00:03.815 --> 00:00:07.394
+Each one has a story, but only three of them are real.
+
+00:00:07.394 --> 00:00:08.852
+Which ones do you use?
+
+00:00:09.252 --> 00:00:11.181
+Least squares uses all eight.
+
+00:00:11.181 --> 00:00:15.239
+Each one lowers the error on the old data, at least a little.
+
+00:00:15.639 --> 00:00:19.438
+In our sample, that explains twenty percent of the past.
+
+00:00:19.438 --> 00:00:22.762
+On new data, it is worse than a forecast of zero.
+
+00:00:23.562 --> 00:00:25.798
+You could drop signals by hand.
+
+00:00:25.798 --> 00:00:30.270
+But eighty signals have more combinations than anyone can try.
+
+00:00:30.270 --> 00:00:34.165
+And picking the best one is itself a way to fit noise.
+
+00:00:34.965 --> 00:00:36.554
+There is a smoother deal.
+
+00:00:36.554 --> 00:00:40.559
+We keep every signal, and charge a price for every coefficient.
+
+00:00:40.959 --> 00:00:43.739
+So we make one sum as small as possible.
+
+00:00:43.739 --> 00:00:45.894
+The error on the old data, plus
+
+00:00:45.894 --> 00:00:49.022
+the price times the size of the coefficients.
+
+00:00:49.822 --> 00:00:52.364
+Size can be measured in two ways.
+
+00:00:52.364 --> 00:00:54.674
+Ridge charges for the squares.
+
+00:00:54.674 --> 00:00:57.524
+Lasso charges for the absolute sizes.
+
+00:00:57.924 --> 00:01:00.115
+The difference is at the start.
+
+00:01:00.115 --> 00:01:03.719
+For ridge, a tiny coefficient costs almost nothing.
+
+00:01:03.719 --> 00:01:07.182
+Lasso charges the full price from the first cent.
+
+00:01:07.982 --> 00:01:10.534
+Here are three unrelated signals.
+
+00:01:10.534 --> 00:01:13.550
+Least squares gives them one point two,
+
+00:01:13.550 --> 00:01:16.875
+minus zero point three, and zero point one.
+
+00:01:16.875 --> 00:01:18.808
+The price is one quarter.
+
+00:01:19.208 --> 00:01:22.507
+Ridge divides them all by one point two five.
+
+00:01:22.507 --> 00:01:26.760
+Everybody gives up the same percentage, and nobody leaves.
+
+00:01:27.160 --> 00:01:29.972
+Lasso takes one quarter away from each.
+
+00:01:29.972 --> 00:01:33.000
+The large one stays, the middle one almost
+
+00:01:33.000 --> 00:01:36.316
+disappears, and the small one is exactly zero.
+
+00:01:37.216 --> 00:01:39.242
+There is a picture for this.
+
+00:01:39.242 --> 00:01:42.065
+The amber shape is what you can afford.
+
+00:01:42.065 --> 00:01:45.322
+A ring of equal error grows until it touches.
+
+00:01:45.322 --> 00:01:47.059
+A circle has no corners.
+
+00:01:47.059 --> 00:01:51.184
+A diamond does, and on a corner, one coefficient is zero.
+
+00:01:52.084 --> 00:01:53.961
+Back to our eight signals.
+
+00:01:53.961 --> 00:01:57.498
+As the price rises, the useless ones fall silent.
+
+00:01:57.498 --> 00:02:00.602
+Raise it too far, and the real ones go too.
+
+00:02:01.002 --> 00:02:05.425
+The right price predicts best on data the model has not seen.
+
+00:02:05.425 --> 00:02:09.486
+At one half, lasso explains five percent of new returns.
+
+00:02:09.486 --> 00:02:11.444
+The best possible is seven.
+
+00:02:12.344 --> 00:02:13.419
+But be careful.
+
+00:02:13.419 --> 00:02:18.435
+When signals are near copies, lasso picks among them almost by chance.
+
+00:02:18.435 --> 00:02:20.800
+A new sample brings a new choice.
+
+00:02:20.800 --> 00:02:24.383
+So do not read its list as a list of what is true.
+
+00:02:25.283 --> 00:02:28.347
+And the coefficients are too small on purpose.
+
+00:02:28.347 --> 00:02:32.276
+A penalty trades a wrong coefficient for a better forecast.
+
+00:02:33.076 --> 00:02:35.557
+So make every coefficient pay rent.
+
+00:02:35.557 --> 00:02:37.400
+Only the useful ones stay.
+
+00:02:38.000 --> 00:02:41.328
+Now open the chapter, and raise the price yourself.
+

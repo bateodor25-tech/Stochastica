@@ -1,0 +1,23 @@
+{
+"title": "Decision trees",
+"poster": [8, 0.95],
+"lines": [
+["Ask an experienced credit officer how she decides, and you hear no equation. If debt is above sixty percent, I look at the interest cover. If that is below two, I refuse.", 0.4],
+["Can a machine learn such a checklist from data? Yes, and the method is simple. The hard part is knowing when to stop.", 0.85],
+["Here are past cases. Momentum runs from left to right, and the height shows the return of the next month. The tree asks one question. Is momentum below this point?", 0.4],
+["Each side gives one answer, the average of its own cases. So everything depends on where you cut.", 0.8],
+["A good cut makes two groups with different averages, both of reasonable size. The gain puts this in one number. Multiply the two sizes, divide by their sum, and multiply by the squared distance between the averages.", 0.9],
+["Take six companies, ordered by debt. Next year they return two, one, and three percent. Then minus two, minus three, and minus one.", 0.4],
+["The variation is twenty-eight. Now try all five cuts. The first has a gain of four point eight. The third has a gain of twenty-four, and wins.", 0.4],
+["The left group now has an average of plus two, and the right group minus two. Only fourteen percent of the variation is left.", 0.85],
+["Then search again inside each group, and inside the new ones. After three questions in a row, this tree has eight answers, and starts to follow the truth.", 0.4],
+["Why not ask more? Every cut improves the fit on old data, useful or not. In the end, each case has its own leaf, and the tree has written down the data set.", 0.8],
+["These are averages over many samples. The error on old data only falls. The error on new data is about one point seven at three questions, then it rises.", 0.8],
+["Even pure noise offers a cut. With one hundred and twenty cases, the best cut explains about four percent of the variation, with nothing to find.", 0.8],
+["One cure is to grow a large tree, then cut it back. Every leaf pays a rent. A branch stays only if it earns more.", 0.8],
+["Two weaknesses remain. Take another sample, and an early cut can move, and everything below it changes.", 0.4],
+["And every answer is an average of the past. Outside the range it has seen, the tree repeats its last answer for ever.", 0.9],
+["A tree can always ask one more question. You must know when to stop.", 0.6],
+["Now open the chapter, and add the questions one by one yourself.", 2.2]
+]
+}

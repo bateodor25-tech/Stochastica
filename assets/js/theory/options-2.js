@@ -17,17 +17,17 @@ body:String.raw`
 <h3>The question</h3>
 <p>You are convinced that markets will move more in the next three months than others expect. You have no idea in which direction. What do you buy?</p>
 <p>A call and a put with strike 100 are a start. If the share drifts to 130, though, both lose their sensitivity. The movement continues and you no longer earn from it. {{delta-hedging}} made this precise: a hedged option earns $\frac12\Gamma S^2(\sigma_{\text{real}}^2-\sigma_{\text{implied}}^2)$ per unit of time, and the weight $\Gamma S^2$ depends on where the share happens to be. You wanted a bet on movement and got one that is switched on and off by the price.</p>
-<p>A <b>variance swap</b> has no such switch. This chapter shows what it pays, why a fixed row of ordinary options reproduces it, and how this leads to the most quoted number in finance, the VIX.</p>
+<p>A <b>variance swap</b> has no such switch. The surprise is that a fixed row of ordinary options reproduces it, and that the same row is behind the VIX, the most quoted volatility in the world.</p>
 
-<h3>Setting it up</h3>
+<h3>A contract on movement alone</h3>
 <p>Divide the life $T$ of the contract into $n$ days with prices $S_0,\dots,S_n$. The <b>realised variance</b> is the yearly average of the squared log returns:</p>
 $$\sigma_R^2=\frac{252}n\sum_{i=1}^n\Big(\ln\frac{S_i}{S_{i-1}}\Big)^2$$
 <p>The average return is not subtracted. For daily data it is tiny compared with the deviations, and leaving it in makes the sum split nicely into days.</p>
 <div class="def"><p><b>Definition.</b> The buyer of a variance swap receives $\sigma_R^2-K_{\text{var}}$ at time $T$, multiplied by a notional amount. The strike $K_{\text{var}}$ is chosen so that the contract costs nothing at the start.</p></div>
-<p>Traders think in volatility points and state the size as <b>vega notional</b> $N$: the profit per point close to the strike. With $K=\sqrt{K_{\text{var}}}$, the payoff is $N\,\frac{\sigma_R^2-K^2}{2K}$, both volatilities in points.</p>
+<p>Traders think in volatility points and state the size as <b>vega notional</b> $N$: the profit per point close to the strike. With $K=\sqrt{K_{\text{var}}}$, the payoff is $N\,\frac{\sigma_R^2-K^2}{2K}$, both volatilities in points. With a strike of 17 and a realised volatility of 20 the buyer earns $\frac{400-289}{34}=3.26$ times $N$.</p>
 
 <h3>Variance is hidden in a logarithm</h3>
-<p>Take a share without jumps, with any volatility $\sigma_t$, which may be random. Write down two versions of its return.</p>
+<p>What is the fair strike? It looks as if we needed a forecast of every day until $T$. We do not. Take a share without jumps, with any volatility $\sigma_t$, which may be random. Write down two versions of its return.</p>
 <ol class="steps">
 <li><p><b>Itô’s lemma</b> for the logarithm ({{ito-lemma}}): $$d\ln S_t=\frac{dS_t}{S_t}-\tfrac12\sigma_t^2\,dt$$</p></li>
 <li><p><b>Solve for the variance and add up over time.</b> $$\int_0^T\sigma_t^2\,dt=2\left[\int_0^T\frac{dS_t}{S_t}-\ln\frac{S_T}{S_0}\right]$$ This holds on every path. No average was taken, and no model for $\sigma_t$ was needed.</p></li>
@@ -46,7 +46,7 @@ $$\int_F^Sf''(K)(S-K)\,dK=\Big[f'(K)(S-K)\Big]_F^S+\int_F^Sf'(K)\,dK=-f'(F)(S-F)
 <p>There is no volatility model in this formula. It uses option prices as they are, the whole {{volatility-smile|smile}} included. If the market pays more for crash protection, the low strikes are dear and the fair variance rises.</p>
 <p><b>Why $\frac1{K^2}$?</b> An option with a high strike has its sensitivity to volatility spread over a wide range of prices, and more of it, in proportion to the price. To get a package whose sensitivity is the same everywhere, high strikes must be given less weight. Exercise 4 shows that $\frac1{K^2}$ is the only weighting that does it.</p>
 
-<h3>The VIX</h3>
+<h3>The VIX: the row with real strikes</h3>
 <p>Real strikes have gaps. Replace the integral by a sum over quoted out-of-the-money options, with $\Delta K_i$ half the distance between the neighbours of $K_i$:</p>
 $$\sigma^2=\frac2T\sum_i\frac{\Delta K_i}{K_i^2}e^{rT}Q(K_i)-\frac1T\Big(\frac F{K_0}-1\Big)^2$$
 <p>This is Cboe’s formula. $Q(K_i)$ is the middle of bid and ask. $K_0$ is the first strike at or below the forward, where the average of put and call is used. Once two neighbouring strikes have no bid, everything further out is ignored. The VIX is $100\,\sigma$ for S&amp;P 500 options, interpolated between two expiries to exactly 30 days.</p>
@@ -61,23 +61,33 @@ $$\sigma^2=\frac2T\sum_i\frac{\Delta K_i}{K_i^2}e^{rT}Q(K_i)-\frac1T\Big(\frac F
 <p>The sum is $0.0043852$. Times $\frac2T=8$ gives $0.03508$, a volatility of 18.73%.</p>
 <p>The exact value with every strike is 16.87%. Our gaps are too wide: at the peak, one price stands for a whole range of ten points in which all other options are cheaper. With gaps of 2.5 between 80 and 120 the row gives 16.95%.</p></div>
 
+<h3>What jumps do</h3>
+<p>The row replicates variance on one condition: the path has no jumps. Suppose the share drops once, with a log return $J$. Realised variance grows by $J^2$. What does the replication earn? The log contract gains $-2J$, and the position of 1 euro in shares loses, contributing $2(e^J-1)$. Together:</p>
+$$2\big(e^J-1-J\big)=J^2+\frac{J^3}3+\frac{J^4}{12}+\dots$$
+<p>The first term is right. The error is about $\frac{J^3}3$. It is negative for a fall. With $J=-0.2$ the swap pays $0.0400$ and the hedge brings in $0.0375$. A dealer who has sold variance and hedged perfectly loses the difference, 6% of the payout, on the worst possible day. In the chart’s world this is the gap between “with every strike” (16.87%) and “what will happen on average” (16.96%). In “Violent crashes” it is 1.4 points.</p>
+<p>The bigger danger is simpler. The hedge needs options with very low strikes, and dealers often do not have them. After a crash of 30% the share is far below the last strike of the row, the package follows a straight line, and the variance to be paid keeps growing. Many contracts therefore cap the payout, often at 2.5 times the strike volatility.</p>
+
 <h3>Variance or volatility?</h3>
-<p>A <b>volatility swap</b> pays $\sigma_R-K_{\text{vol}}$. It sounds more natural and is harder to make. The variance payoff $\frac{\sigma_R^2-K^2}{2K}$ is a parabola that touches the straight line at $K$ and lies above it everywhere else (third chart). With a strike of 17, a realised volatility of 34 brings 25.5 points against 17, and a realised 8.5 costs 6.4 against 8.5. The buyer of variance wins more and loses less.</p>
+<p>If traders think in volatility, why is the contract written on its square? A <b>volatility swap</b> pays $\sigma_R-K_{\text{vol}}$. It sounds more natural and is harder to make. The variance payoff $\frac{\sigma_R^2-K^2}{2K}$ is a parabola that touches the straight line at $K$ and lies above it everywhere else (third chart). With a strike of 17, a realised volatility of 34 brings 25.5 points against 17, and a realised 8.5 costs 6.4 against 8.5. The buyer of variance wins more and loses less.</p>
 <p>So at the same strike everyone would buy variance. The strikes must differ. Let $V$ be the random realised variance with mean $K_{\text{var}}$. Expand the root around the mean and average. The first-order term vanishes:</p>
 $$K_{\text{vol}}=E\big[\sqrt V\big]\approx\sqrt{K_{\text{var}}}-\frac{\operatorname{Var}(V)}{8\,K_{\text{var}}^{3/2}}$$
 <p>If variance has mean $0.0289$ (17 points) and a standard deviation of $0.02$, the correction is $\frac{0.0004}{8\times0.004913}=0.0102$: the fair volatility strike is about 16.0. The correction depends on how uncertain variance is, the volatility of volatility. The variance swap itself needs no such number, and this is why it became the standard product.</p>
 
-<h3>The premium for bad news</h3>
-<p>Implied variance has on average been higher than the variance that followed, clearly so for share indices. Carr and Wu measured the difference with the method of this chapter. Buyers pay it because variance rises exactly when everything else falls. It is insurance, and insurance costs more than its average payout. The seller earns the <b>variance risk premium</b> in most months, and gives back years of it in a few days.</p>
+<h3>What an existing swap is worth</h3>
+<p>Variance has one more advantage: it adds up over time. After a time $t$ the part already realised, $\sigma_{0,t}^2$, is known, and the rest can be locked in at today’s fair strike $K_{\text{var}}'$ for the remaining life. So a contract with strike $K_{\text{var}}$ is worth</p>
+$$V_t=e^{-r(T-t)}\Big[\frac tT\,\sigma_{0,t}^2+\frac{T-t}T\,K_{\text{var}}'-K_{\text{var}}\Big]$$
+<p>Halfway through a swap with strike 17, let the share have realised 20 and let new swaps for the second half cost 16. At a zero rate the bracket is $\frac12\times400+\frac12\times256-289=39$, and divided by $2\times17$ this is a gain of 1.15 points.</p>
 
-<h3>What jumps do</h3>
-<p>The derivation used a path without jumps. Suppose the share drops once, with a log return $J$. Realised variance grows by $J^2$. What does the replication earn? The log contract gains $-2J$, and the position of 1 euro in shares loses, contributing $2(e^J-1)$. Together:</p>
-$$2\big(e^J-1-J\big)=J^2+\frac{J^3}3+\frac{J^4}{12}+\dots$$
-<p>The first term is right. The error is about $\frac{J^3}3$. It is negative for a fall. With $J=-0.2$ the swap pays $0.0400$ and the hedge brings in $0.0375$. A dealer who has sold variance and hedged perfectly loses the difference, 6% of the payout, on the worst possible day. In the chart’s world this is the gap between “with every strike” (16.87%) and “what will happen on average” (16.96%). In “Violent crashes” it is 1.4 points.</p>
-<p>The bigger danger is simpler. The hedge needs options with very low strikes, and dealers often do not have them. After a crash of 30% the share is far below the last strike of the row, the package follows a straight line, and the variance to be paid keeps growing. Many contracts therefore cap the payout, often at 2.5 times the strike volatility.</p>
+<h3>The premium for bad news</h3>
+<p>We know what the fair strike is made of. Is it a good forecast? Implied variance has on average been higher than the variance that followed, above all for share indices. Carr and Wu measured the difference with the method of this chapter. Buyers pay it because variance rises exactly when everything else falls. It is insurance, and insurance costs more than its average payout. The seller earns the <b>variance risk premium</b> in most months, and gives back years of it in a few days.</p>
+
+<h3>How it is used, and where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake: “the VIX is the forecast of volatility”.</b> It is a price. It contains the forecast, the premium for risk, and the square root of an average of squares, which is at least as large as the average volatility. On all three counts it sits above what usually follows.</p></div>
 <div class="trap"><p><b>Common mistake: “you can buy the VIX”.</b> The package that replicates today’s VIX changes every minute, because it must always have 30 days left. Futures on the VIX are bets on where the index <em>will</em> stand, and usually cost more than the index in calm times. Funds that roll them lose that difference month after month.</p></div>
-<div class="trap"><p><b>Common mistake: sizing a short variance position by its usual profit.</b> Exercise 3 computes what a bad month does. Losses grow with the <em>square</em> of volatility.</p></div>`,
+<div class="trap"><p><b>Common mistake: sizing a short variance position by its usual profit.</b> Exercise 3 computes what a bad month does. Losses grow with the <em>square</em> of volatility.</p></div>
+
+<h3>What to buy</h3>
+<p>To bet on movement alone, buy variance. Itô’s lemma turns the variance of a whole path into one payoff at the end, minus the logarithm of the price, and a row of puts and calls with weights $\frac1{K^2}$ builds that payoff. The cost of the row is the fair strike: 16.87% in the world of the chart, with no model of volatility behind it. The bet is clean as long as the path has no jumps and the row reaches far enough down. And its price usually includes a premium, so being right about movement is not enough. It has to exceed what was paid for.</p>`,
 ex:[
 [String.raw`<p>Four daily log returns are $+1\%$, $-2\%$, $+0.5\%$ and $-1\%$. Compute the annualised realised volatility. How much of the variance comes from the single worst day?</p>`,
  String.raw`<p>The squares are $1$, $4$, $0.25$ and $1$, in units of $10^{-4}$. The sum is $6.25\times10^{-4}$.</p><p>Annualise: $\frac{252}4\times6.25\times10^{-4}=0.0394$. The root is $19.8\%$.</p><p>The day with $-2\%$ contributes $\frac4{6.25}=64\%$ of the total. Variance is dominated by its largest days, because of the square. A single move of 10% contributes as much as a hundred moves of 1%. So a variance swap is to a large degree a bet on whether a very big day occurs.</p>`],
@@ -89,6 +99,7 @@ ex:[
  String.raw`<p>First the claim about $g$: vega is $S\varphi(d_1)\sqrt T$, and $d_1$ contains $S$ and $K$ only through $\ln\frac SK$. So it is $S$ times a function of $\frac KS$.</p><p>The vega of the row is $$\mathcal V(S)=\int_0^\infty w(K)\,S\,g\Big(\frac KS\Big)dK$$</p><p>Substitute $K=Sx$, $dK=S\,dx$: $$\mathcal V(S)=S^2\int_0^\infty w(Sx)\,g(x)\,dx$$</p><p>With $w(K)=\frac c{K^2}$ we have $w(Sx)=\frac c{S^2x^2}$, the factors $S^2$ cancel, and $\mathcal V=c\int\frac{g(x)}{x^2}dx$ is a constant.</p><p>For the other direction, demand $\frac{d\mathcal V}{dS}=0$ for every $S$: $\int[2w(Sx)+Sx\,w'(Sx)]\,g(x)dx=0$. If this is to hold for every volatility and so for a whole family of functions $g$, the bracket itself must vanish: $2w(K)+K\,w'(K)=0$. This separates to $\frac{w'}w=-\frac2K$, so $\ln w=-2\ln K+$ constant, and $w=\frac c{K^2}$.</p><p>Two different questions, “which row has constant sensitivity to volatility?” and “which row pays the logarithm?”, have the same answer. The second is the one that also works when volatility is random.</p>`]],
 f:[['Realised variance',String.raw`\sigma_R^2=\frac{252}{n}\sum_{i=1}^n\Big(\ln\frac{S_i}{S_{i-1}}\Big)^2`,'Yearly, from daily log returns, without subtracting the mean.'],
  ['Fair variance from options',String.raw`K_{\text{var}}=\frac{2e^{rT}}{T}\left[\int_0^F\frac{P(K)}{K^2}dK+\int_F^\infty\frac{C(K)}{K^2}dK\right]`,'Out-of-the-money puts and calls. Exact for a share without jumps.'],
+ ['Value of an existing variance swap',String.raw`V_t=e^{-r(T-t)}\Big[\frac tT\,\sigma_{0,t}^2+\frac{T-t}T\,K_{\text{var}}'-K_{\text{var}}\Big]`,String.raw`$\sigma_{0,t}^2$ is the variance realised so far, $K_{\text{var}}'$ the fair strike today for the remaining life.`],
  ['VIX formula',String.raw`\sigma^2=\frac2T\sum_i\frac{\Delta K_i}{K_i^2}e^{rT}Q(K_i)-\frac1T\Big(\frac{F}{K_0}-1\Big)^2`,String.raw`$Q$ is the mid quote, $K_0$ the first strike at or below the forward $F$.`],
  ['A payoff as a row of options',String.raw`f(S)=f(F)+f'(F)(S-F)+\int_0^F f''(K)(K-S)^+dK+\int_F^\infty f''(K)(S-K)^+dK`,'Curvature at a strike equals the number of options held there.'],
  ['Volatility swap strike',String.raw`K_{\text{vol}}\approx\sqrt{K_{\text{var}}}-\frac{\operatorname{Var}(V)}{8K_{\text{var}}^{3/2}}`,String.raw`$V$ is the realised variance, still random today.`]],
@@ -100,17 +111,18 @@ body:String.raw`
 <p>The Black-Scholes equation holds for every option on a share. The formula with $N(d_1)$ solves it for one payoff, one volatility and one way of exercising. Change any of these, let the holder exercise early, or let the volatility depend on the price, and the formula is gone while the equation is still true.</p>
 <p>So solve the equation directly. Cut time and price into small steps, turn derivatives into differences, and let the computer fill in the table. This chapter shows how, and why the most natural way of doing it can explode.</p>
 
-<h3>Setting it up</h3>
+<h3>From the equation to a table</h3>
 <p>Let $V(S,\tau)$ be the value with $\tau$ years <em>left</em>. In terms of $\tau$ the equation of {{black-scholes}} reads</p>
 $$\frac{\partial V}{\partial\tau}=\tfrac12\sigma^2S^2\frac{\partial^2V}{\partial S^2}+rS\frac{\partial V}{\partial S}-rV$$
 <p>We know $V$ at $\tau=0$: it is the payoff. We want it at $\tau=T$. Use prices $S_j=jh$ for $j=0,\dots,J$ and times $\tau_m=m\,\Delta t$ with $\Delta t=\frac TM$. Write $V_j^m$ for the value at node $(j,m)$. From {{numerical-methods}}, with errors of order $h^2$:</p>
 $$\frac{\partial V}{\partial S}\approx\frac{V_{j+1}-V_{j-1}}{2h},\qquad\frac{\partial^2V}{\partial S^2}\approx\frac{V_{j+1}-2V_j+V_{j-1}}{h^2}$$
 <p>Insert them, with $S=jh$. The step $h$ cancels everywhere. The right side becomes</p>
 $$L_jV=a_jV_{j-1}+d_jV_j+c_jV_{j+1},\qquad a_j=\tfrac12(\sigma^2j^2-rj),\quad d_j=-(\sigma^2j^2+r),\quad c_j=\tfrac12(\sigma^2j^2+rj)$$
+<p>If the volatility depends on price and time, put $\sigma(S_j,\tau_m)$ in these three numbers. Nothing else changes.</p>
 <p>The left side is $\frac{V_j^{m+1}-V_j^m}{\Delta t}$. One decision is left: at which of the two times do we take the right side?</p>
 
 <h3>The explicit scheme</h3>
-<p>Take the old time, where everything is known. Then the new value stands alone:</p>
+<p>The easy choice comes first. Take the old time, where everything is known. Then the new value stands alone:</p>
 $$V_j^{m+1}=\Delta t\,a_j\,V_{j-1}^m+(1+\Delta t\,d_j)\,V_j^m+\Delta t\,c_j\,V_{j+1}^m$$
 <p>Each new value is a weighted sum of three old neighbours. The weights add up to $1-r\Delta t$, one step of discounting. If all are positive, they are discounted probabilities of going down, staying, and going up. The explicit scheme <em>is</em> a {{binomial-tree|tree}}, with three branches.</p>
 <p>The nodes at the edge need outside knowledge, the <b>boundary conditions</b>. For a European put: at $S=0$ the share stays worthless, so $V=Ke^{-r\tau}$. At the top, three times the strike, exercise is so unlikely that $V=0$. An error there matters little at $S=100$, because the price rarely gets from one place to the other.</p>
@@ -125,7 +137,7 @@ $$V_j^{m+1}=\Delta t\,a_j\,V_{j-1}^m+(1+\Delta t\,d_j)\,V_j^m+\Delta t\,c_j\,V_{
 <p>The true price is 7.459. Four price steps are absurdly few. With 60 steps and the same arithmetic the chart gets 7.415.</p></div>
 
 <h3>Why it explodes</h3>
-<p>Set the chart to 120 time steps. The numbers at high prices swing between plus and minus and grow beyond all bounds. No single step contains a large error. Small errors are <em>amplified</em>.</p>
+<p>More price steps gave a better answer, and one would expect the same of any grid. Now set the chart to 120 time steps. The numbers at high prices swing between plus and minus and grow beyond all bounds. No single step contains a large error. Small errors are <em>amplified</em>.</p>
 <ol class="steps">
 <li><p><b>Take the worst disturbance.</b> Suppose that near node $j$ the values carry a tiny error in the form of a sawtooth: $+\epsilon,-\epsilon,+\epsilon,\dots$ Rounding always supplies a little of it.</p></li>
 <li><p><b>Apply one step.</b> The neighbours have the opposite sign, so the new error at $j$ is $$\epsilon\big[1+\Delta t\,d_j-\Delta t(a_j+c_j)\big]=\epsilon\big[1-2\sigma^2j^2\Delta t-r\Delta t\big]$$</p></li>
@@ -137,7 +149,7 @@ $$V_j^{m+1}=\Delta t\,a_j\,V_{j-1}^m+(1+\Delta t\,d_j)\,V_j^m+\Delta t\,c_j\,V_{
 <p>For $J=60$ and $\sigma=25\%$: $0.0625\times59^2+0.05=217.6$, so 218 steps. Twice as many price steps need four times as many time steps. This becomes unbearable quickly.</p>
 
 <h3>The implicit scheme</h3>
-<p>Take the right side at the <em>new</em> time:</p>
+<p>The scheme fails because it looks only one node to each side. So let every node feel all the others. Take the right side at the <em>new</em> time:</p>
 $$V_j^{m+1}-\Delta t\,L_jV^{m+1}=V_j^m$$
 <p>Now three unknowns stand in each equation, and all have to be found together. What do we get for the trouble? Look at the node with the largest new value. There $V_{j-1}$ and $V_{j+1}$ are at most $V_j$, and with positive $a_j,c_j$ we have $L_jV\le(a_j+c_j+d_j)V_j=-rV_j$. So $V_j^{m+1}(1+r\Delta t)\le V_j^m$. The largest value cannot grow, whatever $\Delta t$ is. The scheme is <b>stable for every step</b>. The sawtooth is multiplied by $\frac1{1+2\sigma^2j^2\Delta t+r\Delta t}$, always below 1.</p>
 <p><b>Solving the system</b> is cheap, since each equation involves only neighbours. Write equation $j$ as $l_jV_{j-1}+q_jV_j+u_jV_{j+1}=R_j$.</p>
@@ -158,12 +170,13 @@ $$\frac{V_j^{m+1}-V_j^m}{\Delta t}=\tfrac12\big(L_jV^{m+1}+L_jV^m\big)$$
 <div class="trap"><p><b>Common mistake: trusting Crank-Nicolson with long steps.</b> Its sawtooth factor is $\frac{1-x}{1+x}$ with $x=\sigma^2j^2\Delta t$. It is below 1 in size, so the scheme is stable. For large $x$ it is close to $-1$, so a sawtooth hardly fades. The corner of the payoff at the strike creates one, and it shows up as wiggles in gamma. The usual cure is to begin with a few implicit steps, which wipe it out.</p></div>
 
 <h3>American options: the value may not go below the payoff</h3>
-<p>The holder of an American put can take $K-S$ at any moment. At every point one of two things is true. Either waiting is right, the Black-Scholes equation holds, and $V$ is above the payoff. Or exercise is right, $V$ equals the payoff, and holding on would earn less than the riskless rate:</p>
+<p>We can now solve the equation for any European payoff, quickly and safely. Early exercise was the other case without a formula. The holder of an American put can take $K-S$ at any moment. At every point one of two things is true. Either waiting is right, the Black-Scholes equation holds, and $V$ is above the payoff. Or exercise is right, $V$ equals the payoff, and holding on would earn less than the riskless rate:</p>
 $$V\ge(K-S)^+,\qquad\frac{\partial V}{\partial\tau}-LV\ge0,\qquad\text{and at each point one of the two is an equality}$$
 <p>This is an <b>obstacle problem</b>: a stretched string pressed from below by an object. It lies on the object in one part and hangs free in the other, and where it lifts off is part of the answer. The place where it lifts off is the exercise boundary on the third chart.</p>
 <p><b>On the grid.</b> With the explicit scheme, compute the new values and replace each by the payoff if that is larger, just as in the tree. With the implicit schemes one must not solve first and correct afterwards, since each value depends on its corrected neighbours. For a put the order of the sweeps helps. Exercise happens at <em>low</em> prices. The upward sweep begins there. Compute $V_1$ from $V_0$, compare with the payoff, keep the larger, and use the corrected value for $V_2$. Brennan and Schwartz introduced this in 1977. For the default put it gives 7.96 with 120 price steps, against 7.98 from a tree with 800 steps. The right to exercise early is worth 0.52.</p>
 
 <h3>Which method when?</h3>
+<p>Three numerical methods are now on the table.</p>
 <table><tr><th></th><th>Tree</th><th>Finite differences</th><th>Monte Carlo</th></tr>
 <tr><td>Early exercise</td><td>easy</td><td>easy</td><td>difficult</td></tr>
 <tr><td>Result</td><td>one price</td><td>prices for all $S$, so delta and gamma are free</td><td>one price with an error bar</td></tr>
@@ -172,7 +185,10 @@ $$V\ge(K-S)^+,\qquad\frac{\partial V}{\partial\tau}-LV\ge0,\qquad\text{and at ea
 <tr><td>Payoff depends on the whole path</td><td>no</td><td>with an extra dimension</td><td>natural</td></tr></table>
 <p>The entry for finite differences follows from the orders: work is $J\times M$, the error is of order $J^{-2}+M^{-2}$, and with $J$ and $M$ in proportion this is $\frac1W$.</p>
 <div class="trap"><p><b>Common mistake: strike or barrier between two nodes.</b> The grid then does not know exactly where the corner is, and the price wobbles as $J$ changes. Put the strike on a node (or exactly halfway between two), and place a barrier on a node. Our grid has 100 on a node for every choice offered.</p></div>
-<div class="trap"><p><b>Common mistake: testing only the final number.</b> Before trusting a new solver, run it on a European option with a known formula, double both numbers of steps, and check that the error falls by 4. If it does not, there is a mistake in the code, even if the number looks right.</p></div>`,
+<div class="trap"><p><b>Common mistake: testing only the final number.</b> Before trusting a new solver, run it on a European option with a known formula, double both numbers of steps, and check that the error falls by 4. If it does not, there is a mistake in the code, even if the number looks right.</p></div>
+
+<h3>The equation, solved</h3>
+<p>When the formula is gone the equation still gives the price. Differences turn it into a table that starts from the payoff and is filled in backwards from expiry. Taking old values is simple and explodes when a typical move is longer than one grid step. Taking new values costs a small system per step and is always stable, and the average of the two is far more accurate. For the default put a fine grid agrees with the known 7.459. With one comparison per node it also prices the American put, at 7.96, which no formula does.</p>`,
 ex:[
 [String.raw`<p>An explicit solver runs with $J=60$, $T=1$, $\sigma=25\%$ and 240 time steps. A colleague uses it for an option with a volatility of 50% and gets nonsense. Why, and how many steps are needed? And for $T=2$?</p>`,
  String.raw`<p>The condition is $M\ge T(\sigma^2(J-1)^2+r)$. With $\sigma=0.5$: $0.25\times3481+0.05=870.3$, so 871 steps. The solver used 240, far below the limit.</p><p>Volatility enters squared: twice the volatility, four times the steps. For $T=2$ double again: 1,741 steps.</p><p>The treacherous part is that the code was correct and had been tested. Its step was safe for the test case only. A solver must compute the limit from its inputs and refuse to run beyond it, or use an implicit scheme.</p>`],
@@ -205,8 +221,8 @@ $$F_t=\frac1\tau\Big(\frac{P(t,T)}{P(t,T+\tau)}-1\Big)$$
 <li>A <b>cap</b> is a row of caplets, one for each interest period. A <b>floor</b> is a row of floorlets.</li>
 <li>A <b>payer swaption</b> is the right to enter at $T$ a swap in which you pay the fixed rate $K$. A receiver swaption is the right to receive it.</li></ul>
 
-<h3>The forward measure</h3>
-<p>In the usual pricing world the value today of a payment $X$ at time $U$ is $E^Q\big[e^{-\int_0^Ur_sds}X\big]$. The random discount factor sits inside the average. {{change-of-measure}} taught us that weights may be moved into the probabilities. Do that with the discount factor.</p>
+<h3>Pay in future money: the forward measure</h3>
+<p>The first obstacle was the discount factor. In the usual pricing world the value today of a payment $X$ at time $U$ is $E^Q\big[e^{-\int_0^Ur_sds}X\big]$. The random discount factor sits inside the average. {{change-of-measure}} taught us that weights may be moved into the probabilities. Do that with the discount factor.</p>
 <ol class="steps">
 <li><p><b>Define new weights.</b> Let $Z=\frac{e^{-\int_0^Ur_sds}}{P(0,U)}$. It is positive, and its average is 1, since $E^Q[e^{-\int r}]$ is by definition the bond price $P(0,U)$. So $Z$ defines a new set of probabilities, the <b>$U$-forward measure</b>. Write $E^U$ for its averages.</p></li>
 <li><p><b>Rewrite the price.</b> $$V_0=E^Q\big[e^{-\int r}X\big]=P(0,U)\,E^Q[ZX]=P(0,U)\,E^U[X]$$ The discount factor is outside, and it is today’s bond price, which everyone can look up.</p></li>
@@ -216,7 +232,7 @@ $$F_t=\frac1\tau\Big(\frac{P(t,T)}{P(t,T+\tau)}-1\Big)$$
 <p>In plain words: we pay for things in future money instead of today’s money. In that currency there is nothing to discount, and forward rates are fair forecasts by construction.</p>
 
 <h3>Black’s formula</h3>
-<p>One assumption is needed: how much does $F$ move? Black (1976) takes it as lognormal, $dF_t=\sigma F_t\,dW_t$, without drift by the result above. Then $F_T=F_0e^{-\frac12\sigma^2T+\sigma\sqrt TZ}$ with $Z$ standard normal. The average $E[(F_T-K)^+]$ is the integral solved in {{black-scholes}}, with the rate set to zero:</p>
+<p>Both obstacles are gone, and the price of a caplet is $P(0,T+\tau)\,E^{T+\tau}[N\tau(F_T-K)^+]$. One assumption is needed: how much does $F$ move? Black (1976) takes it as lognormal, $dF_t=\sigma F_t\,dW_t$, without drift by the result above. Then $F_T=F_0e^{-\frac12\sigma^2T+\sigma\sqrt TZ}$ with $Z$ standard normal. The average $E[(F_T-K)^+]$ is the integral solved in {{black-scholes}}, with the rate set to zero:</p>
 <div class="thm"><p><b>Result: the caplet.</b> $$\text{caplet}=N\tau\,P(0,T+\tau)\big[F_0N(d_1)-K\,N(d_2)\big],\qquad d_{1,2}=\frac{\ln(F_0/K)\pm\frac12\sigma^2T}{\sigma\sqrt T}$$</p></div>
 <p>Two dates appear, and mixing them up is the classic error. The volatility runs until $T$, when the rate becomes known. The discounting runs until $T+\tau$, when the money is paid.</p>
 <div class="eg"><p><b>The treasurer’s caplet, the default of the chart.</b> The curve is flat at 3%, $\tau=1$, $T=2$, $K=3.5\%$, and $\sigma=30.2\%$.</p>
@@ -225,15 +241,15 @@ $$F_t=\frac1\tau\Big(\frac{P(t,T)}{P(t,T+\tau)}-1\Big)$$
 <p>Discount factor for <em>three</em> years: $1.03^{-3}=0.9151$. The price is $0.003064$ of the loan, or 30.6 hundredths of a percent. For 10 million: about 30,600.</p></div>
 
 <h3>Caps, floors and parity</h3>
-<p>A cap is priced caplet by caplet, each with its own forward, volatility and discount factor. Since $(F-K)^+-(K-F)^+=F-K$ always, taking values on both sides gives</p>
+<p>A loan of several years needs a caplet for each period. A cap is priced caplet by caplet, each with its own forward, volatility and discount factor. The market quotes the whole cap, so desks peel off the caplet volatilities one at a time, from the shortest cap to the longest, as one builds a {{yield-curve}}. Since $(F-K)^+-(K-F)^+=F-K$ always, taking values on both sides gives</p>
 $$\text{caplet}-\text{floorlet}=N\tau P(0,T+\tau)(F_0-K)$$
 <p>and adding up all periods, <b>cap minus floor equals a payer swap</b>. No model is involved. In the example the floorlet costs 76.4, the caplet 30.6, and the difference is $-45.8=0.9151\times(3-3.5)\times100$. Buying a cap and selling a floor at strikes on either side of the swap rate is called a collar. With well-chosen strikes it costs nothing.</p>
 
 <h3>Swaptions: change the measuring stick again</h3>
-<p>At time $T$ a swap in which you pay $K$ is worth $A_T(R_T-K)$, by {{forward-rates}}. $R_T$ is the par swap rate then, and $A_T=\sum\tau_iP(T,T_i)$ the annuity. You exercise if this is positive, so the payoff is $A_T(R_T-K)^+$. The factor $A_T$ is random. But it is a portfolio of bonds, a traded price, and it is positive. So use <em>it</em> as the measuring stick. The same three steps, with $A_t$ in place of the bond, give</p>
+<p>A borrower who wants one decision for the whole loan buys a swaption. At time $T$ a swap in which you pay $K$ is worth $A_T(R_T-K)$, by {{forward-rates}}. $R_T$ is the par swap rate then, and $A_T=\sum\tau_iP(T,T_i)$ the annuity. You exercise if this is positive, so the payoff is $A_T(R_T-K)^+$. The factor $A_T$ is random. But it is a portfolio of bonds, a traded price, and it is positive. So use <em>it</em> as the measuring stick. The same three steps, with $A_t$ in place of the bond, give</p>
 $$V_0=A_0\,E^A\big[(R_T-K)^+\big],\qquad R_t=\frac{P(t,T_0)-P(t,T_n)}{A_t}\ \text{is a martingale}$$
 <p>With lognormal $R$ this is Black’s formula once more, with $A_0$ in the place of $\tau P$. The general principle was set out by Geman, El Karoui and Rochet: <b>divide by whatever makes the problem simple, as long as it is a positive traded price.</b></p>
-<p>A cap is a row of options, a swaption is one option on a whole row. The buyer of a cap picks the good periods and drops the bad ones, the holder of a swaption takes all or none. So the cap is worth at least as much, and the difference depends on the correlation between the rates (Exercise 4).</p>
+<p>A cap is a row of options, a swaption is one option on a whole row. The buyer of a cap picks the good periods and drops the bad ones, the holder of a swaption takes all or none. So the cap is worth at least as much, and the difference depends on the correlation between the rates (Exercise 4). On the flat 3% curve take five yearly periods starting in two years, with $K=3.5\%$ and a volatility of 30.2% for everything. The annuity is 4.317. The swaption costs 144 hundredths of a percent of the loan, and the cap on the same five periods 228.</p>
 
 <h3>When rates can be negative: the normal model</h3>
 <p>From 2014 on, short rates in the euro area were below zero for years. $\ln\frac FK$ does not exist there. Bachelier’s idea of 1900 does: let the rate move by absolute amounts, $dF_t=\sigma_N\,dW_t$, so $F_T=F_0+sZ$ with $s=\sigma_N\sqrt T$. The option value is a short integral. With $d=\frac{F_0-K}s$, the option pays when $Z>-d$:</p>
@@ -257,9 +273,14 @@ $$s_P=\sigma B(\tau)\sqrt{\frac{1-e^{-2aT}}{2a}}$$
 <p>Under the $T$-forward measure its mean is the forward bond price $\frac{P(0,T+\tau)}{P(0,T)}$. Black’s integral applies a third time and gives the put as</p>
 $$X\,P(0,T)\,N(-h+s_P)-P(0,T+\tau)\,N(-h),\qquad h=\frac1{s_P}\ln\frac{P(0,T+\tau)}{X\,P(0,T)}+\frac{s_P}2$$
 <p>Jamshidian published it in 1989. With the settings of the {{short-rate-models}} page ($r_0=2\%$, $b=4\%$, $a=0.3$, $\sigma=1.2\%$), $T=2$, $\tau=1$ and $K=3.5\%$, the forward rate is 3.08%, $s_P=0.0112$, and the caplet costs 25.8 hundredths of a percent. In Black’s language that is a volatility of 25.0%. Mean reversion makes long-dated rates less volatile, so the model produces a falling term structure of volatilities by itself.</p>
+
+<h3>How it is used, and where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake: quoting a volatility without its kind.</b> “The volatility is 90” and “the volatility is 30” may be the same price. Always say normal or lognormal, and for a shifted model also the shift.</p></div>
 <div class="trap"><p><b>Common mistake: one measure for all caplets.</b> $F$ is a martingale only under the forward measure of its own payment day. In a simulation of many forward rates at once you choose one measure, and all other rates then have a drift. Forgetting it is a frequent and silent error.</p></div>
-<div class="trap"><p><b>Common mistake: old conventions, new rates.</b> The formulas above describe a term rate fixed at the start of the period. The overnight rates that have replaced LIBOR in several currencies are averaged over the period, and the result is known only at its end. The option then keeps some volatility during the period itself. Read the contract before choosing $T$.</p></div>`,
+<div class="trap"><p><b>Common mistake: old conventions, new rates.</b> The formulas above describe a term rate fixed at the start of the period. The overnight rates that have replaced LIBOR in several currencies are averaged over the period, and the result is known only at its end. The option then keeps some volatility during the period itself. Read the contract before choosing $T$.</p></div>
+
+<h3>What the ceiling costs</h3>
+<p>For the treasurer’s 10 million a ceiling of 3.5% on one year’s rate costs about 30,600 today, while the agreement that fixes the rate at 3% costs nothing and gives up every fall. The price needed one idea: measure in the bond that pays on the same day as the option. Then the discount factor leaves the average, the forward rate has no drift, and Black’s formula applies. The same idea with the annuity prices swaptions. Which distribution the rate follows, lognormal, normal or something between, is a choice, and it matters most far from the money.</p>`,
 ex:[
 [String.raw`<p>With the chart’s caplet you now own a floating-rate loan of 10 million plus the caplet. What is your total interest for the year in the cases of a 2%, a 3.5% and a 6% rate? Include the premium, paid today and financed at 3% until the interest day.</p>`,
  String.raw`<p>The premium is 30,643 today. After three years at 3% it has grown to $30{,}643\times1.03^3=33{,}484$, or 0.33% of the loan.</p><p>At 2%: interest 200,000, caplet pays nothing, total $233{,}484$, or 2.33%.</p><p>At 3.5%: interest 350,000, caplet zero, total 3.83%.</p><p>At 6%: interest 600,000, the caplet pays 250,000, total 3.83%.</p><p>The worst case is 3.83%, whatever happens. The forward agreement would have cost 3% in all cases. The cap is better if the rate ends below 2.67%, and otherwise worse. You pay for keeping the chance of low rates, and it is useful to compute that break-even before deciding.</p>`],

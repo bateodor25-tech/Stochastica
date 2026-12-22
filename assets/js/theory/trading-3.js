@@ -9,18 +9,19 @@ body:String.raw`
 <p>You believe that shares that did well over the last three months tend to do well next week. You have ten years of prices and a computer. Would the idea have made money?</p>
 <p>A <b>backtest</b> answers by replaying history: on each past day it takes the decision that the rule would have taken and records the profit. It takes an afternoon to write and a career to write correctly. A bridge with an error in its design falls down. A backtest with an error looks <em>better</em>, gets funded, and loses money later. So the craft consists of asking, at every line: could I have known this, and could I have done this?</p>
 
-<h3>One equation</h3>
-<p>Let $w_{i,t}$ be the fraction of your money that you decide to hold in share $i$ using what is known at the close of day $t$. Let $r_{i,t}$ be the return of the share from the close of day $t-1$ to the close of day $t$.</p>
+<h3>One equation: decide first, earn afterwards</h3>
+<p>To keep both questions in view, write the replay as a formula. Let $w_{i,t}$ be the fraction of your money that you decide to hold in share $i$ using what is known at the close of day $t$. Let $r_{i,t}$ be the return of the share from the close of day $t-1$ to the close of day $t$.</p>
 <ol class="steps">
 <li><p><b>Earn.</b> During day $t$ you hold what was decided before: $\sum_iw_{i,t-1}\,r_{i,t}$. The index $t-1$ is the most important symbol on this page. It is the Itô rule of {{stochastic-integral}}, position first, move second.</p></li>
 <li><p><b>Let the weights drift.</b> Without any trade, a share that rose is now a larger part of the portfolio. Its weight has become $\tilde w_{i,t}=\frac{w_{i,t-1}(1+r_{i,t})}{1+\sum_jw_{j,t-1}r_{j,t}}$.</p></li>
 <li><p><b>Trade.</b> To reach the new target you buy and sell $|w_{i,t}-\tilde w_{i,t}|$ of your money in each share. The sum is the <b>turnover</b> of the day.</p></li>
 <li><p><b>Pay.</b> With a cost $c$ per unit traded, subtract $c$ times the turnover.</p></li></ol>
 <div class="thm"><p><b>The backtest equation.</b> $$R_t=\sum_iw_{i,t-1}\,r_{i,t}-c\sum_i\big|w_{i,t}-\tilde w_{i,t}\big|$$</p></div>
-<p>Everything else is the honest construction of its three ingredients: the returns, the weights and the cost.</p>
+<p>Half of the money stands in each of two shares. One returns 4%, the other 0. You earn 2%, and the weights drift to $\frac{0.52}{1.02}=51\%$ and $49\%$. Going back to equal weights means selling 1% and buying 1%, a turnover of 2%. At a cost of 0.1% that takes 0.002% from the day.</p>
+<p>If the weights do not add up to 1, the rest is cash: it earns the short rate, and borrowed money pays it. Everything else is the honest construction of the three ingredients: the returns, the weights and the cost.</p>
 
-<h3>Data as it was known</h3>
-<p><b>Point-in-time</b> data records what was known <em>when</em>. Ordinary databases record what is known now. The difference is easy to overlook.</p>
+<h3>The returns: data as it was known</h3>
+<p>The first ingredient comes from a database, and most databases know too much. <b>Point-in-time</b> data records what was known <em>when</em>. Ordinary databases record what is known now.</p>
 <ul>
 <li><b>Company accounts.</b> The profit of the year to December is published in February or March, and sometimes corrected a year later. Your database shows the corrected figure under the date “31 December”. Use the publication date and the first published number.</li>
 <li><b>Index members.</b> Today’s index contains the companies that grew enough to get in. Testing on them for the last ten years means buying them before their rise. Use the member list of each day.</li>
@@ -30,8 +31,8 @@ $$\text{true average}=(1-q)\,r_s+q\,r_f\quad\Rightarrow\quad\text{bias}=r_s-\tex
 <p>With $q=2\%$, $r_s=9\%$ and $r_f=-60\%$ the bias is $0.02\times69=1.4$ points a year, about what many strategies promise. For rules that buy losers it is far worse, because they would have bought precisely the missing companies. In the chart, buying the ten worst performers loses 21 points a year against the benchmark. With survivors only it <em>gains</em> 3.</p>
 <p>Even good databases have had this hole. Shumway (1997) showed for the most used American data that correct returns were missing for most shares delisted for negative reasons, and that the omitted losses were large. Elton, Gruber and Blake (1996) measured the same bias for funds, where the bad ones are quietly closed.</p>
 
-<h3>How much does one day of look-ahead add?</h3>
-<p>The most common bug is to compute the signal from today’s close and to earn today’s return with it. Let us compute its value on pure noise.</p>
+<h3>The weights: how much does one day of look-ahead add?</h3>
+<p>The data can be perfect and the program can still peek. The most common bug is to compute the signal from today’s close and to earn today’s return with it. Let us compute its value on pure noise.</p>
 <ol class="steps">
 <li><p><b>The signal</b> is the return over the last $k$ days, $S=x_1+\dots+x_k$, with independent daily returns of volatility $\sigma$. The last one, $x_k$, is today’s.</p></li>
 <li><p><b>Today’s part in the signal.</b> The slope of $x_k$ on $S$ is $\frac{\operatorname{Cov}(x_k,S)}{\operatorname{Var}(S)}=\frac{\sigma^2}{k\sigma^2}=\frac1k$. So $E[x_k\mid S]=\frac Sk$.</p></li>
@@ -40,19 +41,19 @@ $$\frac{\bar z\,\sigma\sqrt k}{k}=\frac{\bar z\,\sigma}{\sqrt k}\ \text{ per reb
 <div class="eg"><p><b>In numbers.</b> Buying the best 20% means $\bar z=\frac{\varphi(0.842)}{0.2}=1.40$. With $\sigma=2\%$ a day beyond the market and $k=60$ days the gift is $\frac{1.40\times2\%}{\sqrt{60}}=0.36\%$. Rebalancing every five days there are about 50 of them a year: <b>18% a year from nothing</b>. In the program below the bug adds 16 points.</p></div>
 <p>The formula shows how to recognise the bug. It gives most to fast signals and frequent trading. So delay the trade by one more day and look: a real effect that lives for weeks hardly changes, a look-ahead profit collapses.</p>
 
-<h3>Execution, costs and slippage</h3>
+<h3>From signal to positions</h3>
+<p>With the timing right, turn the signal into weights. A signal says which share is attractive. A <b>position size</b> says how much of it. Begin with something simple that has no knobs: equal weights in the best tenth or fifth. Two refinements usually help. Divide each weight by the share’s volatility, so that one wild share does not decide the result ({{risk-parity}}). And scale the whole book to a constant risk ({{alpha-and-breadth}}). Compute every volatility from <em>past</em> data. A single volatility for the entire sample is another peek into the future.</p>
+<p>Then choose the benchmark before you look at any result: what would a person without your idea have earned with the same money and the same risk? For a rule that is always invested in shares from a list, it is the equal-weighted list, with dividends. The number to judge is the difference, with its $t$-statistic from {{performance-attribution}}.</p>
+
+<h3>The cost: execution, spread and slippage</h3>
 <p>The equation assumes that you trade at the very close from which the signal was computed. This is nearly possible: compute the signal a few minutes earlier and send the order into the closing auction. The strict version trades at the next opening, at the next day’s average price or at the next close, which means a lag of two days instead of one. Always run it as well. If one more day destroys the profit, the idea was too fast for you anyway. In the program below a second day of lag changes the advantage from 3.9 to 3.5 points.</p>
 <p>The cost $c$ has three parts: fees, half of the bid-ask spread, and the <b>slippage</b> caused by your own size ({{order-book}}, {{optimal-execution}}). The first two are proportional to the amount traded. The third grows with it, about like the square root of your share of the day’s volume. Set a limit, for example at most 5% of the average daily volume in each share, and note what the strategy does when the limit binds.</p>
 <p>A useful summary needs no assumption about $c$. The <b>break-even cost</b> is the gross advantage divided by the turnover:</p>
 $$c^*=\frac{\text{return above the benchmark before costs}}{\text{turnover per year}}$$
 <p>Compare it with what trading costs you. If it is only twice as high, bad days in the market will eat the rest.</p>
 
-<h3>From signal to positions</h3>
-<p>A signal says which share is attractive. A <b>position size</b> says how much of it. Begin with something simple that has no knobs: equal weights in the best tenth or fifth. Two refinements usually help. Divide each weight by the share’s volatility, so that one wild share does not decide the result ({{risk-parity}}). And scale the whole book to a constant risk ({{alpha-and-breadth}}). Compute every volatility from <em>past</em> data. A single volatility for the entire sample is another peek into the future.</p>
-<p>Then choose the benchmark before you look at any result: what would a person without your idea have earned with the same money and the same risk? For a rule that is always invested in shares from a list, it is the equal-weighted list, with dividends. The number to judge is the difference, with its $t$-statistic from {{performance-attribution}}.</p>
-
-<h3>A complete program</h3>
-<p>The program below is written in Python, with the libraries numpy (numbers) and pandas (tables with dates and names). It creates a market of 50 shares over ten years, in which past winners have a slight true advantage, and tests the momentum rule in three versions. You need not be able to write this. You should be able to read it.</p>
+<h3>A complete program, line by line</h3>
+<p>All three ingredients now fit on one screen. The program is written in Python, with the libraries numpy (numbers) and pandas (tables with dates and names). It creates a market of 50 shares over ten years, in which past winners have a slight true advantage, and tests the momentum rule in three versions. You need not be able to write this. You should be able to read it.</p>
 <pre class="code">import numpy as np
 import pandas as pd
 rng = np.random.default_rng(7)
@@ -118,12 +119,14 @@ benchmark     1.7%    0.11</pre>
 <tr><td>What does it cost?</td><td>Turnover, break-even cost, results at double the cost</td></tr>
 <tr><td>Better than what?</td><td>A benchmark chosen in advance, with dividends and equal risk</td></tr>
 <tr><td>Does it survive small changes?</td><td>One more day of lag, neighbouring parameters, each half of the sample</td></tr>
-<tr><td>Does the program do what I think?</td><td>Feed it random prices: the result before costs must be zero</td></tr>
+<tr><td>Does the program do what I think?</td><td>Feed it random prices: before costs the advantage must be zero, up to its error bar</td></tr>
 <tr><td>How many versions did I try?</td><td>Write them all down, for {{backtest-overfitting}}</td></tr></table>
 <p>The test with random prices is the best one per minute of work. A strategy that earns money on noise contains a bug, and there is nothing to discuss.</p>
 <div class="trap"><p><b>Common mistake: trusting a bug because the result is modest.</b> Look-ahead does not always flatter. For a rule that buys what has just fallen, earning the signal day makes the result <em>worse</em>, as the chart shows. Find errors by reading and testing. The size of the profit is no guide.</p></div>
 <div class="trap"><p><b>Common mistake: missing data that is not missing at random.</b> If a price is absent, programs like to delete the row or to fill in the next available value. The next value is the future, and prices are absent mostly on days when something terrible happened.</p></div>
-<div class="trap"><p><b>Common mistake: treating the backtest as a search tool.</b> It is a test. Each time you improve the rule after looking at the curve, a little of the past leaks into it. The next chapter measures how much.</p></div>`,
+
+<h3>Back to your idea</h3>
+<p>Would it have made money? In our invented market the honest answer is 3.9 points a year above the benchmark, with a $t$-statistic of 1.35: perhaps. One shifted day turned it into 19.8 points, and in the chart a list without the failed companies helps as well. An honest answer needs three things. The returns must be those of every company that existed. The weights must have been decided before the returns they earn. And every trade must be paid for. Then the backtest tells you what happened once. How much of that was luck, it cannot say.</p>`,
 ex:[
 [String.raw`<p>You hold two shares with equal weights. Today they return $+2\%$ and $-1\%$. Tonight the rule asks for weights of 80% and 20%. Trading costs 0.1%. Compute the day’s return, the drifted weights, the turnover and the cost.</p>`,
  String.raw`<p>Return: $0.5\times2\%+0.5\times(-1\%)=0.5\%$. The new target plays no role in it, because it was decided afterwards.</p><p>Drifted weights: $\frac{0.5\times1.02}{1.005}=0.5075$ and $\frac{0.5\times0.99}{1.005}=0.4925$.</p><p>Turnover: $|0.8-0.5075|+|0.2-0.4925|=0.585$. Cost: $0.585\times0.1\%=0.0585\%$.</p><p>The cost has eaten 12% of the day’s profit. It is certain, while the profit is a draw from a distribution. If the program charged $|0.8-0.5|+|0.2-0.5|=0.6$ instead, it would ignore the drift. That is close enough for a first test and wrong for a strategy that trades every day.</p>`],

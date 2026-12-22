@@ -35,35 +35,36 @@ Q.theory('gradient-boosting',{needs:['decision-trees','gradient-descent','taylor
 body:String.raw`
 <h3>The question</h3>
 <p>A small tree explains a little and misses a lot. One way to do better is to grow many large trees and average them, which is {{random-forests}}. There is a second way. Fit a small tree, look at what it got wrong, and fit the next small tree to the mistakes. Then look at what is still wrong, and repeat.</p>
-<p>The idea sounds like a trick. It turns out to be {{gradient-descent}}, applied to a whole function instead of a list of numbers. Seeing it that way answers the practical questions: what exactly should the next tree be fitted to, how large should its leaves be, and when should we stop?</p>
+<p>The idea sounds like a trick. It turns out to be {{gradient-descent}}, applied to a whole function instead of a list of numbers. Seeing it that way answers three practical questions. What exactly should the next tree be fitted to? How large should its leaves be? When should we stop?</p>
 
-<h3>Setting it up</h3>
-<p>We have $n$ examples. Example $i$ has features $x_i$ (say, the momentum and value ranks of a stock) and a target $y_i$ (its return next month). The model is a sum of trees:</p>
+<h3>A sum of small trees</h3>
+<p>First we need to say what is being built. We have $n$ examples. Example $i$ has features $x_i$ (say, the momentum and value ranks of a stock) and a target $y_i$ (its return next month). The model is a sum of trees:</p>
 $$F_M(x)=F_0+\eta\sum_{m=1}^{M}T_m(x)$$
 <p>$F_0$ is a constant, $T_m$ is the tree added in round $m$, and $0\lt\eta\le1$ is the <b>learning rate</b>. The fit is judged by a loss $\ell(y,F)$, one number per example. We want a small total $L=\sum_i\ell(y_i,F(x_i))$.</p>
 <p>Finding all trees together is hopeless, because there are far too many combinations. So we go <b>greedily</b>: earlier trees are never changed, and each round asks only which tree to add now.</p>
+<p>Six stocks will serve as the example. Sorted by momentum rank 1 to 6, their returns next month were $-3,-1,-2,2,5,5$ points. Before any tree, the best constant for squared error is the average, so $F_0=6/6=1$. The errors $y-F_0$ are $-4,-2,-3,1,4,4$, with sum of squares $62$. The first tree has to do something about these six numbers.</p>
 
-<h3>Boosting is gradient descent on predictions</h3>
-<p>Forget trees for a moment and treat the $n$ predictions $F_i=F(x_i)$ as $n$ free numbers.</p>
+<h3>The errors are a downhill direction</h3>
+<p>Fitting the next tree to the errors sounds sensible. Why is it right? Forget trees for a moment and treat the $n$ predictions $F_i=F(x_i)$ as $n$ free numbers.</p>
 <ol class="steps">
 <li><p><b>Ask which way each prediction should move.</b> The loss falls fastest along minus the gradient. For prediction $i$ that is $$r_i=-\frac{\partial\ell(y_i,F_i)}{\partial F_i}$$ These numbers are called <b>pseudo-residuals</b>.</p></li>
-<li><p><b>See what they are for squared loss.</b> With $\ell=\frac12(y-F)^2$ the derivative is $-(y-F)$, so $r_i=y_i-F_i$. The direction of steepest descent is the ordinary error. That is why “fit the next tree to the errors” works.</p></li>
+<li><p><b>See what they are for squared loss.</b> With $\ell=\frac12(y-F)^2$ the derivative is $-(y-F)$, so $r_i=y_i-F_i$. The direction of steepest descent is the ordinary error. For the six stocks it is the list $-4,-2,-3,1,4,4$.</p></li>
 <li><p><b>Notice what is missing.</b> The step $F_i\to F_i+\eta r_i$ changes only the $n$ training predictions. It says nothing about a new stock, whose $r$ does not exist.</p></li>
 <li><p><b>Turn the direction into a function.</b> Fit a tree $T_m$ to the pairs $(x_i,r_i)$. The tree is the closest function of the allowed shape to the direction we want, and it gives an answer for every $x$. Then step: $F_m=F_{m-1}+\eta T_m$.</p></li>
 </ol>
-<p>Nothing here needed squared loss. For another loss, only the pseudo-residuals change:</p>
+<p>This is why the errors are the right target, and why the method is called gradient boosting.</p>
+
+<h3>Other losses, other mistakes</h3>
+<p>Nothing in the four steps needed squared loss. For another loss, only the pseudo-residuals change:</p>
 <table><tr><th>Loss</th><th>Use</th><th>Pseudo-residual</th></tr>
 <tr><td>$\frac12(y-F)^2$</td><td>expected return</td><td>$y-F$</td></tr>
 <tr><td>$|y-F|$</td><td>median return, robust to outliers</td><td>$+1$ or $-1$</td></tr>
-<tr><td>$-y\ln p-(1-y)\ln(1-p)$, with $p=\frac{1}{1+e^{-F}}$</td><td>up or down, default or not</td><td>$y-p$</td></tr></table>
-<p>The last row is the loss of {{logistic-regression}}: the tree is fitted to outcome minus predicted probability.</p>
+<tr><td>$-y\ln p-(1-y)\ln(1-p)$, with $p=\frac{1}{1+e^{-F}}$</td><td>up or down, default or not</td><td>$y-p$</td></tr>
+<tr><td>$e^{-yF}$, with $y=+1$ or $-1$</td><td>up or down, the older method AdaBoost</td><td>$y\,e^{-yF}$</td></tr></table>
+<p>The third row is the loss of {{logistic-regression}}: the tree is fitted to outcome minus predicted probability, and $F$ is the log-odds. The last row explains the first famous boosting method. An example on the wrong side has $yF\lt0$ and a large factor $e^{-yF}$, so AdaBoost gives each new tree a sample in which the past mistakes weigh more. It also shows the danger: one mislabelled example gets an exponentially growing weight, while $y-p$ never exceeds 1 in size.</p>
 
-<h3>Why the learning rate and the number of trees belong together</h3>
-<p>Suppose each tree could reproduce the current errors perfectly. After one round the error of example $i$ is $r_i-\eta r_i=(1-\eta)r_i$, and after $m$ rounds it is $(1-\eta)^m r_i\approx e^{-\eta m}r_i$. What counts is the product $\eta m$. Halve the learning rate and you need about twice as many trees to get equally far.</p>
-<p>Then why not take $\eta=1$ and save time? Because real trees do not hit the errors perfectly. Each one is chosen by looking at noisy data, and a choice made in full cannot be undone. With a small $\eta$ a wrong split adds a small mistake, and the next trees, which start from slightly different errors, choose slightly different splits. The final model averages many choices, and averaging lowers variance ({{bias-variance}}). In practice one fixes $\eta$ between 0.01 and 0.1 and lets the data choose the number of trees.</p>
-
-<h3>The leaf value and the split rule, derived</h3>
-<p>Modern libraries such as XGBoost take one more term of the {{taylor-series|Taylor series}} and add a penalty for complicated trees. All their formulas follow from one short calculation. Suppose the new tree has $J$ leaves with values $w_1,\dots,w_J$. The penalty is $\gamma J+\frac12\lambda\sum_jw_j^2$: a price $\gamma$ for every leaf and a price $\lambda$ for large values.</p>
+<h3>How large a leaf, and where to split</h3>
+<p>The gradient gives a direction and leaves two things open: how far each leaf should go, and which split is best. Modern libraries such as XGBoost take one more term of the {{taylor-series|Taylor series}} and add a penalty for complicated trees. All their formulas follow from one short calculation. Suppose the new tree has $J$ leaves with values $w_1,\dots,w_J$. The penalty is $\gamma J+\frac12\lambda\sum_jw_j^2$: a price $\gamma$ for every leaf and a price $\lambda$ for large values.</p>
 <ol class="steps">
 <li><p><b>Expand the loss around the current model.</b> Let $g_i$ and $h_i$ be the first and second derivative of $\ell(y_i,F)$ at $F=F_{m-1}(x_i)$. Adding $t_i=T_m(x_i)$ changes the loss to about $\ell(y_i,F_{m-1})+g_it_i+\frac12h_it_i^2$. The first term does not depend on the new tree, so drop it.</p></li>
 <li><p><b>Group by leaf.</b> All examples in leaf $j$ get the same value $w_j$. Write $G_j=\sum_{i\in j}g_i$ and $H_j=\sum_{i\in j}h_i$. The objective becomes $$\sum_{j=1}^J\Big[G_jw_j+\tfrac12(H_j+\lambda)w_j^2\Big]+\gamma J$$ This is the whole point of the expansion: a sum of separate parabolas, one per leaf.</p></li>
@@ -72,10 +73,11 @@ $$F_M(x)=F_0+\eta\sum_{m=1}^{M}T_m(x)$$
 <li><p><b>Compare before and after a split.</b> Cutting a leaf into left and right replaces one term by two and adds one leaf: $$\text{Gain}=\frac12\left[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right]-\gamma$$ Try every feature and every threshold, take the largest gain, and do not split when it is negative.</p></li>
 </ol>
 <div class="thm"><p><b>Special case: squared loss.</b> Here $g_i=-(y_i-F_i)$ and $h_i=1$. The leaf value is $\frac{\text{sum of errors}}{\text{count}+\lambda}$. With $\lambda=0$ that is the average error in the leaf, and the gain is half the drop in squared error, exactly the rule of {{decision-trees}}. A positive $\lambda$ pulls small leaves hardest: three stocks with average error 4 give $\frac{12}{3+1}=3$, while three hundred give $\frac{1200}{301}=3.99$.</p></div>
+<p>For squared loss the expansion is exact. For the logistic loss it is an approximation, which later rounds correct. For the absolute error it fails, because the curvature $h$ is zero. There one keeps the shape of the tree and sets every leaf to the median of its errors.</p>
 
 <h3>Two rounds by hand</h3>
-<div class="eg"><p><b>Six stocks.</b> Sorted by momentum rank 1 to 6, their returns next month were $-3,-1,-2,2,5,5$ points. Use stumps (one split), $\lambda=1$, $\gamma=0$, $\eta=0.5$.</p>
-<p><b>Start.</b> $F_0$ is the average, $6/6=1$. The errors are $-4,-2,-3,1,4,4$, with sum of squares $62$. The gradients are their negatives and every $h_i=1$.</p>
+<div class="eg"><p><b>Six stocks.</b> Returns $-3,-1,-2,2,5,5$, sorted by momentum rank. Use stumps (one split), $\lambda=1$, $\gamma=0$, $\eta=0.5$.</p>
+<p><b>Start.</b> $F_0=1$. The errors are $-4,-2,-3,1,4,4$, with sum of squares $62$. The gradients are their negatives and every $h_i=1$.</p>
 <p><b>Round 1.</b> The errors add up to 0, so the last term of the gain is 0. Sums of errors on each side for the five possible splits:</p>
 <table><tr><th>Split after stock</th><th>Left sum, count</th><th>Right sum, count</th><th>Gain</th></tr>
 <tr><td>1</td><td>$-4$, 1</td><td>$4$, 5</td><td>$\frac12(\frac{16}{2}+\frac{16}{6})=5.33$</td></tr>
@@ -87,11 +89,25 @@ $$F_M(x)=F_0+\eta\sum_{m=1}^{M}T_m(x)$$
 <p><b>Round 2.</b> New errors: $-2.875,-0.875,-1.875,-0.125,2.875,2.875$, sum of squares $29.09$. The old split after 3 now gains $\frac12\cdot2\cdot\frac{5.625^2}{4}=7.91$. The split after 4 gains $\frac12\big(\frac{5.75^2}{5}+\frac{5.75^2}{3}\big)=8.82$ and wins. Leaf values $-1.15$ and $1.917$, halved.</p>
 <p>The model is now $-0.70$ for stocks 1 to 3, $1.55$ for stock 4 and $3.08$ for stocks 5 and 6. The sum of squares fell from 62 to 29.1 to 14.6. Two trees with two leaves each have produced three levels, because the second tree was free to look elsewhere.</p></div>
 
+<p>That is the whole method, and it is the same for every loss:</p>
+<ol class="steps">
+<li><p>Start with the best constant $F_0$: the average for squared loss, the log-odds of the whole sample for probabilities.</p></li>
+<li><p>Compute $g_i$ and $h_i$ for every example at the current model.</p></li>
+<li><p>Grow a small tree by the largest gain and give each leaf the value $-\frac{G_j}{H_j+\lambda}$.</p></li>
+<li><p>Add $\eta$ times this tree. Go back to step 2, until the stopping rule says enough.</p></li>
+</ol>
+
+<h3>Why take only part of each step</h3>
+<p>In the example we added half of each tree. Why not all of it? Suppose first that each tree could reproduce the current errors perfectly. After one round the error of example $i$ is $r_i-\eta r_i=(1-\eta)r_i$, and after $m$ rounds it is $(1-\eta)^m r_i\approx e^{-\eta m}r_i$. What counts is the product $\eta m$. With $\eta=0.5$ five rounds leave 3% of the error. With $\eta=0.1$ it takes 33. A smaller learning rate costs more trees, and the two must be chosen together.</p>
+<p>The gain appears because real trees do not hit the errors perfectly. Each one is chosen by looking at noisy data, and a choice made in full cannot be undone. With a small $\eta$ a wrong split adds a small mistake, and the next trees, which start from slightly different errors, choose slightly different splits. The final model averages many choices, and averaging lowers variance ({{bias-variance}}). Over twenty samples of the chart above, the best error on fresh stocks averages 2.52 with $\eta=1$ and 2.42 with $\eta=0.1$. In practice one fixes $\eta$ between 0.01 and 0.1 and lets the data choose the number of trees.</p>
+
 <h3>When to stop</h3>
-<p>The training error falls with every tree. The error on new data falls, reaches a lowest point and rises. <b>Early stopping</b> keeps a validation set aside, records its error after every tree, and keeps the number of trees where that error was lowest. In the chart above the lowest point is at 22 trees with an error of 2.39, close to the floor of 2.25 that no model can pass. At 500 trees with depth 4 and $\eta=0.3$ the training error is 0.04 and the fresh error is 3.64. The model has learnt the noise of 120 stocks by heart.</p>
-<p>The settings that matter, in the order in which people tune them: number of trees by early stopping, depth, smallest leaf, then random subsets of rows and columns for each tree, then $\lambda$ and $\gamma$. Depth has a precise meaning. A tree with one split uses one feature, so a sum of stumps is a sum of functions of single features. Depth $d$ lets up to $d$ features act together.</p>
+<p>How many trees are enough? The training error falls with every tree. The error on new data falls, reaches a lowest point and rises. <b>Early stopping</b> keeps a validation set aside, records its error after every tree, and keeps the number of trees where that error was lowest. In the chart above the lowest point is at 22 trees with an error of 2.39, close to the floor of 2.25 that no model can pass. At 500 trees with depth 4 and $\eta=0.3$ the training error is 0.04 and the fresh error is 3.64. The model has learnt the noise of 120 stocks by heart.</p>
+<p>After the number of trees, the setting that matters most is depth, and it has a precise meaning. A tree with one split uses one feature, so a sum of stumps is a sum of functions of single features. Depth $d$ lets up to $d$ features act together.</p>
+<p>The other settings all hold a tree back: a smallest number of examples per leaf, $\lambda$ and $\gamma$, and <b>subsampling</b>, where each tree sees a random part of the rows and columns. Subsampling borrows the idea of {{random-forests}}. Trees that saw different data make different mistakes, so their sum is steadier, and each round is cheaper.</p>
 
 <h3>Boosting or a forest?</h3>
+<p>Both methods add up trees. They repair opposite faults.</p>
 <table><tr><th></th><th>Random forest</th><th>Boosting</th></tr>
 <tr><td>Trees</td><td>deep, grown independently</td><td>shallow, each depends on the last</td></tr>
 <tr><td>Main effect</td><td>averaging lowers variance</td><td>adding corrections lowers bias</td></tr>
@@ -100,7 +116,10 @@ $$F_M(x)=F_0+\eta\sum_{m=1}^{M}T_m(x)$$
 <p>With a strong signal and a lot of data, tuned boosting is often slightly ahead. With weak signals the difference shrinks. Gu, Kelly and Xiu tested both on nearly 30,000 US stocks. Out of sample the monthly $R^2$ against a zero forecast was 0.33% for the forest and 0.34% for boosted trees. Both beat a linear model with all features, which lost to a forecast of zero.</p>
 <div class="trap"><p><b>Common mistake: stopping on the wrong set.</b> Overlapping labels leak. If the target is a three-month return and validation months are drawn at random, each validation label shares two months with training labels. The validation error then falls for hundreds of trees while the model is memorising. Validate on a later block and leave a gap, as in {{time-series-validation}}.</p></div>
 <div class="trap"><p><b>Common mistake: reporting the validation error.</b> The number of trees was chosen because it made that error small, so the error is too optimistic. This is the selection problem of {{backtest-overfitting}} again. A third block, touched once, gives the honest number.</p></div>
-<div class="trap"><p><b>Common mistake: default settings on market data.</b> Defaults are designed for problems where features explain most of the target. When they explain half a percent of it, sensible settings are extreme: depth 1 to 3, hundreds of examples per leaf, a small $\eta$ and few trees. Move the noise slider to 6 to see how early the best point comes.</p></div>`,
+<div class="trap"><p><b>Common mistake: default settings on market data.</b> Defaults are designed for problems where features explain most of the target. When they explain half a percent of it, sensible settings are extreme: depth 1 to 3, hundreds of examples per leaf, a small $\eta$ and few trees. Move the noise slider to 6 to see how early the best point comes.</p></div>
+
+<h3>What the mistakes were good for</h3>
+<p>The next tree is fitted to minus the slope of the loss, which for squared loss is the plain error. Its leaves take the value $-\frac{G}{H+\lambda}$, and its splits are those with the largest gain. Added in small steps, such trees turn a crude guess into a detailed one: two stumps took the six stocks from 62 to 14.6. The same force that removes the error then starts to fit the noise. So we stop where the error on later, unused data is lowest, at 22 trees in the chart, and judge the result on data that had no part in that choice.</p>`,
 ex:[
 [String.raw`<p>In one leaf there are 4 stocks with errors $y-F$ of $3,-1,2,4$. Find the leaf value for squared loss with $\lambda=0$ and with $\lambda=4$. What does the penalty say about how much we believe the leaf?</p>`,
  String.raw`<p>For squared loss $G=-\sum(y-F)=-8$ and $H=4$. Without a penalty the value is $\frac{8}{4}=2$, the average error.</p><p>With $\lambda=4$ it is $\frac{8}{4+4}=1$, half as much. The penalty acts like four extra stocks whose error is exactly zero. A leaf with 400 stocks and the same average would give $\frac{800}{404}=1.98$, almost untouched. So $\lambda$ is a prior belief that errors are zero, with the weight of $\lambda$ observations. It is the same shrinkage as in {{regularization}}, applied leaf by leaf.</p>`],
@@ -122,9 +141,10 @@ body:String.raw`
 <h3>The question</h3>
 <p>Your forest forecasts returns from thirty signals and works well on new data. Now an investor asks what it is doing. A risk manager asks what happens if one data supplier disappears. You ask yourself whether the signals make economic sense, or whether the model has found an accident.</p>
 <p>These sound like one question and are three. <b>Which features does this model use?</b> <b>Which features carry information that nothing else carries?</b> <b>Which features make returns go up or down in the world?</b> The tools on this page answer the first, help with the second and say nothing about the third. Most trouble with importance scores comes from asking for one and reading the answer to another.</p>
+<p>To judge the tools we need a case where the truth is known. The chart above invents 300 stocks whose return is $0.6\cdot$Value $+\,0.5\cdot$Momentum, plus or minus $0.5$ for index membership, plus noise. Two useless columns are added: a twin of Value with correlation 0.9, and pure noise. The three real effects contribute variances $0.36$, $0.25$ and $0.25$, together $0.86$. So a fair score would give Value 41.9%, Momentum and index membership 29.1% each, and the other two nothing.</p>
 
-<h3>Impurity importance</h3>
-<p>A regression tree chooses each split to lower the squared error in training ({{decision-trees}}). So every split has a measured benefit. Credit it to the feature that was used, add up over all splits, and average over the trees.</p>
+<h3>First idea: count the benefit of each split</h3>
+<p>The forest keeps its own accounts, so start there. A regression tree chooses each split to lower the squared error in training ({{decision-trees}}). So every split has a measured benefit. Credit it to the feature that was used, add up over all splits, and average over the trees.</p>
 <div class="def"><p><b>Definition: impurity importance.</b> $\text{Imp}_j$ is the total drop in training error over all splits that use feature $j$, averaged over the trees and usually divided by the sum over all features.</p></div>
 <p>It is free, because the numbers appear during training. It is also biased, in two ways. The first can be computed exactly.</p>
 <ol class="steps">
@@ -134,28 +154,28 @@ body:String.raw`
 <li><p><b>Now give the feature many thresholds.</b> A continuous feature in a node with $n$ different values offers $n-1$ of them, and the tree keeps the <em>largest</em> drop. The largest of many lucky numbers grows with their count. By simulation the best drop averages $3.6\sigma^2$ with $n=20$, $4.7\sigma^2$ with $n=100$ and $5.3\sigma^2$ with $n=300$.</p></li>
 </ol>
 <div class="thm"><p><b>Result.</b> On pure noise, a continuous feature earns several times the impurity credit of a yes-or-no feature, only because it may try more cuts. This is {{backtest-overfitting}} inside a single node.</p></div>
-<p>The second bias has the same root. The drop is measured on the data that chose the split, so overfitting counts as importance. In the default chart pure noise gets 10.6% of the credit and index membership, which truly matters, gets 15.8% where it deserves 29.1%.</p>
+<p>The second bias has the same root. The drop is measured on the data that chose the split, so overfitting counts as importance. In the default chart pure noise gets 10.6% of the credit and index membership, a yes-or-no feature that truly matters, gets 15.8% where it deserves 29.1%.</p>
 
-<h3>Permutation importance</h3>
-<p>Here is a more direct idea. Destroy one feature and see how much worse the forecasts become. To destroy it without changing its distribution, shuffle its column among the stocks.</p>
+<h3>Second idea: destroy a feature and see what is lost</h3>
+<p>Both faults come from judging a feature by the training splits. A more direct test looks at the forecasts. Destroy one feature and see how much worse the forecasts become. To destroy it without changing its distribution, shuffle its column among the stocks.</p>
 <div class="def"><p><b>Definition: permutation importance.</b> $\text{PI}_j=\text{error with column }j\text{ shuffled}-\text{error with the original data}$. The model is not refitted. Repeat the shuffle a few times and average.</p></div>
 <p>What should a good model score? Suppose the truth is additive, $y=b\,x_j+(\text{other terms})+\varepsilon$, and the model has learnt it perfectly. After shuffling, stock $i$ gets the value $x'$ of another stock. The new error is $\varepsilon+b(x_j-x')$. Both parts are independent, so the squared error rises by</p>
 $$\text{PI}_j=b^2E[(x_j-x')^2]=2b^2\operatorname{Var}(x_j)$$
-<p>because the difference of two independent copies has twice the variance. This is twice the variance that the feature contributes to returns. The white marks in the chart are these numbers, turned into shares.</p>
-<p>Always shuffle on <b>data the model has not seen</b>. On training data a memorised noise column hurts when it is scrambled, so it looks useful. On new data it was never any use and scores about zero, sometimes below. Compare the second and third buttons.</p>
+<p>because the difference of two independent copies has twice the variance. This is twice the variance that the feature contributes to returns: $0.72$ for Value, $0.5$ for Momentum, $0.5$ for index membership. Turned into shares they are the fair scores from the start, and the white marks in the chart.</p>
+<p>Always shuffle on <b>data the model has not seen</b>. On training data a memorised noise column hurts when it is scrambled, so it looks useful. On new data it was never any use and scores about zero, sometimes below. The second and third buttons show it: noise falls from 5.9% to $-0.6\%$, while index membership now gets 39.2%.</p>
 
-<h3>The substitution effect</h3>
-<p>Correlated features break every method on this page, in a way that is easiest to see in the extreme.</p>
+<h3>Twins hide each other</h3>
+<p>One column is still wrong. The twin has no effect of its own and gets credit, and Value gets less than it deserves. This <b>substitution effect</b> touches every method on this page. It is easiest to see in the extreme.</p>
 <ol class="steps">
 <li><p><b>Two identical columns.</b> Let $y=b\,x+\varepsilon$ and give the model two copies of $x$, each with variance 1. A forest, or a ridge regression, spreads the effect: the model is $\frac b2x_1+\frac b2x_2$. Its forecasts are as good as before.</p></li>
 <li><p><b>Shuffle one copy.</b> The error rises by $2\big(\frac b2\big)^2=\frac{b^2}{2}$. A single copy on its own would have scored $2b^2$.</p></li>
 <li><p><b>Compare.</b> Each copy scores a <em>quarter</em> of the true importance, and the two together score half. With $k$ copies each gets $\frac{1}{k^2}$.</p></li>
 </ol>
-<p>So ten versions of momentum in one data set can each look negligible while momentum as a whole drives the model. The opposite test, dropping a column and refitting, is harsher still: with a perfect copy available nothing is lost, and both copies score exactly zero.</p>
-<p><b>The repair</b> is to ask about groups. Cluster the features by correlation, as in {{clustering}}, and shuffle all columns of a cluster together with the same permutation. Impurity and Shapley values can simply be added within a cluster.</p>
+<p>The chart agrees. With new data and correlation 0, Value scores 37.9% and the twin 1.4%. At correlation 0.99 they score 13.9% and 15.6%. So ten versions of momentum in one data set can each look negligible while momentum as a whole drives the model. The opposite test, <b>drop-column importance</b>, dropping a column and refitting, asks the second question of this page: what does nothing else carry? It is harsher still. With a perfect copy available nothing is lost, and both copies score exactly zero.</p>
+<p><b>The repair</b> is to ask about groups. Cluster the features by correlation, as in {{clustering}}, and shuffle all columns of a cluster together with the same permutation. Impurity can simply be added within a cluster.</p>
 
 <h3>Shapley values: a fair division</h3>
-<p>Permutation gives one number for the whole model. Often we want to explain one forecast: why is this stock at $-0.24$ when the average is $-0.09$? The features produced the difference together. How should it be divided among them?</p>
+<p>So far each feature got one number for the whole model. The investor may point at one stock instead: why is this stock at $-0.24$ when the average is $-0.09$? The features produced the difference together, and sharing it by guesswork would bring the same quarrels between twins. We need a rule that can be defended.</p>
 <p>Shapley solved this in 1953 for players who earn a profit together. Let $v(S)$ be what the group $S$ earns alone, with $v(\varnothing)=0$. We look for a payment $\varphi_j$ to each of $p$ players that obeys four rules.</p>
 <ul>
 <li><b>Efficiency.</b> The payments add up to $v(\text{all})$.</li>
@@ -190,17 +210,21 @@ $$\varphi_j=\sum_{S\not\ni j}\frac{|S|!\,(p-|S|-1)!}{p!}\big[v(S\cup\{j\})-v(S)\
 $$\varphi_j=b_j\,(x_j-\bar x_j)$$
 <p>For stock 1 in the lower chart the forest gives: average $-0.087$, Value $-0.266$, twin $-0.164$, Momentum $-0.207$, index $+0.451$, noise $+0.038$. The sum is the forecast, $-0.24$. The stock is expensive and has weak momentum, and index membership rescues part of it. Note the $-0.164$ for the twin. The forest really does use the twin, so the explanation is right about the model and wrong about the market.</p>
 <p>With $p$ features there are $2^p$ groups. For 5 features that is 32 and the chart computes them all. For trees there is an exact fast algorithm, and for other models one samples random orders.</p>
+<p>To get back to one number for the whole model, average the <em>size</em> of the contributions over many stocks: $\frac1n\sum_i|\varphi_j(x_i)|$. This is the fourth button. It is measured in units of return, while permutation is measured in squared units. A feature with twice the coefficient therefore gets twice the Shapley score and four times the permutation score. Compare rankings across methods, never the shares themselves. The values of related features may be added within one forecast before taking the size.</p>
 
 <h3>Partial dependence: the shape of an effect</h3>
-<p>Importance says how much, never in which direction. The <b>partial dependence</b> of feature $j$ is the average forecast when everybody gets the same value $z$:</p>
+<p>We can now say how much a feature matters. We cannot yet say in which direction, or whether more is always better. The <b>partial dependence</b> of feature $j$ is the average forecast when everybody gets the same value $z$:</p>
 $$\text{PD}_j(z)=\frac1n\sum_{i=1}^nf(x_{i1},\dots,z,\dots,x_{ip})$$
-<p>Plot it against $z$. It shows whether the effect is rising, flat or humped, and in an additive model it recovers the shape exactly, up to a constant. Two warnings. When features are correlated, the average runs over stocks that cannot exist, such as a very cheap share with an expensive price-to-book ratio, and there a forest is guessing. And opposite effects can cancel: if momentum helps in calm markets and hurts in storms, the average line is flat. Draw a few individual lines beside the average to catch this.</p>
+<p>Plot it against $z$. It shows whether the effect is rising, flat or humped, and in an additive model it recovers the shape exactly, up to a constant. Two warnings. When features are correlated, the average runs over stocks that cannot exist, such as a very cheap share with an expensive price-to-book ratio, and there a forest is guessing. Shuffled columns and the background draws of Shapley share this fault. The repair, called accumulated local effects, moves $z$ in small steps, uses only the stocks that are already near $z$, and adds up the changes. The second warning is that opposite effects can cancel: if momentum helps in calm markets and hurts in storms, the average line is flat. Draw a few individual lines beside the average to catch this.</p>
 
-<h3>Importance is not causality</h3>
+<h3>What no score can tell you</h3>
 <div class="trap"><p><b>Common mistake: reading a score as a cause.</b> Every measure here is a statement about $f$, the fitted function. A model may lean on the number of analyst reports because covered companies are large. Paying analysts to write more would not move the return. To claim a cause you need an experiment, or a change that came from outside, or an economic argument that survives without the model.</p></div>
 <div class="trap"><p><b>Common mistake: explaining a model that does not work.</b> Importances exist for bad models too, and they always look sensible, because the shares add up to 100% whatever happens. Check the error on new data first. If the model has no skill, its importances describe noise. Move the noise slider to 3 and watch how confidently impurity ranks the features.</p></div>
 <div class="trap"><p><b>Common mistake: choosing features by importance on all the data.</b> If you rank 500 signals on the full history, keep the best 20 and then cross-validate, the test months have already helped to choose. The ranking must be redone inside every training window ({{time-series-validation}}).</p></div>
-<p>Used with care, importances are a good debugging tool. A date column at the top means a leak. A signal that is important in one period and useless in the next is unstable. Two suppliers that split one score mean you can cancel one subscription.</p>`,
+<p>Used with care, importances are a good debugging tool. A date column at the top means a leak. A signal that is important in one period and useless in the next is unstable. Two suppliers that split one score mean you can cancel one subscription.</p>
+
+<h3>Three questions, three answers</h3>
+<p>Which features does the model use? Impurity answers for free and flatters columns with many thresholds, noise included. Shuffling on new data removes that flattery, and Shapley values divide a single forecast so that the parts add up. Which features carry something that nothing else carries? Only a test on groups, or a refit without the column, can say, because two twins each keep a quarter of the true score. Which features move returns in the world? The model cannot know. That answer needs an experiment or an economic argument.</p>`,
 ex:[
 [String.raw`<p>A perfect additive model uses momentum with $b=0.5$ and a value signal with $b=0.6$, both with variance 1. The noise has variance 1. What are the two permutation importances, and what is the error before and after shuffling value?</p>`,
  String.raw`<p>$\text{PI}=2b^2\operatorname{Var}(x)$. Momentum: $2\times0.25=0.50$. Value: $2\times0.36=0.72$.</p><p>Before shuffling the squared error is the noise, 1. After shuffling value it is $1.72$. Note that this is worse than dropping value from the forecast altogether, which would give $1+b^2=1.36$. A shuffled column makes no forecast more careful. It feeds the model wrong values with full confidence, and that doubles the damage.</p>`],
@@ -226,7 +250,7 @@ body:String.raw`
 <p>There are good reasons to want them. Sector labels are old and coarse. Pairs worth trading come from the same family. Correlated signals should be judged together ({{feature-importance}}). And a covariance matrix with 500 stocks becomes manageable once we know its blocks.</p>
 
 <h3>k-means: groups with a centre</h3>
-<p>Describe each stock by a vector $x_i$, for example its volatility and its momentum, each standardised to mean 0 and variance 1. Fix a number of groups $k$. We look for centres $c_1,\dots,c_k$ and a label $a_i$ for each stock that make the total squared distance small:</p>
+<p>Start with the simplest meaning of “similar”: close to a common centre. Describe each stock by a vector $x_i$, for example its volatility and its momentum, each standardised to mean 0 and variance 1. Fix a number of groups $k$. We look for centres $c_1,\dots,c_k$ and a label $a_i$ for each stock that make the total squared distance small:</p>
 $$J(a,c)=\sum_{i=1}^n\lVert x_i-c_{a_i}\rVert^2$$
 <p>Trying all labelings is impossible, since there are about $k^n/k!$ of them. The algorithm alternates between two easy problems.</p>
 <div class="thm"><p><b>k-means.</b> Start with some centres. (A) Give each stock to its nearest centre. (B) Move each centre to the average of its stocks. Repeat until no label changes. The cost $J$ never rises, and the algorithm stops after finitely many steps.</p></div>
@@ -235,26 +259,26 @@ $$J(a,c)=\sum_{i=1}^n\lVert x_i-c_{a_i}\rVert^2$$
 <li><p><b>Step B cannot raise it either.</b> With the labels fixed, look at one group with $m$ members and average $\bar x$. For any point $c$, write $x_i-c=(x_i-\bar x)+(\bar x-c)$ and expand the square. The cross term is $2(\bar x-c)\cdot\sum(x_i-\bar x)=0$, because deviations from an average add up to zero. So $$\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert x_i-\bar x\rVert^2+m\lVert\bar x-c\rVert^2$$ The last term is smallest, namely zero, at $c=\bar x$. This is why the centre must be the average.</p></li>
 <li><p><b>It must stop.</b> The labels determine the centres, and there are only finitely many labelings. As long as the labels change, the cost falls strictly, so no labeling can come back.</p></li>
 </ol>
-<p>Where it stops is another matter. It is a place where neither step alone can improve, a local minimum. In the chart the default start ends at a cost of 89.1. The random start puts two centres in one cloud and ends at 300.9, for ever.</p>
-<p><b>k-means++</b> repairs the start. Draw the first centre at random among the stocks. Draw each next one with probability proportional to $D(x)^2$, the squared distance from $x$ to the closest centre so far. Far clouds are likely to receive a centre. Arthur and Vassilvitskii proved that the expected cost is then at most $8(\ln k+2)$ times the best possible, even before the first step. In practice one runs ten starts and keeps the cheapest.</p>
 <div class="eg"><p><b>Six stocks by hand.</b> Volatilities 10, 12, 14, 30, 32, 40 (percent), $k=2$, starting centres 10 and 12.</p>
 <table><tr><th>Step</th><th>Groups</th><th>Centres</th><th>Cost</th></tr>
 <tr><td>A</td><td>{10}, {12, 14, 30, 32, 40}</td><td>10, 12</td><td>$0+0+4+324+400+784=1512$</td></tr>
 <tr><td>B</td><td>same</td><td>10, 25.6</td><td>$587.2$</td></tr>
 <tr><td>A</td><td>{10, 12, 14}, {30, 32, 40}</td><td>10, 25.6</td><td>$0+4+16+19.36+40.96+207.36=287.68$</td></tr>
 <tr><td>B</td><td>same</td><td>12, 34</td><td>$4+0+4+16+4+36=64$</td></tr></table>
-<p>The border between the groups is the midpoint of the centres, here 23, and no stock crosses it any more. Done. The cost fell at every step.</p></div>
+<p>The border between the groups is the midpoint of the centres, here 23, and no stock crosses it any more. The algorithm stops, and the cost fell at every step.</p></div>
+<p>Where it stops is another matter. It is a place where neither step alone can improve, a local minimum. In the chart the default start ends at a cost of 89.1. The random start puts two centres in one cloud and ends at 300.9, for ever.</p>
+<p><b>k-means++</b> repairs the start. Draw the first centre at random among the stocks. Draw each next one with probability proportional to $D(x)^2$, the squared distance from $x$ to the closest centre so far. Far clouds are likely to receive a centre. Arthur and Vassilvitskii proved that the expected cost is then at most $8(\ln k+2)$ times the best possible, even before the first step. In practice one runs ten starts and keeps the cheapest.</p>
 
 <h3>How many groups?</h3>
-<p>The cost cannot answer this. It always falls when $k$ grows, and at $k=n$ it is zero. Two common guides:</p>
+<p>We had to choose $k$ before we started. The cost cannot choose it for us. It always falls when $k$ grows, and at $k=n$ it is zero. Two common guides:</p>
 <ul>
 <li><b>The elbow.</b> Plot the cost against $k$. Splitting a real cloud saves little, so the curve bends where the real groups run out. In the chart it goes 590, 317, 89, 75, 67. The bend at 3 is sharp.</li>
 <li><b>The silhouette.</b> For stock $i$ let $a_i$ be its average distance to its own group and $b_i$ the average distance to the closest other group. Then $s_i=\frac{b_i-a_i}{\max(a_i,b_i)}$ lies between $-1$ and $1$. Average over all stocks. In the chart it peaks at 0.67 for $k=3$.</li>
 </ul>
-<p>Both assume round groups of similar size. For a probability model one can also compare likelihoods with a penalty for parameters. The best test is stability: cluster the first half of the history, cluster the second half, and see whether the same stocks end up together.</p>
+<p>Both assume round groups of similar size. The most convincing test is stability: cluster the first half of the history, cluster the second half, and see whether the same stocks end up together.</p>
 
 <h3>Gaussian mixtures: groups with a shape</h3>
-<p>k-means cuts the plane with straight borders halfway between centres and gives every stock to one group with full certainty. Press the preset with long thin groups to see it fail. A <b>mixture model</b> does better by telling a story of how the data arose.</p>
+<p>k-means cuts the plane with straight borders halfway between centres and gives every stock to one group with full certainty. Press the preset with long thin groups to see it fail: 81% of the stocks end in the right group. A <b>mixture model</b> finds 98%, because it tells a story of how the data arose and so can learn the shape of each group.</p>
 <div class="def"><p><b>Definition.</b> Each observation first draws a hidden group $z\in\{1,\dots,k\}$ with probabilities $\pi_1,\dots,\pi_k$, then draws $x$ from a normal distribution with mean $\mu_z$ and covariance $\Sigma_z$. We see only $x$. Its density is $p(x)=\sum_j\pi_j\,\varphi(x;\mu_j,\Sigma_j)$.</p></div>
 <p>If the hidden groups were known, estimation would be trivial: compute shares, averages and covariances within each group. If the parameters were known, {{bayesian-updating|Bayes}} would give the groups. We know neither. The <b>EM algorithm</b> alternates, just as k-means does, and here is why it works.</p>
 <ol class="steps">
@@ -268,16 +292,17 @@ $$J(a,c)=\sum_{i=1}^n\lVert x_i-c_{a_i}\rVert^2$$
 <div class="eg"><p><b>One E-step for a day's return.</b> Calm days have probability 0.8, mean $0.06\%$ and deviation $0.8\%$. Stormy days have probability 0.2, mean $-0.10\%$ and deviation $2\%$. Today the market returned $-1\%$.</p>
 <p>Calm: $z=\frac{-1.06}{0.8}=-1.325$, density $\frac{0.3989}{0.8}e^{-0.878}=0.2073$, times 0.8 gives $0.1658$. Storm: $z=\frac{-0.90}{2}=-0.45$, density $\frac{0.3989}{2}e^{-0.101}=0.1803$, times 0.2 gives $0.0361$.</p>
 <p>Responsibility of the storm: $\frac{0.0361}{0.0361+0.1658}=17.9\%$. For a return of $-3\%$ the same steps give $98.1\%$. In the next M-step the $-3\%$ day counts almost fully towards the storm's variance and the $-1\%$ day by about a sixth.</p></div>
+<p>A likelihood also gives a better answer to the question of how many groups. More groups always raise it, so charge for the parameters. The <b>Bayesian information criterion</b> is $\text{BIC}=-2\ln L+m\ln n$, with $L$ the likelihood at its maximum and $m$ the number of free parameters. The smallest value wins. A mixture in two dimensions has $m=6k-1$: two means, three covariances and a share per group, less one because the shares add up to 1. For the long thin groups with $n=150$ the criterion gives 1131, 1125 and 1137 for $k=2,3,4$. It finds the three true groups, though not by much.</p>
 
 <h3>Hierarchical clustering: a tree of stocks</h3>
-<p>For returns the natural notion of similarity is correlation. We need a distance made from it. Standardise each return series to mean 0 and length 1, and call the resulting vectors $u_i$. Their inner product is the correlation, so</p>
+<p>Both methods so far describe a stock by a few features. Often all we have is its returns, and there the natural notion of similarity is correlation. We need a distance made from it. Standardise each return series to mean 0 and length 1, and call the resulting vectors $u_i$. Their inner product is the correlation, so</p>
 $$\lVert u_i-u_j\rVert^2=\lVert u_i\rVert^2+\lVert u_j\rVert^2-2u_i\cdot u_j=2(1-\rho_{ij})$$
 <div class="thm"><p><b>Correlation distance.</b> $d_{ij}=\sqrt{2(1-\rho_{ij})}$ is an ordinary distance between points, so it satisfies the triangle inequality. It is 0 for $\rho=1$, $\sqrt2$ for $\rho=0$ and 2 for $\rho=-1$. The plain $1-\rho$ is a squared distance and does not satisfy it.</p></div>
-<p><b>Agglomerative clustering</b> starts with every stock alone and repeatedly merges the two closest groups. The height of each merge is recorded, and the result is a tree. The distance between two <em>groups</em> can be that of their closest members (single linkage), of their farthest members (complete), or the average over all pairs. Single linkage tends to build long chains. Complete linkage builds compact groups. You need not choose $k$ in advance: cut the tree at any height.</p>
+<p><b>Agglomerative clustering</b> starts with every stock alone and repeatedly merges the two closest groups. The height of each merge is recorded, and the result is a tree. The distance between two <em>groups</em> can be that of their closest members (single linkage), of their farthest members (complete), or the average over all pairs. Single linkage tends to build long chains. Complete linkage builds compact groups. <b>Ward's rule</b> takes the k-means view and merges the pair that raises the total cost $J$ least. By the identity of step B, joining groups of $m_1$ and $m_2$ members raises it by $\frac{m_1m_2}{m_1+m_2}\lVert c_1-c_2\rVert^2$. For the two groups of volatilities above that is $\frac{9}{6}(34-12)^2=726$, against 64 inside them, a clear sign to stop before this merge. You need not choose $k$ in advance: cut the tree at any height.</p>
 <p>Four stocks with distances $d_{12}=0.3$, $d_{34}=0.5$, $d_{13}=0.9$, $d_{14}=1.1$, $d_{23}=0.8$, $d_{24}=1.0$ first merge 1 with 2 at height 0.3, then 3 with 4 at 0.5. The two pairs join at 0.8 with single linkage, 1.1 with complete, and $\frac{0.9+1.1+0.8+1.0}{4}=0.95$ with average. Mantegna showed in 1999 that such trees, built from daily returns alone, recover the industries of US stocks.</p>
 
-<h3>An application: hierarchical risk parity</h3>
-<p>The {{efficient-frontier|minimum-variance portfolio}} needs $\Sigma^{-1}$, and inverting a noisy covariance matrix magnifies its errors ({{covariance-estimation}}). López de Prado proposed to use the tree instead of the inverse.</p>
+<h3>What the tree is good for: hierarchical risk parity</h3>
+<p>A tree can do more than describe. The {{efficient-frontier|minimum-variance portfolio}} needs $\Sigma^{-1}$, and inverting a noisy covariance matrix magnifies its errors ({{covariance-estimation}}). López de Prado proposed to use the tree instead of the inverse.</p>
 <ol class="steps">
 <li><p><b>Tree.</b> Cluster the assets with a correlation distance.</p></li>
 <li><p><b>Order.</b> List the assets in the order of the leaves, so that relatives stand next to each other. The covariance matrix now has its large entries near the diagonal.</p></li>
@@ -290,7 +315,10 @@ $$\lVert u_i-u_j\rVert^2=\lVert u_i\rVert^2+\lVert u_j\rVert^2-2u_i\cdot u_j=2(1
 <div class="trap"><p><b>Common mistake: mixing units.</b> With volatility in decimals and market value in millions, the distance is market value alone. Standardise first. Even then, every feature you add gets a vote, so ten momentum variants and one value ratio give momentum clusters.</p></div>
 <div class="trap"><p><b>Common mistake: believing in groups because they were returned.</b> Set the spread to its maximum and k-means still delivers three tidy colours. Compare the silhouette with what you get from shuffled data. If they are equal, you have found nothing.</p></div>
 <div class="trap"><p><b>Common mistake: a mixture that collapses.</b> Put one normal component on a single observation and let its variance go to zero. The density there goes to infinity, and so does the likelihood. Software that reports a wonderful fit may have done this. Set a minimum variance, as the chart does.</p></div>
-<div class="trap"><p><b>Common mistake: clustering on the future.</b> Pairs selected by clustering the whole history and then tested on that same history have been chosen because they stayed together. Form the groups with past data only, at every date.</p></div>`,
+<div class="trap"><p><b>Common mistake: clustering on the future.</b> Pairs selected by clustering the whole history and then tested on that same history have been chosen because they stayed together. Form the groups with past data only, at every date.</p></div>
+
+<h3>Which belongs with which?</h3>
+<p>The answer depends on what “similar” means, and we have three meanings. Close to a common centre gives k-means, whose cost falls at every step and may still stop in a bad place. Likely to come from the same distribution gives the mixture, with soft labels and a shape for each group: 98% correct on the long thin clouds against 81%. Highly correlated gives a tree, which can be cut at any height or used to divide money. Groups come back whether or not they exist, so the last check is yours: try other starts, other values of $k$ and the other half of the history.</p>`,
 ex:[
 [String.raw`<p>Run k-means by hand on the numbers 1, 2, 6, 7, 11, 12 with $k=2$ and starting centres 1 and 2. Then start with 1 and 12. Compare the final costs.</p>`,
  String.raw`<p><b>Start 1 and 2.</b> The border is 1.5: groups {1} and {2, 6, 7, 11, 12}. Centres 1 and 7.6. Border 4.3: groups {1, 2} and {6, 7, 11, 12}. Centres 1.5 and 9. Border 5.25: nothing moves. Cost $0.5+(9+4+4+9)=26.5$.</p><p><b>Start 1 and 12.</b> The border is 6.5: groups {1, 2, 6} and {7, 11, 12}. Centres 3 and 10. The border is again 6.5, so it stops at once. Cost $(4+1+9)+(9+1+4)=28$.</p><p>Two starts, two different answers, and both are stable. There are really three groups here, and any division into two must cut one or pair two of them. When different starts disagree, suspect your $k$ before you suspect your luck.</p>`],
@@ -315,30 +343,33 @@ body:String.raw`
 <p>{{markov-chains}} described a market that moves between calm and storm. That page assumed we can see the state. In reality nobody rings a bell. We see returns, and returns are ambiguous: a day of $-1.5\%$ can happen in either state.</p>
 <p>So there are three separate questions. Given today's evidence, how likely is it that we are in a storm <em>now</em>? Looking back over the whole record, when did the storms really happen? And where do the numbers in the model come from, if the states were never observed? The three answers use different information. Confusing the first with the second is one of the most expensive mistakes in quantitative finance.</p>
 
-<h3>Setting it up</h3>
+<h3>A chain that is heard and not seen</h3>
+<p>To answer them we must say exactly how a hidden state produces a visible return.</p>
 <div class="def"><p><b>Definition: hidden Markov model.</b> A Markov chain $s_1,s_2,\dots$ with transition probabilities $p_{jk}=P(s_{t+1}=k\mid s_t=j)$ and starting probabilities $\pi_k$ runs unseen. On day $t$ we observe $x_t$, drawn from the density $f_k$ if the state is $k$. Given the state, $x_t$ does not depend on anything else in the past.</p></div>
-<p>In our example $k$ is calm or storm and $f_k$ is a normal density with mean $m_k$ and deviation $\sigma_k$. It is the Gaussian mixture of {{clustering}} with one addition: the group of today depends on the group of yesterday. That memory is what makes a weak signal usable, because twenty ambiguous days in a row are not ambiguous.</p>
+<p>In our example $k$ is calm or storm and $f_k$ is a normal density with mean $m_k$ and deviation $\sigma_k$. The default settings of the chart, in percent, are mean $0.08$ and deviation $0.8$ on calm days, $-0.20$ and $2.0$ on stormy days. Calm lasts 70 days on average, so $p_{cc}=1-\frac1{70}=0.9857$. Storms last 20, so $p_{ss}=0.95$. In the long run $\frac79$ of the days are calm and $\frac29$ stormy.</p>
+<p>This is the Gaussian mixture of {{clustering}} with one addition: the group of today depends on the group of yesterday. That memory is what makes a weak signal usable, because twenty ambiguous days in a row are not ambiguous.</p>
 <p>Write $x_{1:t}$ for the returns up to day $t$, and $n$ for the last day.</p>
 
 <h3>Filtering: what you can know tonight</h3>
-<p>We want $\alpha_t(k)=P(s_t=k\mid x_{1:t})$. Going through all paths of states is out of the question, since 500 days have $2^{500}$ of them. The Markov property gives a recursion with a handful of multiplications per day.</p>
+<p>The first question is the trader's: are we in a storm now? We want $\alpha_t(k)=P(s_t=k\mid x_{1:t})$. Going through all paths of states is out of the question, since 500 days have $2^{500}$ of them. The Markov property gives a recursion with a handful of multiplications per day.</p>
 <ol class="steps">
 <li><p><b>Predict.</b> Before seeing today's return, move last night's belief through the chain. By total probability, $$P(s_t=k\mid x_{1:t-1})=\sum_j\alpha_{t-1}(j)\,p_{jk}$$ We may use $p_{jk}$ without mentioning the old returns, because given $s_{t-1}$ the next state ignores them.</p></li>
 <li><p><b>Update.</b> Now $x_t$ arrives. Bayes' rule multiplies each belief by how well that state explains the return: $$\alpha_t(k)=\frac{f_k(x_t)\sum_j\alpha_{t-1}(j)\,p_{jk}}{c_t}$$ Here $f_k(x_t)$ needs no other conditions, because given the state the return ignores the past.</p></li>
 <li><p><b>Normalise.</b> $c_t$ is the sum of the numerators over $k$, so that the beliefs add up to 1. It has a meaning of its own: $c_t=p(x_t\mid x_{1:t-1})$, the density that the model gave to today's return yesterday evening.</p></li>
-<li><p><b>Collect the likelihood for free.</b> Multiplying these, $\ln p(x_{1:n})=\sum_t\ln c_t$. This is what we maximise when we estimate parameters.</p></li>
+<li><p><b>Collect the likelihood for free.</b> Multiplying these, $\ln p(x_{1:n})=\sum_t\ln c_t$. This is what we maximise when we estimate parameters. The logarithms also keep the computer from rounding a product of 500 small numbers to zero.</p></li>
 </ol>
 <p>This is the <b>forward algorithm</b>. Predict and update is also the rhythm of the {{kalman-filter}}, which treats a hidden number that moves continuously where we have a hidden state that jumps.</p>
-<div class="eg"><p><b>Three evenings.</b> Default settings: calm days have mean $0.08$ and deviation $0.8$, stormy days $-0.20$ and $2.0$, in percent. Calm lasts 70 days on average, so $p_{cc}=1-\frac1{70}=0.9857$. Storms last 20, so $p_{ss}=0.95$. Start with the long-run shares $\frac79$ and $\frac29$. The returns are $+0.5,\ -2.5,\ +0.3$.</p>
+<div class="eg"><p><b>Three evenings.</b> Use the default settings and start with the long-run shares $\frac79$ and $\frac29$. The returns are $+0.5,\ -2.5,\ +0.3$.</p>
 <table><tr><th>Day</th><th>Return</th><th>Storm, before</th><th>$f_{\text{calm}}$</th><th>$f_{\text{storm}}$</th><th>Storm, after</th></tr>
 <tr><td>1</td><td>$+0.5$</td><td>22.2%</td><td>0.4345</td><td>0.1876</td><td>11.0%</td></tr>
 <tr><td>2</td><td>$-2.5$</td><td>11.7%</td><td>0.00275</td><td>0.1030</td><td>83.2%</td></tr>
 <tr><td>3</td><td>$+0.3$</td><td>79.3%</td><td>0.4802</td><td>0.1933</td><td>60.7%</td></tr></table>
 <p>Day 2 in full. Predict: $0.110\times0.95+0.890\times0.0143=0.117$. Update: storm $0.117\times0.1030=0.01205$, calm $0.883\times0.00275=0.00243$. Normalise: $\frac{0.01205}{0.01448}=83.2\%$. One bad day moved the belief from 11% to 83%, because a loss of 2.5% is 37 times more likely in a storm.</p>
 <p>The forecast for day 4 follows at once. Storm tomorrow: $0.607\times0.95+0.393\times0.0143=58.2\%$. The variance of a mixture is the average of $\sigma_k^2+m_k^2$ minus the squared mean: $0.582(4.04)+0.418(0.6464)-0.083^2=2.615$, a volatility of $1.62\%$ for one day. This is the most reliable practical use of the model.</p></div>
+<p>How long does tonight's belief matter? Repeat the prediction step without new returns. Each time the distance to the long-run share $\frac29$ shrinks by the factor $p_{cc}+p_{ss}-1=0.936$, the second eigenvalue of the chain in {{markov-chains}}. Ten days ahead the storm probability is $0.222+0.936^{10}(0.607-0.222)=42\%$. Half of what we know tonight is gone after ten days.</p>
 
 <h3>Smoothing: what you can know afterwards</h3>
-<p>Later returns also carry information about day $t$. If the week after is wild, then day $t$ was probably the start of the storm. We want $\gamma_t(k)=P(s_t=k\mid x_{1:n})$.</p>
+<p>The second question is the historian's: when did the storm really start? Later returns also carry information about day $t$. If the week after is wild, then day $t$ was probably the start of the storm. We want $\gamma_t(k)=P(s_t=k\mid x_{1:n})$.</p>
 <ol class="steps">
 <li><p><b>Split past and future.</b> Given $s_t$, the later returns are independent of the earlier ones. So Bayes' rule gives $\gamma_t(k)\propto\alpha_t(k)\,\beta_t(k)$, where $\beta_t(k)=p(x_{t+1:n}\mid s_t=k)$ says how well state $k$ today explains the future.</p></li>
 <li><p><b>Compute $\beta$ backwards.</b> Start with $\beta_n(k)=1$, since there is no future left. One step earlier, split by tomorrow's state: $$\beta_t(j)=\sum_kp_{jk}\,f_k(x_{t+1})\,\beta_{t+1}(k)$$</p></li>
@@ -349,10 +380,10 @@ body:String.raw`
 <h3>Viterbi: the best single story</h3>
 <p>Smoothing judges each day separately. Sometimes one wants the most likely <em>path</em> as a whole. Replace the sum in the forward recursion by a maximum. Let $\delta_t(k)$ be the probability of the best path that ends in state $k$ on day $t$, together with the returns so far:</p>
 $$\delta_t(k)=f_k(x_t)\,\max_j\big[\delta_{t-1}(j)\,p_{jk}\big]$$
-<p>It works because the best path to $k$ must begin with the best path to its second-last state. If it did not, we could swap in the better beginning. Remember which $j$ won each time, start from the largest $\delta_n$, and walk back. In computations use logarithms and add. For the three days the best path is storm, storm, storm, although day 1 and day 3 were quiet: staying costs little, and two switches would cost a factor of $0.0143\times0.05$.</p>
+<p>It works because the best path to $k$ must begin with the best path to its second-last state. If it did not, we could swap in the better beginning. Remember which $j$ won each time, start from the largest $\delta_n$, and walk back. In computations use logarithms and add. For the three days the best path is storm, storm, storm with probability 54%, although day 1 and day 3 were quiet. The runner-up is calm throughout, with 31%. A storm on day 2 alone has less than 1%: staying costs little, and two switches cost a factor of $0.0143\times0.05$.</p>
 
 <h3>Where the parameters come from</h3>
-<p>The <b>Baum-Welch</b> algorithm is EM from {{clustering}} applied here. The proof that the likelihood cannot fall was general, so it carries over.</p>
+<p>So far we were given the parameters. The third question is how to find them when no state was ever observed. The <b>Baum-Welch</b> algorithm is EM from {{clustering}} applied here. The proof that the likelihood cannot fall was general, so it carries over.</p>
 <ol class="steps">
 <li><p><b>E-step.</b> With the current parameters run forward and backward. This gives $\gamma_t(k)$ and the probability of each move, $$\xi_t(j,k)=P(s_{t-1}=j,\,s_t=k\mid x_{1:n})\ \propto\ \alpha_{t-1}(j)\,p_{jk}\,f_k(x_t)\,\beta_t(k)$$</p></li>
 <li><p><b>M-step.</b> Count, with these probabilities as weights: $$p_{jk}=\frac{\sum_t\xi_t(j,k)}{\sum_t\sum_l\xi_t(j,l)},\qquad m_k=\frac{\sum_t\gamma_t(k)x_t}{\sum_t\gamma_t(k)},\qquad\sigma_k^2=\frac{\sum_t\gamma_t(k)(x_t-m_k)^2}{\sum_t\gamma_t(k)}$$ Expected moves from $j$ to $k$, divided by expected moves out of $j$.</p></li>
@@ -362,7 +393,7 @@ $$\delta_t(k)=f_k(x_t)\,\max_j\big[\delta_{t-1}(j)\,p_{jk}\big]$$
 <p>Two technical notes. The labels have no names: “state 1” may be calm in one run and storm in the next, so sort the states by volatility. And more states always fit better, so compare models on later data.</p>
 
 <h3>Why smoothed regimes are look-ahead</h3>
-<p>Take the simplest strategy: hold the index, and move to cash for the next day whenever the storm probability is above one half. Run it twice on the same simulated markets. Nothing differs except which probability is used.</p>
+<p>We now have two probabilities for the same day. What does it cost to use the wrong one? Take the simplest strategy: hold the index, and move to cash for the next day whenever the storm probability is above one half. Run it twice on the same simulated markets. Nothing differs except which probability is used.</p>
 <table><tr><th>Rule, average of 40 histories of 1,000 days</th><th>Sharpe ratio</th></tr>
 <tr><td>Always invested</td><td>0.36</td></tr>
 <tr><td>Filtered probability of day $t$, trade day $t+1$</td><td>0.96</td></tr>
@@ -371,7 +402,10 @@ $$\delta_t(k)=f_k(x_t)\,\max_j\big[\delta_{t-1}(j)\,p_{jk}\big]$$
 <div class="trap"><p><b>Common mistake: the convenient function.</b> In most software the default output of a fitted model is the smoothed probability or the Viterbi path over the whole sample. Both use the future. For a backtest you need the filtered probability, and you should check it like this: cut the last hundred days off the data and run again. If the state on an earlier day changes, that number was not known at the time.</p></div>
 <div class="trap"><p><b>Common mistake: forgetting the second leak.</b> Filtered probabilities computed with parameters from the full sample still know the future, because the model learnt from later crises what a crisis looks like. Refit on past data only, at regular dates, as in {{time-series-validation}}.</p></div>
 <div class="trap"><p><b>Common mistake: naming the states after the fact.</b> “State 2 is the recession regime” is a story laid over a statistical group. The model found days with large moves, and it knows nothing about recessions.</p></div>
-<p>Used honestly the model is good for sizing risk: forecasting tomorrow's volatility, setting margins, scaling positions down after the evidence has changed. Hamilton's original application in 1989 was dating business cycles from output growth, where hindsight is the purpose and smoothing is right.</p>`,
+<p>Used honestly the model is good for sizing risk: forecasting tomorrow's volatility, setting margins, scaling positions down after the evidence has changed. Hamilton's original application in 1989 was dating business cycles from output growth, where hindsight is the purpose and smoothing is right.</p>
+
+<h3>Back to the three questions</h3>
+<p>Are we in a storm now? The filter answers with a prediction and a Bayes update each evening: after $+0.5$, $-2.5$ and $+0.3$ it said 11%, 83% and 61%. When were the storms? The smoother adds the future to each day and turned the first 11% into 61%, and Viterbi names the best single path. Where do the numbers come from? From repeating both passes until the likelihood stops rising, which fixes volatilities well and averages badly. Trade on the filter. The rest is history, and in the test it was worth a Sharpe ratio of 0.35 that nobody could have earned.</p>`,
 ex:[
 [String.raw`<p>Tonight the filtered storm probability is 40%. Use $p_{ss}=0.95$ and $p_{cc}=0.9857$. Tomorrow's return is exactly 0. Densities at 0 are $0.4962$ for calm and $0.1985$ for storm. What is the new probability?</p>`,
  String.raw`<p>Predict: $0.40\times0.95+0.60\times0.0143=0.3886$.</p><p>Update: storm $0.3886\times0.1985=0.0771$, calm $0.6114\times0.4962=0.3034$. The sum is $0.3805$.</p><p>New probability: $\frac{0.0771}{0.3805}=20.3\%$. A day without any movement is real evidence. It is 2.5 times more likely in the calm state, so it halves the suspicion. Quiet days are how a storm is declared over.</p>`],
@@ -393,18 +427,19 @@ Q.theory('neural-networks',{needs:['logistic-regression','gradient-descent','der
 body:String.raw`
 <h3>The question</h3>
 <p>Momentum pays when markets are calm and fails when they are wild. A linear model has one coefficient for momentum, and it must be positive or negative everywhere. We could repair this by hand and add the product of momentum and volatility as a new feature. That works when we know which product matters. With thirty signals there are 435 pairs, and thresholds and curves on top.</p>
-<p>A neural network learns its own features. It is a simple object: linear models stacked on top of each other with a bend between them. This page explains what the stack can represent, how its thousands of weights are trained with one application of the chain rule, and why in finance a simpler model often wins.</p>
+<p>A neural network learns its own features. It is a simple object: linear models stacked on top of each other with a bend between them. Three things need explaining: what the stack can represent, how thousands of weights are trained with one application of the chain rule, and why in finance a simpler model often wins.</p>
 
-<h3>Setting it up</h3>
+<h3>A neuron is a fold</h3>
 <div class="def"><p><b>Definition: a neuron.</b> It takes inputs $x$, forms the weighted sum $z=w^\top x+b$ and returns $\phi(z)$. The function $\phi$ is the <b>activation</b>. Common choices are $\tanh(z)$ and $\text{ReLU}(z)=\max(z,0)$. The number $b$ is the <b>bias</b>, a shift.</p></div>
 <p>The points with $w^\top x+b=0$ form a straight line (in many dimensions, a flat sheet). It is the fold of the neuron. On one side a ReLU is silent, on the other it rises linearly. These are the thin lines in the chart.</p>
 <p>A <b>layer</b> is many neurons side by side that look at the same inputs. With $H$ of them, a network with one hidden layer is</p>
 $$s(x)=d+\sum_{j=1}^Hv_j\,\phi(w_j^\top x+b_j)$$
 <p>For a forecast of a return, $s$ is the answer. For a probability, pass it through $\sigma(s)=\frac{1}{1+e^{-s}}$ as in {{logistic-regression}}. A deep network feeds the outputs of one layer into the next: $h^{(l)}=\phi\big(W^{(l)}h^{(l-1)}+b^{(l)}\big)$, starting from $h^{(0)}=x$.</p>
 <p><b>The bend is essential.</b> Without it, two layers give $W^{(2)}(W^{(1)}x+b^{(1)})+b^{(2)}$, which is one matrix times $x$ plus a constant. A stack of linear layers is a linear model with more work.</p>
+<p>With the bend, two neurons already solve the problem we started from. Let momentum be $x_1=\pm1$ and let the market be calm, $x_2=-1$, or wild, $x_2=1$. Momentum pays in calm markets and fails in wild ones, so the target is $+x_1$ when calm and $-x_1$ when wild. No straight line gets all four cases right. Take $$s=\text{ReLU}(x_1-x_2)+\text{ReLU}(x_2-x_1)-1$$ For momentum in a calm market $s=2+0-1=1$. For momentum in a wild one $s=0+0-1=-1$. Without momentum the two answers are $-1$ in the calm market and $+1$ in the wild one. All four are correct, and nobody had to supply the product of the two inputs.</p>
 
-<h3>What a network can represent</h3>
-<p>Take one input and ReLU neurons. We build a network that passes through any points $(t_0,f_0),(t_1,f_1),\dots,(t_H,f_H)$ with straight lines in between.</p>
+<h3>Enough folds follow any curve</h3>
+<p>Two folds solved one problem. How far does this go? Take one input and ReLU neurons. We build a network that passes through any points $(t_0,f_0),(t_1,f_1),\dots,(t_H,f_H)$ with straight lines in between.</p>
 <ol class="steps">
 <li><p><b>Start flat.</b> Set $d=f_0$, and let the first neuron be $\text{ReLU}(x-t_0)$ with output weight equal to the first slope $m_1=\frac{f_1-f_0}{t_1-t_0}$. This is right up to $t_1$.</p></li>
 <li><p><b>Change direction at each point.</b> At $t_1$ the slope must become $m_2$. Add the neuron $\text{ReLU}(x-t_1)$ with weight $m_2-m_1$. It is zero before $t_1$, so it spoils nothing, and after $t_1$ the slopes add up to $m_2$.</p></li>
@@ -420,8 +455,12 @@ $$s(x)=d+\sum_{j=1}^Hv_j\,\phi(w_j^\top x+b_j)$$
 <li>It speaks about a bounded region. Outside the data a ReLU network continues in straight lines for ever.</li>
 </ul>
 
-<h3>Training: backpropagation</h3>
-<p>We minimise the average loss by {{gradient-descent}}, so we need the derivative of the loss with respect to every weight. A network with 10,000 weights has 10,000 derivatives. Nudging one weight at a time would need 10,001 passes through the network for a single step. Backpropagation gets them all for about the price of two passes.</p>
+<h3>Why more than one layer</h3>
+<p>If one hidden layer can do everything, why stack several? Because folds add up inside a layer and multiply across layers. The tent $T(x)=2\,\text{ReLU}(x)-4\,\text{ReLU}(x-\frac12)$ uses two neurons. On the interval from 0 to 1 it rises to 1 and falls back to 0, which makes two straight pieces. Feed the output through the same tent again, and $T(T(x))$ rises and falls twice, with four pieces. Each further layer doubles the number. Ten layers with 20 neurons in all give $2^{10}=1{,}024$ pieces. In a single hidden layer each neuron adds only one change of slope, so the same curve needs more than a thousand.</p>
+<p>Depth is therefore cheap when the truth is built in steps, each using the results of the one before, as edges make shapes and shapes make faces. When it is not, more layers only add weights to estimate.</p>
+
+<h3>Backpropagation: sharing out the blame</h3>
+<p>We know that good weights exist. Now we must find them. We minimise the average loss by {{gradient-descent}}, so we need the derivative of the loss with respect to every weight. A network with 10,000 weights has 10,000 derivatives. Nudging one weight at a time would need 10,001 passes through the network for a single step. Backpropagation gets them all for about the price of two passes.</p>
 <p>The idea is to ask first for the sensitivity of the loss to each neuron's <em>input sum</em>, $\delta_j=\frac{\partial\ell}{\partial z_j}$, and to compute these from the last layer backwards.</p>
 <ol class="steps">
 <li><p><b>At the output.</b> For log loss with $p=\sigma(s)$ we know from {{logistic-regression}} that $\frac{\partial\ell}{\partial s}=p-y$. For squared loss $\frac12(s-y)^2$ it is $s-y$. Call it $e$. In both cases it is forecast minus outcome.</p></li>
@@ -430,7 +469,7 @@ $$s(x)=d+\sum_{j=1}^Hv_j\,\phi(w_j^\top x+b_j)$$
 <li><p><b>Weights into the hidden layer.</b> $z_j=\sum_iw_{ji}x_i+b_j$, so $\frac{\partial\ell}{\partial w_{ji}}=\delta_j\,x_i$ and $\frac{\partial\ell}{\partial b_j}=\delta_j$.</p></li>
 <li><p><b>Many layers.</b> A neuron in layer $l$ may influence every neuron of layer $l+1$, and the chain rule adds up all routes: $$\delta^{(l)}_j=\phi'\big(z^{(l)}_j\big)\sum_k W^{(l+1)}_{kj}\,\delta^{(l+1)}_k$$ The forward pass multiplies by $W$, the backward pass by $W^\top$. Each weight is used once in each direction, which is why the cost is so low.</p></li>
 </ol>
-<p>For tanh the derivative is $\phi'(z)=1-\tanh^2z$. For ReLU it is 1 or 0.</p>
+<p>For tanh the derivative is $\phi'(z)=1-\tanh^2z$. For ReLU it is 1 or 0. In practice the slopes are averaged over a small random batch of examples, and the step is taken by stochastic gradient descent or Adam, as in {{gradient-descent}}. The loss of a network is not a bowl, so different starts end in different places.</p>
 <div class="eg"><p><b>One step by hand.</b> Two inputs, two tanh neurons, one probability. The stock has momentum $x_1=1$ and volatility $x_2=-0.5$, and it rose, $y=1$. The weights now are $w_1=(0.6,-0.4)$, $b_1=0.1$, $w_2=(-0.2,0.6)$, $b_2=0$, $v=(0.5,-1)$, $d=0$.</p>
 <p><b>Forward.</b> $z_1=0.6+0.2+0.1=0.9$ and $h_1=\tanh0.9=0.7163$. $z_2=-0.2-0.3=-0.5$ and $h_2=-0.4621$. Then $s=0.5(0.7163)-1(-0.4621)=0.8203$ and $p=\sigma(0.8203)=0.6943$. The loss is $-\ln0.6943=0.3649$.</p>
 <p><b>Backward.</b> $e=p-y=-0.3057$.</p>
@@ -442,8 +481,8 @@ $$s(x)=d+\sum_{j=1}^Hv_j\,\phi(w_j^\top x+b_j)$$
 <tr><td>Slope for $w_{j2}$: $\delta_j\cdot(-0.5)$</td><td>$0.0372$</td><td>$-0.1202$</td></tr></table>
 <p><b>Step</b> with learning rate 0.5: subtract half of each slope. The new weights are $w_1=(0.637,-0.419)$, $b_1=0.137$, $w_2=(-0.320,0.660)$, $b_2=-0.120$, $v=(0.610,-1.071)$, $d=0.153$. The probability for the same stock is now 78.7% and the loss 0.2398. All nine weights moved in the direction that helps, and the total work was one page of arithmetic.</p></div>
 
-<h3>Starting well</h3>
-<p>If all weights start at zero, every neuron computes the same output, receives the same blame and changes in the same way. The network keeps $H$ copies of one neuron for ever. So the start must be random. How large?</p>
+<h3>The start: random, and of the right size</h3>
+<p>Backpropagation improves the weights we have, so we need some to begin with. If all weights start at zero, every neuron computes the same output, receives the same blame and changes in the same way. The network keeps $H$ copies of one neuron for ever. So the start must be random. How large?</p>
 <ol class="steps">
 <li><p><b>Follow the variance forward.</b> In $z=\sum_{i=1}^nw_ih_i$ let the weights be independent with mean 0 and variance $\tau^2$, independent of the inputs. The terms are uncorrelated, so $\operatorname{Var}(z)=n\,\tau^2\,E[h^2]$.</p></li>
 <li><p><b>tanh near zero</b> is almost the identity, so $E[h^2]$ is about the variance of the previous sum. To keep it constant from layer to layer we need $n\tau^2=1$, so $\tau^2=\frac1n$.</p></li>
@@ -451,8 +490,8 @@ $$s(x)=d+\sum_{j=1}^Hv_j\,\phi(w_j^\top x+b_j)$$
 </ol>
 <p>The factor matters because it is repeated. With $\tau^2=\frac1n$ and ReLU, the variance halves in each layer, and after 20 layers $2^{-20}$, about a millionth, is left. The backward pass has the same problem with the gradients. {{sequence-models}} shows its most extreme form. For the same reason, <b>standardise every input</b>, using means and deviations from the training window only.</p>
 
-<h3>Keeping it honest</h3>
-<p>The default network has 33 weights for 100 stocks. With 16 neurons it has 65, and after 600 steps it gets 100% of the training stocks right and 70.3% of fresh ones. At step 50 the small network gets 80.8%, and nobody can beat 82%. Four tools hold a network back.</p>
+<h3>Holding the network back</h3>
+<p>A network that can follow any curve will also follow the noise. The default network has 33 weights for 100 stocks. With 16 neurons it has 65, and after 600 steps it gets 100% of the training stocks right and 70.3% of fresh ones. At step 50 the small network gets 80.8%, and nobody can beat 82%. Four tools hold a network back.</p>
 <ul>
 <li><b>Early stopping.</b> Training starts near a flat function and adds detail later. Stop where the loss on a validation set is lowest.</li>
 <li><b>Weight decay.</b> Add $\frac\lambda2\sum w^2$ to the loss. Each step then also shrinks every weight a little. It is the ridge penalty of {{regularization}}. Large weights make steep folds, and steep folds are what isolates single stocks. With $\lambda=0.01$ the 16-neuron network gets 81.8% after all 600 steps.</li>
@@ -461,12 +500,15 @@ $$s(x)=d+\sum_{j=1}^Hv_j\,\phi(w_j^\top x+b_j)$$
 </ul>
 
 <h3>When a network beats trees, and when it does not</h3>
-<p>For tables, where each column has its own meaning, trees are hard to beat. Grinsztajn and co-authors compared both on 45 data sets of about 10,000 rows, and tree ensembles came out ahead. Their explanation has three parts. Trees ignore useless columns, while a network must learn to. Trees handle jumps, while networks prefer smooth functions. And a tree treats each column separately, which suits data where the columns mean something.</p>
+<p>Is all this better than a forest? For tables, where each column has its own meaning, trees are hard to beat. Grinsztajn and co-authors compared both on 45 data sets of about 10,000 rows, and tree ensembles came out ahead. Their explanation has three parts. Trees ignore useless columns, while a network must learn to. Trees handle jumps, while networks prefer smooth functions. And a tree treats each column separately, which suits data where the columns mean something.</p>
 <p>Networks win when the inputs are raw and there are very many of them: images, sound, text, order book records. There the task is to build features, which is what layers do. They also win when the forecast must be smooth, for example to compute hedge ratios, or when the loss is unusual and has to be passed through a whole trading rule, as in deep hedging ({{reinforcement-learning}}).</p>
 <p>For monthly stock returns the evidence is instructive. Gu, Kelly and Xiu trained networks with one to five hidden layers on sixty years of US data. The best had three layers, with an out-of-sample $R^2$ of 0.40% a month against 0.34% for boosted trees. Four and five layers were no better. The best network used millions of stock-months and gained six hundredths of a percent over trees.</p>
 <div class="trap"><p><b>Common mistake: the validation set that is used a hundred times.</b> Layers, neurons, learning rate, decay, dropout, activation, seed. Each setting is a trial. With a hundred trials on a weak signal the best validation score is mostly luck. Fix most settings in advance, count the trials, and see {{backtest-overfitting}}.</p></div>
 <div class="trap"><p><b>Common mistake: one seed.</b> The same network on the same data, with another random start, can give a clearly different backtest. If your result depends on the seed, you have measured the seed. Report the average and the spread over several.</p></div>
-<div class="trap"><p><b>Common mistake: reading the output as a probability.</b> A network trained until it memorises gives 99% to everything. The ranking may be useful while the numbers are far too confident. Check calibration as in {{judging-a-classifier}} before sizing a bet by it.</p></div>`,
+<div class="trap"><p><b>Common mistake: reading the output as a probability.</b> A network trained until it memorises gives 99% to everything. The ranking may be useful while the numbers are far too confident. Check calibration as in {{judging-a-classifier}} before sizing a bet by it.</p></div>
+
+<h3>The features it built</h3>
+<p>We asked for a model that finds the product of momentum and volatility by itself. A neuron contributes one fold, two folds are enough for that product, and enough folds follow any continuous curve on a bounded region. Backpropagation finds the weights by passing the forecast error backwards, for the price of about two passes. The same freedom lets 16 neurons learn 100 stocks by heart and score 70.3% on new ones, until a small price on large weights brings them back to 81.8%, where 82% is the ceiling. In finance the network is rarely short of flexibility. It is short of signal.</p>`,
 ex:[
 [String.raw`<p>How many weights does a network have with 30 inputs, hidden layers of 32 and 16 neurons and one output? Compare with a linear model. With 60 years of monthly data for one index, how many observations are there per weight?</p>`,
  String.raw`<p>First hidden layer: 32 neurons with 30 weights and one bias each, $32\times31=992$. Second: $16\times33=528$. Output: $16+1=17$. Total $1537$. The linear model has $31$.</p><p>Sixty years are 720 months, so the network has fewer than half an observation per weight, and the linear model has 23. For timing one index with monthly data a network is hopeless from the start.</p><p>With 3,000 stocks the same 60 years give two million observations. They are not independent, since stocks move together within a month, but the comparison between stocks becomes possible. This is why most work on return forecasting pools many stocks.</p>`],
@@ -488,12 +530,12 @@ Q.theory('sequence-models',{needs:['neural-networks','time-series','volatility-c
 body:String.raw`
 <h3>The question</h3>
 <p>The network of {{neural-networks}} takes a fixed list of numbers. Markets and language arrive as sequences. “Profit fell less than feared” and “profit feared less than fell” contain the same words. A 3% loss after a year of calm means something else than a 3% loss in the middle of a crash.</p>
-<p>One could feed the last 250 days as 250 separate inputs. The model would then have to learn separately what a shock on day 17 means and what it means on day 18. A sequence model reuses the same small set of weights at every position. The problem is memory. How does something that happened long ago still reach today's forecast, and how does the training signal travel back to it? Two answers have been given: carry a state along, or look back directly.</p>
+<p>One could feed the last 250 days as 250 separate inputs. The model would then have to learn separately what a shock on day 17 means and what it means on day 18. With 16 neurons that is $16\times251=4{,}016$ weights in the first layer. A sequence model reuses the same small set of weights at every position. The problem is memory. How does something that happened long ago still reach today's forecast, and how does the training signal travel back to it? Two answers have been given: carry a state along, or look back directly.</p>
 
-<h3>Recurrent networks</h3>
+<h3>First answer: carry a state along</h3>
 <div class="def"><p><b>Definition: recurrent network.</b> A hidden state $h_t$ is updated at each step by the same function, $$h_t=\tanh(W h_{t-1}+U x_t+b)$$ and the forecast is read from it, $\hat y_t=v^\top h_t+c$.</p></div>
-<p>The state is a summary of everything read so far. You know one such model already. The exponentially weighted variance $h_t=\lambda h_{t-1}+(1-\lambda)x_t^2$ is a recurrent network with one neuron and no bend, and so is GARCH ({{volatility-clustering}}). There the weights have names and meanings. Here they are learnt.</p>
-<p>Training uses backpropagation. Unroll the network in time, so that each day is one layer, and apply the chain rule. This is where the trouble starts.</p>
+<p>With 16 hidden neurons and one input, $W$, $U$ and $b$ hold $256+16+16=288$ numbers, however long the sequence is. The state is a summary of everything read so far. You know one such model already. The exponentially weighted variance $h_t=\lambda h_{t-1}+(1-\lambda)x_t^2$ is a recurrent network with one neuron and no bend, and so is GARCH ({{volatility-clustering}}). There the weights have names and meanings. Here they are learnt.</p>
+<p>Training uses backpropagation. Unroll the network in time, so that each day is one layer, and apply the chain rule. This is where the trouble starts, because 250 days make 250 layers.</p>
 
 <h3>Why the past vanishes</h3>
 <p>How much does the state of $k$ days ago still move the state of today? Take one hidden neuron first, with recurrent weight $w$.</p>
@@ -507,7 +549,7 @@ body:String.raw`
 <p>A larger weight does not help. With $w>1$ the product can grow, giving steps that are thousands of times too large (the <b>exploding gradient</b>, usually handled by capping the length of the gradient). Or the state sits near $\pm1$, where $1-h^2$ is near zero. In the chart, $w=0.95$ leaves an influence of $0.0003$ after 20 steps, and $w=2$ leaves about $10^{-9}$.</p>
 
 <h3>LSTM: a memory with gates</h3>
-<p>Hochreiter and Schmidhuber's answer, in the form used today, is a second state $c_t$, the <b>cell</b>, that is changed by addition and not pushed through a bend at each step:</p>
+<p>The damage was done by multiplying by $w(1-h^2)$ at every step. So build a memory that is not multiplied in this way. Hochreiter and Schmidhuber's answer, in the form used today, is a second state $c_t$, the <b>cell</b>, that is changed by addition and not pushed through a bend at each step:</p>
 $$c_t=f_t\,c_{t-1}+i_t\,g_t,\qquad h_t=o_t\tanh(c_t)$$
 <p>Here $g_t=\tanh(W_gh_{t-1}+U_gx_t+b_g)$ is the new content. The three <b>gates</b> are numbers between 0 and 1, each computed by a small logistic regression on $h_{t-1}$ and $x_t$, for example $f_t=\sigma(W_fh_{t-1}+U_fx_t+b_f)$.</p>
 <ul>
@@ -515,11 +557,12 @@ $$c_t=f_t\,c_{t-1}+i_t\,g_t,\qquad h_t=o_t\tanh(c_t)$$
 <li>The <b>input gate</b> $i_t$ decides how much new content to write.</li>
 <li>The <b>output gate</b> $o_t$ decides how much to show.</li>
 </ul>
+<p>For example, let the cell hold $1.0$, a memory of turbulence. On a quiet day the gates are $f=0.97$ and $i=0.1$ and the new content is $g=-0.5$. The cell becomes $0.97(1.0)+0.1(-0.5)=0.92$. On the day the crisis is declared over, $f=0.1$ and $i=0.9$ give $0.1(1.0)+0.9(-0.5)=-0.35$, and the old memory is gone.</p>
 <p>Along the cell, holding the gates fixed, $\frac{\partial c_t}{\partial c_{t-1}}=f_t$, so over $k$ steps the influence is $f_{t}f_{t-1}\cdots f_{t-k+1}$. There is no weight to multiply by and no slope of a tanh. When the network wants to remember, it sets $f$ near 1, and it can do so depending on what it reads. With $f=0.97$ the influence after 20 days is $0.97^{20}=0.54$, against $0.0003$ for the plain network. It can still learn to erase: a policy announcement may set $f$ near 0.</p>
 <p>A practical point. At the start of training the gate inputs are near zero, so $f=\sigma(b_f)$. With $b_f=0$ this is 0.5, and $0.5^{20}\approx10^{-6}$. Starting with $b_f=3$ gives $0.95$ and $0.38$. Always check the initial forget bias.</p>
 
-<h3>Attention: look back directly</h3>
-<p>Even an LSTM must squeeze the past into one state of fixed size. Attention keeps all past days and lets the present choose. Think of a library. You arrive with a question, compare it with the label on each book, and take home a mix of the contents, most from the books whose labels fit best.</p>
+<h3>Second answer: look back directly</h3>
+<p>Even an LSTM must squeeze the past into one state of fixed size. <b>Attention</b> keeps all past days and lets the present choose. Think of a library. You arrive with a question, compare it with the label on each book, and take home a mix of the contents, most from the books whose labels fit best.</p>
 <div class="def"><p><b>Definition: attention.</b> Each position $u$ has a <b>key</b> $k_u$ (its label) and a <b>value</b> $v_u$ (its content). Position $t$ asks with a <b>query</b> $q_t$. The score is $s_{tu}=\frac{q_t^\top k_u}{\sqrt d}$, where $d$ is the length of $q$ and $k$. The weights are the softmax of the scores, and the output is the weighted average: $$\alpha_{tu}=\frac{e^{s_{tu}}}{\sum_re^{s_{tr}}},\qquad\text{output}_t=\sum_u\alpha_{tu}v_u$$</p></div>
 <p>In <b>self-attention</b> all three come from the same inputs through learnt matrices: $q_t=W_Qx_t$, $k_u=W_Kx_u$, $v_u=W_Vx_u$. The softmax turns any scores into positive weights that add up to 1. It is the many-class version of the logistic function.</p>
 <div class="eg"><p><b>A volatility forecast by attention.</b> Describe each day by one number, the standardised size of its move. Today is $q=1.5$, a turbulent day. Three past days have keys $2.0,\,-0.5,\,-0.8$. The value of each is the absolute return on the <em>following</em> day: $1.8\%,\,0.5\%,\,0.6\%$. With $d=1$ the scores are $3.00,\,-0.75,\,-1.20$.</p>
@@ -528,6 +571,7 @@ $$c_t=f_t\,c_{t-1}+i_t\,g_t,\qquad h_t=o_t\tanh(c_t)$$
 <p>So attention is a weighted average over similar cases, a method statisticians have used for decades under the name of kernel regression. What is new is that similarity is learnt.</p>
 
 <h3>Why divide by the square root of d</h3>
+<p>One part of the definition still looks arbitrary. The division by $\sqrt d$ is there because gradients can vanish here too.</p>
 <ol class="steps">
 <li><p><b>Size of a dot product.</b> At the start of training the entries of $q$ and $k$ behave like independent random numbers with mean 0 and variance 1. Each product $q_ik_i$ has mean 0 and variance $E[q_i^2]E[k_i^2]=1$. The $d$ products are independent, so $\operatorname{Var}(q^\top k)=d$. Typical scores have size $\sqrt d$.</p></li>
 <li><p><b>Slope of the softmax.</b> Differentiate $\alpha_i=\frac{e^{s_i}}{\sum_re^{s_r}}$ with the quotient rule: $$\frac{\partial\alpha_i}{\partial s_i}=\alpha_i(1-\alpha_i),\qquad\frac{\partial\alpha_i}{\partial s_j}=-\alpha_i\alpha_j\quad(j\ne i)$$ If one weight is near 1 and the rest near 0, every one of these is near 0.</p></li>
@@ -547,12 +591,15 @@ $$c_t=f_t\,c_{t-1}+i_t\,g_t,\qquad h_t=o_t\tanh(c_t)$$
 <p><b>The causal mask.</b> When the model forecasts, day $t$ must not see day $t+1$. Before the softmax set $s_{tu}=-\infty$ for every $u>t$. Since $e^{-\infty}=0$, those weights are exactly zero and the rest still add up to 1. Setting the weights to zero <em>after</em> the softmax would be wrong, because the future scores would already have influenced the total.</p>
 
 <h3>What this means for finance</h3>
-<p><b>Forecasting returns.</b> Be sceptical. Sequence models are hungry. Text models learn from trillions of words, and language has strong structure. One index has 720 months in sixty years, and almost no structure in its returns. A transformer with a million weights will memorise 720 numbers with ease. Simple summaries such as momentum over 12 months or volatility over 20 days are themselves fixed attention patterns, chosen by economics, with no weights to estimate. They are the benchmark to beat.</p>
+<p>The machinery works for language. Whether it works for markets depends on how much data and structure there is. <b>Forecasting returns.</b> Be sceptical. Sequence models are hungry. Text models learn from trillions of words, and language has strong structure. One index has 720 months in sixty years, and almost no structure in its returns. A transformer with a million weights will memorise 720 numbers with ease. Simple summaries such as momentum over 12 months or volatility over 20 days are themselves fixed attention patterns, chosen by economics, with no weights to estimate. They are the benchmark to beat.</p>
 <p><b>Where sequences do pay.</b> Volatility and volume are strongly predictable from their past. Order books produce millions of events a day. Pooling thousands of stocks gives one model many histories. In each case the signal is larger or the data far more plentiful.</p>
 <p><b>Text.</b> This is the natural home. A model that was trained on general text turns a news item or an earnings call into a vector, and a small ridge or logistic model on top turns the vector into a forecast. You train a few weights and borrow the millions of others.</p>
 <div class="trap"><p><b>Common mistake: a language model that knows the ending.</b> Suppose a model was trained on text up to 2024 and you test it on news from 2019. It has read what happened to those companies. Its reading of a headline may use that, and no mask in your code can prevent it, because the leak is in the weights. Test on news after the training cut-off, or at least hide names and dates.</p></div>
 <div class="trap"><p><b>Common mistake: small leaks.</b> A mask that is off by one day, a scaler fitted on the full history, a centred moving average. Because honest $R^2$ values are so small, a tiny leak beats every honest model, and automatic tuning will find it. The last exercise puts a number on it.</p></div>
-<div class="trap"><p><b>Common mistake: reading attention weights as an explanation.</b> A large weight says that the value of that day entered the average. It does not say that the forecast would change without it. The value may be small, or a later layer may cancel it. The warnings of {{feature-importance}} apply here too.</p></div>`,
+<div class="trap"><p><b>Common mistake: reading attention weights as an explanation.</b> A large weight says that the value of that day entered the average. It does not say that the forecast would change without it. The value may be small, or a later layer may cancel it. The warnings of {{feature-importance}} apply here too.</p></div>
+
+<h3>How the past reaches today</h3>
+<p>There are two roads. A state carried along forgets, because each step multiplies its influence: after 20 days a plain recurrent network keeps $0.0003$. An LSTM adds to its memory instead, and a gate at $0.97$ keeps $0.54$. Attention skips the journey. It compares today with every past day and averages the contents of those that fit best, with the scores divided by $\sqrt d$ so that it can learn and a mask so that it cannot see tomorrow. Both roads need far more data than one index can offer. On returns, a 12-month average is still the model to beat.</p>`,
 ex:[
 [String.raw`<p>A recurrent neuron has $w=0.9$ and its slope $1-h^2$ averages 0.8. How much influence does a state have after 5 and after 20 steps? What forget gate would an LSTM need for the same influence at 20 steps as the recurrent neuron has at 5?</p>`,
  String.raw`<p>The factor per step is $0.9\times0.8=0.72$. After 5 steps: $0.72^5=0.193$. After 20: $0.72^{20}=0.0014$.</p><p>We need $f^{20}=0.193$, so $f=0.193^{1/20}=e^{\ln(0.193)/20}=e^{-0.0822}=0.921$.</p><p>In general the memory of a gate is best read as a half-life, $\frac{\ln0.5}{\ln f}$. For $0.921$ it is 8.4 steps, for $0.99$ it is 69. Between 0.9 and 1 small changes in the gate make large changes in memory, which is why the starting bias of the forget gate matters.</p>`],
@@ -596,10 +643,11 @@ body:String.raw`
 <p>Read the median column too. In a typical run, never experimenting is the cheapest rule. Its average is ruined by the runs that got stuck with the worst broker and never found out. Exploration is insurance, and like all insurance it looks like waste most of the time.</p>
 
 <h3>Actions with consequences: decision processes</h3>
+<p>The brokers do not change because you used one of them. A half-finished sale does: what you sell now decides what is left to sell. This is the second difficulty, delay, and it needs a richer description.</p>
 <div class="def"><p><b>Definition: Markov decision process.</b> At each time you are in a state $s$ and choose an action $a$. You receive a reward $r(s,a)$ and move to state $s'$ with probability $P(s'\mid s,a)$. Future rewards are discounted by $\gamma\in[0,1)$. A <b>policy</b> $\pi$ says which action to take in each state. It is a {{markov-chains|Markov chain}} that you can steer.</p></div>
 <p>The state must hold everything that matters for the future: shares left, time left, perhaps the state of the order book. Let $V^*(s)$ be the best expected total reward from state $s$ on. The best plan consists of a first action and then the best plan from wherever that leads:</p>
 $$V^*(s)=\max_a\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\,V^*(s')\Big]$$
-<p>This is the <b>Bellman equation</b>. It replaces a search over all plans, of which there are astronomically many, by one comparison of actions in each state. If the first action were followed by anything but the best continuation, we could improve the plan by swapping the continuation. That is the whole argument.</p>
+<p>This is the <b>Bellman equation</b>. It replaces a search over all plans, of which there are astronomically many, by one comparison of actions in each state. If the first action were followed by anything but the best continuation, we could improve the plan by swapping the continuation. That is the whole argument. For a given policy the same equation without the maximum yields the value of that policy.</p>
 
 <h3>With an end date: work backwards</h3>
 <p>When the problem ends at a known time, the equation is solved from the end. In the last period you have no choice, so the value is known. That gives the period before, and so on.</p>
@@ -621,18 +669,30 @@ $$V^*(s)=\max_a\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\,V^*(s')\Big]$$
 </ol>
 <div class="eg"><p><b>Limit order or market order?</b> You must buy. A market order costs 2 basis points now and ends the game. A limit order is filled in the next minute with probability 0.6 and earns 1. If it is not filled, the price has moved away by 1 and you are in the same position again. The value of waiting to buy is $$V=\max\big(-2,\ 0.6(1)+0.4(-1+V)\big)=\max(-2,\ 0.2+0.4V)$$</p>
 <p>Start with $V_0=-2$. Then $V_1=0.2-0.8=-0.6$, $V_2=-0.04$, $V_3=0.184$, $V_4=0.2736$. The limit solves $V=0.2+0.4V$, so $V^*=\frac{0.2}{0.6}=0.333$. The errors are $2.333,\,0.933,\,0.373,\,0.149,\,0.060$, each 0.4 times the last. The chance of continuing plays the role of $\gamma$. Conclusion: use the limit order, again and again.</p></div>
+<p>The action was settled long before the value. From the first round on, the limit order was the better entry in the maximum. In general the best action in every state is read off by comparing the brackets once $V$ is good enough, and that is often far earlier than convergence.</p>
 
 <h3>Learning without a model: Q-learning</h3>
-<p>Value iteration needs the probabilities $P(s'\mid s,a)$. Usually we do not have them. We can act and watch. The trick is to learn the value of a <em>pair</em>. Let $Q^*(s,a)$ be the value of doing $a$ in $s$ and acting optimally afterwards. Then $V^*(s)=\max_aQ^*(s,a)$, and once we know $Q^*$ we can act without any model: choose the action with the largest $Q$. It satisfies</p>
+<p>Value iteration needs the probabilities $P(s'\mid s,a)$. Usually we do not have them. We can act and watch. The trick is to learn the value of a <em>pair</em>. Let $Q^*(s,a)$ be the value of doing $a$ in $s$ and acting optimally afterwards. Then $V^*(s)=\max_aQ^*(s,a)$. Once we know $Q^*$ we can act without any model: choose the action with the largest $Q$. It satisfies</p>
 $$Q^*(s,a)=E\big[r+\gamma\max_{a'}Q^*(s',a')\big]$$
 <p>The right side is an expectation, and one step in the world gives one sample of it. So nudge the old estimate towards the sample:</p>
 $$Q(s,a)\leftarrow Q(s,a)+\alpha\Big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big]$$
 <p>The bracket is a forecast error, and the rule is the stochastic step of {{gradient-descent}}. Example with costs: the table says 5.0 for selling 2 lots now. We try it, pay 4.0, and the best entry of the next state is 2.5. With $\alpha=0.1$ the new entry is $5.0+0.1(6.5-5.0)=5.15$.</p>
+<p>Here the bandit returns. A learner that always takes the best entry of its table never tests the others, so it is made $\varepsilon$-greedy: mostly the best entry, sometimes a random action. The maximum in the update still refers to the best next action, so the table learns the value of acting well even while the learner experiments.</p>
 <p>Watkins and Dayan proved that the table converges to $Q^*$ if every pair is tried again and again and the step sizes shrink at the right speed ($\sum\alpha=\infty$, $\sum\alpha^2\lt\infty$). The learner in the chart starts from an empty table. After 100 practice sales its plan costs 76.6, worse than equal slices with 65.2. After 10,000 it costs 37.4, against a minimum of 37.2.</p>
 <p>With many or continuous states a table is impossible, and a neural network takes its place. The convergence proof is then lost, and training can diverge.</p>
 
-<h3>In finance</h3>
-<p><b>Execution</b> is the natural case. The horizon is short, the outcome is clear and there are many repetitions. Nevmyvaka, Feng and Kearns did the first large study in 2006, on a year and a half of order book data from NASDAQ.</p>
+<h3>Or adjust the policy itself</h3>
+<p>There is a way around the table. Write the policy as a function $\pi_\theta(a)$, the probability of action $a$ given parameters $\theta$, for example the weights of a network that reads the state. Then climb the expected reward $J(\theta)=\sum_a\pi_\theta(a)R(a)$ directly. The difficulty is that $R(a)$ is known only for the action that was taken.</p>
+<ol class="steps">
+<li><p><b>Differentiate.</b> The rewards do not depend on $\theta$, so $\nabla J=\sum_aR(a)\,\nabla\pi_\theta(a)$.</p></li>
+<li><p><b>Turn the sum into an average.</b> Since $\nabla\pi=\pi\,\nabla\ln\pi$, $$\nabla J=\sum_a\pi_\theta(a)\,R(a)\,\nabla\ln\pi_\theta(a)=E\big[R\,\nabla\ln\pi_\theta(a)\big]$$ An average over actions actually taken can be estimated by acting. Make an action more likely when it paid and less likely when it cost.</p></li>
+<li><p><b>Subtract a baseline.</b> The probabilities add up to 1, so $E[\nabla\ln\pi]=\sum_a\nabla\pi_\theta(a)=0$. Replacing $R$ by $R-b$ changes nothing on average and can remove much of the noise.</p></li>
+</ol>
+<p>Example. Sell now with probability $p=\sigma(\theta)$, otherwise wait. Selling costs 4, waiting costs 2, and $\theta=0$, so $p=0.5$. A sale gives the sample $-4\times0.5=-2$ and a wait gives $-2\times(-0.5)=+1$. The average is $-0.5$, the true slope: sell less often. With the baseline $b=-3$ both samples are exactly $-0.5$, and the noise is gone.</p>
+<p>This is the <b>policy gradient</b>. When there are several steps, $R$ is the reward collected after the action. A learnt value function is the usual baseline, which joins the two methods.</p>
+
+<h3>Where it pays in finance, and where it is not needed</h3>
+<p>Such methods need many repetitions with a clear outcome. <b>Execution</b> is the natural case. The horizon is short and a desk sells again and again. Nevmyvaka, Feng and Kearns did the first large study in 2006, on a year and a half of order book data from NASDAQ.</p>
 <p><b>Hedging.</b> {{delta-hedging}} is optimal when trading is free and continuous. With costs the best hedge depends on what you already hold, so it is a decision process. In <b>deep hedging</b> (Buehler and co-authors) a network maps the state (price, time, current holding) to a trade, and is trained directly on simulated paths to make the final risk small. No Bellman equation is needed, because the hedger does not influence the price and the whole path can be differentiated.</p>
 <p><b>Often you do not need any of this.</b> If your actions do not change the next state, the problem is a forecast plus an optimisation ({{ml-portfolios}}). For a small investor who only decides how much to hold, prices do not react, and supervised learning uses the data far better.</p>
 
@@ -641,7 +701,10 @@ $$Q(s,a)\leftarrow Q(s,a)+\alpha\Big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big]$$
 <div class="trap"><p><b>Common mistake: replaying history.</b> In a replay of recorded prices your own orders have no effect. The learner discovers that it can sell everything at once at the quoted price. The better the learner, the more completely it exploits every such error. An optimiser finds the holes in a simulator before it finds an edge in the market.</p></div>
 <div class="trap"><p><b>Common mistake: one history is one lesson.</b> Training an agent for 10,000 episodes on ten years of daily data shows it the same ten years again and again. It learns the dates. The number of independent lessons is the number of years, and the traps of {{backtest-overfitting}} apply in full.</p></div>
 <div class="trap"><p><b>Common mistake: believing the learnt value.</b> $\max_{a'}Q(s',a')$ takes the largest of several noisy estimates, and the largest of noisy numbers is too high on average. The same effect makes the best of many backtests look good. Judge a policy by running it on fresh paths, never by its own $Q$.</p></div>
-<p>Sensible practice: train on many simulators with different impact and volatility, compare with a simple formula such as Almgren-Chriss, limit how far the learner may deviate from it, and go live with small size.</p>`,
+<p>Sensible practice: train on many simulators with different impact and volatility, compare with a simple formula such as Almgren-Chriss, limit how far the learner may deviate from it, and go live with small size.</p>
+
+<h3>What the trader can learn</h3>
+<p>The trader sees only the cost of the plan that was used. To learn about the others they must be tried, and optimism is the cheapest way: average regret of 210 against 637 for never experimenting. To judge an action by its consequences, compare the first step plus the best continuation. That is the Bellman equation, solved backwards when there is an end date and by repetition when there is none. Without a model, Q-learning puts samples in place of the expectation: 10,000 practice sales brought the cost to 37.4, where 37.2 is the minimum. The plan is as good as the simulator that taught it, and no better.</p>`,
 ex:[
 [String.raw`<p>Two brokers. After 100 orders you have used A 80 times with an average saving of 2.0 and B 20 times with 1.5. The noise is $\sigma=3$. Which broker does UCB choose next, and which would greedy choose?</p>`,
  String.raw`<p>The margin is $3\sqrt{\frac{2\ln100}{n}}$, with $2\ln100=9.21$.</p><p>A: $3\sqrt{9.21/80}=1.018$, bound $3.02$. B: $3\sqrt{9.21/20}=2.036$, bound $3.54$. UCB chooses B. Greedy chooses A.</p><p>B looks worse, but 20 orders with this much noise give a standard error of $\frac{3}{\sqrt{20}}=0.67$, so the difference of 0.5 means nothing yet. One more order to B costs little and may prevent a permanent mistake. If B stays at 1.5, its bound will drop below A's after it has had about 37 orders in total and the experiments will pause.</p>`],
@@ -656,6 +719,7 @@ ex:[
 f:[['Upper confidence bound',String.raw`\text{UCB}_k=\bar x_k+\sigma\sqrt{\frac{2\ln t}{n_k}}`,'Average so far plus a margin for ignorance. $n_k$ is how often $k$ was tried, $t$ the total number of tries.'],
  ['Bellman equation',String.raw`V^*(s)=\max_a\Big[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V^*(s')\Big]`,'The best first action, followed by the best continuation.'],
  ['Speed of value iteration',String.raw`\max_s|V_k-V^*|\le\gamma^k\max_s|V_0-V^*|`,'The error shrinks by the discount factor in every round.'],
+ ['Policy gradient',String.raw`\nabla J(\theta)=E\big[(R-b)\,\nabla\ln\pi_\theta(a)\big]`,'$R$ is the reward after the action and $b$ any baseline that does not depend on the action.'],
  ['Q-learning',String.raw`Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]`,'One step of experience moves one entry of the table. No model of the market is needed.']],
 read:[['suttonbarto','Chapters 2, 3, 4 and 6','Bandits, decision processes, dynamic programming and Q-learning, in this order. Free online.'],['auer','','The rule of optimism and its proof. Short and readable.'],['nevmyvaka','','The first large application to execution, with a sensible choice of states.'],['deephedging','','Hedging with costs by training a network on simulated paths.']]});
 
@@ -663,7 +727,7 @@ Q.theory('ml-portfolios',{needs:['efficient-frontier','alpha-and-breadth','backt
 body:String.raw`
 <h3>The question</h3>
 <p>You have learnt to fit models, to test them and to build portfolios. This last page joins the three. Given a table of characteristics for a few hundred stocks each month, how do you get from there to positions, and how do you find out whether the result is worth more than holding everything in equal amounts?</p>
-<p>Each step looks harmless and each can destroy the result: the wrong target, weights that amplify errors, costs that nobody counted, a test that was looked at too often. We go through them in the order in which you would build the system. The numbers come from the default settings of the chart.</p>
+<p>Each step looks harmless and each can destroy the result: the wrong target, weights that amplify errors, costs that nobody counted, a test that was looked at too often. We go through them in the order in which you would build the system. The numbers come from the default settings of the chart: 100 invented stocks with six characteristics, ten years of months to learn from and ten years to trade. A linear model and a flexible one compete.</p>
 
 <h3>Step 1: choose the target</h3>
 <p>At the end of month $t$ we know the characteristics $x_{i,t}$ of stock $i$. We want something about its return $R_{i,t+1}$ in the next month. The raw return is a poor target. Most of its movement is the market, which hits all stocks at once and which characteristics of single companies cannot predict. If the portfolio only compares stocks with each other, remove what they share:</p>
@@ -671,22 +735,24 @@ $$y_{i,t+1}=R_{i,t+1}-\frac1N\sum_{j=1}^NR_{j,t+1}$$
 <p>This is the <b>cross-sectional</b> target: better or worse than the average stock. Three further choices are common. Divide by the stock's volatility, so that wild stocks do not dominate the squared error. Replace returns by ranks, to tame outliers. Choose a horizon that fits the signal: a longer horizon trades less, and it makes labels overlap, with the consequences described in {{time-series-validation}}. Treat the characteristics in the same way: rank or standardise them within each month, so that January 2009 and January 2017 are comparable.</p>
 
 <h3>Step 2: forecast, and measure the forecast</h3>
-<p>Any model of this part will do: ridge, forest, boosting, network. Refit it at fixed dates on past data only. The quality of a cross-sectional forecast has its own yardstick.</p>
+<p>With a target in hand, any model of this part will do: ridge, forest, boosting, network. Refit it at fixed dates on past data only. The quality of a cross-sectional forecast has its own yardstick.</p>
 <div class="def"><p><b>Definition: information coefficient.</b> $\text{IC}_t$ is the correlation, across the $N$ stocks, between the forecasts made at $t$ and the returns that followed. With ranks it is called the rank IC. The average over months is the IC of the model.</p></div>
 <p>How large should we expect it to be? For a well-calibrated linear forecast the share of explained variation is the squared correlation, so $R^2=\text{IC}^2$. The best published monthly $R^2$ for individual US stocks is about 0.4%, which corresponds to an IC near $\sqrt{0.004}=0.063$. In the chart a perfect model would have $\sqrt{0.006}=0.077$. The flexible model reaches 0.045 and the linear one 0.027.</p>
 <p>How sure can we be? If there is no skill, the correlation of $N$ independent pairs has standard deviation about $\frac1{\sqrt N}$. With 100 stocks one month gives $\pm0.10$, twice the size of a good IC. Single months say nothing. After 120 months the error is $\frac{0.10}{\sqrt{120}}=0.009$, so $0.045$ is five standard errors from zero.</p>
+<p>One number can hide where the skill lies, so also sort the stocks into fifths by forecast and average what followed. For the flexible model the second chart shows $-0.55\%$, $-0.26\%$, $0.12\%$, $0.00\%$ and $0.69\%$ a month from worst to best. The bars should rise. Here the skill sits at the two ends, and the middle is noise.</p>
 
 <h3>Step 3: from many forecasts to one</h3>
-<p>Suppose you have two forecasts, standardised, with information coefficients $c_1,c_2$ and correlation $\rho$ with each other. Their sum $z_1+z_2$ has variance $2(1+\rho)$ and covariance $(c_1+c_2)\sigma$ with the return. So its IC is</p>
+<p>We now have a linear model and a flexible one. Must we choose? Suppose you have two forecasts, standardised, with information coefficients $c_1,c_2$ and correlation $\rho$ with each other. Their sum $z_1+z_2$ has variance $2(1+\rho)$ and covariance $(c_1+c_2)\sigma$ with the return. So its IC is</p>
 $$\text{IC}_{\text{sum}}=\frac{c_1+c_2}{\sqrt{2(1+\rho)}}$$
 <p>Two forecasts of 0.04 with correlation 0.5 give $0.046$. Uncorrelated they give $0.057$. This is {{diversification}} again, with forecasts in place of assets. For several forecasts with correlation matrix $C$ and IC vector $c$, the best weights are proportional to $C^{-1}c$, which is the formula for the best-Sharpe portfolio. Because $c$ is badly known, equal weights are hard to beat here as well. Averaging a linear model with a flexible one is a sound default.</p>
 
 <h3>Step 4: from a forecast to an expected return</h3>
-<p>Models rank well and are poor at size. Overfitted forecasts are too extreme. To repair the scale, ask what return to expect <em>given</em> the standardised score $z$. The best linear answer is the regression slope:</p>
+<p>A score is not yet a return. Models rank well and are poor at size. Overfitted forecasts are too extreme. To repair the scale, ask what return to expect <em>given</em> the standardised score $z$. The best linear answer is the regression slope:</p>
 $$\alpha_i=E[y_i\mid z_i]=\frac{\operatorname{Cov}(y_i,z_i)}{\operatorname{Var}(z_i)}\,z_i=\text{IC}\cdot\sigma_i\cdot z_i$$
 <p>The middle step uses $\operatorname{Var}(z)=1$ and $\operatorname{Cov}=\text{IC}\cdot\sigma_i\cdot1$. This is the rule <b>alpha = IC × volatility × score</b> of {{alpha-and-breadth}}. A stock with a monthly volatility of 9% and a very good score of 2, under a model with IC 0.045, has an expected advantage of $0.045\times9\%\times2=0.8\%$. A forecast of 5% for that stock is noise that has not been shrunk.</p>
 
 <h3>Step 5: from expected returns to weights</h3>
+<p>There are three ways to turn forecasts into positions, from the most cautious to the most ambitious.</p>
 <p><b>Sorting.</b> Rank by forecast, buy the top fifth, avoid or short the bottom fifth. It ignores risk and correlation, and it uses only the order, which is the part of the forecast we trust.</p>
 <p><b>Rank weights.</b> A smoother version, used in the chart. Let $u_i$ be the rank scaled to run from $-\frac12$ to $\frac12$ and set $w_i=\frac{1+2u_i}{N}$. The best stock gets twice the average weight, the worst gets almost none, nothing is short and the weights add up to 1.</p>
 <div class="eg"><p><b>One month with five stocks.</b> Scores: A $0.8$, B $-0.3$, C $0.1$, D $-1.1$, E $0.5$. The scaled ranks are $0.4,\,-0.2,\,0,\,-0.4,\,0.2$, so the weights are $36\%,\,12\%,\,20\%,\,4\%,\,28\%$.</p>
@@ -702,6 +768,7 @@ $$\alpha_i=E[y_i\mid z_i]=\frac{\operatorname{Cov}(y_i,z_i)}{\operatorname{Var}(
 <p>DeMiguel, Garlappi and Uppal compared 14 such optimised rules with equal weights on seven data sets. None was consistently better. With parameters like those of US stocks they calculated that sample-based optimisation needs about 3,000 months of data to beat equal weights with 25 assets, and about 6,000 with 50. Equal weights use no estimates and so have no estimation error. That is the opponent.</p>
 
 <h3>Step 6: the gain you can expect</h3>
+<p>How much should such a portfolio earn? The answer is a sanity check on every backtest that follows.</p>
 <ol class="steps">
 <li><p><b>One month.</b> Let the active weight of stock $i$, its weight minus that of the benchmark, be $k z_i$. The active return is $k\sum_iz_iy_i$.</p></li>
 <li><p><b>Its mean.</b> Each $E[z_iy_i]=\text{IC}\cdot\sigma$, so the sum gives $k\,N\,\text{IC}\,\sigma$.</p></li>
@@ -711,7 +778,7 @@ $$\alpha_i=E[y_i\mid z_i]=\frac{\operatorname{Cov}(y_i,z_i)}{\operatorname{Var}(
 <p>This is the fundamental law of {{alpha-and-breadth}}. For the flexible model it predicts $0.045\times\sqrt{1200}=1.56$, and the simulation before costs gives $1.57$. A tiny correlation, used 1,200 times a year, makes a good strategy. The formula is also the easiest way to fool yourself, since it assumes that all 1,200 bets are independent. The third exercise shows what one common factor does to it.</p>
 
 <h3>Step 7: pay for the trading</h3>
-<div class="def"><p><b>Definition.</b> Turnover is $\sum_i|w_{i,t}-w_{i,t-1}|$, the money bought plus the money sold, as a share of the portfolio. With cost $c$ per unit traded, net gain = gross gain $-\,c\,\times$ turnover.</p></div>
+<div class="def"><p><b>Definition.</b> Turnover is $\sum_i|w_{i,t}-w_{i,t-1}|$, the money bought plus the money sold, as a share of the portfolio. (In a live account the old weight is the one after the month's price moves.) With cost $c$ per unit traded, net gain = gross gain $-\,c\,\times$ turnover.</p></div>
 <p>Signals that change quickly are expensive. For a normal score whose month-to-month correlation is $\phi$, the change has variance $2(1-\phi)$, and its average size is $E|\Delta z|=2\sqrt{\frac{1-\phi}{\pi}}$. In the chart $\phi=0.85$, so the score moves by $0.44$ on average each month. At $\phi=0.98$ it would be $0.16$.</p>
 <p>The flexible model gains $2.8\%$ a year before costs and trades 3.6 times the portfolio. The <b>break-even cost</b> is $\frac{2.8\%}{3.6}=78$ basis points. At 20 basis points it keeps $2.1\%$, at 60 only $0.6\%$.</p>
 <p><b>Trade part of the way.</b> Suppose missing the target $w^*$ costs $\frac12\gamma_r\sigma^2(w-w^*)^2$ and trading costs $\frac12\kappa(w-w_0)^2$, where $w_0$ is the present weight. Set the derivative to zero: $\gamma_r\sigma^2(w-w^*)+\kappa(w-w_0)=0$, so</p>
@@ -721,26 +788,22 @@ $$w=w_0+\theta\,(w^*-w_0),\qquad\theta=\frac{\gamma_r\sigma^2}{\gamma_r\sigma^2+
 <h3>Step 8: test it as you would trade it</h3>
 <p><b>Walk forward.</b> The chart uses ten years for the first fit, trades the next twelve months, refits on eleven years, and so on. Everything that was estimated, including scalers, tuning and choice of features, is redone inside the past. Gu, Kelly and Xiu used 18 years for fitting, 12 for tuning and 30 for testing, and refitted once a year.</p>
 <p><b>Compare with two opponents.</b> The first is equal weights, which costs nothing. The second is a linear model with a few well-known signals. If the complicated model cannot beat it <em>after costs</em>, use the linear one. Compare them month by month: the difference between the two models here is $1.0\%$ a year with a $t$-value of 2.3. That is decent evidence after ten years, and weaker than the two curves suggest to the eye.</p>
-<p><b>Correct for the search.</b> The ratio after costs is $1.17$ over ten years, with a standard error of about $\frac1{\sqrt{10}}=0.32$. If this was the best of 10 versions, luck alone would be expected to deliver $\frac{1.57}{\sqrt{10}}=0.50$. The deflated Sharpe ratio of {{backtest-overfitting}} then gives a probability of $98.0\%$ that the true value is positive. With 100 versions it is $86.9\%$, with 300 it is $77.8\%$. The strategy is the same and so are the returns. Only your honesty about the number of attempts has changed.</p>
+<p><b>Correct for the search.</b> The ratio after costs is $1.17$ over ten years, with a standard error of about $\frac1{\sqrt{10}}=0.32$. If this was the best of 10 versions, luck alone would be expected to deliver $\frac{1.57}{\sqrt{10}}=0.50$. The deflated Sharpe ratio of {{backtest-overfitting}} is then $98.0\%$: if the strategy were truly worth no more than that bar of luck, a result this good would appear in only $2.0\%$ of all histories. With 100 versions the ratio is $86.9\%$, with 300 it is $77.8\%$. The strategy is the same and so are the returns. Only your honesty about the number of attempts has changed.</p>
 <div class="trap"><p><b>Common mistake: a profit that lives where you cannot trade.</b> Models love tiny illiquid stocks, because prices there are noisy and look predictable. Avramov, Cheng and Metzker show that the profits of machine learning strategies shrink considerably when very small and distressed companies are excluded, and shrink again with realistic costs. Remove from the universe whatever you could not have bought in size, on the date itself.</p></div>
 <div class="trap"><p><b>Common mistake: tuning on the final test.</b> You see the walk-forward result, change the depth of the trees and run it again. From the second run on, it is a training result. Write the design down first, keep the last years closed, and open them once.</p></div>
 <div class="trap"><p><b>Common mistake: a hidden bet on something simple.</b> A model may do nothing more than hold cheap, small or low-volatility stocks. Regress its returns on the factors of {{factor-models}}. What remains is what the model added.</p></div>
 
-<h3>The checklist</h3>
-<ol class="steps">
-<li><p><b>Data.</b> Was every number known on the date it is used? Are failed companies included?</p></li>
-<li><p><b>Target.</b> Does it match what the portfolio can earn: horizon, comparison, volatility?</p></li>
-<li><p><b>Split.</b> In order of time, with a gap for overlapping labels, and a final block that stays closed.</p></li>
-<li><p><b>Baseline.</b> Equal weights and a small linear model, run through the same pipeline with the same costs.</p></li>
-<li><p><b>Forecast quality.</b> Average IC with its error, the bars by fifths rising from left to right, stable over sub-periods.</p></li>
-<li><p><b>Scale.</b> Forecasts shrunk to IC × volatility × score.</p></li>
-<li><p><b>Weights.</b> Limits in place, covariance shrunk. Does the portfolio change little when a forecast changes a little?</p></li>
-<li><p><b>Costs.</b> Turnover, break-even cost, and room above it for impact at your size.</p></li>
-<li><p><b>Luck.</b> The number of versions tried, written down, and the deflated ratio.</p></li>
-<li><p><b>Reason.</b> Who is on the other side, and why should they go on losing? A pattern without an answer should get little money.</p></li>
-<li><p><b>Size.</b> A fraction of {{kelly-criterion|Kelly}} with the shrunken edge, and a rule, fixed in advance, for when to stop.</p></li>
-</ol>
-<p>Most ideas fail one of these. That is the purpose of the list. What survives will usually be simple and modest, with gains that you can explain. A strategy with an honest ratio of 0.5, kept for twenty years, is worth more than a backtest with a ratio of 3.</p>`,
+<h3>Before real money: four questions the steps did not ask</h3>
+<ul>
+<li><b>Data.</b> Was every number known on the date it is used? Are the companies that failed still in the table?</li>
+<li><b>Stability.</b> Do the weights change little when a forecast changes a little? Is the IC similar in the first and second half of the test?</li>
+<li><b>Reason.</b> Who is on the other side, and why should they go on losing? A pattern without an answer should get little money.</li>
+<li><b>Size.</b> Invest a fraction of {{kelly-criterion|Kelly}} with the shrunken edge, and fix in advance the rule for when to stop.</li>
+</ul>
+<p>Most ideas fail one of these or one of the eight steps. What survives will usually be simple and modest, with gains that you can explain. A strategy with an honest ratio of 0.5, kept for twenty years, is worth more than a backtest with a ratio of 3.</p>
+
+<h3>From the table to the answer</h3>
+<p>Is it worth more than equal amounts in everything? In this simulation, yes, and we can say why. The target compares stocks with each other. The forecast is barely better than chance, with an IC of 0.045, and it is used on 100 stocks twelve times a year, which makes a ratio of 1.57. Weights by rank keep forecast errors small. Costs at 20 basis points lower the ratio to 1.17, or 2.1% a year, and after ten attempts the probability that the true ratio is positive is still 98%. Each of those numbers can fail in a real market, and now you know how to check every one.</p>`,
 ex:[
 [String.raw`<p>A model has an average monthly IC of 0.03 on 500 stocks. What $R^2$ does this correspond to? What yearly information ratio does the formula promise? How many months do you need before the average IC is two standard errors from zero?</p>`,
  String.raw`<p>$R^2=0.03^2=0.09\%$. The model leaves 99.91% of the differences between stocks unexplained.</p><p>$\text{IR}=0.03\sqrt{12\times500}=0.03\times77.5=2.3$. On paper a nearly invisible correlation gives an outstanding strategy.</p><p>The error of one month's IC is $\frac1{\sqrt{500}}=0.0447$. After $m$ months it is $\frac{0.0447}{\sqrt m}$. We need $\frac{0.0447}{\sqrt m}\le0.015$, so $m\ge8.9$, or nine months.</p><p>That is suspiciously fast, for the same reason that 2.3 is suspiciously high: both treat 500 stocks as 500 independent experiments. In practice the IC varies between months by much more than $\frac1{\sqrt N}$. Use the measured deviation of the monthly ICs, and never the formula.</p>`],

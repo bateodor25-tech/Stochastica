@@ -10,8 +10,8 @@ body:String.raw`
 <h3>The question</h3>
 <p>A bond pays 5 a year for 30 years and 100 at the end. It costs 60. What yearly yield $y$ do you earn? The yield is the number that makes the discounted payments worth exactly 60:</p>
 $$\sum_{k=1}^{30}\frac{5}{(1+y)^k}+\frac{100}{(1+y)^{30}}=60$$
-<p>Try to solve this for $y$. It cannot be done: the unknown sits inside thirty powers at once. The same happens with the volatility hidden in an option price, with most averages in risk management, and with the sensitivities of almost every product a bank sells. A computer gives an answer to all of them within a millisecond. This chapter explains how, and how far that answer can be trusted.</p>
-<p>There are three jobs: find where a function is zero, measure an area, measure a slope. For each one we ask the same two questions. How fast does the error shrink when we work harder? And what makes the method fail?</p>
+<p>Try to solve this for $y$. It cannot be done: the unknown sits inside thirty powers at once. The same happens with the volatility hidden in an option price, with most averages in risk management, and with the sensitivities of almost every product a bank sells. A computer gives an answer to all of them within a millisecond. How does it do that, and how far can the answer be trusted?</p>
+<p>There are three jobs: find where a function is zero, measure an area, measure a slope. For each one we ask two things. How fast does the error shrink when we work harder? And what makes the method fail?</p>
 
 <h3>Bisection: slow and certain</h3>
 <p>Write the problem as $f(x)=0$. For the bond, $f(y)$ is the value at yield $y$ minus 60. At $y=0.1\%$ the value is far above 60, at $y=30\%$ far below. A continuous curve that goes from positive to negative must cross zero in between. So the answer is trapped in a <b>bracket</b>.</p>
@@ -41,6 +41,7 @@ $$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$$
 <tr><td>4</td><td>8.8329%</td><td>60.031</td><td>$-4.6\times10^{-5}$</td></tr>
 <tr><td>5</td><td>8.8375%</td><td>60.000</td><td>$-2.1\times10^{-8}$</td></tr></table>
 <p>Check the theorem. At the answer $f'=-684.08$ and $f''=13251.6$, so the constant is $\frac{13251.6}{2(-684.08)}=-9.686$. From step 4 to step 5 it predicts $-9.686\times(4.6\times10^{-5})^2=-2.05\times10^{-8}$. That is the last entry of the table.</p></div>
+<p>With several equations and several unknowns the idea is the same. The slope becomes the matrix $J$ of all partial derivatives, and dividing by it becomes a linear system for the step, $J\,(x_{n+1}-x_n)=-f(x_n)$, solved by {{vectors-and-matrices|elimination}}.</p>
 
 <h3>When Newton fails</h3>
 <p>The theorem begins with “close enough”. Three things go wrong far away.</p>
@@ -53,7 +54,7 @@ $$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$$
 <div class="trap"><p><b>Common mistake: trusting Newton alone.</b> Production code keeps a bracket at the same time. Take the Newton step if it lands inside the bracket, otherwise bisect. You get the speed of one and the certainty of the other. Numerical Recipes gives such a routine, and libraries offer Brent’s method, which follows the same idea without needing a derivative.</p></div>
 
 <h3>Areas: trapezoid and Simpson</h3>
-<p>Cut the interval from $a$ to $b$ into $n$ slices of width $h=\frac{b-a}n$. The trapezoid rule joins the points of the curve by straight lines:</p>
+<p>The yield was a crossing point. A probability or an average is an area, and most areas have no formula either. Cut the interval from $a$ to $b$ into $n$ slices of width $h=\frac{b-a}n$. The trapezoid rule joins the points of the curve by straight lines:</p>
 $$T_h=h\Big[\tfrac12f(x_0)+f(x_1)+\dots+f(x_{n-1})+\tfrac12f(x_n)\Big]$$
 <p><b>How large is the error?</b> Take one slice with midpoint $m$ and expand $f(m+u)=f(m)+f'(m)u+\frac12f''(m)u^2+\dots$ for $u$ between $-\frac h2$ and $\frac h2$.</p>
 <ol class="steps">
@@ -73,26 +74,26 @@ $$\int_{x_0}^{x_2}f\,dx\approx\frac h3\big[f(x_0)+4f(x_1)+f(x_2)\big]$$
 <p>The first error column falls by a factor of 4 per row, the last by 16. The formula predicts for four slices $\frac{(1/4)^2}{12}(e-1)=0.00895$.</p></div>
 
 <h3>Many dimensions: why grids give up</h3>
-<p>An average over $d$ variables needs a grid in $d$ directions. With $n$ points per direction the total is $N=n^d$, so $n=N^{1/d}$ and the step is about $N^{-1/d}$. The trapezoid error, of order $h^2$, becomes $N^{-2/d}$. Simpson’s becomes $N^{-4/d}$.</p>
+<p>Simpson is hard to beat for one variable. But an option on ten shares is an average over ten. An average over $d$ variables needs a grid in $d$ directions. With $n$ points per direction the total is $N=n^d$, so $n=N^{1/d}$ and the step is about $N^{-1/d}$. The trapezoid error, of order $h^2$, becomes $N^{-2/d}$. Simpson’s becomes $N^{-4/d}$.</p>
 <p><b>Monte Carlo</b> picks $N$ random points and averages. Its error is $\frac{s}{\sqrt N}$, where $s$ is the standard deviation of the values being averaged. {{law-of-large-numbers}} derives this. The dimension does not appear in the power. Compare the powers:</p>
 <table><tr><th>Method</th><th>Error with $N$ points</th><th>Beaten by Monte Carlo when</th></tr>
 <tr><td>Trapezoid</td><td>$N^{-2/d}$</td><td>$d>4$</td></tr><tr><td>Simpson</td><td>$N^{-4/d}$</td><td>$d>8$</td></tr><tr><td>Monte Carlo</td><td>$N^{-1/2}$</td><td></td></tr></table>
-<p>For the function of the second chart, an error of 1% with the trapezoid rule takes 4 points in one dimension, about 33,000 in five and about 26 billion in ten. Monte Carlo needs about 800, 4,800 and 12,000. An option on ten shares is a ten-dimensional average. This is why {{monte-carlo-pricing}} exists.</p>
+<p>For the function of the second chart, an error of 1% with the trapezoid rule takes 4 points in one dimension, about 33,000 in five and about 26 billion in ten. Monte Carlo needs about 800, 4,800 and 12,000. This is why {{monte-carlo-pricing}} exists.</p>
 
 <h3>Slopes: why the smallest step is not the best</h3>
-<p>To measure $f'(x)$ without a formula, take a small step. Two versions:</p>
+<p>The third job is a sensitivity: by how much does a price react? To measure $f'(x)$ without a formula, take a small step. Two versions:</p>
 $$\frac{f(x+h)-f(x)}h=f'(x)+\frac h2f''(x)+\dots\qquad\frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{h^2}6f'''(x)+\dots$$
 <p>Both follow from Taylor. In the two-sided version the terms with $f''$ cancel, so its error is of second order. Calculus says: let $h$ go to zero. The computer says something else.</p>
 <p>A standard number on a computer carries 53 binary digits, about 16 decimal ones. Every stored value is rounded, with a relative error of at most $\varepsilon=2^{-53}\approx1.1\times10^{-16}$. So $f(x+h)$ and $f(x)$ are each off by up to $\varepsilon|f|$. For tiny $h$ they agree in nearly all their digits. The subtraction removes the digits they share and leaves the rounding errors, and the division by $h$ blows them up. The rounding part of the two-sided error is up to $\frac{\varepsilon|f|}{h}$, and the total is</p>
 $$E(h)\approx\frac{h^2}6|f'''|+\frac{\varepsilon|f|}h$$
 <p>One term falls with $h$, the other rises: this is the valley on the third chart. Set the derivative to zero, $\frac h3|f'''|=\frac{\varepsilon|f|}{h^2}$:</p>
 <div class="thm"><p><b>Result: the best step.</b> $$h^*=\Big(3\varepsilon\,\frac{|f|}{|f'''|}\Big)^{1/3}\quad\text{(two-sided)},\qquad h^*=2\sqrt{\varepsilon\,\frac{|f|}{|f''|}}\quad\text{(one-sided)}$$ The second formula follows in the same way from the error $\frac h2|f''|+\frac{2\varepsilon|f|}h$.</p></div>
-<p>For $e^x$ all derivatives equal the function, so $h^*=(3\varepsilon)^{1/3}=6.9\times10^{-6}$ and the error is about $6.5\times10^{-11}$. The one-sided step has its best at $2.1\times10^{-8}$ with an error near $5.7\times10^{-8}$. At $h=10^{-13}$ both have only three or four correct digits left.</p>
+<p>For $e^x$ all derivatives equal the function, so $h^*=(3\varepsilon)^{1/3}=6.9\times10^{-6}$ and the error is about $6.5\times10^{-11}$. The one-sided step has its best at $2.1\times10^{-8}$ with an error near $5.7\times10^{-8}$. At $h=10^{-13}$ both have only three or four correct digits left. The same differences, taken at every point of a grid, solve whole equations in {{finite-differences}}.</p>
 <div class="trap"><p><b>Common mistake: “smaller is more accurate”.</b> For a sensitivity of a price, begin with a two-sided step of about a hundred-thousandth of the input. If the price itself comes from an iterative or random method, its own error takes the place of $\varepsilon$ and the step must be much larger. A price known to 6 digits needs a step near $(3\times10^{-6})^{1/3}\approx1.4\%$.</p></div>
 <div class="trap"><p><b>Common mistake: subtracting nearly equal numbers elsewhere.</b> The same loss of digits hides in many formulas. For small $x$, $1-\cos x$ is mostly rounding error, while the equal expression $2\sin^2\frac x2$ is accurate. Rearranging a formula can be worth more than a faster computer.</p></div>
 
-<h3>What to take along</h3>
-<p>For every number a computer gives you, ask for its order of error, check it by halving the step, and know what would break it. If the change after halving does not shrink by the promised factor of 4 or 16, there is a bug or a corner. The same three ideas return when whole equations are solved on a grid in {{finite-differences}}.</p>`,
+<h3>Back to the bond</h3>
+<p>You earn 8.8375% on the bond. No formula says so, but five Newton steps from 1% give it, and near the end each step doubles the number of correct digits. Bisection gets there more slowly and cannot fail. For areas, half the step cuts the error by 4 with the trapezoid and by 16 with Simpson, until there are too many dimensions and random points win. For slopes there is a best step, because the computer rounds. So trust a computed number only as far as you know its order of error. Halve the step and look: if the change does not shrink by the promised factor, there is a bug or a corner.</p>`,
 ex:[
 [String.raw`<p>You know that a yield lies between 0% and 20%. How many bisection steps give it to within one hundredth of a basis point ($10^{-6}$)? How many Newton steps would you expect if the first guess is off by one point and the constant $\frac{f''}{2f'}$ is about $-10$?</p>`,
  String.raw`<p>Bisection: we need $\frac{0.2}{2^n}\le10^{-6}$, so $2^n\ge200{,}000$ and $n\ge\frac{\ln200000}{\ln2}=17.6$. Eighteen steps.</p><p>Newton: start with $e_0=0.01$. Then $|e_1|\approx10\times10^{-4}=10^{-3}$, $|e_2|\approx10\times10^{-6}=10^{-5}$ and $|e_3|\approx10\times10^{-10}=10^{-9}$. Three steps.</p><p>Each Newton step also needs the slope, so it costs roughly twice as much. The total is six evaluations against eighteen. The advantage grows with the accuracy you ask for, since three more digits cost bisection ten steps and Newton at most one.</p>`],
@@ -115,7 +116,7 @@ body:String.raw`
 <p>There is a way round. Describe a shape by the waves it contains instead of its height at each point. In that language the sum of independent variables becomes a <em>product</em>. The language needs one tool from outside the ordinary number line, so we begin there.</p>
 
 <h3>A number that turns</h3>
-<p>Multiplying by $-1$ turns the number line by half a circle: 3 goes to $-3$. Is there a number that turns it by a quarter? Doing it twice would have to give $-1$, so it must satisfy</p>
+<p>Waves go round and come back, so we want a number that turns. Multiplying by $-1$ turns the number line by half a circle: 3 goes to $-3$. Is there a number that turns it by a quarter? Doing it twice would have to give $-1$, so it must satisfy</p>
 $$i^2=-1$$
 <p>No number on the line does this, because every square there is positive or zero. So place $i$ above the line, one unit up. A <b>complex number</b> $z=a+ib$ is the point with coordinates $(a,b)$ in a plane. The part $a$ is called real, $b$ imaginary. The names are historical, and nothing about $b$ is less real than a north coordinate on a map.</p>
 <p>Add them coordinate by coordinate. Multiply with ordinary algebra, replacing $i^2$ by $-1$:</p>
@@ -123,17 +124,18 @@ $$(a+ib)(c+id)=(ac-bd)+i(ad+bc)$$
 <p>The length of $z$ is $|z|=\sqrt{a^2+b^2}$ by Pythagoras. The mirror image $\bar z=a-ib$ is the <b>conjugate</b>, and $z\bar z=a^2+b^2=|z|^2$. That is how to divide: multiply top and bottom by the conjugate of the bottom.</p>
 
 <h3>Euler’s formula, derived</h3>
+<p>A quarter turn is multiplication by $i$. What is a turn by any other angle? The answer is an exponential.</p>
 <div class="thm"><p><b>Result.</b> For every angle $\theta$, measured in radians, $$e^{i\theta}=\cos\theta+i\sin\theta$$</p></div>
 <ol class="steps">
 <li><p><b>Say what $e^{i\theta}$ means.</b> An imaginary exponent cannot mean repeated multiplication. We define it by the {{taylor-series|series}} that is correct for every real $x$, $e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots$, with $x=i\theta$. The factorials grow so fast that the series converges for complex numbers too.</p></li>
 <li><p><b>Work out the powers of $i$.</b> $i^2=-1$, $i^3=-i$, $i^4=1$, and then the cycle repeats. So $$e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}+i\frac{\theta^5}{5!}-\dots$$</p></li>
 <li><p><b>Collect the terms with and without $i$.</b> The order of an absolutely convergent series may be changed: $$e^{i\theta}=\Big(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\dots\Big)+i\Big(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\dots\Big)$$</p></li>
-<li><p><b>Recognise them.</b> The first bracket is the series of $\cos\theta$, the second that of $\sin\theta$. The same series multiplication that gives $e^xe^y=e^{x+y}$ for real numbers works here.</p></li>
+<li><p><b>Recognise them.</b> The first bracket is the series of $\cos\theta$, the second that of $\sin\theta$, both from the page on {{taylor-series|Taylor series}}. The same series multiplication that gives $e^xe^y=e^{x+y}$ for real numbers works here.</p></li>
 </ol>
 <p>So $e^{i\theta}$ is the point on the unit circle at angle $\theta$. As $\theta$ grows it runs round the circle at constant speed. Every complex number can be written $z=re^{i\theta}$ with length $r$ and angle $\theta$, and then multiplication becomes simple: $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2\,e^{i(\theta_1+\theta_2)}$. <b>Lengths multiply, angles add.</b> With $\theta=\pi$ we get $e^{i\pi}=-1$: half a turn is multiplication by $-1$, where we began.</p>
 
 <h3>Building a shape from turning wheels</h3>
-<p>Watch a point on a turning wheel from the side. Its height is $\sin\theta$. Put a smaller, faster wheel on the rim, and another on that one. The first chart does this. Fourier’s claim was that <em>any</em> reasonable repeating shape can be made in this way. For a shape $f(t)$ that repeats after $2\pi$ and is odd, meaning $f(-t)=-f(t)$, only sines are needed:</p>
+<p>Now we can describe shapes by turns. Watch a point on a turning wheel from the side. Its height is $\sin\theta$. Put a smaller, faster wheel on the rim, and another on that one. The first chart does this. Fourier’s claim was that <em>any</em> reasonable repeating shape can be made in this way. For a shape $f(t)$ that repeats after $2\pi$ and is odd, meaning $f(-t)=-f(t)$, only sines are needed:</p>
 $$f(t)=\sum_{k=1}^\infty b_k\sin(kt)$$
 <p>How do we find the sizes $b_k$? Use a property that sine waves share with perpendicular vectors.</p>
 <ol class="steps">
@@ -141,10 +143,12 @@ $$f(t)=\sum_{k=1}^\infty b_k\sin(kt)$$
 <li><p><b>Multiply the series by $\sin(mt)$ and integrate.</b> Every term disappears except $k=m$, which leaves $b_m\pi$. We exchange the sum and the integral here. For a finite sum this needs no comment, and for the infinite one it is justified in books on Fourier series.</p></li>
 <li><p><b>Solve.</b> $$b_m=\frac1\pi\int_{-\pi}^\pi f(t)\sin(mt)\,dt$$</p></li>
 </ol>
-<p>It is a projection: how much of $f$ points in the direction of the wave $\sin(mt)$. For the square wave, $f=1$ on the first half turn and $-1$ on the second, so</p>
+<p>It is a {{vectors-and-matrices|projection}}: how much of $f$ points in the direction of the wave $\sin(mt)$. For the square wave, $f=1$ on the first half turn and $-1$ on the second, so</p>
 $$b_m=\frac2\pi\int_0^\pi\sin(mt)\,dt=\frac{2}{\pi m}\big(1-\cos m\pi\big)=\begin{cases}\frac4{\pi m}&m\text{ odd}\\0&m\text{ even}\end{cases}$$
 <div class="eg"><p><b>The default of the first chart.</b> Four wheels with speeds 1, 3, 5 and 7, at the angle $t=1.2$, where the square wave is 1. The heights are $\frac4\pi\sin1.2=1.1867$, $\frac4{3\pi}\sin3.6=-0.1878$, $\frac4{5\pi}\sin6=-0.0712$ and $\frac4{7\pi}\sin8.4=0.1554$. They add up to $1.083$, the number under the chart. The first wheel overshoots, and the next ones correct it.</p></div>
 <p>The sizes $\frac1m$ fall slowly because the shape jumps. A triangle, which has corners and no jump, has sizes $\frac1{m^2}$. <b>The smoother the shape, the faster its high frequencies fade.</b> This rule decides later how quickly an option price can be computed.</p>
+<p>A shape that is not odd needs cosines as well, and their sizes follow from the same recipe. By Euler’s formula the sine and the cosine of one speed are together two numbers turning in opposite directions, $e^{ikt}$ and $e^{-ikt}$. So every such series can be written in one line, with one kind of wave:</p>
+$$f(t)=\sum_{k=-\infty}^{\infty}c_ke^{ikt},\qquad c_k=\frac1{2\pi}\int_{-\pi}^\pi f(t)\,e^{-ikt}\,dt$$
 
 <h3>Shapes that do not repeat: the Fourier transform</h3>
 <p>A probability density does not repeat. Then no list of whole-number speeds is enough, and every speed $u$ is needed. The sum becomes an integral. For a random variable $X$ with density $f$ define the</p>
@@ -154,27 +158,29 @@ $$b_m=\frac2\pi\int_0^\pi\sin(mt)\,dt=\frac{2}{\pi m}\big(1-\cos m\pi\big)=\begi
 <p><b>Example: the standard normal</b> has $\phi(u)=e^{-u^2/2}$. Differentiate under the integral: $\phi'(u)=\int ix\,e^{iux}\varphi(x)dx$. Since $x\varphi(x)=-\varphi'(x)$, integration by parts turns this into $-u\,\phi(u)$. The solution of $\phi'=-u\phi$ with $\phi(0)=1$ is $e^{-u^2/2}$, by {{differential-equations}}.</p>
 
 <h3>Why sums become products</h3>
-<p>Let $X$ and $Y$ be independent. The exponential turns a sum into a product, and for independent variables the average of a product is the product of the averages:</p>
+<p>Why go to this trouble? Because of what happens when we add. Let $X$ and $Y$ be independent. The exponential turns a sum into a product, and for independent variables the average of a product is the product of the averages:</p>
 $$\phi_{X+Y}(u)=E\big[e^{iuX}e^{iuY}\big]=E\big[e^{iuX}\big]E\big[e^{iuY}\big]=\phi_X(u)\,\phi_Y(u)$$
-<p>One line replaces the sliding and overlapping. For $n$ equal draws, raise one function to the power $n$.</p>
-<p><b>The central limit theorem, seen again.</b> Take a variable with mean 0 and variance 1. Expanding the exponential inside the average gives $\phi(u)=1-\frac{u^2}2+\dots$ near zero, because $E[iuX]=0$ and $E[(iuX)^2]=-u^2$. The scaled sum of $n$ draws has</p>
+<p>One line replaces the sliding and overlapping. For $n$ equal draws, raise one function to the power $n$. Shifting and scaling are just as simple. Since $e^{iu(aX+b)}=e^{iub}e^{i(au)X}$,</p>
+$$\phi_{aX+b}(u)=e^{iub}\,\phi_X(au)$$
+<p><b>The central limit theorem, seen again.</b> Take a variable with mean 0 and variance 1. Expanding the exponential inside the average gives $\phi(u)=1-\frac{u^2}2+\dots$ near zero, because $E[iuX]=0$ and $E[(iuX)^2]=-u^2$. (In general the slopes at zero carry the moments: $\phi^{\prime}(0)=i\,E[X]$ and $\phi^{\prime\prime}(0)=-E[X^2]$.) The scaled sum of $n$ draws has</p>
 $$\Big[\phi\Big(\frac u{\sqrt n}\Big)\Big]^n=\Big[1-\frac{u^2}{2n}+\dots\Big]^n\longrightarrow e^{-u^2/2}$$
-<p>That is the normal distribution, whatever we started from. Only the behaviour near $u=0$ survives. The power $n$ crushes the rest, since a number below 1 in length, raised to a high power, is nearly zero. The second chart shows the crushing. {{central-limit-theorem}} tells the same story with a different transform.</p>
+<p>That is the normal distribution, whatever we started from. (That close characteristic functions mean close probabilities is a theorem of Lévy, which we use without proof.) Only the behaviour near $u=0$ survives. The power $n$ crushes the rest, since a number below 1 in length, raised to a high power, is nearly zero. The second chart shows the crushing. {{central-limit-theorem}} tells the same story with a different transform.</p>
 
 <h3>The way back: from waves to a probability</h3>
-<p>We have $\phi$ and want a probability. The key is one integral, valid for every $c>0$:</p>
+<p>We can add variables with ease now. But we have $\phi$ and want a probability. The key is one integral, valid for every $c>0$:</p>
 $$\int_0^\infty\frac{\sin(cu)}u\,du=\frac\pi2$$
-<p>To see it, first let $v=cu$, which removes $c$. Then write $\frac1v=\int_0^\infty e^{-sv}ds$ and integrate over $v$ first. The inner integral is the imaginary part of $\int_0^\infty e^{-(s-i)v}dv=\frac1{s-i}=\frac{s+i}{s^2+1}$, which is $\frac1{1+s^2}$. Its integral over $s$ from 0 to infinity is $\arctan(\infty)=\frac\pi2$. For negative $c$ the sign flips. So the integral, divided by $\pi$, is a <b>detector</b>: $+\frac12$ if $c>0$, and $-\frac12$ if $c<0$.</p>
+<p>To see it, first let $v=cu$, which removes $c$. Then write $\frac1v=\int_0^\infty e^{-sv}ds$ and integrate over $v$ first. The inner integral is the imaginary part of $\int_0^\infty e^{-(s-i)v}dv=\frac1{s-i}=\frac{s+i}{s^2+1}$, which is $\frac1{1+s^2}$. Integrate this over $s$ with the substitution $s=\tan\theta$. By the quotient rule $\tan\theta$ has the slope $1+\tan^2\theta$, so $\frac{ds}{1+s^2}=d\theta$, and $\theta$ runs from 0 to $\frac\pi2$. That is the result. For negative $c$ the sign flips. So the integral, divided by $\pi$, is a <b>detector</b>: $+\frac12$ if $c>0$, and $-\frac12$ if $c<0$.</p>
 <div class="thm"><p><b>Result: the tail from the characteristic function (Gil-Pelaez).</b> If $X$ has a density, $$P(X>x)=\frac12+\frac1\pi\int_0^\infty\frac{\operatorname{Im}\big[e^{-iux}\phi(u)\big]}u\,du$$</p></div>
 <ol class="steps">
 <li><p><b>Point the detector at $X-x$.</b> $\frac1\pi\int_0^\infty\frac{\sin(u(X-x))}udu$ is $+\frac12$ when $X>x$ and $-\frac12$ when $X<x$.</p></li>
 <li><p><b>Take the average.</b> The result is $\frac12P(X>x)-\frac12P(X<x)=P(X>x)-\frac12$.</p></li>
 <li><p><b>Move the average inside the integral.</b> $E[\sin(u(X-x))]$ is the imaginary part of $E[e^{iu(X-x)}]=e^{-iux}\phi(u)$. The exchange is safe for an integral that stops at a finite $U$, and the remainder vanishes as $U$ grows.</p></li>
 </ol>
-<p>The slope of this formula in $x$ gives the density: $f(x)=\frac1\pi\int_0^\infty\operatorname{Re}[e^{-iux}\phi(u)]\,du$. The third chart computes exactly this integral, cut off at the chosen frequency.</p>
+<p>The slope of this formula in $x$ gives the density: $f(x)=\frac1\pi\int_0^\infty\operatorname{Re}[e^{-iux}\phi(u)]\,du$. So nothing is lost on the way: the characteristic function determines the distribution completely. The third chart computes exactly this integral, cut off at the chosen frequency.</p>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>Four waiting times, two deviations above the mean.</b> One waiting time has mean 1 and standard deviation 1. The standardised sum of four is $\frac{X_1+\dots+X_4-4}2$. Its characteristic function is $\big[\frac{e^{-iu/2}}{1-iu/2}\big]^4$. The number $1-\frac{iu}2$ has length $\sqrt{1+u^2/4}$ and angle $-\arctan\frac u2$. Lengths and angles of a fourth power are simple, so with $x=2$ $$e^{-2iu}\phi(u)\ \text{has length}\ \Big(1+\frac{u^2}4\Big)^{-2}\ \text{and angle}\ 4\arctan\frac u2-4u$$</p>
+<h3>Four waiting times, computed by hand</h3>
+<p>Everything is ready for the opening question.</p>
+<div class="eg"><p><b>Four waiting times, two deviations above the mean.</b> One waiting time has mean 1 and standard deviation 1. The standardised sum of four is $\frac{X_1+\dots+X_4-4}2$. By the rules for shifts, scales and sums its characteristic function is $\big[\frac{e^{-iu/2}}{1-iu/2}\big]^4$. The number $1-\frac{iu}2$ has length $\sqrt{1+u^2/4}$ and angle $-\arctan\frac u2$. Lengths and angles of a fourth power are simple, so with $x=2$ $$e^{-2iu}\phi(u)\ \text{has length}\ \Big(1+\frac{u^2}4\Big)^{-2}\ \text{and angle}\ 4\arctan\frac u2-4u$$</p>
 <p>The integrand is (length) times sine of (angle), divided by $u$. Use the midpoint rule of {{numerical-methods}} with step 1:</p>
 <table><tr><th>$u$</th><th>Length</th><th>Angle</th><th>Integrand</th></tr>
 <tr><td>0.5</td><td>0.8858</td><td>$-1.0201$</td><td>$-1.5097$</td></tr>
@@ -186,10 +192,13 @@ $$\int_0^\infty\frac{\sin(cu)}u\,du=\frac\pi2$$
 <p>The sum is $-1.4377$, so $P\approx0.5-\frac{1.4377}{3.1416}=0.0424$. The exact answer, from the gamma distribution, is $e^{-8}\big(1+8+\frac{8^2}2+\frac{8^3}6\big)=4.238\%$. Nine evaluations were enough. The normal approximation says 2.275%, a little more than half of the truth.</p></div>
 
 <h3>How it is used, and where it goes wrong</h3>
-<p>In {{stochastic-volatility}} the density of the future share price has no formula, but its characteristic function does. A call price is then two tail probabilities of the kind above, computed in microseconds. Carr and Madan showed how to price hundreds of strikes at once with the fast Fourier transform, an algorithm that evaluates $N$ such sums with about $N\log_2N$ operations instead of $N^2$. Banks also use the product rule to add up losses of many independent loans.</p>
+<p>The same steps price options. In {{stochastic-volatility}} the density of the future share price has no formula, but its characteristic function does. A call price is then two tail probabilities of the kind above, computed in microseconds. Carr and Madan showed how to price hundreds of strikes at once with the fast Fourier transform, an algorithm that evaluates $N$ such sums with about $N\log_2N$ operations instead of $N^2$. Banks also use the product rule to add up losses of many independent loans.</p>
 <div class="trap"><p><b>Common mistake: cutting the integral too early.</b> A density with a jump has waves that fade like $\frac1u$. Stop at a finite frequency and ripples remain, with an overshoot of about 9% of the jump that never gets lower, only narrower. This is the <b>Gibbs effect</b>. Set one draw and a cut-off of 20 in the third chart to see it. Smooth problems have no such trouble.</p></div>
 <div class="trap"><p><b>Common mistake: multiplying when the variables are dependent.</b> $\phi_{X+Y}=\phi_X\phi_Y$ rests on independence. For losses that come together in a crisis, the product gives far too thin a tail, and the clean mathematics hides it.</p></div>
-<div class="trap"><p><b>Common mistake: forgetting that an angle is only known up to full turns.</b> The logarithm of a complex number has many values, $\ln r+i(\theta+2\pi k)$. Software picks one, and a formula with a complex logarithm can jump from one branch to another in the middle of an integral. The Heston model has a famous case.</p></div>`,
+<div class="trap"><p><b>Common mistake: forgetting that an angle is only known up to full turns.</b> The logarithm of a complex number has many values, $\ln r+i(\theta+2\pi k)$. Software picks one, and a formula with a complex logarithm can jump from one branch to another in the middle of an integral. The Heston model has a famous case.</p></div>
+
+<h3>Back to the sum</h3>
+<p>The total of four waiting times is more than two standard deviations above average with a probability of 4.24%, almost twice what the bell curve says. We never wrote down the shape of the sum. A number that turns gave us $e^{i\theta}$. Its average over all outcomes is the characteristic function. Adding four independent waits became a fourth power, and one integral turned the result back into a probability. The road is open whenever the characteristic function is known, even if the density is not, as long as the variables are independent and the integral is not cut too early.</p>`,
 ex:[
 [String.raw`<p>Compute $(1+i)^8$ in two ways: by repeated squaring, and with lengths and angles.</p>`,
  String.raw`<p><b>Squaring.</b> $(1+i)^2=1+2i+i^2=2i$. Then $(1+i)^4=(2i)^2=-4$ and $(1+i)^8=16$.</p><p><b>Lengths and angles.</b> $1+i$ has length $\sqrt2$ and angle $\frac\pi4$, since it points along the diagonal. The eighth power has length $(\sqrt2)^8=16$ and angle $8\cdot\frac\pi4=2\pi$, one full turn. So the result is $16$.</p><p>The second way explains the first. Each multiplication turns the number by 45 degrees, and after eight it points along the real axis again. An answer without any imaginary part looks like a coincidence in algebra and is no surprise in the picture.</p>`],
@@ -202,6 +211,7 @@ ex:[
 f:[['Euler’s formula',String.raw`e^{i\theta}=\cos\theta+i\sin\theta`,String.raw`The point on the unit circle at angle $\theta$. In a product, lengths multiply and angles add.`],
  ['Fourier sine series',String.raw`f(t)=\sum_{k\ge1}b_k\sin kt,\quad b_k=\frac1\pi\int_{-\pi}^{\pi}f(t)\sin(kt)\,dt`,'For an odd shape that repeats after a full turn.'],
  ['Characteristic function',String.raw`\phi_X(u)=E[e^{iuX}],\qquad\phi_{X+Y}=\phi_X\phi_Y`,'The product rule needs independence. Standard normal: $e^{-u^2/2}$.'],
+ ['Shift and scale',String.raw`\phi_{aX+b}(u)=e^{iub}\,\phi_X(au)`,'For any numbers $a$ and $b$.'],
  ['Tail from the characteristic function',String.raw`P(X>x)=\frac12+\frac1\pi\int_0^\infty\operatorname{Im}\Big[\frac{e^{-iux}\phi(u)}{u}\Big]du`,'Gil-Pelaez (1951), for a variable with a density.'],
  ['Density from the characteristic function',String.raw`f(x)=\frac1\pi\int_0^\infty\operatorname{Re}\big[e^{-iux}\phi(u)\big]du`,'Valid when the integral converges.']],
 read:[['b3calc','','Pictures for derivatives and series. The same author has separate videos on Fourier series and on Euler’s formula.'],['gilpelaez','','Two pages with the inversion formula used above.'],['numrec','The chapter on the fast Fourier transform','How the computation is organised so that it takes $N\log N$ steps.'],['carrmadanfft','','The step from this chapter to option prices. Read it after part 6.']]});

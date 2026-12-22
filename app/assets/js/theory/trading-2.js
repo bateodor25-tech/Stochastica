@@ -9,9 +9,9 @@ Q.theory('alpha-and-breadth',{needs:['capm-beta','sharpe-and-drawdown','diversif
 body:String.raw`
 <h3>The question</h3>
 <p>Two managers want your money. The first makes four big calls a year and is right in 60% of them. The second holds 100 small positions, renews them every month, and is right 51 times in 100. Who is better?</p>
-<p>The second, by a wide margin, if the hundred positions are truly separate. This chapter derives the formula behind that answer. It connects how often you are right, how many separate decisions you make, and how much of your opinion survives the rules, the costs and the passage of time.</p>
+<p>The second, by a wide margin, if the hundred positions are truly separate. To see why, we need a measure of being right, a count of separate decisions, and a formula that joins them.</p>
 
-<h3>Setting it up</h3>
+<h3>Measuring a manager, and measuring a forecast</h3>
 <p>An active manager is judged against a benchmark. Split the portfolio return into the part explained by the benchmark and the rest, as in {{capm-beta}}: $R_p-r=\alpha+\beta(R_b-r)+e$. The constant $\alpha$ is the return that cannot be had by simply holding the benchmark. The deviation $\omega$ of the residual $e$ over a year is the <b>residual risk</b>. When $\beta=1$ it is the deviation of the return difference $R_p-R_b$, called the <b>tracking error</b>.</p>
 <div class="def"><p><b>Definition: information ratio.</b> $$\text{IR}=\frac\alpha\omega$$ It is the {{sharpe-and-drawdown|Sharpe ratio}} of the active part alone.</p></div>
 <p>It does not depend on size. Doubling all active positions doubles both $\alpha$ and $\omega$. It also has the same error bar as a Sharpe ratio: after $Y$ years its t statistic is about $\text{IR}\sqrt Y$. An IR of 0.5 is a good result and takes 16 years to reach a t of 2.</p>
@@ -19,6 +19,7 @@ body:String.raw`
 <div class="def"><p><b>Definition: information coefficient.</b> IC is the correlation between score and result. In the simplest model $$r_i=\sigma_i\big(\text{IC}\,z_i+\sqrt{1-\text{IC}^2}\,e_i\big)$$ where $e_i$ is noise with mean 0 and variance 1, independent of $z_i$.</p></div>
 <p>So a score of 1 justifies an expected return of $\text{IC}\cdot\sigma_i$. This is Grinold’s rule: <b>alpha is volatility times IC times score</b>. It keeps forecasts modest. With $\text{IC}=0.04$ and a monthly volatility of 8%, even a strong score of 2 means only $0.64\%$.</p>
 <p>How often is such a forecast right about the direction? For normal variables with correlation $\rho$ the chance of equal signs is $\frac12+\frac1\pi\arcsin\rho$. For 0.04 that is 51.3%.</p>
+<p>In practice you measure IC by correlating scores and results after each round. One round of 100 assets has an error bar of $\frac1{\sqrt{100}}=0.10$, more than twice the skill itself. A $t$ statistic of 2 needs $\big(\frac2{0.04}\big)^2=2{,}500$ independent forecasts. The second manager collects them in about two years.</p>
 
 <h3>The fundamental law</h3>
 <ol class="steps">
@@ -29,7 +30,6 @@ body:String.raw`
 <li><p><b>Divide.</b> $\frac{N\,\text{IC}}{\sqrt N}=\text{IC}\sqrt N$ for one round. With $m$ independent rounds a year, the yearly mean is $m$ times as large and the deviation $\sqrt m$ times.</p></li>
 </ol>
 <div class="thm"><p><b>Result: the fundamental law of active management (Grinold, 1989).</b> $$\text{IR}\approx\text{IC}\,\sqrt{\text{BR}}$$ where the <b>breadth</b> BR $=N\cdot m$ is the number of independent bets per year.</p></div>
-<p>Without the approximation of step 4 the result is $\text{IC}\sqrt{\frac{BR}{1+\text{IC}^2}}$. For realistic skill the difference is invisible.</p>
 <p><b>Why a square root?</b> Every bet brings the same small expected gain, so gains add up in proportion to the number. The noise partly cancels and grows only like the square root. It is {{diversification}} applied to decisions instead of assets, and the same reason why a casino with a 1% edge sleeps well while each guest does not.</p>
 <div class="eg"><p><b>The two managers.</b> The first is right 60% of the time on bets that win or lose the same amount. The correlation between call and result is then $0.6-0.4=0.20$, an enormous IC. With four bets a year, $\text{IR}=0.20\sqrt4=0.40$.</p>
 <p>The second has $\text{IC}=0.04$ and $100\times12=1{,}200$ bets: $\text{IR}=0.04\sqrt{1200}=1.39$. At 5% tracking error that is 6.9% a year above the benchmark, against 2.0%. The chance of a losing year is $N(-1.39)=8\%$, against $N(-0.40)=34\%$.</p></div>
@@ -43,13 +43,13 @@ $$N_{\text{eff}}=\frac N{1+(N-1)\rho}\ \longrightarrow\ \frac1\rho$$
 <div class="trap"><p><b>Common mistake: counting positions as breadth.</b> “500 stocks, traded daily, that is 126,000 bets a year.” Ask three questions. How fast does the signal change? How correlated are the profits of the positions? How many different ideas are there? The honest count is often below one hundred.</p></div>
 
 <h3>From views to positions: the transfer coefficient</h3>
-<p>Rules get in the way: no short positions, limits per sector, minimum sizes. You wanted $x_i^*=z_i$ units of risk in asset $i$, and you hold $x_i=w_i\sigma_i$. Repeat the calculation with $x_i$. The expected profit, given the scores, is $\text{IC}\sum x_iz_i$ and the risk is $\sqrt{\sum x_i^2}$. Multiply and divide by $\sqrt{\sum z_i^2}\approx\sqrt N$:</p>
+<p>The law also assumed that you may hold what you want. Rules get in the way: no short positions, limits per sector, minimum sizes. You wanted $x_i^*=z_i$ units of risk in asset $i$, and you hold $x_i=w_i\sigma_i$. Repeat the calculation with $x_i$. The expected profit, given the scores, is $\text{IC}\sum x_iz_i$ and the risk is $\sqrt{\sum x_i^2}$. Multiply and divide by $\sqrt{\sum z_i^2}\approx\sqrt N$:</p>
 $$\text{IR}=\text{IC}\,\sqrt N\cdot\underbrace{\frac{\sum x_iz_i}{\sqrt{\sum x_i^2}\sqrt{\sum z_i^2}}}_{\text{TC}}$$
 <div class="thm"><p><b>Result (Clarke, de Silva and Thorley, 2002).</b> $\text{IR}\approx\text{TC}\cdot\text{IC}\cdot\sqrt{\text{BR}}$, where the <b>transfer coefficient</b> is the correlation between the positions you hold and the positions you want, both in units of risk.</p></div>
 <p>A correlation is at most 1, so this also proves that $x_i\propto z_i$ was the best choice in the first place. A fund that may not go short can express “I dislike this stock” only by not holding it, and for a stock with 0.1% weight in the index that is no expression at all. Clarke and co-authors find transfer coefficients well below 1 for such funds. A manager with real skill and a TC of 0.4 loses 60% of the information ratio to the rules.</p>
 
 <h3>Several signals</h3>
-<p>You have $k$ signals for the same assets, each scaled to variance 1, with skills $c=(\text{IC}_1,\dots,\text{IC}_k)$ and correlation matrix $R$ among them. Combine them as $s=v^\top z$. What is the best $v$?</p>
+<p>If breadth is limited and rules are given, what remains is to raise the skill. A second signal is the usual way. You have $k$ signals for the same assets, each scaled to variance 1, with skills $c=(\text{IC}_1,\dots,\text{IC}_k)$ and correlation matrix $R$ among them. Combine them as $s=v^\top z$. What is the best $v$?</p>
 <ol class="steps">
 <li><p><b>Skill of the combination.</b> Its covariance with the (standardised) return is $v^\top c$ and its variance $v^\top Rv$. So $\text{IC}(v)=\frac{v^\top c}{\sqrt{v^\top Rv}}$.</p></li>
 <li><p><b>Recognise the problem.</b> Mean over deviation, with $c$ in the role of expected returns and $R$ as covariance matrix. It is the best-Sharpe portfolio of {{efficient-frontier}}, and has the same solution $v\propto R^{-1}c$.</p></li>
@@ -59,8 +59,15 @@ $$\text{IR}=\text{IC}\,\sqrt N\cdot\underbrace{\frac{\sum x_iz_i}{\sqrt{\sum x_i
 <p>The reason: through its correlation with the first, the second signal would show an IC of $0.5\times0.03=0.015$ even if it contained nothing new. Only the difference of 0.005 is new. <b>Judge a new signal by what it adds to the old ones.</b> A weak signal with zero correlation, say 0.015, would lift the total to 0.0335.</p></div>
 <p>In practice both $c$ and $R$ are estimated badly, and $R^{-1}$ enlarges the errors, as {{covariance-estimation}} shows. Equal weights for signals of similar quality are hard to beat.</p>
 
+<h3>The same rule in time: volatility targeting</h3>
+<p>Squares add for separate signals. They add for separate periods too. Suppose volatility changes and can be forecast, as in {{volatility-clustering}}. Hold more when it is low and less when it is high: position $=\frac{\text{target}}{\hat\sigma_t}$. Does this help? Treat each regime as a separate bet. Then over regimes with equal time the best achievable is</p>
+$$S^2=\text{average of }S_i^2,\qquad\text{with positions proportional to }\frac{\mu_i}{\sigma_i^2}$$
+<div class="eg"><p><b>Two halves of the year.</b> Volatility is 10% or 30%, and the expected excess return is 8% in both. A constant position has mean 8% and variance $\frac12(0.01+0.09)=0.05$: Sharpe $\frac{0.08}{0.2236}=0.36$. With positions $\propto\frac1\sigma$: Sharpe $\frac12\big(\frac{0.08}{0.1}+\frac{0.08}{0.3}\big)=0.53$. With positions $\propto\frac1{\sigma^2}$: $\sqrt{\frac12(0.64+0.071)}=0.60$.</p>
+<p>If the return rises in step with volatility, so that the Sharpe ratio is 0.5 in both halves, a constant position gets 0.45 and volatility targeting 0.50. A gain, but a small one.</p></div>
+<p>So the benefit depends on whether high volatility is paid for. Moreira and Muir report that for many factors it was not, and that scaling by variance raised Sharpe ratios. Later studies dispute how much of this an investor could have captured in advance. What is certain is the other effect: a steadier risk, and thinner tails for the portfolio.</p>
+
 <h3>Signals fade, and trading costs money</h3>
-<p>Let the score follow a day-to-day memory $f$, $s_t=f\,s_{t-1}+$ news, with half-life $h$ and $f=2^{-1/h}$. You need not jump to the new target each day. Close only a share $a$ of the gap and keep $b=1-a$ of the old position:</p>
+<p>So far trading was free. In truth every change of opinion is paid for, and opinions change because signals grow old. Let the score follow a day-to-day memory $f$, $s_t=f\,s_{t-1}+$ news, with half-life $h$ and $f=2^{-1/h}$. You need not jump to the new target each day. Close only a share $a$ of the gap and keep $b=1-a$ of the old position:</p>
 $$p_t=b\,p_{t-1}+(1-b)\,s_t$$
 <p><b>What you lose.</b> The profit depends on the correlation between the position and the fresh score. Unrolling the recursion, $p_t=(1-b)\sum_kb^ks_{t-k}$. As $\operatorname{Cov}(s_t,s_{t-k})=f^k$,</p>
 $$\operatorname{Cov}(p,s)=\frac{1-b}{1-bf},\qquad\operatorname{Var}(p)=\frac{(1-b)^2}{1-b^2}\cdot\frac{1+bf}{1-bf}$$
@@ -72,19 +79,17 @@ $$\text{turnover}=\sqrt{\frac{2(1-b)(1-f)}{1+bf}}$$
 <p>Close only 10% of the gap: $b=0.9$. The correlation is $\sqrt{\frac{0.19}{1-0.81\times0.9330}}=0.882$, so 12% of the signal is lost. Turnover falls to 6.0% a day and costs to 1.14%, which is 0.23 in units of IR. Net: $0.803\times0.882-0.228=0.48$.</p></div>
 <p>Slow signals suffer less from slow trading. Gârleanu and Pedersen solve the full problem with costs that grow with trade size. Their answer has the same form, move part of the way towards a target each day, with a twist: the target leans towards signals that last, because a position built on them does not have to be undone soon.</p>
 
-<h3>Capacity</h3>
-<p>Large trades move the price. By the square-root rule of {{order-book}} the cost per euro traded grows like the square root of the size. So with capital $C$ the yearly profit is $\alpha C-kC^{3/2}$ for some constant $k$. Differentiate: $\alpha-\frac32k\sqrt C=0$. At the best size</p>
+<h3>Capacity: when your own size becomes the cost</h3>
+<p>A cost of 5 bp is a small fund’s cost. Large trades move the price. By the square-root rule of {{order-book}} the cost per euro traded grows like the square root of the size. So with capital $C$ the yearly profit is $\alpha C-kC^{3/2}$ for some constant $k$. Differentiate: $\alpha-\frac32k\sqrt C=0$. At the best size</p>
 $$\sqrt{C^*}=\frac{2\alpha}{3k},\qquad\text{cost}=k\sqrt{C^*}=\tfrac23\alpha$$
 <p><b>At the size that earns the most money, costs eat two thirds of the alpha.</b> The investors are left with a third of what the backtest showed. A fund paid by assets has every reason to go even further. If $\alpha=4\%$ and costs are 1% at 100 million, then $k=0.001$ per square root of a million, $C^*=711$ million, and the return after costs is 1.33%.</p>
 
-<h3>Volatility targeting</h3>
-<p>Breadth exists over time too. Suppose volatility changes and can be forecast, as in {{volatility-clustering}}. Hold more when it is low and less when it is high: position $=\frac{\text{target}}{\hat\sigma_t}$. Does this help? Treat each regime as a separate bet. By the argument above, squared Sharpe ratios of separate bets add, so over regimes with equal time the best achievable is</p>
-$$S^2=\text{average of }S_i^2,\qquad\text{with positions proportional to }\frac{\mu_i}{\sigma_i^2}$$
-<div class="eg"><p><b>Two halves of the year.</b> Volatility is 10% or 30%, and the expected excess return is 8% in both. A constant position has mean 8% and variance $\frac12(0.01+0.09)=0.05$: Sharpe $\frac{0.08}{0.2236}=0.36$. With positions $\propto\frac1\sigma$: Sharpe $\frac12\big(\frac{0.08}{0.1}+\frac{0.08}{0.3}\big)=0.53$. With positions $\propto\frac1{\sigma^2}$: $\sqrt{\frac12(0.64+0.071)}=0.60$.</p>
-<p>If the return rises in step with volatility, so that the Sharpe ratio is 0.5 in both halves, a constant position gets 0.45 and volatility targeting 0.50. A gain, but a small one.</p></div>
-<p>So the benefit depends on whether high volatility is paid for. Moreira and Muir report that for many factors it was not, and that scaling by variance raised Sharpe ratios. Later studies dispute how much of this an investor could have captured in advance. What is certain is the other effect: a steadier risk, and thinner tails for the portfolio.</p>
+<h3>How the law is misused</h3>
 <div class="trap"><p><b>Common mistake: using a backtested IC.</b> The best of many signals has a flattering IC by selection alone, see {{backtest-overfitting}}. The law then multiplies the flattery by $\sqrt{\text{BR}}$. Halve the IC you measured before you plan with it.</p></div>
-<div class="trap"><p><b>Common mistake: treating the law as a recipe.</b> It says that breadth helps <em>at constant skill</em>. Following 3,000 companies does not come with the same insight as following 30. For most people IC falls as $N$ grows, and the best product lies somewhere in between.</p></div>`,
+<div class="trap"><p><b>Common mistake: treating the law as a recipe.</b> It says that breadth helps <em>at constant skill</em>. Following 3,000 companies does not come with the same insight as following 30. For most people IC falls as $N$ grows, and the best product lies somewhere in between.</p></div>
+
+<h3>Back to the two managers</h3>
+<p>The first is right far more often: an IC of 0.20 against 0.04. Four bets a year turn it into an information ratio of 0.40. The second has 1,200 bets, and the square root of that number turns a skill of 0.04 into 1.39, if all bets are separate. A correlation of 2% between them brings it down to 0.80. Fading signals and trading costs leave 0.48. The second manager is still ahead, and the wide margin at the start has become a narrow one. Skill counts in full, breadth by its square root, and only the bets that are truly different count as breadth.</p>`,
 ex:[
 [String.raw`<p>A manager has an IC of 0.05 on 80 stocks and renews the forecasts every quarter. The bets have a correlation of 1%, and the transfer coefficient is 0.6. Find the information ratio, the expected active return at a tracking error of 4%, and the number of years until a t statistic of 2.</p>`,
  String.raw`<p>$N_{\text{eff}}=\frac{80}{1+79\times0.01}=\frac{80}{1.79}=44.7$. Breadth is $4\times44.7=178.8$ a year.</p><p>$\text{IR}=0.6\times0.05\times\sqrt{178.8}=0.401$.</p><p>Active return: $0.401\times4\%=1.6\%$ a year, before costs and fees.</p><p>The t statistic after $Y$ years is $0.401\sqrt Y$. It reaches 2 at $Y=\big(\frac2{0.401}\big)^2=24.9$ years.</p><p>This is a skilled manager by any standard, and an outside observer needs a quarter of a century to be reasonably sure. The manager can know more, by testing the IC on every single forecast: $320$ a year instead of one return a year.</p>`],

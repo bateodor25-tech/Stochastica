@@ -33,7 +33,8 @@ body:String.raw`
 <h3>The question</h3>
 <p>Newton wrote down a law and then checked it. Most financial questions have no such law. Nobody can derive from first principles how next month’s return depends on valuation, momentum and debt. What we do have is a long list of examples: what was known at the time, and what happened next. <b>Supervised learning</b> turns such a list into a rule. The approach raises three questions at once. What does “best rule” mean? Why should a rule that worked on old examples work on new ones? And is there any point when the best possible rule explains only 1% of what happens?</p>
 
-<h3>Setting it up</h3>
+<h3>A rule, a price for mistakes, an average</h3>
+<p>“Best” needs a list of ingredients first.</p>
 <ul>
 <li>$x$ is what you know when you must decide: one number, or a list of numbers called <b>features</b>.</li>
 <li>$y$ is what you want to know, the <b>target</b>: next month’s return, or whether a borrower defaults.</li>
@@ -56,6 +57,7 @@ body:String.raw`
 <li><p><b>Average the changes.</b> With $F(c)=P(y\le c)$ the slope is $$\frac{d}{dc}E|y-c|=F(c)-\big(1-F(c)\big)=2F(c)-1$$</p></li>
 <li><p><b>Read the sign.</b> The slope is negative while less than half of the probability lies below $c$, and positive afterwards. The minimum is where $F(c)=\frac12$, which defines the median.</p></li></ol>
 <p>In words: under absolute loss every observation pulls with the same force, whatever its distance, so the balance point has equal numbers on both sides. Under squared loss the pull grows with the distance, so one crash pulls as hard as many small gains.</p>
+<div class="eg"><p><b>Loss by hand.</b> Five months return $-20\%$, $1\%$, $2\%$, $3\%$, $4\%$. The mean is $-2\%$ and the median $2\%$. Predicting $-2$ gives squared losses $324,9,16,25,36$ with average $82$. Predicting $2$ gives $484,1,0,1,4$ with average $98$. For absolute loss the order flips: the averages are $\frac{18+3+4+5+6}{5}=7.2$ and $\frac{22+1+0+1+2}{5}=5.2$. The absolute loss recommends a cheerful 2%, although anyone who held this asset lost money.</p></div>
 <p>Now bring $x$ back. The average over all pairs is an average over $x$ of the average given $x$, by the rule of iterated expectations. A rule may choose a different number for each $x$, so it can solve each of these small problems separately. Therefore:</p>
 <div class="thm"><p><b>Result 3.</b> The best possible rule is the conditional mean $f^*(x)=E[y\mid x]$ under squared loss, and the conditional median under absolute loss.</p></div>
 <table><tr><th>Loss</th><th>What it estimates</th><th>Typical use</th></tr>
@@ -66,7 +68,7 @@ body:String.raw`
 <p>For a trader the mean is usually the right target, because the profit of many trades is their sum. Robust losses are tempting when returns have fat tails. They steady the estimate, and they also change the question that is being answered.</p>
 
 <h3>Why a low error on old data proves little</h3>
-<p>Fix a rule before looking at the data. Then $R_n(f)$ is a plain average of losses, and the {{law-of-large-numbers|law of large numbers}} takes it to $R(f)$. There is no illusion. The illusion starts when the rule is <em>chosen</em> because its empirical risk was low.</p>
+<p>The best rule is now defined, but through an expectation that nobody can calculate. We minimise the average over old examples in its place. What does the replacement cost? Fix a rule before looking at the data. Then $R_n(f)$ is a plain average of losses, and the {{law-of-large-numbers|law of large numbers}} takes it to $R(f)$. There is no illusion. The illusion starts when the rule is <em>chosen</em> because its empirical risk was low.</p>
 <div class="thm"><p><b>Result: training error is optimistic.</b> Let $\hat f$ minimise $R_n$ over a family, and let $f^\circ$ be the member of the family with the lowest true risk. Then, averaged over samples,</p>$$E\big[R_n(\hat f)\big]\le R(f^\circ)\le E\big[R(\hat f)\big]$$</div>
 <ol class="steps">
 <li><p><b>Left side.</b> On every single sample $R_n(\hat f)\le R_n(f^\circ)$, because $\hat f$ is the winner on that sample. Take averages. $f^\circ$ does not depend on the sample, so $E[R_n(f^\circ)]=R(f^\circ)$.</p></li>
@@ -74,8 +76,13 @@ body:String.raw`
 <p>The old error sits below the best achievable error, the new error above it. {{bias-variance}} measured the gap for linear models: with $p$ fitted numbers, $n$ observations and noise variance $\sigma^2$, the expected new error is about $\sigma^2(1+\frac pn)$. This has a consequence that is brutal when patterns are weak. Measure $R^2$ against a forecast of zero. A perfect rule scores $R^2$. The rule you fit gives back the share $\frac pn$:</p>
 $$\text{expected }R^2\text{ on new data}\;\approx\;R^2-(1-R^2)\,\frac pn$$
 <p>To beat silence you need about $n>\frac{p}{R^2}$ observations. For a pattern of 1% and two fitted numbers, that is 200 months just to break even.</p>
+<div class="eg"><p><b>The default chart.</b> The pattern has $R^2=1\%$. The rule is learned from $n=240$ months with two fitted numbers, so its expected $R^2$ on new data is $1\%-0.99\times\frac{2}{240}=0.18\%$ instead of 1%. The chance that even the sign of its slope is wrong is $N\big(-\sqrt{240\times0.01/0.99}\big)=N(-1.557)=6.0\%$.</p></div>
+<p>The same comparison tells how rich the family should be. Split the distance to the best rule of all:</p>
+$$R(\hat f)-R(f^*)=\underbrace{R(f^\circ)-R(f^*)}_{\text{the family is too poor}}+\underbrace{R(\hat f)-R(f^\circ)}_{\text{the data are too few}}$$
+<p>A richer family lowers the first part and raises the second. If the first dominates the rule <b>underfits</b>, if the second dominates it <b>overfits</b>. With 240 months each extra fitted number costs about $\frac{0.99}{240}=0.41\%$ of explained variation. A curve in place of the line must add more than that, or it makes the forecast worse.</p>
 
 <h3>Three piles of data</h3>
+<p>To see which part dominates we need data that took no part in the choice. That gives each pile one job.</p>
 <ol class="steps">
 <li><p><b>Training set.</b> The rule is fitted here. Its error says nothing about the future.</p></li>
 <li><p><b>Validation set.</b> You compare families and settings here: how many terms, how strong a penalty, how deep a tree. Because you pick the best, this error becomes optimistic too, only more slowly.</p></li>
@@ -85,6 +92,7 @@ $$t=\sqrt{\frac{\ln(2M/\delta)}{2n}}$$
 <p>With $M=1000$ rules, $n=250$ days and $\delta=5\%$ this is $\sqrt{\ln(40000)/500}=\sqrt{10.60/500}=0.146$. All 1,000 measured hit rates are guaranteed to be right only to within 14.6 points. A best hit rate of 58% then proves nothing. The number of tries enters through a logarithm, which is kind. The number of days enters through a square root, which is not. In time series the three piles must also respect the calendar: {{time-series-validation}}.</p>
 
 <h3>Why finance is harder than cats and dogs</h3>
+<p>All this holds for photographs as well as for returns. Finance adds four difficulties.</p>
 <ul>
 <li><b>Almost everything is noise.</b> A person can label a photograph correctly nearly every time. For monthly returns of single stocks, Gu, Kelly and Xiu report out-of-sample values of 0.33% to 0.40% for their best trees and neural networks. If more than a small part were predictable, someone would trade on it until it was gone.</li>
 <li><b>Few independent examples.</b> The $t$-value of a pattern is about $\sqrt{nR^2/(1-R^2)}$. For $R^2=1\%$ a $t$-value of 2 needs 396 months, or 33 years. Many stocks help less than it seems, because they move together. An average over $N$ stocks whose noise has correlation $\rho$ is worth $\frac{N}{1+(N-1)\rho}$ independent ones. With $N=500$ and $\rho=0.3$ that is 3.3. Removing the common market move before learning is therefore half the work.</li>
@@ -92,23 +100,23 @@ $$t=\sqrt{\frac{\ln(2M/\delta)}{2n}}$$
 <li><b>No second history.</b> Another million photographs can be taken. Another twentieth century cannot.</li></ul>
 
 <h3>Why 1% can still be worth a lot</h3>
-<p>Take an investor who chooses a position $w$ to maximise expected return minus a price for risk, $w\,m-\frac\gamma2w^2v$, where $m$ is the expected excess return, $v$ its variance and $\gamma$ the dislike of risk. The derivative $m-\gamma wv$ is zero at $w=\frac{m}{\gamma v}$.</p>
+<p>If at most a small part can be predicted, is it worth the trouble? Take an investor who chooses a position $w$ to maximise expected return minus a price for risk, $w\,m-\frac\gamma2w^2v$, where $m$ is the expected excess return, $v$ its variance and $\gamma$ the dislike of risk. The derivative $m-\gamma wv$ is zero at $w=\frac{m}{\gamma v}$.</p>
 <ol class="steps">
 <li><p><b>Without the signal.</b> $m=\mu$ and $v=\sigma^2$ always. The position is constant and earns on average $w\mu=\frac{\mu^2}{\gamma\sigma^2}=\frac{S^2}{\gamma}$, with $S=\mu/\sigma$ the Sharpe ratio per period.</p></li>
 <li><p><b>With the signal.</b> $m(x)$ varies around $\mu$. The signal explains a share $R^2$ of the variance, so $\operatorname{Var}(m)=R^2\sigma^2$ and the risk that remains is $v=(1-R^2)\sigma^2$.</p></li>
 <li><p><b>Average the profit.</b> It is $E\big[\frac{m^2}{\gamma v}\big]$. Since $E[m^2]=\mu^2+\operatorname{Var}(m)=\sigma^2(S^2+R^2)$, $$\text{expected excess return}=\frac{1}{\gamma}\cdot\frac{S^2+R^2}{1-R^2}$$</p></li></ol>
 <div class="thm"><p><b>Result (Campbell and Thompson).</b> A small $R^2$ must be compared with $S^2$, not with 100%. The expected return is multiplied by $\frac{S^2+R^2}{S^2(1-R^2)}$.</p></div>
+<div class="eg"><p><b>One market.</b> The yearly Sharpe ratio is 0.40, so per month $S^2=\frac{0.40^2}{12}=0.01333$. A signal explains $R^2=0.5\%$ of monthly returns. The multiplier is $\frac{0.01333+0.005}{0.01333\times0.995}=1.38$. With $\gamma=3$ the investor earned $\frac{0.01333}{3}=0.444\%$ a month without the signal, and earns $\frac{0.01833}{3\times0.995}=0.614\%$ with it. A pattern that no eye could see in a scatter plot raises the expected return by 38%, partly because more risk is taken when the odds are good.</p></div>
 <p>A second lever is repetition. The correlation between forecast and outcome is $\sqrt{R^2}$, so $R^2=1\%$ is a correlation of 0.10. By the fundamental law in {{alpha-and-breadth}}, the yearly Sharpe ratio is about $\sqrt{R^2}\times\sqrt{\text{independent bets per year}}$.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>One market.</b> The yearly Sharpe ratio is 0.40, so per month $S^2=\frac{0.40^2}{12}=0.01333$. A signal explains $R^2=0.5\%$ of monthly returns. The multiplier is $\frac{0.01333+0.005}{0.01333\times0.995}=1.38$. With $\gamma=3$ the investor earned $\frac{0.01333}{3}=0.444\%$ a month without the signal, and earns $\frac{0.01833}{3\times0.995}=0.614\%$ with it. A pattern that no eye could see in a scatter plot raises the expected return by 38%, partly because more risk is taken when the odds are good.</p>
-<p><b>Many bets, the default chart.</b> $R^2=1\%$ and 25 independent bets a month, so 300 a year. The expected Sharpe ratio is $0.10\times\sqrt{300}=1.73$. The exact value on the page, 1.72, includes the small extra risk from positions that vary in size. The learned rule has $n=240$ and two fitted numbers, so its expected $R^2$ on new data is $1\%-0.99\times\frac{2}{240}=0.18\%$ instead of 1%. The chance that even the sign of its slope is wrong is $N\big(-\sqrt{240\times0.01/0.99}\big)=N(-1.557)=6.0\%$.</p></div>
-<div class="eg"><p><b>Loss by hand.</b> Five months return $-20\%$, $1\%$, $2\%$, $3\%$, $4\%$. The mean is $-2\%$ and the median $2\%$. Predicting $-2$ gives squared losses $324,9,16,25,36$ with average $82$. Predicting $2$ gives $484,1,0,1,4$ with average $98$. For absolute loss the order flips: the averages are $\frac{18+3+4+5+6}{5}=7.2$ and $\frac{22+1+0+1+2}{5}=5.2$. The absolute loss recommends a cheerful 2%, although anyone who held this asset lost money.</p></div>
+<div class="eg"><p><b>Many bets, the default chart.</b> $R^2=1\%$ and 25 independent bets a month, so 300 a year. The expected Sharpe ratio is $0.10\times\sqrt{300}=1.73$. The exact value on the page, 1.72, includes the small extra risk from positions that vary in size.</p></div>
 
 <h3>Where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake.</b> Choosing a loss because the software offers it. If you train on absolute loss and then buy whatever has a positive forecast, you will like assets that usually rise a little and sometimes collapse. Selling insurance looks wonderful under this loss. Set “crashes in the noise” high on the chart to watch it happen.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Dismissing a model because its $R^2$ is 0.5%, or trusting one because its $R^2$ is 30%. In monthly return forecasting the first is realistic and the second is nearly always a leak: some feature already contained the answer.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Counting rows. Ten years of daily data on 500 stocks are more than a million rows. If the target is a yearly return and the stocks share one market, the number of independent lessons is closer to ten.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Counting rows. Ten years of daily data on 500 stocks are more than a million rows. If the target is a yearly return and the stocks share one market, the number of independent lessons is closer to ten.</p></div>
+
+<h3>Three answers</h3>
+<p>The best rule is the one with the smallest average loss on cases it has never met, and the loss decides whether it aims at the mean, the median or something else. A rule that worked on old examples works on new ones only as far as it was not chosen for its luck: every fitted number costs about $\frac1n$, and data kept aside show the bill. And 1% is worth having. It is small next to 100% and large next to the squared Sharpe ratio, and used 300 times a year it gives a Sharpe ratio of about 1.7.</p>`,
 ex:[
 [String.raw`<p>Five past outcomes are $-9,-1,0,2,3$ (in percent). Which constant forecast minimises the average squared loss, and which the average absolute loss? Compute both losses for both forecasts.</p>`,
  String.raw`<p>The squared loss wants the mean: $\frac{-9-1+0+2+3}{5}=-1$. The absolute loss wants the median, the third value in order: $0$.</p><p>Squared loss at $-1$: $\frac{64+0+1+9+16}{5}=18$. At $0$: $\frac{81+1+0+4+9}{5}=19$. The difference is exactly $(\mu-c)^2=1$, as Result 1 says.</p><p>Absolute loss at $-1$: $\frac{8+0+1+3+4}{5}=3.2$. At $0$: $\frac{9+1+0+2+3}{5}=3.0$.</p><p>Each forecast wins under its own loss. “Which forecast is better?” has no answer until someone says what a mistake costs.</p>`],
@@ -132,12 +140,13 @@ body:String.raw`
 <h3>The question</h3>
 <p>Learning means finding the settings with the smallest average loss. For {{linear-regression}} there is a formula. For logistic regression, neural networks and most other models there is none. With a million settings we cannot try them all either: ten values for each would already give $10^{1000000}$ combinations. What we can do cheaply is ask, at the place where we stand, which direction goes down. Is that enough to reach the bottom, and how fast?</p>
 
-<h3>Setting it up</h3>
+<h3>The loss as a landscape</h3>
 <p>Collect the settings in a vector $w$. The loss $L(w)$ is a landscape above the space of settings. The <b>gradient</b> $\nabla L(w)$ is the vector of partial derivatives from {{derivatives}}. For least squares with $n$ examples in the rows of $X$,</p>
 $$L(w)=\frac1{2n}\|y-Xw\|^2,\qquad\nabla L(w)=-\frac1nX^\top(y-Xw)$$
 <p>The factor $\frac12$ only removes a 2 later. Each entry of the gradient is an average of residual times feature: it asks whether the current mistakes still move together with that feature.</p>
 
-<h3>Why the negative gradient</h3>
+<h3>Which way is down?</h3>
+<p>From the place where we stand we may move in any direction. The gradient picks the best one.</p>
 <ol class="steps">
 <li><p><b>Look at a tiny move.</b> For a small vector $d$ the {{taylor-series}} gives $L(w+d)\approx L(w)+\nabla L(w)^\top d$.</p></li>
 <li><p><b>Compare directions fairly.</b> Allow all moves of the same length $\|d\|=h$. The dot product equals $\|\nabla L\|\,h\cos\theta$, where $\theta$ is the angle between the two vectors.</p></li>
@@ -145,8 +154,8 @@ $$L(w)=\frac1{2n}\|y-Xw\|^2,\qquad\nabla L(w)=-\frac1nX^\top(y-Xw)$$
 <div class="def"><p><b>Definition: gradient descent.</b> Start at some $w_0$ and repeat $$w_{t+1}=w_t-\eta\,\nabla L(w_t)$$ The number $\eta>0$ is the <b>step size</b> or <b>learning rate</b>.</p></div>
 <p>“Fastest” is a local statement. It is true for an infinitely small step. Along a level ring the loss does not change, so the gradient stands at right angles to the ring. In a long valley that direction points at the opposite wall, hardly at the bottom.</p>
 
-<h3>How fast it converges: one dimension</h3>
-<p>Take $L(w)=\frac\lambda2(w-w^*)^2$. The number $\lambda$ is the curvature, the second derivative. The gradient is $\lambda(w-w^*)$, so the distance to the bottom, $e_t=w_t-w^*$, obeys</p>
+<h3>How long should a step be? One dimension</h3>
+<p>The direction is settled and the length is open. Take $L(w)=\frac\lambda2(w-w^*)^2$. The number $\lambda$ is the curvature, the second derivative. The gradient is $\lambda(w-w^*)$, so the distance to the bottom, $e_t=w_t-w^*$, obeys</p>
 $$e_{t+1}=e_t-\eta\lambda e_t=(1-\eta\lambda)\,e_t\qquad\Longrightarrow\qquad e_t=(1-\eta\lambda)^te_0$$
 <table><tr><th>Step</th><th>Factor $1-\eta\lambda$</th><th>What happens</th></tr>
 <tr><td>$0<\eta<\frac1\lambda$</td><td>between 0 and 1</td><td>creeps towards the bottom from one side</td></tr>
@@ -155,7 +164,7 @@ $$e_{t+1}=e_t-\eta\lambda e_t=(1-\eta\lambda)\,e_t\qquad\Longrightarrow\qquad e_
 <tr><td>$\eta>\frac2\lambda$</td><td>below $-1$</td><td>jumps across, further each time: explodes</td></tr></table>
 
 <h3>Many dimensions: every direction has its own speed</h3>
-<p>For least squares the loss is exactly quadratic. Its matrix of second derivatives, the <b>Hessian</b>, is $H=\frac1nX^\top X$, and with $e_t=w_t-w^*$ the gradient is $He_t$.</p>
+<p>So with one setting there is a perfect step, one divided by the curvature. With several settings there are several curvatures. For least squares the loss is exactly quadratic. Its matrix of second derivatives, the <b>Hessian</b>, is $H=\frac1nX^\top X$, and with $e_t=w_t-w^*$ the gradient is $He_t$.</p>
 <ol class="steps">
 <li><p><b>Write the recursion.</b> $e_{t+1}=(I-\eta H)e_t$.</p></li>
 <li><p><b>Use the eigenvectors.</b> $H$ is symmetric, so by {{eigenvalues}} it has perpendicular eigenvectors $v_i$ with eigenvalues $\lambda_i\ge0$. Write the starting error as $e_0=\sum_ic_iv_i$. Each eigenvector is only stretched: $(I-\eta H)v_i=(1-\eta\lambda_i)v_i$.</p></li>
@@ -167,9 +176,13 @@ $$e_{t+1}=e_t-\eta\lambda e_t=(1-\eta\lambda)\,e_t\qquad\Longrightarrow\qquad e_
 <li><p><b>Balance the two ends.</b> Growing $\eta$ lowers $1-\eta\lambda_{\min}$ and raises $\eta\lambda_{\max}-1$. The larger of the two is smallest when they are equal: $1-\eta\lambda_{\min}=\eta\lambda_{\max}-1$, which gives $\eta^*$.</p></li>
 <li><p><b>Insert.</b> $1-\frac{2\lambda_{\min}}{\lambda_{\min}+\lambda_{\max}}=\frac{\lambda_{\max}-\lambda_{\min}}{\lambda_{\max}+\lambda_{\min}}$. Divide above and below by $\lambda_{\min}$.</p></li></ol>
 <p>$\kappa$ is the <b>condition number</b>, the elongation of the valley. For large $\kappa$ the factor is about $1-\frac2\kappa$, so the number of steps grows in proportion to $\kappa$.</p>
+<div class="eg"><p><b>The default chart.</b> The features are uncorrelated with standard deviations 1 and 3, so $\lambda=1$ and $9$, and $\kappa=9$. The largest stable step is $\frac29=0.222$. The slider at 0.9 gives $\eta=0.2$, which is $\frac{2}{1+9}$, the best step.</p>
+<p>The start is $(-2,2)$ and the bottom $(1,1)$, so $e_0=(-3,1)$. The loss above the minimum is $\frac12(1\times9+9\times1)=9$.</p>
+<p><b>Step 1.</b> The gradient is $(1\times(-3),\ 9\times1)=(-3,9)$. Move by $-0.2$ times that: $w_1=(-2+0.6,\ 2-1.8)=(-1.4,0.2)$. The error is now $(-2.4,-0.8)$. Both parts have 80% of their old size and the second has changed sign: that is the zigzag.</p>
+<p><b>After 10 steps</b> both parts have shrunk by $0.8^{10}=0.107$, and the loss is $9\times0.8^{20}=0.104$. The chart shows the same number.</p></div>
 
 <h3>Scale the features</h3>
-<p>Suppose one feature is a price-to-book ratio with standard deviation 1 and another is company size in billions with standard deviation 100. With uncorrelated, centred features $H$ is diagonal and holds the variances: $1$ and $10{,}000$. Then $\kappa=10{,}000$ and each step leaves 99.98% of the error in the flat direction. Divide each feature by its standard deviation and all diagonal entries become 1. Without correlation $\kappa=1$ and one step of size 1 solves the problem. The regression has not changed. We changed the units, and with them the shape of the valley.</p>
+<p>Before looking for a better method, ask what made the valley long. Often it is only the units. Suppose one feature is a price-to-book ratio with standard deviation 1 and another is company size in billions with standard deviation 100. With uncorrelated, centred features $H$ is diagonal and holds the variances: $1$ and $10{,}000$. Then $\kappa=10{,}000$ and each step leaves 99.98% of the error in the flat direction. Divide each feature by its standard deviation and all diagonal entries become 1. Without correlation $\kappa=1$ and one step of size 1 solves the problem. The regression has not changed. We changed the units, and with them the shape of the valley. In the default chart, with scaled features and $\eta=1$, the first step is $w_1=w_0-(w_0-w^*)=w^*$. Finished.</p>
 <p>Correlation cannot be removed in this way. Two standardised features with correlation $\rho$ have eigenvalues $1+\rho$ and $1-\rho$, so $\kappa=\frac{1+|\rho|}{1-|\rho|}$. At $\rho=0.99$ this is 199. Nearly identical signals make both estimation and optimisation hard, for the same reason: the data say little about the difference between them.</p>
 
 <h3>Momentum: let the steps remember</h3>
@@ -187,7 +200,7 @@ $$v_{t+1}=\beta v_t-\eta\nabla L(w_t),\qquad w_{t+1}=w_t+v_{t+1}$$
 <tr><td>10,000</td><td>0.9998</td><td>34,539</td><td>0.980</td><td>345</td></tr></table>
 
 <h3>A few examples at a time</h3>
-<p>The full gradient reads all $n$ examples before it takes one step. <b>Stochastic gradient descent</b> draws a random batch of $b$ examples and uses the average of their gradients $g_i=\nabla L_i(w)$.</p>
+<p>Momentum needs fewer steps. The other saving is to make each step cheaper. The full gradient reads all $n$ examples before it takes one step. <b>Stochastic gradient descent</b> draws a random batch of $b$ examples and uses the average of their gradients $g_i=\nabla L_i(w)$.</p>
 <ul>
 <li><b>It is right on average.</b> Each example is drawn with probability $\frac1n$, so $E[g]=\frac1n\sum g_i=\nabla L$.</li>
 <li><b>Its noise falls with the batch.</b> The covariance of an average of $b$ independent draws is $\frac{1}{b}$ times that of one draw. Its size is only $\frac1{\sqrt b}$, so sixteen times the work buys a direction that is four times as precise. Early on, when any rough direction will do, small batches win easily.</li></ul>
@@ -195,23 +208,24 @@ $$v_{t+1}=\beta v_t-\eta\nabla L(w_t),\qquad w_{t+1}=w_t+v_{t+1}$$
 $$V=\frac{\eta\,s^2}{b\,\lambda\,(2-\eta\lambda)}$$
 <p>For small steps the cloud around the bottom has variance proportional to $\frac\eta b$. A smaller step or a bigger batch shrinks it. To arrive exactly, the step must fade: Robbins and Monro showed in 1951 that steps with $\sum\eta_t=\infty$ and $\sum\eta_t^2<\infty$, such as $\eta_t=\frac ct$, are enough under mild conditions. The first sum says that you can reach any distance, the second that the total noise stays finite.</p>
 
-<h3>Adam in outline</h3>
-<p>Adam gives every weight its own step size, estimated on the way. It keeps running averages of the gradient and of its square, for each weight separately:</p>
+<h3>Adam: a step size for every weight</h3>
+<p>Dividing each feature by its deviation works when the features are fixed before the training starts. Inside a neural network the scales change while the network learns. Adam gives every weight its own step size, estimated on the way. It keeps running averages of the gradient and of its square, for each weight separately:</p>
 $$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad s_t=\beta_2s_{t-1}+(1-\beta_2)g_t^2$$
 $$w_t=w_{t-1}-\alpha\,\frac{m_t/(1-\beta_1^t)}{\sqrt{s_t/(1-\beta_2^t)}+\epsilon}$$
 <p>The divisions by $1-\beta^t$ repair the start. With $m_0=0$ and a constant gradient $g$, summing the geometric series gives $m_t=(1-\beta_1^t)g$, which is too small by exactly that factor. The ratio is mean over root mean square, so it lies near $\pm1$ when the gradient keeps its sign and near 0 when it only fluctuates. A weight moves by about $\alpha$ per step, whatever its units. That is automatic feature scaling with momentum. The authors suggest $\beta_1=0.9$, $\beta_2=0.999$ and $\alpha=0.001$ as starting values. Adam does not remove correlation between weights, because it looks at them one by one.</p>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>The default chart.</b> The features are uncorrelated with standard deviations 1 and 3, so $\lambda=1$ and $9$, and $\kappa=9$. The largest stable step is $\frac29=0.222$. The slider at 0.9 gives $\eta=0.2$, which is $\frac{2}{1+9}$, the best step.</p>
-<p>The start is $(-2,2)$ and the bottom $(1,1)$, so $e_0=(-3,1)$. The loss above the minimum is $\frac12(1\times9+9\times1)=9$.</p>
-<p><b>Step 1.</b> The gradient is $(1\times(-3),\ 9\times1)=(-3,9)$. Move by $-0.2$ times that: $w_1=(-2+0.6,\ 2-1.8)=(-1.4,0.2)$. The error is now $(-2.4,-0.8)$. Both parts have 80% of their old size and the second has changed sign: that is the zigzag.</p>
-<p><b>After 10 steps</b> both parts have shrunk by $0.8^{10}=0.107$, and the loss is $9\times0.8^{20}=0.104$. The chart shows the same number.</p>
-<p><b>With scaled features</b> and $\eta=1$, the first step is $w_1=w_0-(w_0-w^*)=w^*$. Finished.</p></div>
+<h3>When the landscape is not a bowl</h3>
+<p>Everything so far used a loss with one bottom. Gradient descent stops where the gradient is zero, and it cannot tell which kind of place that is. If the loss is convex, as for least squares and {{logistic-regression}}, every such place is the lowest point ({{optimization}}). Otherwise it may be the bottom of a smaller valley, or a saddle, which goes down in one direction and up in another.</p>
+<div class="eg"><p><b>Two valleys.</b> Take $L(w)=\frac{w^4}4-\frac{w^2}2+0.1w$ with gradient $w^3-w+0.1$ and $\eta=0.1$. A start at $w=2$ ends at $0.946$ with loss $-0.153$. A start at $w=-2$ ends at $-1.047$ with loss $-0.352$. Between them, at $w=0.101$, the gradient is zero as well, on top of the hill.</p></div>
+<p>So for such models the start matters. In practice one trains from several random starts and compares them on validation data. The noise of small batches helps a little too, because it pushes the path off a saddle or a hilltop, where the exact gradient would leave it standing.</p>
 
 <h3>Where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake.</b> Computing the mean and the standard deviation for scaling on the full history. The test period has then helped to prepare the training data. Compute them on the training set and apply the same numbers to the rest.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Reading a flat loss curve as “converged”. It can mean that the step is too small, or that the flat directions have hardly moved. Raise the step size by a factor of three and watch.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Thinking that reaching the exact minimum matters. The minimum of the training loss is itself only an estimate. Beyond the point where the optimisation error is small against the sampling error, further steps fit noise. Stopping early is a form of {{regularization}}, as the last exercise shows.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Thinking that reaching the exact minimum matters. The minimum of the training loss is itself only an estimate. Beyond the point where the optimisation error is small against the sampling error, further steps fit noise. Stopping early is a form of {{regularization}}, as the last exercise shows.</p></div>
+
+<h3>Is down enough?</h3>
+<p>For a bowl, yes. With any step below $\frac2{\lambda_{\max}}$ the path reaches the bottom. How fast depends on the shape of the valley, measured by $\kappa$. For $\kappa=9$ the best step removes 20% of the error each time. For $\kappa=100$ a thousandfold improvement takes 345 steps. Scaling the features makes the valley rounder, momentum replaces $\kappa$ by its square root and needs 34 steps, and small batches make each step cheap. For a landscape with several valleys, down leads to a bottom, and which one depends on the start.</p>`,
 ex:[
 [String.raw`<p>Minimise $L(w)=2(w-3)^2$ from $w_0=0$. Do three steps with $\eta=0.1$, then with $\eta=0.25$, then with $\eta=0.6$. Explain the three behaviours.</p>`,
  String.raw`<p>The derivative is $4(w-3)$, so $\lambda=4$ and the error is multiplied by $1-4\eta$ each time. The start error is $-3$.</p><p>$\eta=0.1$: factor $0.6$. Errors $-1.8,-1.08,-0.648$, so $w=1.2,\ 1.92,\ 2.352$. Steady approach.</p><p>$\eta=0.25=\frac1\lambda$: factor 0. $w_1=3$ and the gradient is zero from then on.</p><p>$\eta=0.6$: factor $-1.4$. Errors $4.2,-5.88,8.232$, so $w=7.2,\ -2.88,\ 11.232$. Each jump lands higher on the other side. The limit is $\frac2\lambda=0.5$, and we are beyond it.</p>`],
@@ -235,7 +249,7 @@ body:String.raw`
 <h3>The question</h3>
 <p>You have eight signals for next month’s return, or eighty. Each has a story. Least squares will use them all, because each one lowers the error on the old data at least a little. {{learning-from-data}} showed the bill: with $p$ fitted numbers and $n$ months the forecast loses about $\frac pn$ of explained variation on new data. Dropping signals by hand is one answer, but which ones? Trying all $2^{80}$ subsets is impossible, and picking the best subset is itself a way to fit noise. <b>Regularisation</b> offers a smoother deal: keep every signal, and charge a price for every coefficient.</p>
 
-<h3>Setting it up</h3>
+<h3>A price for every coefficient</h3>
 <p>Let $X$ hold $n$ rows of $p$ features, each centred and scaled to standard deviation 1, and let $y$ be the centred target. We minimise</p>
 $$\frac1{2n}\|y-X\beta\|^2+\lambda\,\Omega(\beta),\qquad\lambda\ge0$$
 <ul>
@@ -247,7 +261,7 @@ $$\frac1{2n}\|y-X\beta\|^2+\lambda\,\Omega(\beta),\qquad\lambda\ge0$$
 <p>That is why the third chart can draw the problem as a shape. The amber region is the budget. The white rings are points of equal error. The solution is where the smallest possible ring touches the region.</p>
 
 <h3>Ridge: shrink most where the data say least</h3>
-<p>{{bias-variance}} derived the closed form and proved that some shrinkage always helps. In the present scaling, with $G=\frac1nX^\top X$ and $c=\frac1nX^\top y$,</p>
+<p>Begin with the squares, because there everything has a formula. {{bias-variance}} derived it and proved that some shrinkage always helps. In the present scaling, with $G=\frac1nX^\top X$ and $c=\frac1nX^\top y$,</p>
 $$\hat\beta_\lambda=(G+\lambda I)^{-1}c$$
 <p>What does it do when signals are correlated? Use the eigenvectors of $G$.</p>
 <ol class="steps">
@@ -257,17 +271,23 @@ $$\hat\beta_\lambda=(G+\lambda I)^{-1}c$$
 <div class="thm"><p><b>Result.</b> Along the $j$-th principal direction of the features, ridge multiplies the least squares answer by $\frac{d_j}{d_j+\lambda}$. Directions with much variation are left almost alone. Directions with little variation are pressed towards zero.</p></div>
 <p>The variance of the least squares estimate in direction $j$ is $\frac{\sigma^2}{nd_j}$. The weak directions are therefore exactly the ones where the estimate is mostly noise. The sum $\sum_j\frac{d_j}{d_j+\lambda}$ is called the <b>effective number of parameters</b>. It falls smoothly from $p$ to 0.</p>
 <div class="eg"><p><b>Two versions of value.</b> Price-to-book and price-to-earnings have correlation 0.9, so $d_1=1.9$ (their sum) and $d_2=0.1$ (their difference). Least squares returns $3.0$ and $-2.5$: buy one, sell the other. The sum direction holds the average $\frac{3-2.5}2=0.25$, the difference direction holds $\frac{3+2.5}2=2.75$.</p>
-<p>With $\lambda=0.1$ the factors are $\frac{1.9}{2.0}=0.95$ and $\frac{0.1}{0.2}=0.5$. The new coefficients are $0.2375\pm1.375$, or $1.61$ and $-1.14$. With $\lambda=1$ the factors are $0.655$ and $0.091$, and the coefficients become $0.164\pm0.250$, or $0.41$ and $-0.09$. The strange long-short bet between two near copies has almost gone, and the shared value effect has kept two thirds of its size.</p></div>
+<p>With $\lambda=0.1$ the factors are $\frac{1.9}{2.0}=0.95$ and $\frac{0.1}{0.2}=0.5$. The new coefficients are $0.2375\pm1.375$, or $1.61$ and $-1.14$. With $\lambda=1$ the factors are $0.655$ and $0.091$, and the coefficients become $0.164\pm0.250$, or $0.41$ and $-0.09$. The strange long-short bet between two near copies has almost gone, and the shared value effect has kept two thirds of its size. The effective number of parameters fell from 2 to $0.95+0.5=1.45$, and then to $0.75$.</p></div>
 
 <h3>Lasso: why some coefficients become exactly zero</h3>
-<p>There is no formula for the general case, because $|\beta|$ has a corner at zero. When the features are uncorrelated, $G=I$, everything can be seen.</p>
+<p>Ridge shrinks every signal and removes none. After paying, eighty signals are still eighty signals, each to be collected, updated and explained. Charging for the absolute size does remove them. There is no formula for the general case, because $|\beta|$ has a corner at zero. When the features are uncorrelated, $G=I$, everything can be seen.</p>
 <ol class="steps">
 <li><p><b>Separate the coefficients.</b> With $G=I$ the least squares solution is $z=c$, and expanding the square gives $\frac1{2n}\|y-X\beta\|^2=\frac12\sum_j(\beta_j-z_j)^2+\text{constant}$. So each coefficient solves its own problem: minimise $\frac12(\beta-z)^2+\lambda|\beta|$.</p></li>
 <li><p><b>Try a positive solution.</b> For $\beta>0$ the derivative is $\beta-z+\lambda$, zero at $\beta=z-\lambda$. This is positive only if $z>\lambda$.</p></li>
 <li><p><b>Try a negative one.</b> For $\beta<0$ the derivative is $\beta-z-\lambda$, zero at $\beta=z+\lambda$, which is negative only if $z<-\lambda$.</p></li>
 <li><p><b>Otherwise.</b> If $|z|\le\lambda$, the slope just right of zero is $-z+\lambda\ge0$ and the slope just left of it is $-z-\lambda\le0$. The function falls until zero and rises after it. The minimum is at the corner, $\beta=0$.</p></li></ol>
 <div class="thm"><p><b>Result: soft thresholding.</b> For uncorrelated standardised features</p>$$\hat\beta_j=\operatorname{sign}(z_j)\,\max(|z_j|-\lambda,\,0)\ \ \text{(lasso)},\qquad\hat\beta_j=\frac{z_j}{1+\lambda}\ \ \text{(ridge)}$$</div>
-<p>Compare the two at the start. The first small amount of $\beta$ costs ridge almost nothing, because the slope of $\frac\lambda2\beta^2$ at zero is zero. So any trace of correlation is worth using. Lasso charges the full price $\lambda$ from the first cent. A signal must bring at least that much or stay out.</p>
+<div class="eg"><p><b>Three uncorrelated signals</b> have least squares coefficients $1.2$, $-0.3$ and $0.1$. The price is $\lambda=0.25$.</p>
+<table><tr><th></th><th>Signal 1</th><th>Signal 2</th><th>Signal 3</th></tr>
+<tr><td>Least squares</td><td>1.200</td><td>$-0.300$</td><td>0.100</td></tr>
+<tr><td>Ridge: divide by 1.25</td><td>0.960</td><td>$-0.240$</td><td>0.080</td></tr>
+<tr><td>Lasso: subtract 0.25</td><td>0.950</td><td>$-0.050$</td><td>0</td></tr></table>
+<p>The large coefficient is treated alike by both. They differ in what they do with small ones. Ridge takes the same percentage from everybody, lasso the same amount.</p></div>
+<p>Why this difference? Look at the start. The first small amount of $\beta$ costs ridge almost nothing, because the slope of $\frac\lambda2\beta^2$ at zero is zero. So any trace of correlation is worth using. Lasso charges the full price $\lambda$ from the first cent. A signal must bring at least that much or stay out.</p>
 <p>The same argument works with correlated features, one coordinate at a time. If all other coefficients are held fixed, $z_j$ is replaced by $\frac1nx_j^\top r_j$, the covariance of feature $j$ with what the others leave unexplained. Cycling through the coordinates with this rule is called coordinate descent. It is how the chart is computed. Two facts follow at once:</p>
 <ul>
 <li>A signal is out exactly when its covariance with the current residual is at most $\lambda$ in size.</li>
@@ -275,21 +295,31 @@ $$\hat\beta_\lambda=(G+\lambda I)^{-1}c$$
 <p>In the picture: a diamond has corners on the axes, and a ring that grows from outside usually hits a corner first. On an axis the other coefficient is zero. In many dimensions there are many more corners and edges, so many zeros at once.</p>
 
 <h3>Elastic net: a compromise for twins</h3>
-<p>Give lasso two identical signals. Only their sum matters for the error, and $|\beta_1|+|\beta_2|$ is the same for every split with equal signs. Lasso cannot decide, and with near copies the choice depends on noise. Squares are different: for a fixed sum, $\beta_1^2+\beta_2^2$ is smallest when both are equal. A little ridge therefore makes twins share the work. In the uncorrelated case the two effects simply follow each other:</p>
+<p>Removing signals has a weakness of its own. Give lasso two identical signals. Only their sum matters for the error, and $|\beta_1|+|\beta_2|$ is the same for every split with equal signs. Lasso cannot decide, and with near copies the choice depends on noise. Squares are different: for a fixed sum, $\beta_1^2+\beta_2^2$ is smallest when both are equal. A little ridge therefore makes twins share the work. In the uncorrelated case the two effects simply follow each other:</p>
 $$\hat\beta_j=\frac{\operatorname{sign}(z_j)\max(|z_j|-\alpha\lambda,\,0)}{1+(1-\alpha)\lambda}$$
+<p>For the three signals above and $\alpha=\frac12$, subtract 0.125 and divide by 1.125. The result is $0.956$, $-0.156$ and $0$: still a selection, and gentler with the middle one.</p>
 
-<h3>The same thing seen by a Bayesian</h3>
-<p>Suppose that before seeing data you believe each coefficient is a draw from a normal distribution with mean 0 and variance $\tau^2$, and that the noise in $y$ is normal with variance $\sigma^2$.</p>
+<h3>Many small effects or a few large ones?</h3>
+<p>Which penalty forecasts better depends on a fact about the world that nobody tells you: how the truth is spread over the signals.</p>
+<div class="eg"><p><b>Two worlds.</b> Ten uncorrelated signals, each estimated with standard error 1. In world A every true coefficient is 1. In world B one coefficient is $\sqrt{10}=3.16$ and nine are zero. The sum of squares is 10 in both. Least squares makes a total squared error of $10\times1=10$ in both.</p>
+<p><b>Ridge</b> multiplies by $k$. Its error is $10k^2$ from noise and $(1-k)^2\times10$ from shrinking, lowest at $k=\frac12$, where it is $2.5+2.5=5$. Only the sum of squares enters, so ridge cannot tell the two worlds apart.</p>
+<p><b>Lasso</b> at its best $\lambda$ makes an error of 7.0 in world A and 3.2 in world B. It wins when few signals matter and loses when all matter a little.</p></div>
+<p>If you believe that return signals are many and weak, choose ridge or a mixture with a small $\alpha$. If you believe in a few strong ones, choose lasso. The data can choose $\alpha$ in the same way as they choose $\lambda$, below.</p>
+
+<h3>What the price means: a belief about size</h3>
+<p>So far $\lambda$ was simply given. A Bayesian can say where it comes from. Suppose that before seeing data you believe each coefficient is a draw from a normal distribution with mean 0 and variance $\tau^2$, and that the noise in $y$ is normal with variance $\sigma^2$.</p>
 <ol class="steps">
 <li><p><b>Multiply prior and likelihood</b> as in {{bayesian-updating}}: $$\text{posterior}\ \propto\ \exp\Big(-\frac{\|y-X\beta\|^2}{2\sigma^2}\Big)\exp\Big(-\frac{\|\beta\|^2}{2\tau^2}\Big)$$</p></li>
 <li><p><b>Take minus the logarithm and multiply by $\frac{\sigma^2}n$.</b> Neither step moves the location of the peak. The result is $\frac{1}{2n}\|y-X\beta\|^2+\frac{\sigma^2}{n\tau^2}\cdot\frac12\|\beta\|^2$.</p></li></ol>
 <div class="thm"><p><b>Result.</b> Ridge is the most probable $\beta$ under a normal prior, with $\lambda=\frac{\sigma^2}{n\tau^2}$. Lasso is the most probable $\beta$ under the prior density $\frac1{2s}e^{-|\beta|/s}$, with $\lambda=\frac{\sigma^2}{ns}$.</p></div>
 <p>This gives a starting value from common sense. Say the $p$ signals are uncorrelated and together explain a share $R^2$ of the variance of $y$. Then $p\tau^2=R^2\operatorname{Var}(y)$ and $\sigma^2=(1-R^2)\operatorname{Var}(y)$, so</p>
 $$\lambda=\frac{1-R^2}{R^2}\cdot\frac pn,\qquad\text{and every coefficient is multiplied by}\quad k=\frac{1}{1+\lambda}$$
-<p>In this setting the expected $R^2$ on new data becomes $kR^2$ instead of $R^2-(1-R^2)\frac pn$. The first is never negative. A well-chosen penalty means that adding data can only help.</p>
-<ul><li>Why $kR^2$: a coefficient with prior variance $\tau^2$ is estimated with error variance $\frac{\sigma^2}n$. The updated uncertainty is $\tau^2(1-k)$ with $k=\frac{\tau^2}{\tau^2+\sigma^2/n}$. Relative to forecasting zero, each signal therefore removes $\tau^2-\tau^2(1-k)=k\tau^2$ of variance.</li></ul>
+<p>In this setting the expected $R^2$ on new data becomes $kR^2$ instead of $R^2-(1-R^2)\frac pn$. The first is never negative. With the right penalty, weak signals help a little on average and never cost anything.</p>
+<p>Why $kR^2$? A coefficient with prior variance $\tau^2$ is estimated with error variance $\frac{\sigma^2}n$. The updated uncertainty is $\tau^2(1-k)$ with $k=\frac{\tau^2}{\tau^2+\sigma^2/n}$. Relative to forecasting zero, each signal therefore removes $\tau^2-\tau^2(1-k)=k\tau^2$ of variance.</p>
+<div class="eg"><p><b>A price from common sense.</b> For the default chart $p=8$, $n=120$ and the true $R^2$ is $7.0\%$. If the signals were uncorrelated, $\lambda=\frac{0.93}{0.07}\cdot\frac8{120}=0.886$ and $k=0.530$. Expected on new data: $0.530\times7\%=3.7\%$ with ridge, against $7\%-93\%\times\frac8{120}=0.8\%$ with least squares.</p></div>
 
-<h3>Choosing the price</h3>
+<h3>Choosing the price from the data</h3>
+<p>A belief gives a starting value. Honest tests on the data refine it.</p>
 <ol class="steps">
 <li><p><b>Standardise</b> each feature with the mean and deviation of the training data, or a signal in small units will pay a different price. Never penalise the intercept.</p></li>
 <li><p><b>Take a grid</b> of $\lambda$ on a logarithmic scale, from $\max_j|c_j|$ downwards.</p></li>
@@ -297,20 +327,13 @@ $$\lambda=\frac{1-R^2}{R^2}\cdot\frac pn,\qquad\text{and every coefficient is mu
 <li><p><b>Lean to the simple side.</b> The error curve is flat around its minimum and noisy. A common rule takes the largest $\lambda$ whose error lies within one standard error of the best.</p></li>
 <li><p><b>Fit once more</b> on all training data with that price, and only then touch the test set.</p></li></ol>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>Three uncorrelated signals</b> have least squares coefficients $1.2$, $-0.3$ and $0.1$. The price is $\lambda=0.25$.</p>
-<table><tr><th></th><th>Signal 1</th><th>Signal 2</th><th>Signal 3</th></tr>
-<tr><td>Least squares</td><td>1.200</td><td>$-0.300$</td><td>0.100</td></tr>
-<tr><td>Ridge: divide by 1.25</td><td>0.960</td><td>$-0.240$</td><td>0.080</td></tr>
-<tr><td>Lasso: subtract 0.25</td><td>0.950</td><td>$-0.050$</td><td>0</td></tr>
-<tr><td>Elastic net, $\alpha=\frac12$: subtract 0.125, divide by 1.125</td><td>0.956</td><td>$-0.156$</td><td>0</td></tr></table>
-<p>The large coefficient is treated alike by all three. They differ in what they do with small ones. Ridge takes the same percentage from everybody, lasso the same amount.</p>
-<p><b>A price from common sense.</b> For the default chart $p=8$, $n=120$ and the true $R^2$ is $7.0\%$. If the signals were uncorrelated, $\lambda=\frac{0.93}{0.07}\cdot\frac8{120}=0.886$ and $k=0.530$. Expected on new data: $0.530\times7\%=3.7\%$ with ridge, against $7\%-93\%\times\frac8{120}=0.8\%$ with least squares.</p></div>
-
 <h3>Where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake.</b> Reading a lasso model as a list of what is true. With correlated signals the selected set can change completely in the next sample. The forecast may be stable although the selection is not. Look at how often each signal is chosen over many resamples before telling a story about it.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Running an ordinary regression on the signals that lasso kept, and quoting its $t$-values. The signals were kept because they looked strong in this sample, so their $t$-values are inflated. Test them on data that played no part in the selection.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Using the shrunk coefficient as an estimate of the effect. It is deliberately too small. A penalty trades a wrong coefficient for a better forecast.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Using the shrunk coefficient as an estimate of the effect. It is deliberately too small. A penalty trades a wrong coefficient for a better forecast.</p></div>
+
+<h3>Back to the eight signals</h3>
+<p>All eight may stay on the list, as long as each pays for its place. Ridge charges by the square. It shrinks everything, and most where the data say least. Lasso charges by the size, and whatever brings less than $\lambda$ gets exactly zero. Elastic net does some of both. The right price rises with the noise and falls with more data or larger true effects, and cross-validation checks it. For eight signals and ten years of months, the expected share explained on new data went from 0.8% to 3.7%. The forecast is better. Which signals are real is still an open question.</p>`,
 ex:[
 [String.raw`<p>Four uncorrelated signals have least squares coefficients $0.9,\ -0.5,\ 0.2,\ -0.05$. Compute the lasso and the ridge solution for $\lambda=0.3$. For which $\lambda$ does lasso keep exactly one signal?</p>`,
  String.raw`<p>Lasso subtracts 0.3 from each size and stops at zero: $0.6,\ -0.2,\ 0,\ 0$.</p><p>Ridge divides by 1.3: $0.692,\ -0.385,\ 0.154,\ -0.038$. Nobody leaves.</p><p>A signal survives when its size exceeds $\lambda$. The largest is 0.9 and the second 0.5, so exactly one remains for $0.5\le\lambda<0.9$. At $\lambda\ge0.9$ the model is empty.</p>`],
@@ -333,8 +356,8 @@ body:String.raw`
 <h3>The question</h3>
 <p>A bank asks whether a borrower will default. A trader asks whether tomorrow is an up day. The target is no longer a number such as a return. It is one of two labels, coded $y=1$ for “it happened” and $y=0$ for “it did not”. We could run an ordinary regression on these zeros and ones. For a very safe company it would predict a default probability of minus 8%, and for a very weak one 130%. We need a model that speaks the language of probability. And we need to know what to <em>do</em> with a probability once we have it.</p>
 
-<h3>Setting it up: odds and log-odds</h3>
-<p>Let $p=P(y=1\mid x)$.</p>
+<h3>From a line to a probability: odds and log-odds</h3>
+<p>The line runs out of the range from 0 to 1. Instead of cutting it off, change the scale on which probability is measured. Let $p=P(y=1\mid x)$.</p>
 <div class="def"><p><b>Definition.</b> The <b>odds</b> are $\frac{p}{1-p}$, the number of defaults per non-default. The <b>log-odds</b> or <b>logit</b> is $\ln\frac p{1-p}$.</p></div>
 <table><tr><th>Probability</th><th>1%</th><th>10%</th><th>50%</th><th>80%</th><th>99%</th></tr>
 <tr><td>Odds</td><td>0.0101</td><td>0.111</td><td>1</td><td>4</td><td>99</td></tr>
@@ -345,14 +368,24 @@ $$\ln\frac{p}{1-p}=\beta_0+\beta^\top x$$
 $$p=\frac{e^s}{1+e^s}=\frac1{1+e^{-s}}$$
 <p>This S-shaped function is the <b>logistic function</b> $\sigma(s)$. Its derivative has a neat form that we shall need: $\sigma'(s)=\frac{e^{-s}}{(1+e^{-s})^2}=\sigma(s)\big(1-\sigma(s)\big)$.</p>
 
+<h3>What a coefficient says</h3>
+<p>The slope $\beta_j$ now acts on log-odds, and nobody thinks in log-odds. Translate it twice.</p>
+<ul>
+<li><b>On the odds.</b> If $x_j$ rises by 1, the log-odds rise by $\beta_j$, so the odds are multiplied by $e^{\beta_j}$. This factor is the same for every firm.</li>
+<li><b>On the probability.</b> The change depends on where you are: $\frac{\partial p}{\partial x_j}=\beta_j\,p(1-p)$. It is largest at $p=\frac12$, where it equals $\frac{\beta_j}4$. Ten more points of debt hardly matter for a very safe firm and matter a lot for a doubtful one.</li></ul>
+<div class="eg"><p><b>The default chart.</b> At 50% debt the true probability is 10%, so the odds are $\frac{0.1}{0.9}=\frac19$. Every 10 points of debt double them, so $\beta=\ln2=0.693$ per 10 points.</p>
+<p><b>At 70% debt</b> the odds are $\frac19\times2^2=\frac49$ and $p=\frac{4/9}{13/9}=\frac4{13}=30.8\%$. <b>At 30%</b> they are $\frac19\times\frac14=\frac1{36}$ and $p=\frac1{37}=2.7\%$. The same 20 points of debt add 21 percentage points on one side and remove 7 on the other.</p></div>
+
 <h3>Why the log-odds should be a straight line</h3>
-<p>It is more than a convenient bend. Suppose that defaulters have debt levels with a normal distribution around $m_1$, survivors around $m_0$, both with variance $s^2$, and that a share $\pi$ of all firms default. {{conditional-probability|Bayes’ rule}} for odds says: odds after seeing $x$ = odds before × ratio of the two densities.</p>
+<p>Many curves stay between 0 and 1. This one is more than a convenient bend. Suppose that defaulters have debt levels with a normal distribution around $m_1$, survivors around $m_0$, both with variance $s^2$, and that a share $\pi$ of all firms default. {{conditional-probability|Bayes’ rule}} for odds says: odds after seeing $x$ = odds before × ratio of the two densities.</p>
 <ol class="steps">
 <li><p><b>Take logs.</b> $\ln\frac{p}{1-p}=\ln\frac{\pi}{1-\pi}-\frac{(x-m_1)^2}{2s^2}+\frac{(x-m_0)^2}{2s^2}$. The constants in front of the two densities are equal and cancel.</p></li>
 <li><p><b>Expand the squares.</b> The terms $x^2$ cancel because the variances are equal. What remains is $$\Big[\ln\frac{\pi}{1-\pi}-\frac{m_1^2-m_0^2}{2s^2}\Big]+\frac{m_1-m_0}{s^2}\,x$$ which is a constant plus a slope times $x$.</p></li></ol>
 <p>Evidence adds up in log-odds. Each feature contributes its own number of points, which is why credit scores are sums. Notice also where the base rate $\pi$ appears: only in the intercept. If the variances of the two groups differ, an $x^2$ remains and the model needs a squared term.</p>
+<p>A second S-curve is in common use: $p=N(s)$, with the normal distribution function. That is the <b>probit</b> model. $N(s)$ and $\sigma(1.7s)$ differ by less than 0.01 everywhere, so the choice rarely changes a forecast. The logistic form has the simple reading in odds.</p>
 
 <h3>Fitting: likelihood becomes cross-entropy</h3>
+<p>The form is settled. The coefficients must come from old loans, of which we know only the labels and never the true probabilities. So choose the $\beta$ that makes the observed labels most probable.</p>
 <ol class="steps">
 <li><p><b>Probability of one label.</b> It is $p_i$ if $y_i=1$ and $1-p_i$ if $y_i=0$. Both cases in one formula: $p_i^{y_i}(1-p_i)^{1-y_i}$.</p></li>
 <li><p><b>Probability of the whole sample.</b> For independent loans, multiply. This is the likelihood of {{estimation}}.</p></li>
@@ -363,43 +396,40 @@ $$p=\frac{e^s}{1+e^s}=\frac1{1+e^{-s}}$$
 <li><p><b>Rewrite one term.</b> $\ln p_i=s_i-\ln(1+e^{s_i})$ and $\ln(1-p_i)=-\ln(1+e^{s_i})$. So the loss of one loan is $\ln(1+e^{s_i})-y_is_i$.</p></li>
 <li><p><b>Differentiate by $s_i$.</b> $\frac{e^{s_i}}{1+e^{s_i}}-y_i=p_i-y_i$.</p></li>
 <li><p><b>Chain rule.</b> $s_i=\beta^\top x_i$ has gradient $x_i$ with respect to $\beta$.</p></li></ol>
-<p>This is the gradient of ordinary regression, with $p$ in the place of $\hat y$. At the solution it is zero. For the intercept this says $\sum p_i=\sum y_i$: <b>the average predicted probability equals the observed share</b>. For every feature it says that the remaining errors are uncorrelated with that feature.</p>
+<p>This is the gradient of ordinary regression, with $p$ in the place of $\hat y$. At the solution it is zero. For the intercept this says $\sum p_i=\sum y_i$: <b>the average predicted probability equals the observed share</b>. For every feature it says that the remaining errors are uncorrelated with that feature. In ordinary regression these conditions can be solved by a formula. Here $p$ depends on $\beta$ through the S-curve, so we have to search. Can a search get stuck?</p>
 <div class="thm"><p><b>Result: one valley only.</b> The matrix of second derivatives is $\frac1nX^\top WX$, where $W$ is diagonal with entries $p_i(1-p_i)$. The log loss is convex.</p></div>
 <ol class="steps">
 <li><p><b>Differentiate again.</b> $\frac{\partial(p_i-y_i)}{\partial\beta}=p_i(1-p_i)x_i$, by the derivative of $\sigma$. So the second derivative of the sum is $\frac1n\sum p_i(1-p_i)\,x_ix_i^\top$.</p></li>
 <li><p><b>Check the sign in any direction $v$.</b> $v^\top\big(\frac1nX^\top WX\big)v=\frac1n\sum p_i(1-p_i)(x_i^\top v)^2\ge0$, because every factor is at least zero. By {{optimization}} a function with this property has no false valleys.</p></li></ol>
-<p>So {{gradient-descent}} finds the best answer from any start. Newton’s method, $\beta\leftarrow\beta-\text{(second derivatives)}^{-1}\nabla L$, needs only a handful of steps. The squared error of the S-curve does not share this property. The third chart shows it flattening out far from the solution, where a search would get stuck.</p>
-<p>The same matrix gives the error bars. The estimated covariance of $\hat\beta$ is $(X^\top WX)^{-1}$. A loan with $p$ near 0 or 1 contributes almost nothing to $W$. A sample of 10,000 loans with 30 defaults holds roughly as much information as its 30 defaults do.</p>
-
-<h3>Reading the coefficients</h3>
-<ul>
-<li><b>On the odds.</b> If $x_j$ rises by 1, the log-odds rise by $\beta_j$, so the odds are multiplied by $e^{\beta_j}$. This factor is the same for every firm.</li>
-<li><b>On the probability.</b> The change depends on where you are: $\frac{\partial p}{\partial x_j}=\beta_j\,p(1-p)$. It is largest at $p=\frac12$, where it equals $\frac{\beta_j}4$. Ten more points of debt hardly matter for a very safe firm and matter a lot for a doubtful one.</li></ul>
-
-<h3>More than two outcomes</h3>
-<p>With classes $1,\dots,K$ (down, flat, up) give each class its own score $s_k=\beta_k^\top x$ and let the odds between two classes be $e^{s_k-s_l}$. Probabilities that sum to 1 and have these odds are</p>
-$$p_k=\frac{e^{s_k}}{\sum_{l=1}^Ke^{s_l}}$$
-<p>This is the <b>softmax</b>. Adding the same number to all scores changes nothing, so one class can be given the score 0. With $K=2$ that leaves exactly the logistic function. The loss is $-\ln p_{\text{true class}}$. Its derivative with respect to $s_k$ is again “predicted minus observed”, $p_k-\mathbf 1\{y=k\}$, since $\frac{\partial}{\partial s_k}\ln\sum e^{s_l}=p_k$. The last layer of a neural network that classifies is this formula.</p>
+<p>So {{gradient-descent}} finds the best answer from any start. Newton’s method, $\beta\leftarrow\beta-\text{(second derivatives)}^{-1}\nabla L$, needs only a handful of steps.</p>
+<div class="eg"><p><b>Four loans by hand.</b> $x=1,2,3,4$ and $y=0,1,0,1$. Newton’s method gives $\beta_0=-2.270$ and $\beta_1=0.908$, so the odds multiply by $e^{0.908}=2.48$ per unit. The fitted probabilities are $0.204,\ 0.388,\ 0.612,\ 0.796$. Check the two conditions: they sum to $2.000$, the number of ones. And $\sum x_ip_i=0.204+0.777+1.835+3.185=6.00$, which equals $\sum x_iy_i=2+4$. No other pair of numbers satisfies both.</p></div>
+<p>The squared error of the S-curve does not share this property. The third chart shows it flattening out far from the solution, where a search would get stuck.</p>
+<p>The matrix of second derivatives also gives the error bars, because it is the curvature of {{estimation}}. The estimated covariance of $\hat\beta$ is $(X^\top WX)^{-1}$. In the default sample of 500 loans the slope is 0.593 with standard error 0.087. Their ratio, 6.8, is read like the $t$-value of {{linear-regression}}. The 95% range $0.593\pm1.96\times0.087$ becomes, after taking exponentials, an odds factor between 1.52 and 2.15. The true factor 2 lies inside.</p>
+<p>A loan with $p$ near 0 or 1 contributes almost nothing to $W$. A sample of 10,000 loans with 30 defaults holds roughly as much information as its 30 defaults do.</p>
 
 <h3>From a probability to a decision</h3>
-<p>The model’s job ends with $p$. The decision needs prices. Say refusing a good borrower costs the missed profit $c_0$, and accepting a defaulter costs the loss $c_1$.</p>
+<p>The model’s job ends with $p$. What should the bank do with a borrower at 12%? The decision needs prices. Say refusing a good borrower costs the missed profit $c_0$, and accepting a defaulter costs the loss $c_1$.</p>
 <ol class="steps">
 <li><p><b>Cost of refusing:</b> with probability $1-p$ the borrower was good, so $(1-p)c_0$.</p></li>
 <li><p><b>Cost of lending:</b> $p\,c_1$.</p></li>
 <li><p><b>Refuse when lending costs more:</b> $pc_1>(1-p)c_0$, which rearranges to $$p>\frac{c_0}{c_0+c_1}$$</p></li></ol>
 <div class="thm"><p><b>Result.</b> The right threshold depends only on the ratio of the two costs. It is 50% only when both mistakes are equally expensive.</p></div>
+<p>A fixed threshold for $p$ is a fixed value of the score $\beta_0+\beta^\top x$. So with several features the border between “lend” and “refuse” is a straight line or a plane. A change in prices shifts it without turning it.</p>
+<div class="eg"><p><b>The decision.</b> A default costs 10 for every 1 earned on a good loan. The threshold is $\frac{1}{1+10}=9.1\%$, which means odds of $\frac1{10}$. Starting from $\frac19$ we need $2^k=0.9$, so $k=\frac{\ln0.9}{\ln2}=-0.152$ steps of 10 points: refuse above 48.5% debt. The borrower at 12% is refused. With the usual 50% threshold, odds of 1, $k=\log_29=3.17$ and the bank would lend up to 81.7%. With the debt levels of the chart the first rule earns 22.8 per 100 applications and the second loses 42.3, both calculated with the true probabilities.</p></div>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>The default chart.</b> At 50% debt the true probability is 10%, so the odds are $\frac{0.1}{0.9}=\frac19$. Every 10 points of debt double them.</p>
-<p><b>At 70% debt</b> the odds are $\frac19\times2^2=\frac49$ and $p=\frac{4/9}{13/9}=\frac4{13}=30.8\%$. <b>At 30%</b> they are $\frac19\times\frac14=\frac1{36}$ and $p=\frac1{37}=2.7\%$. The same 20 points of debt add 21 percentage points on one side and remove 7 on the other.</p>
-<p><b>The decision.</b> A default costs 10 for every 1 earned on a good loan. The threshold is $\frac{1}{1+10}=9.1\%$, which means odds of $\frac1{10}$. Starting from $\frac19$ we need $2^k=0.9$, so $k=\frac{\ln0.9}{\ln2}=-0.152$ steps of 10 points: refuse above 48.5% debt. With the usual 50% threshold, odds of 1, $k=\log_29=3.17$ and the bank would lend up to 81.7%. With the debt levels of the chart the first rule earns 22.8 per 100 applications and the second loses 42.3, both calculated with the true probabilities.</p></div>
-<div class="eg"><p><b>Four loans by hand.</b> $x=1,2,3,4$ and $y=0,1,0,1$. Newton’s method gives $\beta_0=-2.270$ and $\beta_1=0.908$, so the odds multiply by $e^{0.908}=2.48$ per unit. The fitted probabilities are $0.204,\ 0.388,\ 0.612,\ 0.796$. Check the two conditions: they sum to $2.000$, the number of ones. And $\sum x_ip_i=0.204+0.777+1.835+3.185=6.00$, which equals $\sum x_iy_i=2+4$. No other pair of numbers satisfies both.</p></div>
+<h3>More than two outcomes</h3>
+<p>So far there were two labels. With classes $1,\dots,K$ (down, flat, up) give each class its own score $s_k=\beta_k^\top x$ and let the odds between two classes be $e^{s_k-s_l}$. Probabilities that sum to 1 and have these odds are</p>
+$$p_k=\frac{e^{s_k}}{\sum_{l=1}^Ke^{s_l}}$$
+<p>This is the <b>softmax</b>. Adding the same number to all scores changes nothing, so one class can be given the score 0. With $K=2$ that leaves exactly the logistic function. The loss is $-\ln p_{\text{true class}}$. Its derivative with respect to $s_k$ is again “predicted minus observed”, $p_k-\mathbf 1\{y=k\}$, since $\frac{\partial}{\partial s_k}\ln\sum e^{s_l}=p_k$. The last layer of a neural network that classifies is this formula.</p>
 
 <h3>Where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake.</b> Judging a default model by the share of correct answers at a threshold of 50%. When 2% of firms default, “nobody defaults” is 98% correct and worthless. Better measures are the subject of {{judging-a-classifier}}.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Rebalancing the sample to half defaults and half survivors, and then using the probabilities as they come. The slopes survive this treatment, the intercept does not. Every probability is far too high until it is corrected (third exercise).</p></div>
 <div class="trap"><p><b>Common mistake.</b> Ignoring exploding coefficients. If some combination of features separates the two groups perfectly, the likelihood keeps rising as the coefficients grow and no finite solution exists. Small samples with many features do this all the time. The remedy is a penalty as in {{regularization}}.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Predicting up or down when the size matters. A model that is right on many small days and wrong on the few large ones has good probabilities and loses money. Labels throw away the size of the move.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Predicting up or down when the size matters. A model that is right on many small days and wrong on the few large ones has good probabilities and loses money. Labels throw away the size of the move.</p></div>
+
+<h3>Back to the bank</h3>
+<p>The straight line that promised minus 8% now lives on the scale of log-odds, where every number is allowed, and the S-curve brings it back between 0 and 1. Each coefficient multiplies the odds by a fixed factor: 2 for every 10 points of debt. Maximum likelihood finds the coefficients, and the search has only one valley. The model then stops at the probability. Prices decide the rest. When a default costs ten times what a good loan earns, the bank refuses above 9.1%, and this one number separates a profit of 22.8 per 100 applications from a loss of 42.3.</p>`,
 ex:[
 [String.raw`<p>A firm has a default probability of 20%. The model has $\beta=0.7$ per 10 points of debt. What are its odds and log-odds? What is its probability after taking on 20 more points of debt? Compare with the shortcut $\beta p(1-p)$.</p>`,
  String.raw`<p>Odds: $\frac{0.2}{0.8}=0.25$. Log-odds: $\ln0.25=-1.386$.</p><p>Two steps of 10 points add $1.4$: the new log-odds are $0.014$, the odds $0.25\times e^{1.4}=1.014$, and $p=\frac{1.014}{2.014}=50.3\%$.</p><p>The shortcut gives a slope of $0.7\times0.2\times0.8=0.112$ per step, so $20\%+22.4\%=42.4\%$. It is a tangent line to the S-curve and misses its bend upwards. Use it for small changes only.</p>`],
@@ -422,15 +452,15 @@ body:String.raw`
 <h3>The question</h3>
 <p>Two reports lie on your desk. The first says: “Our default model is 87% accurate.” The second says: “Our trading model is right 53% of the time.” The first may be worthless, since a model that never predicts a default would be 90% accurate on the same firms. The second may be worth a fortune, or nothing, depending on costs. A single percentage cannot tell. We need measures that separate three things: how well the model <b>orders</b> the cases, where we put the <b>threshold</b>, and whether its <b>probabilities</b> can be believed.</p>
 
-<h3>Setting it up: four kinds of outcome</h3>
-<p>An <b>event</b> is the thing you look for, such as a default. The model gives each case a score $s$. You raise an alarm when $s>t$.</p>
+<h3>Four kinds of outcome</h3>
+<p>Start with the default model and take its 87% apart. An <b>event</b> is the thing you look for, such as a default. The model gives each case a score $s$. You raise an alarm when $s>t$.</p>
 <table><tr><th></th><th>Alarm</th><th>No alarm</th></tr>
 <tr><td>Event</td><td>hit (true positive)</td><td>miss (false negative)</td></tr>
 <tr><td>No event</td><td>false alarm (false positive)</td><td>correct silence (true negative)</td></tr></table>
 <p>This table is called the <b>confusion matrix</b>. Everything else is a ratio of its cells.</p>
 <ul>
 <li><b>Recall</b>, or true positive rate: $\text{TPR}=P(\text{alarm}\mid\text{event})$. Of all events, how many were caught?</li>
-<li><b>False positive rate</b>: $\text{FPR}=P(\text{alarm}\mid\text{no event})$.</li>
+<li><b>False positive rate</b>: $\text{FPR}=P(\text{alarm}\mid\text{no event})$. Its complement $1-\text{FPR}$ is called specificity.</li>
 <li><b>Precision</b>: $P(\text{event}\mid\text{alarm})$. Of all alarms, how many were right?</li>
 <li><b>Accuracy</b>: the share of all cases that were treated correctly.</li></ul>
 <p>Recall and precision look alike and are different conditional probabilities. Mixing them up is the error of {{conditional-probability}} in a new dress.</p>
@@ -447,7 +477,7 @@ $$\text{precision}=\frac{\pi\,\text{TPR}}{\pi\,\text{TPR}+(1-\pi)\,\text{FPR}}$$
 <p>Now use the same model where only 1% default. Precision falls to $\frac{0.01\times0.292}{0.01\times0.292+0.99\times0.0668}=4.2\%$. With $\pi=50\%$ it would be $81.4\%$. Same model, same threshold.</p></div>
 
 <h3>All thresholds at once: the ROC curve</h3>
-<p>Lower the threshold and you catch more events and raise more false alarms. Plot TPR against FPR for every threshold. The result is the <b>ROC curve</b> (receiver operating characteristic, a name from radar engineering). It runs from $(0,0)$, never alarm, to $(1,1)$, always alarm. A model that guesses has $\text{TPR}=\text{FPR}$, the diagonal. The base rate appears nowhere, since both rates are measured inside their own group.</p>
+<p>Those numbers belong to one threshold. To judge the model and not our choice of threshold, look at all of them. Lower the threshold and you catch more events and raise more false alarms. Plot TPR against FPR for every threshold. The result is the <b>ROC curve</b> (receiver operating characteristic, a name from radar engineering). It runs from $(0,0)$, never alarm, to $(1,1)$, always alarm. A model that guesses has $\text{TPR}=\text{FPR}$, the diagonal. The base rate appears nowhere, since both rates are measured inside their own group.</p>
 <p>The area under this curve, the <b>AUC</b>, sums up the ordering in one number. It has a meaning that needs no curve at all.</p>
 <div class="thm"><p><b>Result.</b> The AUC is the probability that a randomly chosen event gets a higher score than a randomly chosen non-event.</p></div>
 <ol class="steps">
@@ -455,8 +485,9 @@ $$\text{precision}=\frac{\pi\,\text{TPR}}{\pi\,\text{TPR}+(1-\pi)\,\text{FPR}}$$
 <li><p><b>Cut the area into columns.</b> Each step to the right belongs to one non-event and adds a column of width $\frac1{n_0}$. Its height is the TPR reached so far, that is, the number of events with a higher score than this non-event, divided by $n_1$.</p></li>
 <li><p><b>Add the columns.</b> $$\text{AUC}=\frac{1}{n_0n_1}\sum_{\text{non-events}}\#\{\text{events that score higher}\}=\frac{\text{pairs in the right order}}{\text{all pairs}}$$ A tie moves the point diagonally and counts as half a pair.</p></li>
 <li><p><b>Go to the limit.</b> With large samples the share of pairs becomes the probability.</p></li></ol>
-<p>If the scores are normal, $N(d,1)$ for events and $N(0,1)$ for the rest, the difference $s_1-s_0$ is normal with mean $d$ and variance 2, so $\text{AUC}=N\big(\frac{d}{\sqrt2}\big)$. The chart uses this link.</p>
+<p>If the scores are normal, $N(d,1)$ for events and $N(0,1)$ for the rest, the difference $s_1-s_0$ is normal with mean $d$ and variance 2, so $\text{AUC}=N\big(\frac{d}{\sqrt2}\big)$. The chart uses this link. Its default AUC of 75% means $d=0.95$: defaulters score on average about one standard deviation higher. Banks often quote $2\,\text{AUC}-1$, here 50%, under the name accuracy ratio or Gini coefficient.</p>
 <p>The AUC comes with an error bar like every estimate. Under pure guessing all orderings of the scores are equally likely, and the standard error is $\sqrt{\frac{n_0+n_1+1}{12\,n_0n_1}}$ (the variance of the Mann-Whitney rank test). For 200 firms with 20 defaults that is 0.068. A measured AUC of 60% is then only 1.5 standard errors from guessing.</p>
+<p>For a rare event the ROC curve can flatter, because a small FPR of a huge group is still a large number of false alarms. Then plot precision against recall for every threshold. A model that guesses has precision $\pi$ at every recall, so here the base rate is the line to beat. One number that needs both to be high is their harmonic mean, $F_1=\frac{2\cdot\text{precision}\cdot\text{recall}}{\text{precision}+\text{recall}}$. At the default threshold it is $\frac{2\times0.327\times0.292}{0.327+0.292}=0.31$. It treats precision and recall as equally important. If you know the costs, use them.</p>
 
 <h3>Are the probabilities honest?</h3>
 <p>The AUC looks only at the order. Replace every probability by its square and the AUC does not move, although the probabilities are now wrong. If you price loans or size bets with them, their level matters. Two losses check it:</p>
@@ -469,9 +500,10 @@ $$\text{log loss}=-\frac1n\sum\big[y\ln q+(1-y)\ln(1-q)\big],\qquad\text{Brier s
 <p>Group the cases by the stated probability $q$, and let $o(q)$ be the share of events in the group. The same algebra inside each group gives</p>
 $$\text{Brier}=\underbrace{\text{average of }(q-o(q))^2}_{\text{dishonesty}}+\underbrace{\text{average of }o(q)\big(1-o(q)\big)}_{\text{lack of separation}}$$
 <p>A model is <b>calibrated</b> if $o(q)=q$: of all days with a stated 70%, about 70% are up days. The first part can be repaired without a new model: plot $o$ against $q$ on validation data and use the curve to translate. The second part cannot. A forecaster who always quotes the base rate is perfectly calibrated and useless. You need both.</p>
+<div class="eg"><p><b>Two groups of loans</b>, equally large. The model says 5% for the first, and 10% default. It says 40% for the second, and 30% default. Dishonesty: $\frac{0.05^2+0.10^2}2=0.00625$. Lack of separation: $\frac{0.1\times0.9+0.3\times0.7}2=0.150$. The Brier score is $0.156$. Quoting the base rate of 20% for everybody scores $0.2\times0.8=0.160$. After translating 5% into 10% and 40% into 30% the model scores $0.150$.</p></div>
 
 <h3>What is a hit rate of 53% worth?</h3>
-<p>Let a trade win $b$ with probability $h$ and lose 1 with probability $1-h$. Costs take $c$ per trade, measured in units of the average loss.</p>
+<p>The second report is still open. Its events are up days, which are not rare, and its mistakes are paid in money. Let a trade win $b$ with probability $h$ and lose 1 with probability $1-h$. Costs take $c$ per trade, measured in units of the average loss.</p>
 <ol class="steps">
 <li><p><b>Mean per trade:</b> $m=hb-(1-h)-c$.</p></li>
 <li><p><b>Standard deviation:</b> the outcome takes two values that lie $1+b$ apart, so it is $(1+b)$ times a yes-or-no variable, with deviation $(1+b)\sqrt{h(1-h)}$.</p></li>
@@ -487,8 +519,11 @@ $$\text{Brier}=\underbrace{\text{average of }(q-o(q))^2}_{\text{dishonesty}}+\un
 
 <h3>Where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake.</b> Choosing the threshold on the test set and then reporting precision from the same test set. The threshold is a fitted parameter. Choose it on validation data, or calculate it from costs as in {{logistic-regression}}.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Celebrating a high AUC for a rare event. With $\pi=0.1\%$, a model with an impressive AUC of 95% can still produce fifty false alarms for each hit. For rare events look at precision against recall at the thresholds you could really use.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Averaging up days and down days as if they paid the same. A hit rate counts days, an account counts money. Weight each case by the size of the move before deciding whether the model is good.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Celebrating a high AUC for a rare event. With $\pi=0.1\%$, a model with an impressive AUC of 95% can still produce fifty false alarms for each hit. Read the precision at the thresholds you could really use.</p></div>
+<div class="trap"><p><b>Common mistake.</b> Averaging up days and down days as if they paid the same. A hit rate counts days, an account counts money. Weight each case by the size of the move before deciding whether the model is good.</p></div>
+
+<h3>Back to the two reports</h3>
+<p>The default model is 87% accurate, less than a model that never raises an alarm. It is useful all the same: it orders the firms with an AUC of 75%, and among those it flags defaults are 3.3 times as frequent as usual. Whether its probabilities can be used for prices is a separate question, answered by calibration. The trading model with 53% has a Sharpe ratio of 0.95 before costs, 0.48 with costs of 3% of the average loss and nothing at 6%, and it takes 1,111 trades to tell it from a coin. Neither percentage had told us any of this.</p>`,
 ex:[
 [String.raw`<p>Of 1,000 firms 40 default. A model flags 100 firms, and 28 of these default. Compute recall, false positive rate, precision and accuracy. How accurate is a model that flags nobody? Which of the two would you want?</p>`,
  String.raw`<p>Recall: $\frac{28}{40}=70\%$. False alarms: $100-28=72$ among 960 healthy firms, so $\text{FPR}=\frac{72}{960}=7.5\%$. Precision: $\frac{28}{100}=28\%$. Correct cases: $28+(960-72)=916$, so accuracy is $91.6\%$.</p><p>Flagging nobody is right for all 960 healthy firms: $96.0\%$.</p><p>By accuracy the empty model wins. By usefulness it cannot: checking 100 firms finds 28 of the 40 defaults, against 4 if the 100 had been drawn at random. The model is seven times better than chance at the job that matters. Accuracy treats a missed default and a needless check as equally bad, and nobody in the bank does.</p>`],
@@ -502,6 +537,7 @@ ex:[
  String.raw`<p>The stake $f$ of your wealth buys $\frac fq$ contracts. Win: $1-f+\frac fq$. Loss: $1-f$. The odds are $\frac{1-q}q$, so Kelly gives $f=p-\frac{(1-p)q}{1-q}=\frac{p-q}{1-q}$.</p><p>Loss: $1-f=\frac{1-p}{1-q}$. Win: $1+f\cdot\frac{1-q}{q}=1+\frac{p-q}{q}=\frac pq$. (If $p<q$, bet on the opposite event and the same two factors appear.)</p><p>The log of your growth on a case is $\ln p-\ln q$ when it happens and $\ln(1-p)-\ln(1-q)$ when not. The average over cases is exactly (log loss of the market) minus (log loss of your model).</p><p>With truth 53% and $q=0.5$: saying 53% gives $0.53\ln1.06+0.47\ln0.94=0.00180$ per bet. Saying 55% gives $0.53\ln1.10+0.47\ln0.90=0.00099$. Saying 58% gives $0.53\ln1.16+0.47\ln0.84=-0.00328$.</p><p>All three models have the same hit rate and the same ordering. The honest one grows by 57% over 250 bets, the slightly proud one by 28%, and the overconfident one loses more than half of its money. Log loss is money, for anyone who bets by the book.</p>`]],
 f:[['Precision from the base rate',String.raw`\text{precision}=\frac{\pi\,\text{TPR}}{\pi\,\text{TPR}+(1-\pi)\,\text{FPR}}`,String.raw`$\pi$ share of events, TPR share of events caught, FPR share of non-events that trigger an alarm.`],
  ['Area under the ROC curve',String.raw`\text{AUC}=P(s_1>s_0),\qquad\text{s.e. under guessing}=\sqrt{\frac{n_0+n_1+1}{12n_0n_1}}`,String.raw`$s_1$ score of a random event, $s_0$ of a random non-event. For normal scores with distance $d$: $N(d/\sqrt2)$.`],
+ ['F1 score',String.raw`F_1=\frac{2\cdot\text{precision}\cdot\text{recall}}{\text{precision}+\text{recall}}`,'Harmonic mean of precision and recall. It ignores the correct silences and weighs both mistakes alike.'],
  ['Brier score and its parts',String.raw`\overline{(q-y)^2}=\overline{(q-o(q))^2}+\overline{o(q)(1-o(q))}`,String.raw`$q$ stated probability, $o(q)$ observed share among cases with that $q$.`],
  ['Sharpe ratio of a hit rate',String.raw`\sqrt N\,\frac{hb-(1-h)-c}{(1+b)\sqrt{h(1-h)}}`,String.raw`Hit rate $h$, win $b$ per 1 lost, cost $c$ per trade, $N$ independent trades a year. Break-even $h=\frac{1+c}{1+b}$.`]],
 read:[['fawcett','','The standard introduction to ROC curves, with the algorithms.'],['hanley','','The meaning of the area as a probability, and its standard error.'],['brier','','A two-page note by a weather forecaster that started the subject of honest probabilities.'],['gneiting','','The theory of scoring rules that reward honesty.'],['isl','Chapter 4, Classification','Confusion matrix, thresholds and ROC on credit data.']]});
@@ -511,11 +547,11 @@ body:String.raw`
 <h3>The question</h3>
 <p>You follow the textbook. You cut the data into five random parts, train on four, test on the fifth, and rotate. The model predicts the next month with a correlation of 0.70. You trade it and it knows nothing. What went wrong is not the model and not the software. The test broke its only promise: that the hidden data are new. In a time series almost nothing is new to somebody who has seen the days on both sides.</p>
 
-<h3>Setting it up</h3>
-<p>Let $r_t$ be the return of day $t$. A row of the data set belongs to one day $t$. It holds features $x_t$, known at the end of day $t$, and a target (also called label) that looks ahead $h$ days:</p>
+<h3>When is the answer of a row decided?</h3>
+<p>To see what is new we need dates. Let $r_t$ be the return of day $t$. A row of the data set belongs to one day $t$. It holds features $x_t$, known at the end of day $t$, and a target (also called label) that looks ahead $h$ days:</p>
 $$y_t=r_{t+1}+r_{t+2}+\dots+r_{t+h}$$
 <p>The row is <em>dated</em> $t$, but its answer is decided over the interval from $t+1$ to $t+h$. That interval is the key to everything on this page.</p>
-<p>{{bias-variance}} explained why cross-validation is honest: the test noise is independent of the fitted model, so the cross term vanishes. We now measure how badly this fails.</p>
+<p>{{bias-variance}} explained why cross-validation is honest: the noise in the test answers is independent of the fitted model. So the question is how independent the answers of two rows are.</p>
 
 <h3>How much do two neighbouring answers share?</h3>
 <div class="thm"><p><b>Result.</b> If daily returns are independent with equal variance $\sigma^2$, then</p>$$\operatorname{Corr}(y_t,y_{t+k})=\frac{h-k}{h}\quad\text{for }k<h,\qquad 0\ \text{for }k\ge h$$</div>
@@ -530,25 +566,32 @@ $$y_t=r_{t+1}+r_{t+2}+\dots+r_{t+h}$$
 $$E[D]=\sum_{d\ge0}q^{2d}=\frac{1}{1-q^2}$$
 <p>With $K=5$ this is $1.04$ days. A “model” that simply copies the answer of the nearest training day reaches an expected correlation of about $1-\frac{E[D]}{h}=1-\frac{1.04}{20}=0.95$ on noise.</p>
 <p>A real model does not know the date. But it knows the features, and slow features give the date away. A valuation ratio, a yearly volatility or a macro series hardly moves overnight. Two rows with nearly equal features are nearly always neighbours in time. A flexible model such as a nearest-neighbour rule, a deep tree or a network can use this. A straight line with two coefficients can use it less. So the leak is largest for exactly those models that people buy for their flexibility.</p>
-<p>In the default chart the ten most similar rows are averaged. Over many simulated histories the average scores are:</p>
-<table><tr><th>Test</th><th>Average score</th><th>Truth</th></tr>
-<tr><td>Shuffled</td><td>0.70</td><td>0</td></tr>
-<tr><td>Five blocks in time order</td><td>0.07</td><td>0</td></tr>
-<tr><td>Blocks with purge and embargo</td><td>0.00</td><td>0</td></tr>
-<tr><td>Walk forward with purge</td><td>0.00</td><td>0</td></tr></table>
+<p>The default chart shows such a model. It forecasts with the average answer of the ten most similar rows. The returns are pure noise, so the true score is 0. Over many simulated histories the shuffled test reports 0.70 on average.</p>
 
 <h3>Purging: a rule for overlap</h3>
-<p>Blocks keep neighbours together, so only the edges leak. Let the test block hold the days $a$ to $b$. Its answers are decided on the days $a+1$ to $b+h$. A training row $j$ is decided on $j+1$ to $j+h$.</p>
+<p>The first repair is to stop shuffling. Cut time into five blocks and hide one whole block at a time. Neighbours now stay together, and the average score falls from 0.70 to 0.07. It is still not zero, because the rows at the edges of a block have neighbours on the other side. Let the test block hold the days $a$ to $b$. Its answers are decided on the days $a+1$ to $b+h$. A training row $j$ is decided on $j+1$ to $j+h$.</p>
 <ol class="steps">
 <li><p><b>When do two intervals overlap?</b> When each begins before the other ends: $j+1\le b+h$ and $a+1\le j+h$.</p></li>
 <li><p><b>Solve for $j$.</b> The row must go if $a-h+1\le j\le b+h-1$.</p></li>
 <li><p><b>Read the result.</b> Besides the test block itself, $h-1$ rows before it and $h-1$ rows after it are deleted from training. This is the <b>purge</b>.</p></li></ol>
 <div class="def"><p><b>Embargo.</b> Also leave out a further $e$ rows after each test block. Reason: the features of those rows are often built from a trailing window that contains test days, and volatility spreads over weeks. López de Prado suggests about 1% of the sample as a small safety margin. Before the test block no embargo is needed, because information flows forward.</p></div>
+<div class="eg"><p><b>The default chart, by hand.</b> 300 days, 5 folds of 60, $h=20$, embargo 5. Take the middle test block, days 121 to 180.</p>
+<ul><li>Training rows before it must satisfy $j\le121-20=101$. Rows 102 to 120 are purged: 19 rows.</li>
+<li>Training rows after it must satisfy $j\ge180+20=200$. Rows 181 to 199 are purged: 19 rows. The embargo removes 200 to 204.</li>
+<li>Training set: $101+(300-204)=197$ rows of the 240 that ordinary cross-validation would use.</li></ul>
+<p>The honest test costs 18% of the training data. It also makes clear how little there is: 300 days hold about $\frac{300}{20}=15$ answers that do not overlap. The standard error of a correlation from 15 independent cases is about $\frac1{\sqrt{15}}=0.26$. This is why the dots in the chart scatter so widely.</p></div>
 
 <h3>Three honest designs</h3>
+<p>The rule says which rows to delete around a test block. It does not say how to lay out the blocks. That depends on what you want to know.</p>
 <p><b>Purged blocks.</b> Every row is tested once and most data are used for training. The model is sometimes trained on the future of the test period. That is legitimate for the question “does this pattern exist?” It is not a simulation of trading.</p>
 <p><b>Walk forward.</b> Train on the past, test on the next period, move on. This answers the question “what would I have earned?” The training window can grow or roll. A growing window has less variance, a rolling one adapts faster. The last $h-1$ rows before each test period must still be purged, which is often forgotten. Its weaknesses: the early tests rest on little data, and there is only <em>one</em> path through history. With a single path you can improve the backtest by hand until it is lucky.</p>
-<p><b>Combinatorial purged cross-validation.</b> Cut time into $N$ blocks and hide $k$ of them at once, in all possible ways, with purge and embargo at every edge.</p>
+<p>On the noise of the default chart both designs find what is there, which is nothing:</p>
+<table><tr><th>Test</th><th>Average score</th><th>Truth</th></tr>
+<tr><td>Shuffled</td><td>0.70</td><td>0</td></tr>
+<tr><td>Five blocks in time order</td><td>0.07</td><td>0</td></tr>
+<tr><td>Blocks with purge and embargo</td><td>0.00</td><td>0</td></tr>
+<tr><td>Walk forward with purge</td><td>0.00</td><td>0</td></tr></table>
+<p><b>Combinatorial purged cross-validation</b> answers the last weakness. Cut time into $N$ blocks and hide $k$ of them at once, in all possible ways, with purge and embargo at every edge.</p>
 <ol class="steps">
 <li><p><b>Number of tests:</b> $\binom Nk$ ways to choose the hidden blocks.</p></li>
 <li><p><b>Number of block forecasts:</b> each test produces $k$, so $k\binom Nk$ in total. By symmetry each block receives $\frac kN\binom Nk$.</p></li>
@@ -556,6 +599,7 @@ $$E[D]=\sum_{d\ge0}q^{2d}=\frac{1}{1-q^2}$$
 <p>With $N=6$ and $k=2$: 15 tests and 5 complete out-of-sample histories. Instead of one Sharpe ratio you get five and can see their spread. The five are not independent, since they share the same days, so the spread is a lower limit for your uncertainty.</p>
 
 <h3>Leaks that no split can repair</h3>
+<p>So far the leak came through the answers. It can also come through the features, or through you, and then every one of these designs passes it on.</p>
 <ul>
 <li><b>Scaling with the future.</b> Standardising a feature with the mean of the whole history puts the future into every row. The effect is large even on pure noise. Take a random walk $x_0,\dots,x_T$ and buy whenever $x_t$ is below the average $\bar x$ of the whole sample. The next step $x_{t+1}-x_t$ is contained in each of the $T-t$ later values, so it enters $\bar x$ with weight $\frac{T-t}{T+1}$ and $$E\big[(\bar x-x_t)(x_{t+1}-x_t)\big]=\sigma^2\,\frac{T-t}{T+1}>0$$ In simulations of ten years of pure noise this rule earns an average yearly Sharpe ratio of 0.33, and it makes money in 91% of the histories.</li>
 <li><b>Numbers that did not exist yet.</b> Earnings are published weeks after the quarter ends. Economic data are revised. Use the first published value and the date of publication.</li>
@@ -563,19 +607,16 @@ $$E[D]=\sum_{d\ge0}q^{2d}=\frac{1}{1-q^2}$$
 <li><b>Choosing features on all data.</b> Picking the 20 best of 1,000 signals by their correlation in the full sample, and cross-validating afterwards, tests nothing. Every choice that looks at $y$ belongs <em>inside</em> the training part of each fold.</li></ul>
 
 <h3>The last pile, opened once</h3>
-<p>All designs above lose their honesty when they are used to choose. If you try 50 settings and keep the best cross-validated one, its score is the maximum of 50 noisy numbers. {{backtest-overfitting}} calculates how large that is. Keep the most recent stretch of data, longer than $h$ days after everything else, in a drawer. Decide on one model. Write down what result would make you stop. Then open the drawer once. If you look, change something and look again, it has become training data, and no new drawer can be made except by waiting.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>The default chart, by hand.</b> 300 days, 5 folds of 60, $h=20$, embargo 5. Take the middle test block, days 121 to 180.</p>
-<ul><li>Training rows before it must satisfy $j\le121-20=101$. Rows 102 to 120 are purged: 19 rows.</li>
-<li>Training rows after it must satisfy $j\ge180+20=200$. Rows 181 to 199 are purged: 19 rows. The embargo removes 200 to 204.</li>
-<li>Training set: $101+(300-204)=197$ rows of the 240 that ordinary cross-validation would use.</li></ul>
-<p>The honest test costs 18% of the training data. It also makes clear how little there is: 300 days hold about $\frac{300}{20}=15$ answers that do not overlap. The standard error of a correlation from 15 independent cases is about $\frac1{\sqrt{15}}=0.26$. This is why the dots in the chart scatter so widely.</p></div>
+<p>All designs above lose their honesty when they are used to choose. If you try 50 settings and keep the best cross-validated one, its score is the maximum of 50 noisy numbers. {{backtest-overfitting}} calculates how large that is.</p>
+<p>The first defence is to put the choice inside the test. For each outer test block, compare the 50 settings by a second, purged cross-validation that uses only the training rows of that block. Fit the winner on those rows and score it on the outer block. This is <b>nested cross-validation</b>. The outer score then judges the whole procedure, choice included. With five outer and five inner blocks it costs $5\times(5\times50+1)=1{,}255$ fits instead of 250.</p>
+<p>The second defence covers the choices that no code records. Keep the most recent stretch of data, longer than $h$ days after everything else, in a drawer. Decide on one model. Write down what result would make you stop. Then open the drawer once. If you look, change something and look again, it has become training data, and no new drawer can be made except by waiting.</p>
 
 <h3>Where it goes wrong</h3>
 <div class="trap"><p><b>Common mistake.</b> Trusting the default of the software. Many functions shuffle unless told otherwise, and a time-ordered splitter usually has no idea that your target looks 20 days ahead.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Forgetting the other stocks. In a panel, all stocks on the same day share the market move. If Tuesday’s row for one bank is in training and Tuesday’s row for another bank is in the test, the answer leaks sideways. Always split by date, for all assets together.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Taking a drop in the score as bad news. When purging turns 0.70 into 0.00, nothing was lost. You have learned for free what the market would have charged for.</p></div>`,
+
+<h3>Back to the 0.70</h3>
+<p>The model had read the answers next door. A target over 20 days shares 95% of its content with the target of the next day, and slow features told the model which rows were neighbours. Whole blocks brought the score down to 0.07. Deleting every row whose interval touches the test block, plus a short embargo, brought it to 0.00. Nothing was lost on the way. You have learned for free what the market would have charged for. What remains is modest and true: 300 days hold about 15 separate answers, and each look at the last pile uses it up.</p>`,
 ex:[
 [String.raw`<p>You predict the return over the next 5 days. What is the correlation between the answers of Monday and Wednesday of the same week, if daily returns are independent? And between the answers of days that are one week (5 trading days) apart? What changes if you keep only every fifth row?</p>`,
  String.raw`<p>Monday to Wednesday is $k=2$, so $\frac{5-2}{5}=0.6$. The answers share three days.</p><p>Five trading days apart, $k=5=h$: no common day, correlation 0.</p><p>With every fifth row the targets do not overlap at all, and ordinary error bars and tests become valid. You keep only a fifth of the rows, but you lose much less than four fifths of the information, because the other rows were mostly repetitions. Many people keep all rows for fitting and use non-overlapping ones to check how sure they can be.</p>`],
@@ -597,17 +638,18 @@ body:String.raw`
 <h3>The question</h3>
 <p>You have a list of stocks with two features each, and you know which ones beat the market afterwards. Suppose a straight line separates winners from losers. Then infinitely many lines do, and they disagree about the next stock. Which one deserves trust? Vapnik’s answer is geometric: choose the line that keeps the greatest distance from both groups, because it leaves the most room for small changes. This idea leads to three others that spread far beyond it: a loss that ignores easy cases, a solution that depends on a few points only, and a way to compute in huge spaces without ever going there.</p>
 
-<h3>Setting it up: distance and margin</h3>
-<p>Code the groups as $y_i=+1$ and $y_i=-1$. A border is the set of points with $w^\top x+b=0$, and we predict the sign of $f(x)=w^\top x+b$.</p>
+<h3>The widest street between two groups</h3>
+<p>To choose the line with the most room we must first measure room. Code the groups as $y_i=+1$ and $y_i=-1$. A border is the set of points with $w^\top x+b=0$, and we predict the sign of $f(x)=w^\top x+b$.</p>
 <ol class="steps">
 <li><p><b>$w$ is perpendicular to the border.</b> For two points $u,v$ on it, $w^\top(u-v)=-b+b=0$.</p></li>
 <li><p><b>Distance of a point.</b> Walk from the border point $x_0$ along the unit vector $\frac{w}{\|w\|}$ for a distance $r$ to reach $x$. Then $f(x)=w^\top\big(x_0+r\frac w{\|w\|}\big)+b=r\|w\|$. So $r=\frac{f(x)}{\|w\|}$, with a sign that tells the side.</p></li>
 <li><p><b>Fix the scale.</b> $(w,b)$ and $(5w,5b)$ describe the same border. We remove this freedom by demanding $y_if(x_i)=1$ for the closest points. Their distance is then $\frac1{\|w\|}$, and the empty street between the groups has width $\frac{2}{\|w\|}$.</p></li></ol>
 <div class="def"><p><b>The maximum margin problem.</b> The widest street is the shortest $w$:</p>$$\min_{w,b}\ \tfrac12\|w\|^2\quad\text{subject to}\quad y_i(w^\top x_i+b)\ge1\ \text{ for all }i$$</div>
 <p>A bowl-shaped goal with linear conditions: one valley, no false answers. $\frac12\|w\|^2$ is also exactly the ridge penalty of {{regularization}}. A wide street and small coefficients are the same wish.</p>
+<div class="eg"><p><b>Three stocks, solved by hand.</b> Winners at $(3,1)$ and $(3,-1)$, a loser at $(1,0)$. By symmetry the border is vertical, halfway between $x_1=1$ and $x_1=3$: $w=(1,0)$, $b=-2$. Check: $f=1,1,-1$. All three lie on the edge, and the street is $\frac{2}{1}=2$ wide.</p></div>
 
 <h3>The dual problem: only the kerb counts</h3>
-<p>Use a multiplier for every condition, as in {{optimization}}. With $\alpha_i\ge0$,</p>
+<p>Three stocks can be solved by looking. For many we need the conditions of an optimum, and they reveal which points matter. Use a multiplier for every condition, as in {{optimization}}. With $\alpha_i\ge0$,</p>
 $$\mathcal L=\tfrac12\|w\|^2-\sum_i\alpha_i\big[y_i(w^\top x_i+b)-1\big]$$
 <ol class="steps">
 <li><p><b>Derivative in $w$ equal to zero:</b> $w=\sum_i\alpha_iy_ix_i$. The border direction is a weighted sum of the data points.</p></li>
@@ -615,14 +657,16 @@ $$\mathcal L=\tfrac12\|w\|^2-\sum_i\alpha_i\big[y_i(w^\top x_i+b)-1\big]$$
 <li><p><b>Insert both.</b> The term with $b$ vanishes. $\frac12\|w\|^2-w^\top\sum\alpha_iy_ix_i=-\frac12\|w\|^2$. What remains is to maximise $$\sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\,x_i^\top x_j,\qquad\alpha_i\ge0,\ \sum_i\alpha_iy_i=0$$</p></li>
 <li><p><b>Which multipliers are positive?</b> At the solution, a condition that holds with room to spare has multiplier zero: $\alpha_i\big[y_if(x_i)-1\big]=0$. So $\alpha_i>0$ is possible only for points exactly on the edge of the street.</p></li></ol>
 <div class="thm"><p><b>Result.</b> The border depends only on the points with $\alpha_i>0$, the <b>support vectors</b>. Every other point can be moved (without crossing the edge) or deleted, and nothing changes. New points are classified by</p>$$f(x)=\sum_i\alpha_iy_i\,x_i^\top x+b$$</div>
-<p>Look at where the data appear: only in products $x_i^\top x_j$. Keep this in mind for the kernel trick.</p>
+<div class="eg"><p><b>The three stocks again.</b> Multipliers: the two winners share by symmetry, $\alpha_1=\alpha_2=a$, and $\sum\alpha_iy_i=0$ gives $\alpha_3=2a$. The first coordinate of $w=\sum\alpha_iy_ix_i$ is $3a+3a-2a=4a=1$, so $a=\frac14$ and $\alpha_3=\frac12$. The second coordinate is $a-a=0$. Correct.</p>
+<p>Check the value: $\sum\alpha_i-\frac12\|w\|^2=1-\frac12=\frac12$, equal to $\frac12\|w\|^2$. Both problems agree, as they must.</p></div>
+<p>Look at where the data appear: only in products $x_i^\top x_j$. The kernel trick below rests on this.</p>
 
 <h3>When the groups overlap: slack and the hinge</h3>
-<p>Real groups overlap and no street is empty. Allow each point a violation $\xi_i\ge0$ and charge $C$ for each unit:</p>
+<p>So far a clean line had to exist. Real groups overlap and no street is empty. Allow each point a violation $\xi_i\ge0$ and charge $C$ for each unit:</p>
 $$\min_{w,b,\xi}\ \tfrac12\|w\|^2+C\sum_i\xi_i\quad\text{subject to}\quad y_if(x_i)\ge1-\xi_i,\ \ \xi_i\ge0$$
 <p>For a given border nobody pays more than necessary, so $\xi_i=\max(0,1-y_if(x_i))$. Insert this and the conditions disappear:</p>
 $$\min_{w,b}\ \tfrac12\|w\|^2+C\sum_i\max\big(0,1-y_if(x_i)\big)$$
-<p>The second term is the <b>hinge loss</b>. The support vector machine is therefore a penalised classifier like those of the last chapters, with another loss. Divide by $nC$ and you see a ridge penalty with $\lambda=\frac{1}{nC}$. A large $C$ is a weak penalty.</p>
+<p>The second term is the <b>hinge loss</b>. The support vector machine is therefore a penalised classifier like those of the last chapters, with another loss. Divide by $nC$ and you see a ridge penalty with $\lambda=\frac{1}{nC}$. A large $C$ is a weak penalty. In the default chart, $C=1$ gives a street 0.81 wide with 24 support vectors among 80 stocks. With $C=100$ the street narrows to 0.44, with $C=0.05$ it widens to 2.01.</p>
 <table><tr><th>Margin $m=yf(x)$</th><th>Hinge $\max(0,1-m)$</th><th>Log loss $\ln(1+e^{-m})$</th></tr>
 <tr><td>3 (far on the right side)</td><td>0</td><td>0.049</td></tr>
 <tr><td>1 (edge of the street)</td><td>0</td><td>0.313</td></tr>
@@ -631,7 +675,7 @@ $$\min_{w,b}\ \tfrac12\|w\|^2+C\sum_i\max\big(0,1-y_if(x_i)\big)$$
 <p>Both grow like a straight line for bad mistakes. They differ on the right: the hinge is exactly zero from 1 on, so easy points have no influence at all. {{logistic-regression}} always listens a little to everybody, and in return it delivers probabilities. In the dual the only change is an upper limit, $0\le\alpha_i\le C$. Points with $\alpha_i=C$ are the ones inside the street or on the wrong side.</p>
 
 <h3>The kernel trick</h3>
-<p>A ring cannot be separated by a line in the plane. It can be separated in a richer space. Send each point $(x_1,x_2)$ to</p>
+<p>Slack forgives points on the wrong side of a line. It does not help when a line is the wrong shape. A ring cannot be separated by a line in the plane. It can be separated in a richer space. Send each point $(x_1,x_2)$ to</p>
 $$\phi(x)=\big(x_1^2,\ \sqrt2\,x_1x_2,\ x_2^2\big)$$
 <p>In this space the circle $x_1^2+x_2^2=r^2$ is the flat plane “first plus third coordinate equals $r^2$”. We could compute $\phi$ for all points. The surprise is that we need not. The method uses only products, and</p>
 $$\phi(x)^\top\phi(z)=x_1^2z_1^2+2x_1x_2z_1z_2+x_2^2z_2^2=(x_1z_1+x_2z_2)^2=(x^\top z)^2$$
@@ -642,23 +686,22 @@ $$\phi(x)^\top\phi(z)=x_1^2z_1^2+2x_1x_2z_1z_2+x_2^2z_2^2=(x_1z_1+x_2z_2)^2=(x^\
 <li>$k(x,z)=e^{-\gamma\|x-z\|^2}$ is the Gaussian kernel, the “flexible” setting. In one dimension $e^{-\gamma(x-z)^2}=e^{-\gamma x^2}e^{-\gamma z^2}e^{2\gamma xz}$, and the series $e^{2\gamma xz}=\sum_k\frac{(2\gamma)^k}{k!}x^kz^k$ is an infinite sum of products. So $\phi$ has infinitely many coordinates, $e^{-\gamma x^2}\sqrt{\frac{(2\gamma)^k}{k!}}\,x^k$. We calculate in an infinite space with one exponential.</li></ul>
 <p>Not every function is a kernel. For any numbers $c_i$ we need $\sum_{i,j}c_ic_jk(x_i,x_j)=\big\|\sum_ic_i\phi(x_i)\big\|^2\ge0$. The table of all $k(x_i,x_j)$ must be positive semidefinite, like a covariance matrix. This condition is also sufficient (Mercer’s theorem gives the general statement).</p>
 <p>With the Gaussian kernel $f(x)=\sum\alpha_iy_ie^{-\gamma\|x-x_i\|^2}+b$ has a simple reading. Each support vector votes for its own group, and its vote fades with distance. $\gamma$ sets how fast.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>Three stocks, solved by hand.</b> Winners at $(3,1)$ and $(3,-1)$, a loser at $(1,0)$. By symmetry the border is vertical, halfway between $x_1=1$ and $x_1=3$: $w=(1,0)$, $b=-2$. Check: $f=1,1,-1$. All three lie on the edge, and the street is $\frac{2}{1}=2$ wide.</p>
-<p>Multipliers: the two winners share by symmetry, $\alpha_1=\alpha_2=a$, and $\sum\alpha_iy_i=0$ gives $\alpha_3=2a$. The first coordinate of $w=\sum\alpha_iy_ix_i$ is $3a+3a-2a=4a=1$, so $a=\frac14$ and $\alpha_3=\frac12$. The second coordinate is $a-a=0$. Correct.</p>
-<p>Check the value: $\sum\alpha_i-\frac12\|w\|^2=1-\frac12=\frac12$, equal to $\frac12\|w\|^2$. Both problems agree, as they must.</p></div>
 <div class="eg"><p><b>A kernel, solved by hand.</b> One feature: a winner at $x=0$, losers at $x=-2$ and $x=2$. No single cut separates them. With $k(x,z)=(xz)^2$ the hidden map is $\phi(x)=x^2$, and the points become $0$ and $4$. The widest gap has its middle at $x^2=2$. So $f=1-\frac{x^2}2$: at 0 it is $+1$, at $\pm2$ it is $-1$. In the original feature the border consists of two cuts, at $x=\pm\sqrt2=\pm1.41$. “Beats the market when the signal is moderate” has become a linear rule.</p></div>
 <p>On the chart, choose the ring. The straight border is wrong for about 45% of new stocks. With the quadratic kernel the error falls to 14%, and the rest is mostly the noise that was built in.</p>
 
-<h3>How it is used in practice</h3>
+<h3>How it is used, and where it goes wrong</h3>
 <ul>
 <li><b>Standardise</b> the features first. The width of a street has no meaning when one axis is in dollars and the other in percent.</li>
 <li><b>Choose $C$ and $\gamma$</b> together, on a logarithmic grid, with the honest splits of {{time-series-validation}}.</li>
 <li><b>Good fit:</b> a few hundred to some ten thousand cases, clean labels, more features than cases, for example text of company reports.</li>
 <li><b>Poor fit:</b> very noisy labels, millions of rows (the table of kernels has $n^2$ entries), a need for probabilities or for an explanation. For forecasting returns, penalised regression and trees are used far more often.</li>
+<li><b>More than two classes.</b> Train one machine for each class against the rest and take the class with the largest $f(x)$, or one for each pair of classes and let them vote.</li>
 <li><b>Regression.</b> The same idea with a tube around the curve, inside which errors are free, is called support vector regression.</li></ul>
 <div class="trap"><p><b>Common mistake.</b> Taking $f(x)$ for a probability or for conviction. It is a distance in units that depend on $C$ and the kernel. If you need a probability, fit a logistic curve to $f(x)$ on validation data, and check its calibration.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Reading a border through clean training data as skill. With a large $\gamma$ every set of distinct points can be separated without error, coin tosses included. The last exercise shows what such a machine has learned.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Reading a border through clean training data as skill. With a large $\gamma$ every set of distinct points can be separated without error, coin tosses included. The last exercise shows what such a machine has learned.</p></div>
+
+<h3>Which line deserves trust?</h3>
+<p>The one with the widest street, which is also the one with the smallest coefficients. It rests on the few points at the kerb, and all others could be deleted. When the groups overlap, the price $C$ decides how much a violation costs, and the machine becomes a ridge-penalised classifier that ignores easy cases. When no line fits, a kernel replaces the product of two points and the same calculation draws a curve: on the ring the error falls from 45% to 14%. Width is a promise about new data only if $C$ and $\gamma$ were chosen on data kept aside.</p>`,
 ex:[
 [String.raw`<p>A border has $w=(3,4)$ and $b=-5$. How wide is the street? Give $f$, the distance from the border and the hinge loss for a winner at $(3,1)$, a winner at $(1,0.6)$ and a loser at $(1,1)$.</p>`,
  String.raw`<p>$\|w\|=\sqrt{9+16}=5$, so the street is $\frac25=0.4$ wide.</p><p>$(3,1)$: $f=9+4-5=8$, distance $\frac85=1.6$. The margin is 8, the hinge loss 0.</p><p>$(1,0.6)$: $f=3+2.4-5=0.4$, distance $0.08$. It is on the correct side but inside the street. Loss $1-0.4=0.6$.</p><p>The loser $(1,1)$: $f=3+4-5=2$. The margin is $yf=-2$, wrong side, distance $0.4$ from the border, loss $1+2=3$.</p><p>Only the last two would influence the border. The first could move anywhere further out without any effect.</p>`],
@@ -680,37 +723,19 @@ body:String.raw`
 <h3>The question</h3>
 <p>Ask an experienced credit officer how she decides, and you will hear no equation. “If debt is above 60%, I look at the interest cover. If that is below two, I refuse.” Such rules have two advantages over a straight line. They can treat the same feature differently in different situations, and a human can check them. Can a machine learn a checklist of this kind from data? It can, and the method is almost embarrassingly simple. The difficult part is knowing when to stop.</p>
 
-<h3>Setting it up</h3>
+<h3>A checklist is a set of boxes</h3>
 <p>A <b>decision tree</b> asks a sequence of questions of the form “is feature $j$ below $c$?”. Each answer leads to the next question, until a <b>leaf</b> is reached. The questions cut the space of features into boxes $B_1,\dots,B_L$, one for each leaf. All cases in one box receive the same prediction:</p>
 $$\hat f(x)=\sum_{l=1}^L\hat y_l\,\mathbf 1\{x\in B_l\}$$
 <p>With squared loss the best constant for a box is the average of the training targets in it. That is Result 1 of {{learning-from-data}}. For yes-or-no targets this average is the share of “yes”, an estimate of the probability. So once the boxes are known, there is nothing left to fit. Everything is in the choice of the cuts.</p>
 
-<h3>The gain of one cut, derived</h3>
-<p>Take a group of $n$ cases with average $\bar y$. Its variation is $V=\sum(y_i-\bar y)^2$. A cut sends $n_L$ cases to the left and $n_R$ to the right.</p>
+<h3>The gain of one cut</h3>
+<p>Start with a single question. How much does it help? Take a group of $n$ cases with average $\bar y$. Its variation is $V=\sum(y_i-\bar y)^2$. A cut sends $n_L$ cases to the left and $n_R$ to the right.</p>
 <div class="thm"><p><b>Result.</b> The variation left inside the two groups is $V_L+V_R=V-G$ with the gain</p>$$G=\frac{n_Ln_R}{n}\,(\bar y_L-\bar y_R)^2$$</div>
 <ol class="steps">
 <li><p><b>Split the variation of the left group.</b> With $y_i-\bar y=(y_i-\bar y_L)+(\bar y_L-\bar y)$, the cross term sums to zero because deviations from the group’s own mean do. So $\sum_L(y_i-\bar y)^2=V_L+n_L(\bar y_L-\bar y)^2$. The same holds on the right.</p></li>
 <li><p><b>Add.</b> $V=V_L+V_R+n_L(\bar y_L-\bar y)^2+n_R(\bar y_R-\bar y)^2$. The last two terms are the gain.</p></li>
 <li><p><b>Simplify.</b> $\bar y=\frac{n_L\bar y_L+n_R\bar y_R}{n}$, so $\bar y_L-\bar y=\frac{n_R}{n}(\bar y_L-\bar y_R)$ and $\bar y_R-\bar y=-\frac{n_L}{n}(\bar y_L-\bar y_R)$. Insert: $\frac{n_Ln_R^2+n_Rn_L^2}{n^2}(\bar y_L-\bar y_R)^2$, and $n_Ln_R(n_R+n_L)=n_Ln_Rn$.</p></li></ol>
 <p>The formula shows what the tree is looking for: two groups with different averages, both of reasonable size. The gain is never negative. Every cut makes the fit on old data at least as good, useful or not.</p>
-
-<h3>Growing: one greedy step after another</h3>
-<ol class="steps">
-<li><p>For each feature, sort the cases by its value. Slide the cut from left to right, updating the two sums, and note the largest gain. After sorting, this needs one pass.</p></li>
-<li><p>Take the best feature and the best cut. Divide the cases.</p></li>
-<li><p>Repeat in each part, until a part is too small or the tree is deep enough.</p></li></ol>
-<p>The procedure is <b>greedy</b>. It takes the best next cut and never reconsiders. Finding the best tree as a whole would mean trying an astronomical number of combinations. Greed can fail: the third exercise shows a perfect pattern that no single first cut can see.</p>
-<p>Only the <em>order</em> of a feature’s values matters for the search. Replacing company size by its logarithm gives the same groups. Trees therefore need no scaling and do not care about outliers in the features, which is a relief after {{gradient-descent}}.</p>
-
-<h3>Yes-or-no targets: Gini and entropy</h3>
-<p>Let $p$ be the share of defaults in a group. How mixed is it?</p>
-$$\text{Gini}=2p(1-p),\qquad\text{entropy}=-p\ln p-(1-p)\ln(1-p)$$
-<ul>
-<li><b>Gini is squared error.</b> For zeros and ones with average $p$ the variation per case is $p(1-p)$. Gini is twice that.</li>
-<li><b>Entropy is log loss.</b> It is the average log loss when you state $p$ for every member of the group.</li></ul>
-<p>A cut is judged by the average impurity of the two parts, weighted by their sizes. Because both functions bend downwards, the weighted average of two different groups is always lower than the impurity of the group they came from. The simple error rate, $\min(p,1-p)$, consists of two straight lines and misses progress. Take 80 good and 80 bad loans. Cut A gives groups (60 good, 20 bad) and (20, 60). Cut B gives (40, 80) and (40, 0). Both leave 40 mistakes in 160. But B has isolated 40 loans that never failed, and Gini notices: $0.375$ for A, $\frac{120}{160}\times\frac49=0.333$ for B.</p>
-
-<h3>A worked example</h3>
 <div class="eg"><p><b>Six companies</b>, ordered by debt, with next year’s excess return in percent: $2,\ 1,\ 3,\ -2,\ -3,\ -1$. The mean is 0 and the variation is $4+1+9+4+9+1=28$. Try all five cuts:</p>
 <table><tr><th>Cut after</th><th>Left average</th><th>Right average</th><th>Gain</th><th>Variation left</th></tr>
 <tr><td>1</td><td>2.0</td><td>$-0.4$</td><td>$\frac{1\cdot5}6(2.4)^2=4.80$</td><td>23.20</td></tr>
@@ -718,10 +743,29 @@ $$\text{Gini}=2p(1-p),\qquad\text{entropy}=-p\ln p-(1-p)\ln(1-p)$$
 <tr><td><b>3</b></td><td>2.0</td><td>$-2.0$</td><td>$\frac{3\cdot3}6(4)^2=\mathbf{24.00}$</td><td><b>4.00</b></td></tr>
 <tr><td>4</td><td>1.0</td><td>$-2.0$</td><td>$\frac{4\cdot2}6(3)^2=12.00$</td><td>16.00</td></tr>
 <tr><td>5</td><td>0.2</td><td>$-1.0$</td><td>$\frac{5\cdot1}6(1.2)^2=1.20$</td><td>26.80</td></tr></table>
-<p>The third cut wins and leaves 14% of the variation. Check: left group $2,1,3$ around 2 has variation 2, the right group also 2, together 4.</p>
-<p>Now the warning. Shuffle the six returns at random and search again. The best of five cuts will still find a gain. With 120 observations of pure noise, one cut fixed in advance explains $\frac1{119}=0.8\%$ of the variation on average. The best of the 119 possible cuts explains about 4%, almost five times as much.</p></div>
+<p>The third cut wins and leaves 14% of the variation. Check: left group $2,1,3$ around 2 has variation 2, the right group also 2, together 4.</p></div>
+
+<h3>Growing: one greedy step after another</h3>
+<p>One question gives two answers. For a whole checklist, repeat the same search inside each part.</p>
+<ol class="steps">
+<li><p>For each feature, sort the cases by its value. Slide the cut from left to right, updating the two sums, and note the largest gain. After sorting, this needs one pass.</p></li>
+<li><p>Take the best feature and the best cut. Divide the cases.</p></li>
+<li><p>Repeat in each part, until a part is too small or the tree is deep enough.</p></li></ol>
+<p>With the six companies the second round offers little. In the left group $2,1,3$ the cut after the second company separates averages of $1.5$ and $3$, a gain of $\frac{2\cdot1}3(1.5)^2=1.5$. In the right group $-2,-3,-1$ the best gain is again $1.5$. After 24 for the first question, that is very little. Keep these two numbers in mind.</p>
+<p>The procedure is <b>greedy</b>. It takes the best next cut and never reconsiders. Finding the best tree as a whole would mean trying an astronomical number of combinations. Greed can fail: the third exercise shows a perfect pattern that no single first cut can see.</p>
+<p>Only the <em>order</em> of a feature’s values matters for the search. Replacing company size by its logarithm gives the same groups. Trees therefore need no scaling and do not care about outliers in the features, which is a relief after {{gradient-descent}}.</p>
+
+<h3>Yes-or-no targets: Gini and entropy</h3>
+<p>The credit officer asks whether a borrower defaults, not how large a return will be. The same search works once we can measure how good a group is. Let $p$ be the share of defaults in a group. How mixed is it?</p>
+$$\text{Gini}=2p(1-p),\qquad\text{entropy}=-p\ln p-(1-p)\ln(1-p)$$
+<ul>
+<li><b>Gini is squared error.</b> For zeros and ones with average $p$ the variation per case is $p(1-p)$. Gini is twice that.</li>
+<li><b>Entropy is log loss.</b> It is the average log loss when you state $p$ for every member of the group.</li></ul>
+<p>With more than two classes and shares $p_1,\dots,p_K$ the general forms are $\sum_kp_k(1-p_k)$ and $-\sum_kp_k\ln p_k$.</p>
+<p>A cut is judged by the average impurity of the two parts, weighted by their sizes. Because both functions bend downwards, the weighted average of two different groups is always lower than the impurity of the group they came from. The simple error rate, $\min(p,1-p)$, consists of two straight lines and misses progress. Take 80 good and 80 bad loans. Cut A gives groups (60 good, 20 bad) and (20, 60). Cut B gives (40, 80) and (40, 0). Both leave 40 mistakes in 160. But B has isolated 40 loans that never failed, and Gini notices: $0.375$ for A, $\frac{120}{160}\times\frac49=0.333$ for B.</p>
 
 <h3>Knowing when to stop</h3>
+<p>The search always finds something, also where there is nothing. Shuffle the six returns at random and try again: the best of five cuts will still show a gain. With 120 observations of pure noise, one cut fixed in advance explains $\frac1{119}=0.8\%$ of the variation on average. The best of the 119 possible cuts explains about 4%, almost five times as much.</p>
 <p>A tree that grows until each leaf holds one case has no error on old data. It has written down the data set. Averages over many samples, with the settings of the chart (150 observations, noise variance 1.44, at least 5 cases per leaf), show the usual picture from {{bias-variance}}:</p>
 <table><tr><th>Depth</th><th>Error on old data</th><th>Error on new data</th></tr>
 <tr><td>0</td><td>3.76</td><td>3.84</td></tr>
@@ -734,13 +778,17 @@ $$\text{Gini}=2p(1-p),\qquad\text{entropy}=-p\ln p-(1-p)\ln(1-p)$$
 <li><p><b>Charge rent for leaves.</b> Minimise $V(T)+\alpha L(T)$: remaining variation plus a price $\alpha$ for each of the $L$ leaves. This is {{regularization}} for trees.</p></li>
 <li><p><b>When does a branch pay?</b> Let a branch have $L_b$ leaves and variation $V_b$, and variation $V_0$ if collapsed into one leaf. Keep it when $V_b+\alpha L_b<V_0+\alpha$, that is $$\alpha<\frac{V_0-V_b}{L_b-1}$$ the gain per extra leaf.</p></li>
 <li><p><b>Cut the weakest link first.</b> Raise $\alpha$ from zero. The branch with the smallest gain per leaf goes first, then the next. This gives a short sequence of nested trees, and cross-validation picks one of them.</p></li></ol>
+<p>The six companies again, with four leaves after two rounds. Each second-round cut gains 1.5 for one extra leaf, the first cut gains 24. So for every $\alpha$ between 1.5 and 24 the pruned tree keeps exactly one question: is debt above the third company’s?</p>
 
 <h3>What trees cannot do</h3>
 <p><b>They are unstable.</b> A few changed observations can move an early cut, and everything below it then changes too. Switch on the trees from other samples in the chart. The predictions wobble, and the <em>explanations</em> wobble even more. A tree is easy to read, which makes it tempting to believe the story. {{random-forests}} turns this weakness into a strength.</p>
 <p><b>They cannot extrapolate.</b> Every prediction is an average of training targets. So it always lies between the smallest and the largest target ever seen. Beyond the last cut the answer is a constant for ever. In the chart the truth at momentum 3 is $4.8\%$, while the default tree continues with the average of its last group. In finance this matters whenever a feature or a target has a trend. Feed a tree the level of a stock index and soon all new days fall into the last box. Give it ratios and changes, which return to familiar values.</p>
 <p><b>They draw slopes badly.</b> A straight relation needs a long staircase, and each step has to be paid for with data. The last exercise calculates how expensive that is.</p>
 <div class="trap"><p><b>Common mistake.</b> Reading the first cut as “the most important cause”. Of two features with correlation 0.95 one wins the first cut by a hair and the other seems to be useless. In the next sample it may be the other way round.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Giving the tree a feature with many different values next to one with few. The first offers hundreds of cuts to try and the second perhaps one. By luck alone the first wins more often, as in the noise calculation above. A date or an account number is the extreme case: it can separate everything and predicts nothing.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Giving the tree a feature with many different values next to one with few. The first offers hundreds of cuts to try and the second perhaps one. By luck alone the first wins more often, as in the noise calculation above. A date or an account number is the extreme case: it can separate everything and predicts nothing.</p></div>
+
+<h3>Back to the credit officer</h3>
+<p>A machine can learn such a checklist. It asks the question that separates the averages most, then repeats the search in each part. For the six companies one question left only 14% of the variation. The search never says “enough”, because every cut lowers the error on old data. So we grow first, charge rent for every leaf, and let new data choose. In the chart’s setting three rounds of questions gave the lowest error on new data, 1.73 against 1.88 at depth 8. The result can be read and checked like the officer’s rules. It should not be believed too quickly, because another sample would have produced other questions.</p>`,
 ex:[
 [String.raw`<p>Four stocks ordered by valuation have returns $1,\ 5,\ 6,\ 8$. Find the best cut and the prediction of the tree with one question. How much variation remains?</p>`,
  String.raw`<p>The mean is 5 and the variation $16+0+1+9=26$.</p><p>After 1: averages $1$ and $\frac{19}3=6.333$. Gain $\frac{1\cdot3}4(5.333)^2=21.33$.</p><p>After 2: $3$ and $7$. Gain $\frac{2\cdot2}4\cdot16=16$.</p><p>After 3: $4$ and $8$. Gain $\frac{3\cdot1}{4}\cdot16=12$.</p><p>The first cut wins: predict 1 below it and 6.33 above it. The variation left is $26-21.33=4.67$, which you can check as $(5-6.33)^2+(6-6.33)^2+(8-6.33)^2=1.78+0.11+2.78=4.67$.</p><p>The winning group contains a single stock. On so few data the tree has probably found one unusual company, not a rule. A minimum leaf size of 2 would have chosen the middle cut.</p>`],
@@ -763,12 +811,16 @@ body:String.raw`
 <h3>The question</h3>
 <p>A deep decision tree has little bias: it can follow any shape. It has a terrible variance: another sample gives another tree. {{diversification}} teaches what to do with many risky things of the same kind. Do not search for the best one. Hold all of them. The difficulty is that we have a single data set, so we have a single tree. Where do the others come from? And how much does averaging help, when all the trees have learned from the same history?</p>
 
-<h3>Setting it up: bagging</h3>
+<h3>Many trees from one sample: bagging</h3>
 <p>The {{bootstrap}} creates new samples from one sample by drawing $n$ rows with replacement. <b>Bagging</b> (bootstrap aggregating) grows one large tree $T_b$ on each of $B$ such samples and averages:</p>
 $$\hat f(x)=\frac1B\sum_{b=1}^BT_b(x)$$
-<p>For yes-or-no targets, average the probabilities of the trees. The average keeps the bias of a single tree, because the expectation of an average of equally distributed trees is the expectation of one. All the gain must come from the variance.</p>
+<p>For yes-or-no targets, average the probabilities of the trees or let the trees vote. The average keeps the bias of a single tree, because the expectation of an average of equally distributed trees is the expectation of one. All the gain must come from the variance.</p>
+
+<h3>Why averaging helps trees and not straight lines</h3>
+<p>So bagging can only help a method that has variance to give away. Bag a sample mean and you get the sample mean back, because the average of many bootstrap means is the original mean. The same is nearly true for linear regression. Averaging helps when the method is <em>jumpy</em>: when a small change of the data flips a decision. A tree is made of such decisions. The last exercise shows for a single cut that bagging reduces its variance to a third at the most uncertain point. The hard step becomes a soft slope, as in the first chart.</p>
 
 <h3>The variance of an average of correlated trees</h3>
+<p>Trees do have variance. How much of it does the average remove?</p>
 <div class="thm"><p><b>Result.</b> If every tree has variance $\sigma^2$ at $x$ and every pair has correlation $\rho$, then</p>$$\operatorname{Var}\Big(\frac1B\sum_{b=1}^BT_b\Big)=\rho\,\sigma^2+\frac{1-\rho}{B}\,\sigma^2$$</div>
 <ol class="steps">
 <li><p><b>Pull out the constant.</b> The variance is $\frac1{B^2}\operatorname{Var}\big(\sum T_b\big)$.</p></li>
@@ -776,14 +828,22 @@ $$\hat f(x)=\frac1B\sum_{b=1}^BT_b(x)$$
 <li><p><b>Sort by $B$.</b> $\frac{\sigma^2}{B}+\rho\sigma^2-\frac{\rho\sigma^2}{B}=\rho\sigma^2+\frac{1-\rho}B\sigma^2$.</p></li></ol>
 <p>This is the formula for the risk of a portfolio of $B$ equal stocks. The second part can be diversified away with more trees. The first part is the common risk, the “market” of the forest, and no number of trees removes it.</p>
 <p>The same algebra holds for squared errors. Let $\sigma^2$ be the average squared error of one tree and $\rho\sigma^2$ the average product of the errors of two trees. Then the expected squared error of the forest follows the same line, bias included. That is how the chart measures $\rho$ and draws its dashed curve.</p>
+<div class="eg"><p><b>Bagging on the data of the chart:</b> 150 observations, 8 features of which 5 matter, noise variance 9, averaged over many samples. One tree misses the true curve by a mean square of about $8.1$. The product of the errors of two trees is on average $1.33$. So ten trees reach about $1.33+\frac{6.77}{10}=2.0$, a hundred reach $1.40$, and no number gets below $1.33$.</p></div>
 
 <h3>Making the trees disagree</h3>
-<p>Trees from bootstrap samples are similar. If momentum is the strongest feature, nearly every tree cuts on momentum first, and their errors are alike. Breiman’s second idea attacks $\rho$ directly.</p>
+<p>What remains is the common part. Trees from bootstrap samples are similar. If momentum is the strongest feature, nearly every tree cuts on momentum first, and their errors are alike. Breiman’s second idea attacks $\rho$ directly.</p>
 <div class="def"><p><b>Random forest.</b> Bagging with one change: at <em>every cut</em>, draw $m$ of the $p$ features at random and look for the best cut among these only.</p></div>
 <ul>
 <li>With $m=p$ it is bagging. With smaller $m$ the strong feature is missing from a share $1-\frac mp$ of the cuts, and other features get their turn.</li>
-<li>The price: single trees miss good cuts, so their bias grows. The gain: $\rho$ falls. Both effects are visible in the third chart.</li>
+<li>The gain: the trees share less of their errors, so $\rho\sigma^2$ falls. The price: single trees miss good cuts. If the pattern is clear and $m$ is very small, the added bias outweighs the gain. The third chart shows the balance.</li>
 <li>Usual starting values are $m\approx\frac p3$ for numbers and $m\approx\sqrt p$ for classes. Treat $m$ as a setting to be tuned.</li></ul>
+<div class="eg"><p><b>The default chart:</b> the same data with $m=3$. One tree misses the true curve by a mean square of $7.4$. The product of the errors of two trees is on average $1.15$, so $\rho=\frac{1.15}{7.4}=0.16$.</p>
+<table><tr><th>Trees</th><th>Formula</th><th>Error above the noise</th></tr>
+<tr><td>1</td><td>$1.15+6.25$</td><td>7.40</td></tr>
+<tr><td>10</td><td>$1.15+0.625$</td><td>1.78</td></tr>
+<tr><td>100</td><td>$1.15+0.0625$</td><td>1.21</td></tr>
+<tr><td>endless</td><td>$1.15$</td><td>1.15</td></tr></table>
+<p>One hundred bad trees make a forecast that is six times better than one bad tree. And the limit has moved from $1.33$ to $1.15$, which more trees could never have achieved.</p></div>
 <p>A cousin goes further. <b>Extremely randomised trees</b> also draw the position of each cut at random and keep the best of the few drawn, which lowers $\rho$ again and saves the search.</p>
 
 <h3>A free test: out-of-bag error</h3>
@@ -792,24 +852,11 @@ $$\hat f(x)=\frac1B\sum_{b=1}^BT_b(x)$$
 <li><p><b>One draw</b> misses row $i$ with probability $1-\frac1n$.</p></li>
 <li><p><b>$n$ independent draws</b> all miss it with probability $\big(1-\frac1n\big)^n$.</p></li>
 <li><p><b>Take the logarithm.</b> $n\ln\big(1-\frac1n\big)=n\big(-\frac1n-\frac1{2n^2}-\dots\big)\to-1$. So the probability tends to $e^{-1}=0.368$.</p></li></ol>
-<p>Each tree sees about <b>63.2%</b> of the different rows. The other 36.8% are <b>out of bag</b> for it. For every row, average only the trees that did not see it and compare with the truth. The mean squared error of these forecasts is the <b>out-of-bag error</b>. It works like cross-validation and costs nothing extra. With $B=100$ trees each row is judged by about 37 of them, so the estimate is slightly pessimistic for small forests.</p>
+<p>Each tree sees about <b>63.2%</b> of the different rows. The other 36.8% are <b>out of bag</b> for it. For every row, average only the trees that did not see it and compare with the truth. The mean squared error of these forecasts is the <b>out-of-bag error</b>. It works like cross-validation and costs nothing extra. With $B=100$ trees each row is judged by about 37 of them, so the estimate is slightly pessimistic for small forests. In the default chart it averages about $10.2$, which matches the error of $1.21$ plus the noise of $9$.</p>
 
 <h3>How many trees?</h3>
-<p>The formula falls with $B$ and never turns up. More trees do not overfit. This differs from the other settings and from {{gradient-boosting}}, where trees build on each other. So $B$ is not tuned. It is chosen large enough. The part that is left to gain, relative to the limit, is $\frac{1-\rho}{\rho B}$. To bring it below 1% you need $B>100\,\frac{1-\rho}{\rho}$.</p>
+<p>The formula falls with $B$ and never turns up. More trees do not overfit. This differs from the other settings and from {{gradient-boosting}}, where trees build on each other. So $B$ is not tuned. It is chosen large enough. The part that is left to gain, relative to the limit, is $\frac{1-\rho}{\rho B}$. To bring it below 1% you need $B>100\,\frac{1-\rho}{\rho}$. With $\rho=0.16$ that is $100\times\frac{0.84}{0.16}=525$ trees.</p>
 <p>“Does not overfit in $B$” does not mean “does not overfit”. The limit $\rho\sigma^2$ depends on the depth of the trees and on $m$, and with very noisy targets the limit itself can be worse than a constant forecast. For returns, use large leaves.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>The default chart, averaged over many samples:</b> 150 observations, 8 features of which 5 matter, $m=3$, noise variance 9. One tree misses the true curve by a mean square of $7.4$. The product of the errors of two trees is on average $1.15$, so $\rho=\frac{1.15}{7.4}=0.16$.</p>
-<table><tr><th>Trees</th><th>Formula</th><th>Error above the noise</th></tr>
-<tr><td>1</td><td>$1.15+6.25$</td><td>7.40</td></tr>
-<tr><td>10</td><td>$1.15+0.625$</td><td>1.78</td></tr>
-<tr><td>100</td><td>$1.15+0.0625$</td><td>1.21</td></tr>
-<tr><td>endless</td><td>$1.15$</td><td>1.15</td></tr></table>
-<p>One hundred bad trees make a forecast that is six times better than one bad tree. The out-of-bag error averages about $10.2$, which matches $1.21$ plus the noise of $9$. With all 8 features at every cut the limit is $1.33$: the trees agree more.</p>
-<p>To come within 1% of the limit with $\rho=0.16$ takes $100\times\frac{0.84}{0.16}=525$ trees.</p></div>
-
-<h3>Why averaging helps trees and not straight lines</h3>
-<p>Bag a sample mean and you get the sample mean back, because the average of many bootstrap means is the original mean. The same is nearly true for linear regression. Averaging helps when the method is <em>jumpy</em>: when a small change of the data flips a decision. A tree is made of such decisions. The last exercise shows for a single cut that bagging reduces its variance to a third at the most uncertain point. The hard step becomes a soft slope, as in the first chart.</p>
 
 <h3>Forests in financial time</h3>
 <p>Both random ingredients assume independent rows. Overlapping targets destroy that assumption twice.</p>
@@ -818,9 +865,14 @@ $$\hat f(x)=\frac1B\sum_{b=1}^BT_b(x)$$
 <li><b>The trees are too alike.</b> If ten rows tell the same story, 63% of the rows contain nearly all stories, and $\rho$ rises.</li></ul>
 <p>The remedy is the <b>block bootstrap</b> from {{bootstrap}}: draw whole stretches of time, clearly longer than the target horizon, and leave out whole stretches. In the same experiment blocks of 50 days lowered the false score from 0.68 to 0.14. The rest leaks at the edges and needs the purge of {{time-series-validation}}. In a panel of stocks, draw dates and take all stocks of a date together. Another remedy, proposed by López de Prado, draws rows with a probability that reflects how unique their target is.</p>
 <div class="trap"><p><b>Common mistake.</b> Trusting out-of-bag error for daily data with a monthly target because “the software reports it as a test error”. It is a shuffled cross-validation in disguise.</p></div>
+
+<h3>How it is used, and where it goes wrong</h3>
+<p><b>In practice</b> a forest is an excellent second model. It needs little tuning, takes any mixture of features, and shows quickly whether there is something beyond a straight line. If it does not beat {{regularization|ridge}} in an honest test, the data probably do not hold more. Which features it relies on is the subject of {{feature-importance}}.</p>
 <div class="trap"><p><b>Common mistake.</b> Expecting a forest to extrapolate. An average of averages still lies inside the range of the old targets, as explained in {{decision-trees}}.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Growing full trees with one row per leaf on returns, since “forests do not overfit”. Each tree then memorises its noise. The average removes only the part of the noise that differs between the trees, and the rows they share are the same.</p></div>
-<p><b>In practice</b> a forest is an excellent second model. It needs little tuning, takes any mixture of features, and shows quickly whether there is something beyond a straight line. If it does not beat {{regularization|ridge}} in an honest test, the data probably do not hold more.</p>`,
+
+<h3>Back to the single data set</h3>
+<p>The other trees come from the same sample, drawn again with replacement. Averaging keeps their bias and removes the part of the variance in which they differ. In the example one tree has an error of 7.4, a hundred trees 1.21, and endless trees 1.15. That last number is what the trees have in common, and only disagreement lowers it: other rows for each tree, other features for each cut. The rows left out give a free test. With overlapping targets this test is false, 0.68 on pure noise, unless whole blocks of time are drawn.</p>`,
 ex:[
 [String.raw`<p>Forest A has trees with variance 4, correlation 0.3 and 10 trees. Compute its variance, and the limit for endless trees. Forest B draws fewer features: its trees have variance 5 and correlation 0.1, and there are 100 of them. Which is better?</p>`,
  String.raw`<p>A: $0.3\times4+\frac{0.7\times4}{10}=1.2+0.28=1.48$. Limit: $1.2$.</p><p>B: $0.1\times5+\frac{0.9\times5}{100}=0.5+0.045=0.545$. Limit: $0.5$.</p><p>B is far better although each of its trees is worse. For a large forest only the product $\rho\sigma^2$ counts, and B cut the correlation to a third while the variance rose by a quarter.</p><p>The lesson for research teams is the same. Ten mediocre signals that disagree beat ten excellent versions of one signal.</p>`],

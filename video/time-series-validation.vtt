@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.153
+You want to test a model honestly.
+
+00:00:03.153 --> 00:00:06.256
+So you cut the days into five random parts,
+
+00:00:06.256 --> 00:00:09.504
+train on four, test on the fifth, and rotate.
+
+00:00:09.504 --> 00:00:11.019
+The textbook says so.
+
+00:00:11.419 --> 00:00:15.491
+Forecast and outcome have a correlation of zero point seven.
+
+00:00:15.491 --> 00:00:17.867
+You trade it, and it knows nothing.
+
+00:00:18.267 --> 00:00:21.411
+The model is innocent, and so is the software.
+
+00:00:21.411 --> 00:00:25.648
+The test broke its only promise, that the hidden days are new.
+
+00:00:26.498 --> 00:00:27.350
+Here is why.
+
+00:00:27.350 --> 00:00:30.189
+Each row of the data belongs to one day.
+
+00:00:30.189 --> 00:00:34.092
+But its answer is the return over the next twenty days.
+
+00:00:34.492 --> 00:00:36.491
+Now take the row of tomorrow.
+
+00:00:36.491 --> 00:00:41.868
+Its answer is almost the same, because nineteen of the twenty days are shared.
+
+00:00:42.268 --> 00:00:46.868
+So count the shared days, and divide by the length of the answer.
+
+00:00:46.868 --> 00:00:50.690
+Nineteen over twenty gives a correlation of zero point
+
+00:00:50.690 --> 00:00:54.087
+nine five, even when the returns are pure noise.
+
+00:00:54.987 --> 00:00:55.791
+Now shuffle.
+
+00:00:55.791 --> 00:00:58.000
+When a day is hidden at random, a
+
+00:00:58.000 --> 00:01:01.415
+neighbour nearly always stays in the training data.
+
+00:01:01.415 --> 00:01:05.634
+The model only has to find that neighbour, and copy its answer.
+
+00:01:06.084 --> 00:01:07.893
+It does not know the date.
+
+00:01:07.893 --> 00:01:11.025
+But slow features, such as a valuation ratio,
+
+00:01:11.025 --> 00:01:14.574
+hardly move overnight, and they give the date away.
+
+00:01:15.374 --> 00:01:19.602
+The first repair is to hide whole blocks, in time order.
+
+00:01:19.602 --> 00:01:22.848
+On pure noise, the average score falls from
+
+00:01:22.848 --> 00:01:26.019
+zero point seven to zero point zero seven.
+
+00:01:26.019 --> 00:01:27.982
+Only the edges still leak.
+
+00:01:28.782 --> 00:01:31.229
+The second repair is called the purge.
+
+00:01:31.229 --> 00:01:35.673
+Every training row whose answer overlaps with the test block must go.
+
+00:01:36.073 --> 00:01:38.953
+Take three hundred days, and test on days
+
+00:01:38.953 --> 00:01:42.676
+one hundred and twenty-one to one hundred and eighty.
+
+00:01:42.676 --> 00:01:46.679
+Nineteen rows go before the block, and nineteen after it.
+
+00:01:46.679 --> 00:01:50.121
+An embargo removes five more, as a safety margin.
+
+00:01:50.521 --> 00:01:56.257
+That leaves one hundred and ninety-seven training rows, instead of two hundred and forty.
+
+00:01:56.257 --> 00:01:59.737
+And now the average score is zero, which is the truth.
+
+00:02:00.587 --> 00:02:03.031
+Another honest design is walk forward.
+
+00:02:03.031 --> 00:02:06.890
+You train on the past, test on the next period, and move on.
+
+00:02:06.890 --> 00:02:09.205
+It shows what you would have earned,
+
+00:02:09.205 --> 00:02:11.971
+but there is only one path through history.
+
+00:02:12.771 --> 00:02:14.897
+Some leaks survive every split.
+
+00:02:14.897 --> 00:02:17.777
+If you scale a feature with the average of
+
+00:02:17.777 --> 00:02:21.755
+the whole history, the future is already inside every row.
+
+00:02:22.555 --> 00:02:24.850
+And if you try fifty settings and
+
+00:02:24.850 --> 00:02:27.632
+keep the best, its score is partly luck.
+
+00:02:27.632 --> 00:02:31.736
+So keep the most recent data in a drawer, and open it once.
+
+00:02:32.636 --> 00:02:34.930
+Do not ask how much you have tested.
+
+00:02:34.930 --> 00:02:37.224
+Ask what the model had already seen.
+
+00:02:37.824 --> 00:02:41.963
+Now open the chapter, and switch from shuffled to purged yourself.
+

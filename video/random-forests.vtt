@@ -96,10 +96,10 @@ So at each cut, a tree may look
 00:01:32.488 --> 00:01:35.336
 at only a few features, chosen at random.
 
-00:01:35.736 --> 00:01:38.042
-Each single tree gets a little worse.
+00:01:35.736 --> 00:01:38.159
+Each single tree may get a little worse.
 
-00:01:38.042 --> 00:01:42.217
+00:01:38.159 --> 00:01:42.217
 But they stop making the same mistakes, and the forest gets better.
 
 00:01:43.117 --> 00:01:44.890

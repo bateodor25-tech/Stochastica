@@ -74,7 +74,15 @@ Markup: `$…$` inline, `$$…$$` displayed (a displayed formula may stand insid
 7. **Exercises** with complete solutions: every step, why it is taken, and what the answer means. At least one exercise should surprise. The last one is harder and stretches the idea.
 8. **Reading.**
 
-Length: 900 to 1,600 words of prose for an ordinary page, plus formulas and exercises. More when the subject needs it (Itô's lemma, Black-Scholes, linear regression). Never pad.
+Length: usually 1,100 to 1,900 words of prose for an ordinary page, plus formulas and exercises. More when the subject needs it (Itô's lemma, Black-Scholes, linear regression). Never pad.
+
+### One ordered story
+- The chapter is one line of thought: a concrete problem, a first idea, where it fails, what repairs it, the result, what it is good for, where it breaks. Each section answers the question that the one before left open.
+- Nothing is used before it is defined. Every abstract idea meets its number at once: worked numbers stand next to the idea they illustrate, and one running example carries the chapter where possible.
+- Headings tell the story when read alone. Avoid empty ones ("Setting it up", "The model", "A worked example").
+- The chapter ends by answering its opening question in 50 to 110 words, with the key number and nothing new.
+- No filler: nothing said twice, no facts that nothing later uses, no announcements. Material taught in another chapter gets one linking sentence.
+- Numbers told in a lesson film (`tools/video/films/<id>.json`) must stay in the chapter.
 
 ### Voice
 Plain English, short sentences, British spelling (maximise, colour), active voice. Explain like a good teacher who respects the reader. Say “we” sparingly. No jokes, no hype, no emoji. **No em dashes or spaced en dashes.** Never “not just X but Y”. Do not start with “In this chapter”. Do not write “clearly”, “obviously”, “it is easy to see”.

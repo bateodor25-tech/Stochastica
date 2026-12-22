@@ -1,0 +1,81 @@
+{
+ "title": "Regularisation",
+ "poster": [
+  11,
+  0.95
+ ],
+ "lines": [
+  [
+   "You have eight signals for next month's return. Each one has a story, but only three of them are real. Which ones do you use?",
+   0.4
+  ],
+  [
+   "Least squares uses all eight. Each one lowers the error on the old data, at least a little.",
+   0.4
+  ],
+  [
+   "In our sample, that explains twenty percent of the past. On new data, it is worse than a forecast of zero.",
+   0.8
+  ],
+  [
+   "You could drop signals by hand. But eighty signals have more combinations than anyone can try. And picking the best one is itself a way to fit noise.",
+   0.8
+  ],
+  [
+   "There is a smoother deal. We keep every signal, and charge a price for every coefficient.",
+   0.4
+  ],
+  [
+   "So we make one sum as small as possible. The error on the old data, plus the price times the size of the coefficients.",
+   0.8
+  ],
+  [
+   "Size can be measured in two ways. Ridge charges for the squares. Lasso charges for the absolute sizes.",
+   0.4
+  ],
+  [
+   "The difference is at the start. For ridge, a tiny coefficient costs almost nothing. Lasso charges the full price from the first cent.",
+   0.8
+  ],
+  [
+   "Here are three unrelated signals. Least squares gives them one point two, minus zero point three, and zero point one. The price is one quarter.",
+   0.4
+  ],
+  [
+   "Ridge divides them all by one point two five. Everybody gives up the same percentage, and nobody leaves.",
+   0.4
+  ],
+  [
+   "Lasso takes one quarter away from each. The large one stays, the middle one almost disappears, and the small one is exactly zero.",
+   0.9
+  ],
+  [
+   "There is a picture for this. The amber shape is what you can afford. A ring of equal error grows until it touches. A circle has no corners. A diamond does, and on a corner, one coefficient is zero.",
+   0.9
+  ],
+  [
+   "Back to our eight signals. As the price rises, the useless ones fall silent. Raise it too far, and the real ones go too.",
+   0.4
+  ],
+  [
+   "The right price predicts best on data the model has not seen. At one half, lasso explains five percent of new returns. The best possible is seven.",
+   0.9
+  ],
+  [
+   "But be careful. When signals are near copies, lasso picks among them almost by chance. A new sample brings a new choice. So do not read its list as a list of what is true.",
+   0.9
+  ],
+  [
+   "And the coefficients are too small on purpose. A penalty trades a wrong coefficient for a better forecast.",
+   0.8
+  ],
+  [
+   "So make every coefficient pay rent. Only the useful ones stay.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and raise the price yourself.",
+   2.2
+  ]
+ ]
+}

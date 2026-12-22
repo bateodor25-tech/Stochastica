@@ -18,16 +18,17 @@ body:String.raw`
 <p>Heads, your wealth grows by 50%. Tails, it shrinks by 30%. The average result is a gain of 10%. If averages decided, you would accept, and you would accept the same bet with your whole wealth again tomorrow. Hardly anybody does. Are they wrong?</p>
 <p>They are not, and the reason was written down by Daniel Bernoulli in 1738. What matters is what the money does for you, and an extra 1,000 does more for a poor person than for a rich one. This chapter turns that remark into a tool that answers two practical questions. What is a risky position worth to me? And how much of my wealth should I put into the stock market?</p>
 
-<h3>Setting it up</h3>
+<h3>From money to what money does</h3>
 <p>A <b>utility function</b> $u(w)$ assigns a number to each level of wealth $w$. We ask for two things.</p>
 <ul><li>More is better: $u'(w)>0$.</li><li>Each further euro helps less: $u''(w)<0$. The curve bends downwards.</li></ul>
 <p>When the outcome $W$ is random, you compare choices by <b>expected utility</b> $E[u(W)]$ and take the largest. Why the <em>average</em> of utility, and not some other summary? Von Neumann and Morgenstern showed that anyone whose choices between lotteries obey a few rules of consistency behaves exactly as if maximising an average of some $u$. The main rule: if you prefer A to B, you also prefer “A with 50%, otherwise C” to “B with 50%, otherwise C”.</p>
 <p>The unit of utility is arbitrary. Replacing $u$ by $a+bu$ with $b>0$ changes no decision, since $E[a+bu]=a+bE[u]$. So the chart may set the bad outcome to 0 and the good one to 1. What has meaning is a sum of money:</p>
 <div class="def"><p><b>Definition: certainty equivalent.</b> The certainty equivalent of a random wealth $W$ is the sure amount CE that is exactly as good: $$u(\text{CE})=E[u(W)]$$ The <b>risk premium</b> is what the risk costs you, $E[W]-\text{CE}$.</p></div>
 <p>By Jensen’s inequality ({{random-variables}}), a curve that bends downwards satisfies $E[u(W)]<u(E[W])$. So CE is always below the average. On the chart, the straight dashed line holds all mixtures of the two outcomes. At equal chances you stand in its middle. Walk horizontally to the left until you meet the curve: that is the certainty equivalent.</p>
+<p>Bernoulli himself proposed the logarithm. With $u(w)=\ln w$ and wealth 1, the opening bet ends at 1.5 or 0.7, and $\text{CE}=e^{\frac12(\ln1.5+\ln0.7)}=\sqrt{1.05}=1.025$. The average is 1.10, but to this person the bet is worth a sure gain of only 2.5%. The risk premium is 0.075, three quarters of the average gain.</p>
 
 <h3>What a small risk costs</h3>
-<p>Let $W=m+X$, where $m$ is the average and $X$ a small risk with mean zero and variance $v$. Let $p$ be the risk premium, so $\text{CE}=m-p$.</p>
+<p>The premium depends on how strongly the curve bends. For small risks we can say exactly how. Let $W=m+X$, where $m$ is the average and $X$ a small risk with mean zero and variance $v$. Let $p$ be the risk premium, so $\text{CE}=m-p$.</p>
 <ol class="steps">
 <li><p><b>Expand the right side</b> of $u(m-p)=E[u(m+X)]$ to second order: $$E[u(m+X)]\approx u(m)+u'(m)E[X]+\tfrac12u''(m)E[X^2]=u(m)+\tfrac12u''(m)\,v$$ The first-order term vanishes because $X$ has mean zero. We must go to second order, since that is where the risk first appears.</p></li>
 <li><p><b>Expand the left side</b> to first order: $u(m-p)\approx u(m)-u'(m)\,p$. First order is enough here, because $p$ will turn out to be of size $v$, and its square is much smaller.</p></li>
@@ -35,15 +36,15 @@ body:String.raw`
 <div class="thm"><p><b>Result: the Arrow-Pratt formula.</b> $$p\approx\tfrac12A(m)\,v,\qquad A(w)=-\frac{u''(w)}{u'(w)}$$ $A$ is the <b>absolute risk aversion</b>. It measures how strongly the curve bends compared with its slope.</p></div>
 <p>The premium grows with the <em>variance</em>. Half the bet costs a quarter as much. The gain from a bet grows with its size, the cost with the square of its size. So a small enough piece of any favourable bet is worth having, whoever you are.</p>
 
-<h3>Two families</h3>
-<p>If you measure the bet as a share of wealth, $X=mR$, then $v=m^2\operatorname{Var}(R)$ and the premium as a share of wealth is $\frac12\,mA(m)\operatorname{Var}(R)$. The number $\gamma=wA(w)$ is the <b>relative risk aversion</b>.</p>
+<h3>How risk aversion changes with wealth</h3>
+<p>To use the formula we need $A$ at every level of wealth, and that is a choice about character. If you measure the bet as a share of wealth, $X=mR$, then $v=m^2\operatorname{Var}(R)$ and the premium as a share of wealth is $\frac12\,mA(m)\operatorname{Var}(R)$. The number $\gamma=wA(w)$ is the <b>relative risk aversion</b>.</p>
 <p><b>Constant relative risk aversion (CRRA).</b> Suppose your attitude to losing 10% is the same at every level of wealth. Then $-\frac{w\,u''}{u'}=\gamma$ for all $w$. Write $y=u'$: this says $\frac{y'}y=-\frac\gamma w$. Both sides are derivatives of logarithms, so $\ln y=-\gamma\ln w$ up to a constant, and $u'(w)=w^{-\gamma}$. Integrate once more:</p>
 $$u(w)=\frac{w^{1-\gamma}-1}{1-\gamma}\quad(\gamma\neq1),\qquad u(w)=\ln w\quad(\gamma=1)$$
 <p>The $-1$ is a harmless constant that makes the logarithm the smooth limit at $\gamma=1$.</p>
 <p><b>Constant absolute risk aversion (CARA).</b> If instead your attitude to losing 100 euros never changes, $-\frac{u''}{u'}=a$ gives $u(w)=-e^{-aw}$ in the same way. It is less realistic, since a millionaire would then fear a loss of 100 euros as much as a student. It is popular because it is easy to compute with.</p>
 <div class="eg"><p><b>The bet of the chart, with $\gamma=3$.</b> Outcomes 1.5 and 0.7, equal chances, mean 1.10. With $\gamma=3$ utility is $\frac{1-w^{-2}}2$, so we need the average of $w^{-2}$: $$\tfrac12\Big(\frac1{1.5^2}+\frac1{0.7^2}\Big)=\tfrac12(0.4444+2.0408)=1.2426$$ Then $\text{CE}^{-2}=1.2426$ and $\text{CE}=0.897$. The bet is worth less than keeping what you have. Refuse.</p>
 <p>The premium is $1.100-0.897=0.203$. Arrow-Pratt: the variance is $\frac14(0.8)^2=0.16$ and $A=\frac3{1.1}$, so $p\approx\frac12\cdot2.727\cdot0.16=0.218$. Close, for a bet that is far from small.</p>
-<p>For $\gamma=1$: $\text{CE}=e^{\frac12(\ln1.5+\ln0.7)}=\sqrt{1.05}=1.025$. Accept, barely. The same calculation decides whether the bet makes you grow in the long run, which is no accident.</p>
+<p>With $\gamma=1$, the logarithm, we found 1.025: accept, barely. The two answers part at $\gamma=1.34$. Whoever is more averse than that refuses.</p>
 <p>Now stake only a tenth: win 5%, lose 3%. With $\gamma=3$, $\text{CE}=1.0076$. The refused bet becomes attractive. The bet was never bad, only too big.</p></div>
 
 <h3>Why mean and variance are often enough</h3>
@@ -54,7 +55,7 @@ $$u(w)=\frac{w^{1-\gamma}-1}{1-\gamma}\quad(\gamma\neq1),\qquad u(w)=\ln w\quad(
 <li><b>Wrong when tails matter.</b> The next term of the Taylor series contains $E[X^3]$, the skew. For CRRA its sign means that you dislike a rare large loss more than the variance says. A strategy that sells insurance looks fine in mean and variance and bad in utility.</li></ul>
 
 <h3>How much in the stock market?</h3>
-<p>Cash grows at rate $r$. The market has drift $\mu$ and volatility $\sigma$. You keep a constant share $\pi$ of your wealth in the market, rebalancing all the time. Which $\pi$ is best for a CRRA investor?</p>
+<p>The bet was only too big, so the useful question about shares is also one of size. Cash grows at rate $r$. The market has drift $\mu$ and volatility $\sigma$. You keep a constant share $\pi$ of your wealth in the market, rebalancing all the time. Which $\pi$ is best for a CRRA investor?</p>
 <ol class="steps">
 <li><p><b>Find the wealth.</b> Wealth has drift $r+\pi(\mu-r)$ and volatility $\pi\sigma$. By {{geometric-brownian-motion}}, starting from 1, $$W_T=\exp\Big(\big(r+\pi(\mu-r)-\tfrac12\pi^2\sigma^2\big)T+\pi\sigma W^{B}_T\Big)$$ where $W^B$ is the Brownian motion.</p></li>
 <li><p><b>Average the power.</b> $W_T^{1-\gamma}$ is the exponential of a normal variable, with mean $(1-\gamma)\big(r+\pi(\mu-r)-\frac12\pi^2\sigma^2\big)T$ and variance $(1-\gamma)^2\pi^2\sigma^2T$. The average of such an exponential is $e^{\text{mean}+\frac12\text{variance}}$: $$E\big[W_T^{1-\gamma}\big]=\exp\Big((1-\gamma)\Big[r+\pi(\mu-r)-\tfrac12\pi^2\sigma^2+\tfrac12(1-\gamma)\pi^2\sigma^2\Big]T\Big)$$</p></li>
@@ -65,7 +66,7 @@ $$u(w)=\frac{w^{1-\gamma}-1}{1-\gamma}\quad(\gamma\neq1),\qquad u(w)=\ln w\quad(
 <p>With $\gamma=1$, $\pi^*=\frac{\mu-r}{\sigma^2}$. That is the {{kelly-criterion}}: <b>log utility and long-run growth are the same goal</b>. An investor with $\gamma=2$ holds half of Kelly, with $\gamma=3$ a third. The “fractional Kelly” of professionals is ordinary risk aversion under another name.</p>
 <div class="eg"><p><b>The chart’s market.</b> Excess return 5%, volatility 18%, $\gamma=3$: $\pi^*=\frac{0.05}{3\times0.0324}=51.4\%$. The advantage over cash is $\frac{0.05^2}{6\times0.0324}=1.29\%$ a year for certain. Fully invested it is only $0.05-\frac12(3)(0.0324)=0.14\%$, and at $103\%$, twice the best share, it is zero. All the extra volatility was for nothing.</p></div>
 
-<h3>Where it goes wrong</h3>
+<h3>How it is used, and where it goes wrong</h3>
 <p>Expected utility is a standard for consistent choice. As a description of people it fails in known ways. Kahneman and Tversky collected them under the name <b>prospect theory</b>.</p>
 <ul>
 <li><b>A reference point.</b> People judge gains and losses from where they stand, and hardly think of total wealth.</li>
@@ -74,7 +75,10 @@ $$u(w)=\frac{w^{1-\gamma}-1}{1-\gamma}\quad(\gamma\neq1),\qquad u(w)=\ln w\quad(
 <li><b>Distorted chances.</b> Small probabilities get too much weight. That is why the same person buys lottery tickets and insurance.</li></ul>
 <div class="trap"><p><b>Common mistake: “I have a long horizon, so I can take more risk”.</b> $T$ cancels from the Merton share. With constant risk aversion and unpredictable returns the best share is the same for one year and for thirty. Good reasons for holding more when young exist, such as future wages that act like a bond, or prices that return to a mean. The mere length of time is not one of them. See Exercise 3.</p></div>
 <div class="trap"><p><b>Common mistake: reading off $\gamma$ from a questionnaire about small bets.</b> Answers about losing 100 euros reflect loss aversion. Inserted into the formula they give absurd results, as Exercise 4 shows. Ask about serious shares of wealth instead.</p></div>
-<div class="trap"><p><b>Common mistake: precise formula, imprecise inputs.</b> The share is proportional to $\mu-r$, which nobody knows to within two points. The error in $\pi^*$ from that alone is larger than any reasonable dispute about $\gamma$.</p></div>`,
+<div class="trap"><p><b>Common mistake: precise formula, imprecise inputs.</b> The share is proportional to $\mu-r$, which nobody knows to within two points. The error in $\pi^*$ from that alone is larger than any reasonable dispute about $\gamma$.</p></div>
+
+<h3>Were they wrong to refuse?</h3>
+<p>No. The average gain of 10% counts money, and a person counts what the money does. With $\gamma=3$ the sure amount that is as good as the bet is 0.897, less than the 1 they already hold, so refusing is right. A tenth of the same bet is worth taking, because the gain shrinks with the size and the cost with its square. That gives the second answer as well: put the share $\frac{\mu-r}{\gamma\sigma^2}$ in the stock market, 51% for this person, and at twice that share all the reward is gone.</p>`,
 ex:[
 [String.raw`<p>Your wealth is 100. With probability 2% your house burns down and you lose 60. Your utility is CRRA with $\gamma=2$. What is the highest insurance premium you would pay? Compare it with the expected loss.</p>`,
  String.raw`<p>For $\gamma=2$ utility is $1-\frac1w$, so we average $\frac1w$: $$E\Big[\frac1W\Big]=0.98\cdot\frac1{100}+0.02\cdot\frac1{40}=0.0098+0.0005=0.0103$$</p><p>The certainty equivalent is $\frac1{0.0103}=97.09$. With full insurance you have $100-\text{premium}$ for certain. You accept as long as this is at least 97.09, so the highest premium is $2.91$.</p><p>The expected loss is $0.02\times60=1.20$. You would pay up to 2.4 times the fair price.</p><p>Both sides gain. The insurer holds thousands of independent houses, whose average loss is nearly certain by {{law-of-large-numbers}}, and needs only a little more than 1.20. Insurance does not remove risk from the world. It moves it to where it costs less.</p>`],
@@ -110,7 +114,7 @@ $$P(M_n\le x)=F(x)^n$$
 <p>In practice one can collect the worst day of each year and fit $H$. It is wasteful: ten years give ten numbers, and the second-worst day of 2008 is thrown away while the worst day of a dull year is kept.</p>
 
 <h3>Second view: everything beyond a threshold</h3>
-<p>Better: choose a high threshold $u$ and use <em>all</em> losses beyond it. We need the distribution of the excess $X-u$ given that $X>u$. The theorem above already contains it.</p>
+<p>The remedy is to choose a high threshold $u$ and use <em>all</em> losses beyond it. We need the distribution of the excess $X-u$ given that $X>u$. The theorem above already contains it.</p>
 <ol class="steps">
 <li><p><b>Read off the tail from the maximum.</b> For large $n$ and large $x$, $F(x)^n\approx H(x)$. Take logs. Since $\ln(1-\epsilon)\approx-\epsilon$ for small $\epsilon$, the left side is $n\ln(1-\bar F(x))\approx-n\bar F(x)$. So $$\bar F(x)\approx\frac1n\Big(1+\xi\,\frac{x-m}s\Big)^{-1/\xi}$$</p></li>
 <li><p><b>Form the conditional probability.</b> $n$ cancels: $$P(X>u+y\,|\,X>u)=\frac{\bar F(u+y)}{\bar F(u)}\approx\left(\frac{1+\xi\frac{u+y-m}s}{1+\xi\frac{u-m}s}\right)^{-1/\xi}$$</p></li>
@@ -119,7 +123,7 @@ $$P(M_n\le x)=F(x)^n$$
 <p>Two parameters. $\xi$ is the <b>shape</b>: zero for the normal and other thin tails, $\frac1\alpha$ for a power law with index $\alpha$. $\beta$ is the scale, the typical size of an excess.</p>
 
 <h3>Choosing the threshold</h3>
-<p>Too low, and the approximation is bad: a <b>bias</b>. Too high, and few points are left: <b>variance</b>. It is {{bias-variance}} again, and theory gives no perfect answer. It does give a picture to look at. Raise the threshold from $u$ to $u+d$. The new excesses satisfy</p>
+<p>The theorem speaks of a high threshold and does not say how high. Too low, and the approximation is bad: a <b>bias</b>. Too high, and few points are left: <b>variance</b>. It is {{bias-variance}} again, and theory gives no perfect answer. It does give a picture to look at. Raise the threshold from $u$ to $u+d$. The new excesses satisfy</p>
 $$\frac{\big(1+\frac{\xi(d+y)}\beta\big)^{-1/\xi}}{\big(1+\frac{\xi d}\beta\big)^{-1/\xi}}=\Big(1+\frac{\xi y}{\beta+\xi d}\Big)^{-1/\xi}$$
 <p>It is a GPD again, with the same shape $\xi$ and scale $\beta+\xi d$. The mean of a GPD is $\frac\beta{1-\xi}$ for $\xi<1$, found by integrating the tail: $\int_0^\infty(1+\frac{\xi y}\beta)^{-1/\xi}dy$. So the <b>mean excess</b></p>
 $$e(u+d)=\frac{\beta+\xi d}{1-\xi}$$
@@ -127,7 +131,7 @@ $$e(u+d)=\frac{\beta+\xi d}{1-\xi}$$
 <p>The second check is stability. Compute the final answer for many thresholds and look for a range where it does not move (third chart).</p>
 
 <h3>From the fit to risk numbers</h3>
-<p>Let $k$ of the $n$ losses exceed $u$. For $x>u$, $\bar F(x)=\bar F(u)\cdot P(X>x\,|\,X>u)$. Estimate the first factor by $\frac kn$, which is reliable, and the second by the GPD:</p>
+<p>With $u$, $\xi$ and $\beta$ in hand we can answer the regulator. Let $k$ of the $n$ losses exceed $u$. For $x>u$, $\bar F(x)=\bar F(u)\cdot P(X>x\,|\,X>u)$. Estimate the first factor by $\frac kn$, which is reliable, and the second by the GPD:</p>
 $$\bar F(x)\approx\frac kn\Big(1+\xi\,\frac{x-u}\beta\Big)^{-1/\xi}$$
 <p>Set the right side equal to $1-c$ and solve for $x$. Multiply by $\frac nk$, take the power $-\xi$, subtract 1, multiply by $\frac\beta\xi$:</p>
 <div class="thm"><p><b>Result: VaR and expected shortfall from the tail.</b> $$\text{VaR}_c=u+\frac\beta\xi\left[\Big(\frac{1-c}{k/n}\Big)^{-\xi}-1\right],\qquad\text{ES}_c=\frac{\text{VaR}_c+\beta-\xi u}{1-\xi}\quad(\xi<1)$$</p></div>
@@ -135,22 +139,26 @@ $$\bar F(x)\approx\frac kn\Big(1+\xi\,\frac{x-u}\beta\Big)^{-1/\xi}$$
 <p><b>Fitting $\xi$ and $\beta$</b> is done by {{estimation|maximum likelihood}}. The density of an excess is $\frac1\beta(1+\frac{\xi y}\beta)^{-1/\xi-1}$, so one maximises $-k\ln\beta-(1+\frac1\xi)\sum\ln(1+\frac{\xi y_i}\beta)$. There is no closed formula, a computer searches. For large $k$ the standard error of $\hat\xi$ is $\frac{1+\xi}{\sqrt k}$.</p>
 <div class="eg"><p><b>The sample on the chart.</b> 2,500 days, the worst 5% used, so $k=125$. The threshold is $u=1.708$ (all numbers in percent). The fit gives $\hat\xi=0.376$ and $\hat\beta=0.527$. The true shape is $\frac1{3.5}=0.286$, and the standard error is $\frac{1.376}{\sqrt{125}}=0.12$.</p>
 <p>One day in 1,000: $\frac{1-c}{k/n}=\frac{0.001}{0.05}=0.02$ and $0.02^{-0.376}=4.354$. So $$\text{VaR}=1.708+\frac{0.527}{0.376}(4.354-1)=1.708+4.70=6.41$$ The truth is 6.53. The normal model says 3.70, and the third-worst day in the data was 5.70.</p>
-<p>Expected shortfall: $\frac{6.41+0.527-0.376\times1.708}{0.624}=10.1$. The truth is 9.2.</p></div>
+<p>A loss that is exceeded once in 1,000 days on average is called the 1,000-day <b>return level</b>. With 250 trading days a year, 6.41% is the bad day of a typical four years.</p>
+<p>Expected shortfall: $\frac{6.41+0.527-0.376\times1.708}{0.624}=10.1$. The truth is 9.2.</p>
+<p>And the board’s question, one day in 10,000: $0.002^{-0.376}=10.35$, so $\text{VaR}=1.708+\frac{0.527}{0.376}(10.35-1)=14.8$. The truth is 12.8 and the normal model says 4.45. The worst day in the data was 11.2, so this answer lies beyond everything that was seen.</p></div>
 
-<h3>Hill’s estimator, the fast cousin</h3>
-<p>If the tail is a pure power law from $u$ on, then $\ln\frac Xu$ is exponential with mean $\xi=\frac1\alpha$, and one simply averages. That is the Hill estimator of {{fat-tails}}. In GPD terms it assumes $\beta=\xi u$, which leaves one parameter where the GPD has two. It is less noisy and more biased. It always gives a positive $\xi$, so it cannot tell you that a tail is thin. In the preset “Greedy” it says 0.56, twice the truth, as ordinary days do not follow a power law. Use it with few extremes and a tail that you already know to be fat.</p>
-
+<h3>Honest error bars</h3>
+<p>How far can these numbers be trusted? The errors of $\hat\xi$, $\hat\beta$ and $\frac kn$ carry over to the answer, each multiplied by the derivative of the formula, as in the error bar of {{sharpe-and-drawdown}}. For one day in 1,000 the 95% range is $6.4\pm2.2$, for one in 10,000 it is $14.8\pm11.5$. The ranges are large, and still too optimistic. We repeated the first experiment on 400 simulated decades. The 95% range contained the true value only 86% of the time, and in every one of the 55 failures the estimate was <em>too low</em>. There are two reasons. The uncertainty is lopsided: a sample that happens to miss the big event gives both a low estimate and a narrow range. And at a 5% threshold a Student t tail has not quite reached its final shape, so $\hat\xi$ averages 0.21 instead of 0.29. Better intervals are built from the likelihood itself, by asking which values of VaR the data do not reject. They stretch much further up than down.</p>
 <h3>Bad days come in clusters</h3>
-<p>We assumed independent days. Real extremes arrive together: {{volatility-clustering}}. A small example shows what changes. Let $Z_0,Z_1,\dots$ be independent, and let the loss of day $t$ be $X_t=\max(Z_t,Z_{t-1})$. Every large $Z$ causes two bad days in a row. The worst of $n$ days is the largest of $Z_0,\dots,Z_n$. If $Z$ has distribution $G$, then $F=G^2$ and</p>
+<p>One assumption is still open. We took the days to be independent. Real extremes arrive together: {{volatility-clustering}}. A small example shows what changes. Let $Z_0,Z_1,\dots$ be independent, and let the loss of day $t$ be $X_t=\max(Z_t,Z_{t-1})$. Every large $Z$ causes two bad days in a row. The worst of $n$ days is the largest of $Z_0,\dots,Z_n$. If $Z$ has distribution $G$, then $F=G^2$ and</p>
 $$P(M_n\le x)=G(x)^{n+1}\approx F(x)^{n/2}$$
 <p>as if there were only $\frac n2$ days. In general $P(M_n\le x)\approx F(x)^{n\theta}$ with an <b>extremal index</b> $\theta$ between 0 and 1. Roughly, $\frac1\theta$ is the average number of bad days per cluster. The shape $\xi$ is unchanged.</p>
 <p><b>Declustering.</b> Treat exceedances that are fewer than, say, five days apart as one event and keep only its worst day. Fit the GPD to these. You lose observations that were not really there: 125 bad days in 50 clusters carry about as much information as 50 independent ones, and the error bars must say so. The alternative of McNeil and Frey is often better. First estimate today’s volatility with a GARCH model, divide each day’s loss by it, and apply extreme value theory to what is left. The answer then also moves with the state of the market.</p>
 
-<h3>Honest error bars</h3>
-<p>The range of $\pm2.2$ in the example is large, and still too optimistic. We repeated the experiment on 400 simulated decades. The 95% range contained the true value only 86% of the time, and in every one of the 55 failures the estimate was <em>too low</em>. There are two reasons. The uncertainty is lopsided: a sample that happens to miss the big event gives both a low estimate and a narrow range. And at a 5% threshold a Student t tail has not quite reached its final shape, so $\hat\xi$ averages 0.21 instead of 0.29. Better intervals are built from the likelihood itself, by asking which values of VaR the data do not reject. They stretch much further up than down.</p>
+<h3>Practice: a faster estimator, and three mistakes</h3>
+<p>Many people skip the fit and use a shortcut. If the tail is a pure power law from $u$ on, then $\ln\frac Xu$ is exponential with mean $\xi=\frac1\alpha$, and one simply averages. That is the Hill estimator of {{fat-tails}}. In GPD terms it assumes $\beta=\xi u$, which leaves one parameter where the GPD has two. It is less noisy and more biased. It always gives a positive $\xi$, so it cannot tell you that a tail is thin. In the preset “Greedy” it says 0.56, twice the truth, as ordinary days do not follow a power law. Use it with few extremes and a tail that you already know to be fat.</p>
 <div class="trap"><p><b>Common mistake: trusting the formula far outside the data.</b> The formula gives a number for one day in a million as readily as for one in a thousand. A good rule: do not go beyond a probability of $\frac1{10n}$ or so, and always print the range.</p></div>
 <div class="trap"><p><b>Common mistake: “the theorem guarantees the tail”.</b> It says what happens as the threshold goes to infinity, if the days come from one distribution. It cannot know that the bank’s portfolio has changed or that the currency peg will be dropped. Keep the stress tests.</p></div>
-<div class="trap"><p><b>Common mistake: averaging losses with $\xi$ near or above 1.</b> Then the expected shortfall is infinite, and any number a sample gives you will be broken by the next event. Some operational losses look like this. No amount of data makes the average meaningful.</p></div>`,
+<div class="trap"><p><b>Common mistake: averaging losses with $\xi$ near or above 1.</b> Then the expected shortfall is infinite, and any number a sample gives you will be broken by the next event. Some operational losses look like this. No amount of data makes the average meaningful.</p></div>
+
+<h3>What to tell the regulator and the board</h3>
+<p>A few very bad days are not enough to read the tail directly, but the tail has a standard shape, and the worst 125 days are enough to fit its two parameters. For one day in 1,000 the answer is 6.4%, close to the true 6.5%, where the normal model says 3.7%. For one day in 10,000 it is 14.8%, with a range so wide that the range is the message. The theorem lets us look a little beyond the data. It also tells us how quickly the view becomes dim.</p>`,
 ex:[
 [String.raw`<p>Use the fit of the worked example ($u=1.708$, $\xi=0.376$, $\beta=0.527$, 5% of days above $u$). How often would you expect a daily loss of more than 10%? What does the normal model with a deviation of 1.2% say?</p>`,
  String.raw`<p>Insert $x=10$ in the tail formula: $1+\frac{0.376\times8.292}{0.527}=6.916$. Then $6.916^{-1/0.376}=6.916^{-2.660}=e^{-2.660\times1.934}=0.00583$. Multiply by 0.05: $0.00029$.</p><p>That is one day in about 3,430, or once in 13.6 years of 252 days.</p><p>The normal model: $N(-\frac{10}{1.2})=N(-8.33)\approx4\times10^{-17}$. Once in about $10^{14}$ years, thousands of times the age of the universe.</p><p>The data contain a loss of 11.2% within ten years. When a model calls something impossible and it happens, the model has been refuted, and no further test is needed.</p>`],

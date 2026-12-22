@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.884
+A small tree explains a little, and misses a lot.
+
+00:00:03.884 --> 00:00:06.873
+Can you build a strong model out of weak ones?
+
+00:00:07.673 --> 00:00:10.828
+You could grow many large trees and average them.
+
+00:00:10.828 --> 00:00:15.077
+That is a random forest, and its trees know nothing of each other.
+
+00:00:15.077 --> 00:00:16.751
+But there is a second way.
+
+00:00:17.551 --> 00:00:18.775
+Fit one small tree.
+
+00:00:18.775 --> 00:00:20.450
+Look at what it got wrong.
+
+00:00:20.450 --> 00:00:24.122
+Then fit the next small tree to the mistakes, and repeat.
+
+00:00:24.922 --> 00:00:26.483
+It sounds like a trick.
+
+00:00:26.483 --> 00:00:28.655
+In fact, it is gradient descent.
+
+00:00:28.655 --> 00:00:31.845
+With squared loss, the error of a prediction is
+
+00:00:31.845 --> 00:00:35.510
+exactly the direction in which the loss falls fastest.
+
+00:00:35.910 --> 00:00:38.140
+But a new stock has no error yet.
+
+00:00:38.140 --> 00:00:40.776
+So we fit a tree to the errors, and the
+
+00:00:40.776 --> 00:00:44.088
+tree gives an answer for every stock, old or new.
+
+00:00:44.888 --> 00:00:47.094
+In words, the new model is the old
+
+00:00:47.094 --> 00:00:50.274
+model, plus the learning rate times the new tree.
+
+00:00:50.274 --> 00:00:52.156
+You choose the learning rate.
+
+00:00:52.956 --> 00:00:55.603
+Take six stocks, sorted by momentum.
+
+00:00:55.603 --> 00:00:58.764
+Next month they returned minus three, minus
+
+00:00:58.764 --> 00:01:01.705
+one, minus two, then two, five and five.
+
+00:01:01.705 --> 00:01:05.013
+Our first guess is the average, which is one.
+
+00:01:05.413 --> 00:01:08.169
+The first tree cuts after the third stock.
+
+00:01:08.169 --> 00:01:10.204
+We add only half of it, and the
+
+00:01:10.204 --> 00:01:14.010
+sum of squared errors falls from sixty-two to twenty-nine.
+
+00:01:14.410 --> 00:01:17.815
+The second tree sees only the errors that remain,
+
+00:01:17.815 --> 00:01:21.290
+so it cuts somewhere else, after the fourth stock.
+
+00:01:21.290 --> 00:01:23.445
+The sum falls to about fifteen.
+
+00:01:23.445 --> 00:01:25.738
+Two trees have made three levels.
+
+00:01:26.638 --> 00:01:27.924
+Why add only half?
+
+00:01:27.924 --> 00:01:31.354
+It is tempting to take every correction in full.
+
+00:01:31.354 --> 00:01:36.070
+But the data is noisy, and a choice made in full cannot be undone.
+
+00:01:36.470 --> 00:01:40.355
+With a small step, a wrong cut is only a small mistake.
+
+00:01:40.355 --> 00:01:41.626
+The price is time.
+
+00:01:41.626 --> 00:01:45.511
+Halve the step, and you need about twice as many trees.
+
+00:01:46.411 --> 00:01:50.921
+Here are a hundred and twenty stocks, and the true relation in white.
+
+00:01:50.921 --> 00:01:54.516
+After twenty-two small trees, the model is close to it.
+
+00:01:54.916 --> 00:01:58.775
+Now take five hundred deeper trees, and a larger step.
+
+00:01:58.775 --> 00:02:00.848
+The model chases single dots.
+
+00:02:00.848 --> 00:02:03.206
+It has learnt the noise by heart.
+
+00:02:04.106 --> 00:02:05.501
+So when do you stop?
+
+00:02:05.501 --> 00:02:09.337
+The error on the training stocks falls with every tree.
+
+00:02:09.337 --> 00:02:12.893
+The error on fresh stocks falls, turns, and climbs.
+
+00:02:12.893 --> 00:02:16.799
+With our small trees, the lowest point is at twenty-two.
+
+00:02:17.599 --> 00:02:21.090
+In a market, the signal is weak, so you stop sooner.
+
+00:02:21.090 --> 00:02:25.454
+And you choose that moment on a later block of time, after a gap.
+
+00:02:25.454 --> 00:02:28.676
+Otherwise, overlapping returns leak the answers.
+
+00:02:29.576 --> 00:02:32.069
+So repair a little, again and again.
+
+00:02:32.069 --> 00:02:34.632
+And stop before you repair the noise.
+
+00:02:35.232 --> 00:02:38.472
+Now open the chapter, and add the trees yourself.
+

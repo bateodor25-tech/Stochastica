@@ -19,10 +19,10 @@ Q.theory('order-book',{needs:['conditional-probability','bayesian-updating','ran
 body:String.raw`
 <h3>The question</h3>
 <p>A news site says that a share “trades at 100.01”. You press the button to buy 3,000 of them and pay 100.036 on average. You sell them back a second later and receive less than 100. Where did the money go, and who has it?</p>
-<p>Models treat the price as one number. A market has at least two at any moment, and how many shares you can get at each of them. Every strategy in this part lives or dies by that difference, so we start here.</p>
+<p>Models treat the price as one number. A market has at least two at any moment, each for a limited number of shares. Every strategy in this part lives or dies by that difference.</p>
 
-<h3>Setting it up: the book</h3>
-<p>Two kinds of order exist, and everything else is a variation.</p>
+<h3>There is no price, only a queue of offers</h3>
+<p>{{markets-and-instruments}} introduced the two basic orders. What matters here is how they meet.</p>
 <ul>
 <li>A <b>limit order</b> says: buy (or sell) this many shares at this price or better. If nobody wants to trade at that price now, the order waits. It offers a trade to the rest of the world.</li>
 <li>A <b>market order</b> says: buy (or sell) this many now, at whatever price is available. It accepts offers that are already waiting.</li></ul>
@@ -30,7 +30,7 @@ body:String.raw`
 <div class="def"><p><b>Definitions.</b> The <b>mid price</b> is $m=\frac{p^a+p^b}2$, the <b>spread</b> is $p^a-p^b$, and the <b>depth</b> at a price is the number of shares waiting there. <b>Slippage</b> is the average price you pay minus the mid price at the moment you decided (for a sale, the mid price minus what you get).</p></div>
 <p>When a market order arrives, most exchanges fill it by <b>price-time priority</b>. The best price goes first. At equal prices, the order that has waited longest goes first. So the depth at a price is a queue, and a place in it has value.</p>
 
-<h3>Walking the book</h3>
+<h3>Walking the book: what 3,000 shares really cost</h3>
 <p>Let the ask side offer $q_1$ shares at $p_1$, $q_2$ at $p_2$ and so on, with $p_1<p_2<\dots$ A buy order of size $Q$ takes the first queue completely, then the second, until it is filled. If it takes $x_k\le q_k$ shares at level $k$, the average price is</p>
 $$\bar p(Q)=\frac1Q\sum_kx_k\,p_k,\qquad\sum_kx_k=Q$$
 <div class="eg"><p><b>The default order in the chart.</b> Buy 3,000 shares. The mid price is 100.01.</p>
@@ -41,10 +41,11 @@ $$\bar p(Q)=\frac1Q\sum_kx_k\,p_k,\qquad\sum_kx_k=Q$$
 <tr><td>100.05</td><td>800</td><td>700</td><td>0.04</td><td>28</td></tr></table>
 <p>The slippage costs $7+12+30+28=77$ dollars, or $0.0257$ per share. The average price is $100.0357$. Relative to the mid price that is 2.57 [[bp|basis points]]. One basis point of it is the half spread, which even a single share pays. The rest is the price of size.</p>
 <p>After the trade the first three queues are gone. The best ask is 100.05 and the best bid still 100.00, so the mid price has moved to 100.025. Your own order has pushed the price up. This is <b>price impact</b>.</p></div>
-<p>The average cost rises with size because each new share comes from a worse level. The last share costs more than the average, which is the dashed line of the second chart. This is a marginal and an average once more, as with the forward rates of {{forward-rates}}.</p>
+<p>The average cost rises with size because each new share comes from a worse level. The last share costs more than the average, which is the dashed line of the second chart. Twice the slippage of a trade is called its <b>effective spread</b>, the price of a round trip at that size. Here it is 5.1 cents, while the screen shows a spread of 2 cents.</p>
+<p>Now sell the 3,000 shares a second later. You walk down the bid side to an average of 99.979 and receive 299,938 dollars for what cost you 300,107. The round trip has lost 169 dollars, 77 on the way in and 92 on the way out.</p>
 
 <h3>Why is there a spread at all?</h3>
-<p>If somebody waits to buy at 100.00 and somebody to sell at 100.02, why does no one offer 100.01? Because offering has costs. Three are important.</p>
+<p>The 169 dollars went to the people whose limit orders were waiting. That looks like easy money. So why does no one offer 100.01 and take the business? Because offering has costs. Three are important.</p>
 <p><b>Handling.</b> Systems, fees and staff have to be paid from somewhere.</p>
 <p><b>Inventory.</b> Whoever buys from you now owns shares that may fall before they are sold on. {{market-making}} computes the price of that risk.</p>
 <p><b>Adverse selection.</b> Some of the people who trade with you know more than you do. This one is subtle and deserves a model. It is due to Glosten and Milgrom.</p>
@@ -56,18 +57,29 @@ $$\bar p(Q)=\frac1Q\sum_kx_k\,p_k,\qquad\sum_kx_k=Q$$
 <div class="thm"><p><b>Result.</b> With no costs, no risk aversion and perfect competition the spread is still $$p^a-p^b=\alpha\,(V_H-V_L)$$ the share of informed traders times how much they know.</p></div>
 <p>In words: the dealer loses to the informed and must recover it from everyone else. The spread is the toll that the uninformed pay for the presence of the informed. With values 99 and 101 and 20% informed, the quotes are 99.80 and 100.20. If the first order is a buy, the dealer now believes in the high value with probability 0.6, so the next quotes are higher. Trades move prices because they carry information, and this happens even when each trade is tiny. Prices that come from repeated conditional expectations form a {{martingales|martingale}}, so the process looks like the {{random-walk}} of part 4.</p>
 
-<h3>What the queues say about the next move</h3>
-<p>Let $n_b$ and $n_a$ be the depths at the best bid and ask. The <b>imbalance</b> is $I=\frac{n_b-n_a}{n_b+n_a}$, between $-1$ and 1. A toy model shows why it helps to predict. Suppose that at each event, with equal chance, one unit joins the bid queue and one leaves the ask queue, or the reverse, and that the price moves when one queue is empty. Then $n_b$ performs a fair walk between 0 and $N=n_b+n_a$, and by the gambler’s ruin argument the chance that the ask queue empties first is</p>
-$$P(\text{up})=\frac{n_b}{n_b+n_a}=\frac{1+I}2$$
-<p>The price tends to move towards the thin side. Traders condense this into the <b>micro-price</b> $\frac{p^an_b+p^bn_a}{n_a+n_b}$, a mid price that leans towards the likely direction. Real queues are not this symmetric, so the formula is only a first approximation. Cont, Kukanov and Stoikov find in American stock data that short-term price changes depend nearly linearly on the net flow of orders at the best quotes, with a stronger effect when depth is small.</p>
-
-<h3>Large orders: the square-root rule</h3>
-<p>Nobody sends an order for a tenth of the day’s volume in one piece. It is cut into hundreds of small ones and spread over hours, while the book refills. The total impact of such an order has been measured by many firms on their own trades. A widely reported summary is</p>
+<h3>How far does a large order push the price?</h3>
+<p>In that model every order has the same size. A real informed trader chooses the size, and knows that a large order gives the secret away. Kyle’s model asks how far the price then moves.</p>
+<ol class="steps">
+<li><p><b>The setting.</b> The value $V$ is normal with mean $p_0$ and deviation $\sigma_V$. One trader knows $V$ and orders $x$ shares. Everybody else together orders a random amount $u$ with mean 0 and deviation $\sigma_u$. The dealer sees only the sum $y=x+u$ and, under competition, sets the price $p=E[V\mid y]$.</p></li>
+<li><p><b>The informed trader.</b> Suppose the price follows a straight line, $p=p_0+\lambda y$. The expected profit is $x\,(V-p_0-\lambda x)$, which is largest at $x=\frac{V-p_0}{2\lambda}$. A steep line makes the trader cautious.</p></li>
+<li><p><b>The dealer.</b> For normal variables the conditional expectation is a regression line, with slope $\lambda=\frac{\operatorname{Cov}(V,y)}{\operatorname{Var}(y)}$. Insert $y=\frac{V-p_0}{2\lambda}+u$: $$\lambda=\frac{\sigma_V^2/(2\lambda)}{\sigma_V^2/(4\lambda^2)+\sigma_u^2}\quad\Rightarrow\quad\lambda^2\sigma_u^2=\frac{\sigma_V^2}4$$</p></li></ol>
+<div class="thm"><p><b>Result (Kyle, 1985).</b> The price moves in proportion to the net order, $p-p_0=\lambda y$, with $$\lambda=\frac{\sigma_V}{2\,\sigma_u}$$</p></div>
+<p>Impact is large where there is much to know and small where many uninformed people trade. With $\sigma_V=1$ dollar and $\sigma_u=10{,}000$ shares, $\lambda=0.00005$, so a net purchase of 3,000 shares lifts the price by 15 cents. Unlike the hole you leave in the book, this part does not refill: it is information.</p>
+<p>A straight line says that four times the size has four times the impact. Measurements disagree. In practice nobody sends an order for a tenth of the day’s volume in one piece. It is cut into hundreds of small ones and spread over hours, while the book refills. The total impact of such orders has been measured by many firms on their own trades. A widely reported summary is</p>
 $$\frac{\Delta p}{p}\approx Y\,\sigma\,\sqrt{\frac QV}$$
-<p>where $\sigma$ is daily volatility, $V$ daily volume, $Q$ the total size and $Y$ a number of order one. Tóth and co-authors document this shape across several kinds of markets. For $\sigma=2\%$ and $Y=1$, buying 1% of the daily volume moves the price by about 20 basis points and 4% by about 40.</p>
+<p>where $\sigma$ is daily volatility, $V$ daily volume, $Q$ the total size and $Y$ a number of order one. Tóth and co-authors document this shape across several kinds of markets. For $\sigma=2\%$ and $Y=1$, buying 1% of the daily volume moves the price by about 20 basis points and 4% by about 40: four times the size, twice the impact.</p>
 <p>Treat it as an empirical regularity. The exponent is not exactly one half everywhere: Almgren and co-authors estimated 0.6 for the temporary part of the impact in American equities. It also describes an average over many orders, with enormous scatter around it.</p>
-<div class="trap"><p><b>Common mistake.</b> Testing a strategy at the mid price, or at the last traded price. You buy at the ask and sell at the bid. A signal that earns 3 basis points per trade in a backtest loses money if the spread is 4. Always charge at least half the spread per trade, and add impact as soon as your size is a visible part of the queue.</p></div>
-<div class="trap"><p><b>Common mistake.</b> “I use limit orders, so I earn the spread.” You are filled for certain when the price moves through your order, meaning against you, and often left behind when it moves your way. The spread you earn is payment for that. Exercise 3 puts numbers on it.</p></div>`,
+<h3>What the queues say about the next move</h3>
+<p>If quotes already contain all that is known, nothing should be left to predict. For the next small move there is a hint, and it stands in the book itself. Let $n_b$ and $n_a$ be the depths at the best bid and ask. The <b>imbalance</b> is $I=\frac{n_b-n_a}{n_b+n_a}$, between $-1$ and 1. A toy model shows why it helps to predict. Suppose that at each event, with equal chance, one unit joins the bid queue and one leaves the ask queue, or the reverse, and that the price moves when one queue is empty. Then $n_b$ performs a fair walk between 0 and $N=n_b+n_a$, and by the gambler’s ruin argument the chance that the ask queue empties first is</p>
+$$P(\text{up})=\frac{n_b}{n_b+n_a}=\frac{1+I}2$$
+<p>The price tends to move towards the thin side. Traders condense this into the <b>micro-price</b> $\frac{p^an_b+p^bn_a}{n_a+n_b}$, a mid price that leans towards the likely direction. In the default book 500 shares wait at the bid and 700 at the ask. So $I=-0.17$, the chance of an up move is $\frac{500}{1200}=42\%$, and the micro-price is 100.008, a little below the mid price of 100.01. That lean of 0.2 cents is far less than the half spread of 1 cent. It helps you to choose the moment for an order, and it seldom pays for one. Real queues are not this symmetric, so the formula is only a first approximation. Cont, Kukanov and Stoikov find in American stock data that short-term price changes depend nearly linearly on the net flow of orders at the best quotes, with a stronger effect when depth is small.</p>
+
+<h3>What this means for a strategy</h3>
+<div class="trap"><p><b>Common mistake.</b> Testing a strategy at the mid price, or at the last traded price. You buy at the ask and sell at the bid. A signal that earns 3 basis points per round trip in a backtest loses money if the spread is 4. Always charge at least half the spread per trade, and add impact as soon as your size is a visible part of the queue.</p></div>
+<div class="trap"><p><b>Common mistake.</b> “I use limit orders, so I earn the spread.” You are filled for certain when the price moves through your order, meaning against you, and often left behind when it moves your way. The spread you earn is payment for that. Exercise 3 puts numbers on it.</p></div>
+
+<h3>Back to the 3,000 shares</h3>
+<p>The share never had one price. It had an ask of 100.02 and a bid of 100.00, each for a few hundred shares. Your purchase emptied three queues and cost 77 dollars above the mid price, your sale cost another 92. The money went to those who had left their offers in the book. They need it, because some of the orders that reach them come from people who know more, and the spread is how they survive that. For a small order the bill is half the spread. For a large one it is impact, which grows roughly like the square root of the size.</p>`,
 ex:[
 [String.raw`<p>In the default book of the chart the bids are 500 shares at 100.00, 600 at 99.99 and 600 at 99.98. You sell 1,500 shares with a market order. Compute the average price, the slippage and its cost, and the mid price afterwards. The best ask is 100.02.</p>`,
  String.raw`<p>You sell 500 at 100.00, 600 at 99.99 and 400 at 99.98. The proceeds are $50000+59994+39992=149{,}986$, an average of $99.9907$.</p><p>The mid price before was 100.01, so the slippage is $100.01-99.9907=0.0193$ per share, or $29$ dollars in total. That is 1.93 basis points.</p><p>Afterwards 200 shares remain at 99.98, which is the new best bid. The new mid price is $\frac{99.98+100.02}2=100.00$, one cent lower than before. A buyer and a seller of similar size move the price in opposite directions, and both of them pay for it.</p>`],
@@ -79,6 +91,7 @@ ex:[
  String.raw`<p>In the odds form of Bayes’ rule each observation multiplies the odds by its likelihood ratio. A buy has ratio $\frac{(1+\alpha)/2}{(1-\alpha)/2}=\frac{1+\alpha}{1-\alpha}$ and a sell the inverse. Orders are independent given $V$, so the factors multiply and a buy cancels a sell. With $k$ net buys the odds are $\big(\frac{1+\alpha}{1-\alpha}\big)^k$, starting from odds of 1.</p><p>For $\alpha=0.2$ and $k=5$: $1.5^5=7.59$, a probability of $\frac{7.59}{8.59}=88.4\%$.</p><p>The logarithm of the odds performs a random walk with a drift towards the truth, because informed traders tilt the flow. So in the long run the probability tends to 0 or 1 and the price to the true value. As uncertainty disappears, a single order changes the belief less and less, and the spread shrinks to zero.</p><p>The model explains two facts at once: how private knowledge finds its way into prices without anyone announcing it, and why spreads are widest just before scheduled news, when the difference $V_H-V_L$ and the fear of informed traders are largest.</p>`]],
 f:[['Average fill price',String.raw`\bar p(Q)=\frac1Q\sum_kx_kp_k`,String.raw`$x_k$ shares are taken at price $p_k$, best price first, with $\sum x_k=Q$.`],
  ['Glosten-Milgrom quotes',String.raw`p^a=E[V\mid\text{buy}],\quad p^b=E[V\mid\text{sell}],\quad p^a-p^b=\alpha(V_H-V_L)`,String.raw`$\alpha$ is the share of informed traders. The spread formula holds for equal prior chances.`],
+ ['Price impact in Kyle’s model',String.raw`p-p_0=\lambda y,\qquad\lambda=\frac{\sigma_V}{2\sigma_u}`,String.raw`Net order $y$, deviation $\sigma_V$ of the hidden value, deviation $\sigma_u$ of the uninformed orders.`],
  ['Imbalance and micro-price',String.raw`I=\frac{n_b-n_a}{n_b+n_a},\qquad\text{micro}=\frac{p^an_b+p^bn_a}{n_a+n_b}`,String.raw`$n_b,n_a$ are the depths at the best bid $p^b$ and the best ask $p^a$.`],
  ['Square-root impact',String.raw`\frac{\Delta p}p\approx Y\sigma\sqrt{Q/V}`,String.raw`Empirical rule for a large order of size $Q$. Daily volatility $\sigma$, daily volume $V$, and $Y$ of order one.`]],
 read:[['harris','The chapters on order types, spreads and informed traders','How trading really works, explained without mathematics by an insider.'],['glosten','','The spread as pure information.'],['kyle','','The companion model, in which one informed trader hides a large order and impact is proportional to size.'],['cartea','The opening chapters on market microstructure','A modern quantitative treatment, with real order-book data.'],['toth','','Evidence for the square-root rule and an explanation of it.']]});
@@ -86,7 +99,7 @@ Q.theory('momentum',{needs:['time-series','sharpe-and-drawdown','capm-beta','ord
 body:String.raw`
 <h3>The question</h3>
 <p>A share has risen for a year. Is that a reason to buy it, to sell it, or no reason at all? If prices were a pure {{random-walk}}, the past would be useless. Yet one of the most studied facts in finance is that winners have tended to keep winning for some months, in many countries and many kinds of assets.</p>
-<p>The effect is weak on any single day. This page shows how weak, why a clumsy tool such as a moving average can still collect it, what it costs to do so, and how it ends when it ends badly.</p>
+<p>If the effect were strong, everybody would have used it up. So it must be faint. How faint, and can a tool as clumsy as a moving average still collect it and pay its own costs?</p>
 
 <h3>Two kinds of momentum</h3>
 <p>Let $r_{i,t}$ be the return of asset $i$ in period $t$.</p>
@@ -96,16 +109,21 @@ body:String.raw`
 <div class="def"><p><b>The standard recipe, “12-1”.</b> At the end of each month compute for every share the return over the last twelve months <em>without the most recent one</em>. Buy the top tenth, sell the bottom tenth short, hold for a month, repeat.</p></div>
 <p>Why skip a month? Over a few weeks individual shares tend to bounce back, partly because the last trade happened at the bid or at the ask, and partly because someone who had to sell in a hurry pushed the price too far. Including that month would mix a reversal into the signal.</p>
 
+<h3>What has been measured</h3>
+<p>Jegadeesh and Titman studied American shares from 1965 to 1989. Buying the winners of the past six months and selling the losers, with a six-month holding period, earned about 12% a year before costs, and part of the gain was given back in the following two years. Moskowitz, Ooi and Pedersen looked at 58 futures markets in shares, bonds, currencies and commodities, and found that an asset’s own past year predicts the sign of its next month, with partial reversal at longer horizons.</p>
+<p>Why should it exist? One view is slow reaction: news spreads gradually and investors anchor on old prices. Another is chasing: buyers follow buyers until prices overshoot. A third is that the profit pays for rare and large losses, which come at the end of this chapter. The question is open.</p>
+
 <h3>Where the profit comes from: autocorrelation</h3>
-<p>Take one asset with average return zero and volatility $\sigma$, and hold a position equal to yesterday’s return. The expected profit is $E[r_{t-1}r_t]$, which is the first autocovariance, $\rho_1\sigma^2$ in the notation of {{time-series}}. More generally, hold a weighted sum of past returns $s_t=\sum_{j\ge0}w_jr_{t-j}$ and earn $s_t\,r_{t+1}$. Then</p>
+<p>Whatever the cause, the profit must show itself in one place: a link between past and future returns. Take one asset with average return zero and volatility $\sigma$, and hold a position equal to yesterday’s return. The expected profit is $E[r_{t-1}r_t]$, which is the first autocovariance, $\rho_1\sigma^2$ in the notation of {{time-series}}. More generally, hold a weighted sum of past returns $s_t=\sum_{j\ge0}w_jr_{t-j}$ and earn $s_t\,r_{t+1}$. Then</p>
 $$E[s_t\,r_{t+1}]=\sum_{j\ge0}w_j\,E[r_{t-j}r_{t+1}]=\sigma^2\sum_{j\ge0}w_j\,\rho_{j+1}$$
 <p>Trend following makes money if, and only if, the autocorrelations it puts weight on are positive on balance. If they are all zero, no arrangement of weights helps.</p>
 <p>For many assets, let the position in asset $i$ be $\frac1N(r_{i,t}-\bar r_t)$, where $\bar r_t$ is the average across assets. Multiply by next period’s returns, sum over $i$ and take expectations. With $\Gamma_{ik}$ the covariance between today’s return of $i$ and tomorrow’s return of $k$,</p>
 $$E[\text{profit}]=\frac1N\sum_i\Gamma_{ii}-\frac1{N^2}\sum_{i,k}\Gamma_{ik}+\frac1N\sum_i(\mu_i-\bar\mu)^2$$
 <p>The three terms are three different stories. Assets follow their own trends. Assets lead each other, which works <em>against</em> the strategy when a winner pulls the losers up later. And some assets simply have higher average returns, so the ranking picks them again and again, which has nothing to do with trends.</p>
+<p>The second term can win. Take two shares with equal average returns. Each follows its own past with an autocovariance of $0.02\,\sigma^2$, and each follows the other’s past with $0.03\,\sigma^2$. The profit is $0.020\,\sigma^2-\frac{2\times0.02+2\times0.03}4\,\sigma^2=-0.005\,\sigma^2$. Both shares trend, time-series momentum earns on each of them, and buying the winner against the loser loses money.</p>
 
 <h3>A moving average is a weighted sum of past returns</h3>
-<p>The popular rule “buy when the fast average crosses above the slow one” looks like geometry. It is the formula above in disguise. Let $p_t$ be the log price and $MA_n=\frac1n\sum_{i=0}^{n-1}p_{t-i}$.</p>
+<p>The formula asks for weights $w_j$. Many traders choose them without knowing it. The popular rule “buy when the fast average crosses above the slow one” looks like geometry. It is a set of weights in disguise. Let $p_t$ be the log price and $MA_n=\frac1n\sum_{i=0}^{n-1}p_{t-i}$.</p>
 <ol class="steps">
 <li><p><b>Write old prices as today’s price minus the returns since.</b> $p_{t-i}=p_t-(r_t+r_{t-1}+\dots+r_{t-i+1})$.</p></li>
 <li><p><b>Average and count.</b> The return $r_{t-j}$ is subtracted from every price older than $j$ days, which is $n-1-j$ of the $n$ prices. So $$MA_n=p_t-\sum_{j=0}^{n-2}\frac{n-1-j}{n}\,r_{t-j}$$</p></li>
@@ -113,15 +131,15 @@ $$E[\text{profit}]=\frac1N\sum_i\Gamma_{ii}-\frac1{N^2}\sum_{i,k}\Gamma_{ik}+\fr
 <p>The weights start at $\frac1f-\frac1s$, climb in a straight line to $1-\frac fs$ at $j=f-1$, and descend in a straight line to zero at $j=s-1$. That is the triangle in the lowest chart. The fast length decides which recent days to ignore, the slow length how far to look back. The famous “golden cross” is a momentum signal with a triangular memory.</p>
 
 <h3>From a faint correlation to a Sharpe ratio</h3>
-<p>The page simulates daily returns as a slow hidden trend plus noise. A share $\theta$ of the variance belongs to the trend, whose influence halves every $h$ days, so with $\varphi=2^{-1/h}$ the autocorrelations are $\rho_k=\theta\,\varphi^k$. The strategy holds $+1$ if $s_t>0$ and $-1$ otherwise. What does it earn? The general rule behind this step is the subject of {{alpha-and-breadth}}.</p>
+<p>What do such weights earn when the trend is faint? The page simulates daily returns as a slow hidden trend plus noise. A share $\theta$ of the variance belongs to the trend, whose influence halves every $h$ days. Two days have only the trend in common, so with $\varphi=2^{-1/h}$ the autocorrelations are $\rho_k=\theta\,\varphi^k$. The strategy holds $+1$ if $s_t>0$ and $-1$ otherwise.</p>
 <div class="thm"><p><b>Result.</b> If signal and next return are jointly normal with mean zero and correlation $\rho$, the rule $\operatorname{sign}(s_t)$ earns on average $\sqrt{\frac2\pi}\,\rho\,\sigma$ per day, so for small $\rho$ its yearly Sharpe ratio is about $$\sqrt{\tfrac2\pi}\;\rho\,\sqrt{252}\approx12.7\,\rho$$</p></div>
 <p>To see it, split the next return into a part explained by the signal and an independent rest: $r_{t+1}=\rho\sigma Z+\text{rest}$, where $Z=s_t/\sigma_s$ is standard normal. The rest averages to zero whatever the position is. What remains is $\rho\sigma\,E[\operatorname{sign}(Z)Z]=\rho\sigma\,E|Z|$, and $E|Z|=\sqrt{2/\pi}\approx0.798$.</p>
 <div class="eg"><p><b>The defaults of the chart.</b> The trend carries $\theta=2\%$ of the variance and has a half-life of 60 days. The autocorrelation from one day to the next is $0.02\times0.9885=0.0198$. With 1,000 days of data its [[se|standard error]] is $\frac1{\sqrt{1000}}=0.032$, so nobody could detect it by looking at daily autocorrelation.</p>
-<p>The averages of 20 and 100 days combine many days. Summing the formula $\rho=\frac{\sum w_j\rho_{j+1}}{\sqrt{\operatorname{Var}(s)/\sigma^2}}$ gives a correlation of $0.077$ with the next day’s return. The expected gain is $0.798\times0.077=0.0614$ daily standard deviations, and $0.0614\times\sqrt{252}=0.975$, the Sharpe ratio before costs up to rounding.</p></div>
+<p>The averages of 20 and 100 days combine many days. The covariance with the next return is $\sigma^2\sum w_j\rho_{j+1}$ from above, and the signal has variance $\sigma^2\sum_{i,j}w_iw_j\rho_{|i-j|}$. The computer adds up both sums, and their ratio $\rho=\frac{\sum w_j\rho_{j+1}}{\sqrt{\sum w_iw_j\rho_{|i-j|}}}$ is a correlation of $0.077$ with the next day’s return. The expected gain is $0.798\times0.077=0.0614$ daily standard deviations, and $0.0614\times\sqrt{252}=0.975$, the Sharpe ratio before costs up to rounding.</p></div>
 <p>A correlation of 0.08 means that the signal explains about 0.6% of the variance of tomorrow’s return. That is what a good signal looks like. It is right on slightly more than 52 days out of 100.</p>
 
-<h3>Turnover: the bill</h3>
-<p>Each time the signal changes sign you trade twice the position. How often does that happen? Think of the signal today and tomorrow as two normal variables with correlation $c=\cos\vartheta$. Both are projections of one random point in the plane, whose direction is uniform, on two axes separated by the angle $\vartheta$. The signs differ when the direction falls into one of two wedges of angle $\vartheta$ each, so</p>
+<h3>The bill: turnover</h3>
+<p>That was before costs. Each time the signal changes sign you trade twice the position. How often does that happen? Think of the signal today and tomorrow as two normal variables with correlation $c=\cos\vartheta$. Both are projections of one random point in the plane, whose direction is uniform, on two axes separated by the angle $\vartheta$. The signs differ when the direction falls into one of two wedges of angle $\vartheta$ each, so</p>
 $$P(\text{flip})=\frac{2\vartheta}{2\pi}=\frac{\arccos c}\pi$$
 <p>With cost $k$ per unit traded, the yearly cost is $252\cdot2k\cdot P(\text{flip})$. For the same hidden trend and $k$ equal to 10 basis points:</p>
 <table><tr><th>Averages</th><th>Sharpe before costs</th><th>Flips per year</th><th>Cost per year</th><th>Sharpe after costs</th></tr>
@@ -131,13 +149,13 @@ $$P(\text{flip})=\frac{2\vartheta}{2\pi}=\frac{\arccos c}\pi$$
 <tr><td>100 and 250</td><td>0.61</td><td>0.9</td><td>0.2%</td><td>0.59</td></tr></table>
 <p>Fast rules collect noise and pay for it. Very slow ones react after the trend has faded. The best speed matches the life of the trend and the size of the costs, and neither is printed on the screen.</p>
 
-<h3>What the evidence says</h3>
-<p>Jegadeesh and Titman studied American shares from 1965 to 1989. Buying the winners of the past six months and selling the losers, with a six-month holding period, earned about 12% a year before costs, and part of the gain was given back in the following two years. Moskowitz, Ooi and Pedersen looked at 58 futures markets in shares, bonds, currencies and commodities, and found that an asset’s own past year predicts the sign of its next month, with partial reversal at longer horizons.</p>
-<p>Why should it exist? One view is slow reaction: news spreads gradually and investors anchor on old prices. Another is chasing: buyers follow buyers until prices overshoot. A third is compensation for the risk described next. The question is open.</p>
-<h3>Momentum crashes</h3>
-<p>After a long fall in the market, the losers are shares that fell most, often indebted companies with a high {{capm-beta|beta}}. The winners are defensive. A portfolio that is long winners and short losers then has a strongly negative beta, without anybody having chosen it. If the market suddenly rebounds, the losers explode upward and the short side is crushed. Daniel and Moskowitz document such crashes after panics, for example in 1932 and in 2009, and show that they occur when past market returns are low and volatility is high, so that reducing the position in such times helps.</p>
+<h3>How it ends when it ends badly</h3>
+<p>The simulated trend is friendly: it fades, but it never turns on you all at once. A real portfolio of winners and losers can. After a long fall in the market, the losers are shares that fell most, often indebted companies with a high {{capm-beta|beta}}. The winners are defensive. A portfolio that is long winners and short losers then has a strongly negative beta, without anybody having chosen it. With betas of 0.6 for the winners and 2.0 for the losers it is $-1.4$. If the market suddenly rebounds by 20%, the losers explode upward and the portfolio loses 28% of the amount on each side. Daniel and Moskowitz document such crashes after panics, for example in 1932 and in 2009, and show that they occur when past market returns are low and volatility is high, so that reducing the position in such times helps. {{alpha-and-breadth}} computes how much a position scaled to volatility can gain.</p>
 <div class="trap"><p><b>Common mistake.</b> Reading a smooth backtest as proof of a safe strategy. Momentum has many small gains and rare large losses. A Sharpe ratio, which only sees the standard deviation, does not show that shape.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Testing dozens of pairs of averages on the same history and reporting the best. The table above was computed from a known model. On real data, the winner of such a search owes most of its lead to luck, as {{backtest-overfitting}} explains.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Testing dozens of pairs of averages on the same history and reporting the best. The table above was computed from a known model. On real data, the winner of such a search owes most of its lead to luck, as {{backtest-overfitting}} explains.</p></div>
+
+<h3>Back to the share that rose for a year</h3>
+<p>Its rise is a reason to buy, and a faint one. In our model the link from one day to the next is 0.02, too small to be seen in 1,000 days. An average of 20 days against one of 100 adds up many such links and reaches a correlation of 0.08. It is right on slightly more than 52 days in 100, and that is worth a Sharpe ratio of almost 1. The slow rule keeps nearly all of it. The rule with 2 and 5 days sees the same trend and gives everything to the broker. And after a panic the winners and losers of the past year form a bet against a rebound that nobody intended.</p>`,
 ex:[
 [String.raw`<p>Compute the weights that the crossover of a 2-day and a 4-day average puts on past returns. Check them with the log prices 1.00, 1.02, 1.01, 1.05 (oldest first).</p>`,
  String.raw`<p>With $f=2$ and $s=4$ the formula $w_j=\frac{3-j}4-\max(0,\frac{1-j}2)$ gives $w_0=\frac34-\frac12=\frac14$, $w_1=\frac24=\frac12$ and $w_2=\frac14$.</p><p>The returns, newest first, are $0.04$, $-0.01$ and $0.02$. The weighted sum is $\frac14(0.04)+\frac12(-0.01)+\frac14(0.02)=0.010$.</p><p>Directly: the 2-day average is $\frac{1.05+1.01}2=1.03$ and the 4-day average $\frac{4.08}4=1.02$. The difference is $0.010$, as it must be.</p><p>Notice that yesterday’s return counts twice as much as today’s. A crossover is late by design: it needs confirmation, and confirmation costs time.</p>`],
@@ -158,25 +176,33 @@ body:String.raw`
 <p>Two oil companies sell the same product in the same markets. Forecasting either share is hopeless. But when one has risen 8% against the other in a week and there is no news to explain it, you can bet that the gap will close without having any opinion about oil.</p>
 <p>To do this seriously you need answers to four questions. Is the gap really bound to return, or does it only look that way? How many shares of one go against one share of the other? How wide must the gap be before you act? And how do you notice that the bond is broken?</p>
 
-<h3>Setting it up: wandering and staying</h3>
-<p>A series is <b>stationary</b> if its mean, variance and autocorrelations do not change through time. It keeps returning to its mean. A price is usually not like that. It behaves like the {{random-walk}}, whose variance grows without limit, while its changes are stationary. Such a series is called <b>integrated of order one</b>, written $I(1)$: difference it once and it becomes stationary.</p>
+<h3>Two prices wander, their gap stays</h3>
+<p>A gap that is bound to return is what {{time-series}} calls <b>stationary</b>: its mean, variance and autocorrelations do not change through time, so it keeps coming back. A price is not like that. It behaves like the {{random-walk}}, whose variance grows without limit, while its changes are stationary. Such a series is called <b>integrated of order one</b>, written $I(1)$: difference it once and it becomes stationary.</p>
 <div class="def"><p><b>Definition: cointegration.</b> Two $I(1)$ series $A_t$ and $B_t$ are <b>cointegrated</b> if some combination $x_t=A_t-\beta B_t$ is stationary. The number $\beta$ is the <b>hedge ratio</b> and $x_t$ the <b>spread</b>.</p></div>
 <p>The picture is a person walking a dog on a leash. Both wander unpredictably. The distance between them does not. Behind it is a shared cause: if $A_t=c_t+u_t$ and $B_t=c_t+v_t$, where $c_t$ is one common random walk and $u,v$ are stationary, then the wandering part cancels in $A-B$.</p>
 <p><b>This is not correlation.</b> Correlation is about daily changes, cointegration about levels over years. Two shares can have returns with correlation 0.9 and still drift apart for ever, because small differences add up. Two shares can also have a modest daily correlation and never separate for long. Only the second pair can be traded with patience.</p>
+<p><b>Who closes the gap?</b> If the gap returns, at least one of the two prices must react to it. With $x$ measured from its average,</p>
+$$\Delta A_t=-\gamma_A\,x_{t-1}+\text{noise},\qquad\Delta B_t=\gamma_B\,x_{t-1}+\text{noise}$$
+<p>Subtract $\beta$ times the second line from the first: $\Delta x_t=-(\gamma_A+\beta\gamma_B)\,x_{t-1}+\text{noise}$. This is the <b>error-correction form</b>, and Engle and Granger proved that cointegrated series always have one. In the chart $\beta=1$ and $\gamma_A=\gamma_B=0.028$, so the gap loses on average 5.6% of its width per day, half of it through each share. A pull of that size drowns in the daily noise of a single price. That is why each share alone looks unpredictable while the pair is not.</p>
 
 <h3>Testing for the leash: Engle and Granger</h3>
+<p>Two free walks can look tied together for years. So the leash has to be tested.</p>
 <ol class="steps">
 <li><p><b>Estimate the hedge ratio.</b> Regress $A_t$ on $B_t$ with ordinary least squares, $A_t=\alpha+\beta B_t+x_t$. If the series are cointegrated the estimate of $\beta$ is very accurate. The reason is that any wrong $\beta$ leaves a piece of the random walk in the spread, whose variance grows without limit, and least squares avoids large variance at all costs.</p></li>
 <li><p><b>Test whether the residual returns to its mean.</b> Regress its change on its level, $$\Delta x_t=\gamma\,x_{t-1}+\text{noise}$$ If $\gamma=0$ the spread is a random walk. If $\gamma<0$, a high value tends to be followed by a fall. The test statistic is the estimate of $\gamma$ divided by its standard error. If the noise is itself autocorrelated, a few lagged changes are added to the regression.</p></li></ol>
 <p>The usual critical value of $-1.64$ does not apply here. Under the hypothesis of a random walk the statistic is not normal, as Dickey and Fuller showed, and there is a second problem: step one chose $\beta$ precisely to make the residual look as calm as possible. The correct 5% critical value for two series with a constant is about $-3.34$ in long samples, from MacKinnon’s tables.</p>
-<div class="trap"><p><b>Common mistake: spurious regression.</b> Regress one random walk on another that has nothing to do with it and you will usually find a “significant” slope and a high $R^2$. Granger and Newbold demonstrated this in 1974. The usual standard errors assume that the errors are not strongly autocorrelated, which is wildly false here. A regression of prices on prices means nothing until the residual has passed step two.</p></div>
+<div class="trap"><p><b>Common mistake: spurious regression.</b> Regress one random walk on another that has nothing to do with it and you will usually find a “significant” slope and a high $R^2$. Granger and Newbold demonstrated this in 1974. The reason is in {{time-series}}. A regression of prices on prices means nothing until the residual has passed step two.</p></div>
 
-<h3>The spread as a mean-reverting process</h3>
-<p>Rewrite step two as $x_t=\phi\,x_{t-1}+\varepsilon_t$ with $\phi=1+\gamma$. This is the autoregression of {{time-series}}, and in continuous time the {{mean-reversion|Ornstein-Uhlenbeck process}} $dx=-\kappa x\,dt+\dots$ with $\phi=e^{-\kappa}$. Two numbers describe it.</p>
+<h3>Half a million candidates</h3>
+<p>One test at the 5% level is honest. A search is something else. Among 1,000 shares there are $\frac{1000\times999}2=499{,}500$ pairs. Test each at the 5% level and about 25,000 will pass if no pair is cointegrated at all. The best-looking ones will be spectacular. Three habits help: start from economic reasons and test few pairs, raise the bar as {{confidence-and-tests}} describes, and confirm on later data that played no part in the search.</p>
+
+<h3>The gap in two numbers: how fast and how wide</h3>
+<p>Suppose the pair has passed. Rewrite step two of the test as $x_t=\phi\,x_{t-1}+\varepsilon_t$ with $\phi=1+\gamma$. This is the autoregression of {{time-series}}, and in continuous time the {{mean-reversion|Ornstein-Uhlenbeck process}} $dx=-\kappa x\,dt+\dots$ with $\phi=e^{-\kappa}$. Two numbers describe it.</p>
 <ul>
 <li>The <b>half-life</b>, the time in which an average gap halves: $\phi^h=\frac12$ gives $h=\frac{\ln2}{-\ln\phi}=\frac{\ln2}{\kappa}$.</li>
 <li>The <b>stationary deviation</b> $\sigma_x=\frac{\sigma_\varepsilon}{\sqrt{1-\phi^2}}$, which turns the gap into a score $z_t=\frac{x_t-\mu}{\sigma_x}$.</li></ul>
 <p>The chart uses a half-life of 12 days, so $\phi=2^{-1/12}=0.944$ and $\kappa=0.0578$ per day, with $\sigma_x=2$.</p>
+<p><b>The trade.</b> When $z$ is high, $A$ is dear compared with $B$. Sell one share of $A$ and buy $\beta$ shares of $B$. Over the next day you earn $\beta\,\Delta B-\Delta A=-\Delta x$: whatever the gap loses is yours, and the common walk $c_t$ cancels, wherever it goes. This is why no opinion about oil is needed. With prices in logs, $\beta$ is a ratio of money amounts: buy $\beta$ euros of $B$ for each euro of $A$ that you sell.</p>
 
 <h3>How wide should the gap be?</h3>
 <p>The rule is: enter when $|z|$ reaches $a$, leave when $z$ returns to 0. Each round trip earns $a\sigma_x$ minus the cost $c$. A wide entry earns more per trade but the opportunities are rare. To compare, we need the average length of a full cycle: from 0 out to $\pm a$, and back to 0.</p>
@@ -196,14 +222,17 @@ body:String.raw`
 <p>Two lessons. Without costs, the best entry is as small as possible: act on everything. Costs alone create a waiting zone, and even then the best threshold is far below the “two standard deviations” of folklore. The formula’s optimum is 0.69 at a cost of 0.2 and 1.36 at a cost of 1.2. The two columns differ because a rule that looks only once a day enters late, beyond the threshold, and leaves late, beyond zero. That makes trades fewer and larger, which matters most for narrow entries.</p>
 <p>Then why do professionals wait for two deviations or more? Because $\sigma_x$, $\mu$ and $\kappa$ are estimates, because capital is limited and wide gaps pay more for each day it is tied up, and because each position carries a small chance that the leash has snapped, a cost that the formula does not contain.</p>
 
+<div class="trap"><p><b>Common mistake.</b> Counting one trade as one cost. A round trip in a pair has four legs: two to open and two to close, each paying half a spread, plus the fee for borrowing the share you sell. A gap that is worth less than those four payments is not an opportunity, however reliable it is.</p></div>
+
+<h3>What the rule has earned</h3>
+<p>Gatev, Goetzmann and Rouwenhorst tested a simple version on American shares from 1962 to 2002. They matched pairs by how closely their normalised prices had moved over a year, opened a trade at two historical standard deviations, and found average excess returns of up to 11% a year for portfolios of the best pairs. Do and Faff extended the sample and found a downward trend in profitability, with a larger share of pairs that never converge. A published and simple idea does not stay generous.</p>
+
 <h3>When it breaks</h3>
-<p>One company is bought, loses a lawsuit or changes its business. From then on the gap is a random walk with a drift, and the rule does the worst thing possible: it sees a better and better opportunity. The first preset of the chart shows this.</p>
+<p>Why would a pair never converge? One company is bought, loses a lawsuit or changes its business. From then on the gap is a random walk with a drift, and the rule does the worst thing possible: it sees a better and better opportunity. The first preset of the chart shows this.</p>
 <p>A stop-loss seems the natural protection, yet in the model a stop is harmful, because the wider the gap, the larger the expected gain from here. A stop makes sense only as a statement about the model: beyond a certain width, “the relationship is dead” has become more likely than “this is a rare fluctuation”. Exercise 3 does the calculation. It also helps to stop on time as well as on distance. A trade that has not converged after several half-lives is evidence too.</p>
 
-<h3>Searching for pairs</h3>
-<p>Among 1,000 shares there are $\frac{1000\times999}2=499{,}500$ pairs. Test each at the 5% level and about 25,000 will pass if no pair is cointegrated at all. The best-looking ones will be spectacular. Three habits help: start from economic reasons and test few pairs, raise the bar as {{confidence-and-tests}} describes, and confirm on later data that played no part in the search.</p>
-<p>Gatev, Goetzmann and Rouwenhorst tested a simple version on American shares from 1962 to 2002. They matched pairs by how closely their normalised prices had moved over a year, opened a trade at two historical standard deviations, and found average excess returns of up to 11% a year for portfolios of the best pairs. Do and Faff extended the sample and found a downward trend in profitability, with a larger share of pairs that never converge. A published and simple idea does not stay generous.</p>
-<div class="trap"><p><b>Common mistake.</b> Counting one trade as one cost. A round trip in a pair has four legs: two to open and two to close, each paying half a spread, plus the fee for borrowing the share you sell. A gap that is worth less than those four payments is not an opportunity, however reliable it is.</p></div>`,
+<h3>Back to the oil companies</h3>
+<p>Your four questions have answers. A test on the residual, with its own stricter critical value, says whether the gap returns. The regression slope $\beta$ says how many shares go against one. The width depends on costs: in the chart a cycle at 1.8 deviations takes 76 days, and with a cost of 0.2 the best entry is near 0.7. The break is the hard one. It shows itself first as a better opportunity, so a very wide or very old gap must count as evidence against the pair. You need no opinion about oil. You need one about the leash.</p>`,
 ex:[
 [String.raw`<p>You fit $x_t=0.90\,x_{t-1}+\varepsilon_t$ to a daily spread and find that $\varepsilon$ has a standard deviation of 0.5. What are the half-life and the stationary deviation? The spread is now 2.4 above its mean. Where do you expect it in 10 days, and how uncertain is that?</p>`,
  String.raw`<p>Half-life: $\frac{\ln2}{-\ln0.9}=\frac{0.6931}{0.10536}=6.6$ days. Stationary deviation: $\frac{0.5}{\sqrt{1-0.81}}=1.147$, so the spread is at $z=2.09$.</p><p>In 10 days the expected gap is $2.4\times0.9^{10}=2.4\times0.3487=0.84$. The variance of the forecast is $0.25\,\frac{1-0.9^{20}}{1-0.81}=0.25\times4.623=1.156$, a deviation of $1.075$.</p><p>So you expect to gain about 1.56, with an uncertainty of about 1.08. The chance that the gap has not shrunk at all is $N\big(\frac{0.84-2.4}{1.075}\big)=N(-1.45)=7\%$. Even a good reversion trade fails to move in your favour once in fourteen times, with nothing wrong in the model.</p>`],
@@ -222,17 +251,17 @@ Q.theory('kalman-filter',{needs:['bayesian-updating','linear-regression','pairs-
 body:String.raw`
 <h3>The question</h3>
 <p>The hedge ratio of a pair is not a constant of nature. It drifts. So do a fund’s beta, the fair value of a share and the level of volatility. All you ever see are noisy measurements of the thing you want. How do you follow it?</p>
-<p>The usual answer is a rolling window: average the last 60 observations. Then why 60? And why should the observation of 60 days ago count fully while the one of 61 days ago counts for nothing? The Kalman filter replaces the window by a calculation. It keeps an estimate <em>and</em> its uncertainty, and at every step weighs the new evidence against what it already knows.</p>
+<p>The usual answer is a rolling window: average the last 60 observations. Then why 60? And why should the observation of 60 days ago count fully while the one of 61 days ago counts for nothing? What is missing is a rule that says how much a new observation should count against everything known before.</p>
 
-<h3>Setting it up: two equations</h3>
-<p>A model with a hidden quantity is called a <b>state-space model</b>. The simplest one, which the chart uses, is</p>
+<h3>Two equations: what moves, and what you see</h3>
+<p>How much to listen depends on two things: how fast the hidden quantity moves, and how noisy the measurement is. So write down both. A model with a hidden quantity is called a <b>state-space model</b>. The simplest one, which the chart uses, is</p>
 $$x_t=x_{t-1}+w_t,\qquad w_t\sim N(0,q)$$
 $$y_t=x_t+v_t,\qquad v_t\sim N(0,r)$$
 <p>The <b>state</b> $x_t$ moves by a random step of variance $q$ and is never seen. The <b>observation</b> $y_t$ shows it with noise of variance $r$. All shocks are independent.</p>
 <div class="def"><p><b>Notation.</b> $\hat x_t$ is the best estimate of $x_t$ after seeing $y_t$, and $P_t$ the variance of its error. A minus sign marks the moment just before $y_t$ arrives: $\hat x_t^-$ and $P_t^-$.</p></div>
 
-<h3>Deriving the filter</h3>
-<p>Everything rests on one fact from {{bayesian-updating}}: combining a normal belief with a normal measurement gives a normal belief, and the two are averaged with weights proportional to their <b>precision</b>, one over the variance.</p>
+<h3>One step of the filter, derived</h3>
+<p>The <b>Kalman filter</b> keeps an estimate <em>and</em> its uncertainty, and updates both with each observation. Everything rests on one fact from {{bayesian-updating}}: combining a normal belief with a normal measurement gives a normal belief, and the two are averaged with weights proportional to their <b>precision</b>, one over the variance.</p>
 <ol class="steps">
 <li><p><b>Predict.</b> Yesterday you believed $x_{t-1}\sim N(\hat x_{t-1},P_{t-1})$. The state then moves by an independent step with mean zero. The best guess does not change, the uncertainty grows: $$\hat x_t^-=\hat x_{t-1},\qquad P_t^-=P_{t-1}+q$$</p></li>
 <li><p><b>Write down both sources of information.</b> The prediction says $x_t\sim N(\hat x_t^-,P_t^-)$. The measurement says that $y_t$ lies around $x_t$ with variance $r$. The posterior density is proportional to the product $$\exp\Big(-\frac{(x-\hat x_t^-)^2}{2P_t^-}-\frac{(y_t-x)^2}{2r}\Big)$$</p></li>
@@ -240,9 +269,9 @@ $$y_t=x_t+v_t,\qquad v_t\sim N(0,r)$$
 <li><p><b>Read off the mean.</b> The coefficient of $x$ is $\frac{\hat x_t^-}{P_t^-}+\frac{y_t}r$. Dividing it by the new precision gives the weighted average $$\hat x_t=\frac{r\,\hat x_t^-+P_t^-\,y_t}{P_t^-+r}$$</p></li>
 <li><p><b>Rearrange into a correction.</b> With $K_t=\frac{P_t^-}{P_t^-+r}$ the two results become $$\hat x_t=\hat x_t^-+K_t\,(y_t-\hat x_t^-),\qquad P_t=(1-K_t)\,P_t^-$$</p></li></ol>
 <div class="thm"><p><b>Result: the filter.</b> Predict, compute the gain $K_t$, correct by the gain times the surprise. The surprise $y_t-\hat x_t^-$ is called the <b>innovation</b>. Under the assumptions above no other method has a smaller mean squared error.</p></div>
-<p>The gain is the share of the total uncertainty that lies in your own prediction. If you are unsure and the instrument is precise, $K$ is near 1 and you believe the measurement. If you are sure and the instrument is poor, $K$ is near 0 and you hardly move. When the noise is not normal, the same formulas still give the best estimate among all those that are <em>linear</em> in the data.</p>
+<p>The gain is the share of the total uncertainty that lies in your own prediction. If you are unsure and the instrument is precise, $K$ is near 1 and you believe the measurement. If you are sure and the instrument is poor, $K$ is near 0 and you hardly move. When the noise is not normal, the same formulas still give the best estimate among all those that are <em>linear</em> in the data. And on a day without a quote there is nothing to correct: predict, let $P$ grow by $q$, and wait.</p>
 
-<h3>Where the gain settles</h3>
+<h3>Where the gain settles, whatever the data say</h3>
 <p>The recursion for $P$ does not contain the data at all. Uncertainty grows by $q$ in each prediction and shrinks in each correction, and soon the two balance.</p>
 <ol class="steps">
 <li><p><b>Set $P_t=P_{t-1}=P$.</b> Then $P^-=P+q$ and $K=\frac{P^-}{P^-+r}$. Also $P=(1-K)P^-=\frac{r}{P^-+r}P^-=K\,r$.</p></li>
@@ -257,26 +286,38 @@ $$y_t=x_t+v_t,\qquad v_t\sim N(0,r)$$
 <tr><td>4</td><td>0.3230</td><td>0.2442</td><td>0.2442</td></tr></table>
 <p>The limit is $K_\infty=\frac{-0.04+\sqrt{0.0016+0.16}}2=0.181$, and the typical error $\sqrt{K_\infty r}=0.425$. One measurement alone has a typical error of 1. The filter has removed more than half of it without any information beyond the same noisy points.</p></div>
 
-<h3>An old friend: exponential smoothing</h3>
+<h3>Why 60 days? The window question, answered</h3>
 <p>With a constant gain the update is $\hat x_t=(1-K)\hat x_{t-1}+K\,y_t$. Insert it into itself again and again:</p>
 $$\hat x_t=K\sum_{j\ge0}(1-K)^j\,y_{t-j}$$
-<p>This is the exponentially weighted average that traders have always used, for prices and in {{volatility-clustering}} for squared returns. Now we know what its weight means. Choosing $K$ is making a statement about how fast the truth moves compared with the noise, and $\frac1K$ is the average memory in steps. Here it is 5.5 steps. The window length was never a matter of taste. It is a ratio of variances.</p>
+<p>This is the exponentially weighted average that traders have always used, for prices and in {{volatility-clustering}} for squared returns. Now we know what its weight means. Choosing $K$ is making a statement about how fast the truth moves compared with the noise, and $\frac1K$ is the average memory in steps. Here it is 5.5 steps.</p>
+<p>Compare it with a rolling window of $n$ observations. The average suffers from noise with variance $\frac rn$. It also lags: the newest step of the truth is contained in only one of the $n$ values, the one before in two, and so on. The missing parts add up to a variance of $q\,\frac{(n-1)(2n-1)}{6n}$. In the example a window of 60 days has a typical error of 0.89, hardly better than a single measurement. The best window has 8 or 9 days and an error of 0.46. The filter reaches 0.425 without a search. The length of the memory was never a matter of taste. It is a ratio of variances.</p>
 <p>The second chart shows the price of a wrong choice. With a fixed gain $K$ the error follows $e_t=(1-K)(e_{t-1}-w_t)+K\,v_t$ (estimate minus truth), so in the long run its variance satisfies $V=(1-K)^2(V+q)+K^2r$, which gives</p>
 $$V(K)=\frac{(1-K)^2q+K^2r}{1-(1-K)^2}$$
 <p>Its minimum is at $K_\infty$. The curve is flat around it: believing that $q$ is three times too large or too small raises the typical error only from 0.425 to 0.46 or 0.47. Believing that it is a hundred times too small raises it to 1.00, no better than using the last measurement and forgetting the rest.</p>
 
-<h3>The case traders need: a moving hedge ratio</h3>
-<p>Let $y_t$ and $z_t$ be the returns of two assets, and suppose $y_t=\beta_tz_t+v_t$ with $\beta_t=\beta_{t-1}+w_t$. The state is now the slope, and it is seen through a factor $z_t$ that changes every day. The derivation is the same, with $y_t\approx z_tx$ in the second exponent. The coefficient of $-\frac12x^2$ becomes $\frac1{P^-}+\frac{z_t^2}r$, and</p>
+<h3>What traders need: a moving hedge ratio</h3>
+<p>So far the hidden number was seen directly, with noise. A hedge ratio is seen only through what it does to a return. Let $y_t$ and $z_t$ be the returns of two assets, and suppose $y_t=\beta_tz_t+v_t$ with $\beta_t=\beta_{t-1}+w_t$. The state is now the slope, and it is seen through a factor $z_t$ that changes every day. The derivation is the same, with $y_t\approx z_tx$ in the second exponent. The coefficient of $-\frac12x^2$ becomes $\frac1{P^-}+\frac{z_t^2}r$, and</p>
 $$K_t=\frac{P_t^-z_t}{z_t^2P_t^-+r},\qquad\hat\beta_t=\hat\beta_{t-1}+K_t\big(y_t-\hat\beta_{t-1}z_t\big),\qquad P_t=(1-K_tz_t)P_t^-$$
-<p>On a quiet day $z_t\approx0$, the gain is nearly zero and the filter learns nothing, as it should: a day on which the market did not move says nothing about beta. With $q=0$ the recursion is ordinary least squares computed one observation at a time. With $q>0$ old data fade away. An intercept, or several factors, turn $x$ and $P$ into a vector and a matrix, and the formulas keep their shape.</p>
+<p>On a quiet day $z_t\approx0$, the gain is nearly zero and the filter learns nothing, as it should: a day on which the market did not move says nothing about beta. With $q=0$ the recursion is ordinary least squares computed one observation at a time. With $q>0$ old data fade away.</p>
 
-<h3>Choosing $q$ and $r$</h3>
-<p>The filter supplies its own examination. If $q$ and $r$ are right, the innovations have mean zero, variance $P_t^-+r$ and no autocorrelation. Two practical rules follow.</p>
+<h3>Several hidden numbers at once</h3>
+<p>A pair has an intercept as well as a slope, and both may drift. A fund has several betas. Then the state is a vector $x_t$, and the general model reads</p>
+$$x_t=F\,x_{t-1}+w_t,\qquad y_t=H_t\,x_t+v_t$$
+<p>The matrix $F$ says how the state moves by itself: the identity for random walks, $\phi$ on the diagonal for quantities that revert to zero. The row $H_t$ says how the state shows in the observation. The shocks $w_t$ have covariance matrix $Q$. To carry the derivation over, read the gain in a second way. In the simple model $P_t^-$ is the covariance between $x_t$ and $y_t$ given the past, and $P_t^-+r$ is the variance of $y_t$. So <b>the gain is a regression slope</b>, of the hidden truth on the observation. For vectors the same covariance is $P_t^-H_t^\top$ and the same variance $H_tP_t^-H_t^\top+r$:</p>
+$$\hat x_t^-=F\hat x_{t-1},\qquad P_t^-=FP_{t-1}F^\top+Q$$
+$$K_t=\frac{P_t^-H_t^\top}{H_tP_t^-H_t^\top+r},\qquad\hat x_t=\hat x_t^-+K_t\,(y_t-H_t\hat x_t^-),\qquad P_t=(I-K_tH_t)\,P_t^-$$
+<div class="eg"><p><b>One surprise, two suspects.</b> The state holds an intercept with variance 0.01 and a slope with variance 0.04, so far uncorrelated. Today $z=2$, so $H=(1,\ 2)$, and $r=0.25$. The variance of the observation is $0.01+4\times0.04+0.25=0.42$. The gains are $\frac{0.01}{0.42}=0.024$ and $\frac{2\times0.04}{0.42}=0.190$. If the return is 0.7 higher than predicted, the intercept rises by $0.017$ and the slope by $0.133$. The filter blames the number that was less certain and had more influence on this day.</p></div>
+
+<h3>Where $q$ and $r$ come from</h3>
+<p>Everything above took the two variances as known. In markets nobody hands them to you, but the filter supplies its own examination. If $q$ and $r$ are right, the innovations have mean zero, variance $P_t^-+r$ and no autocorrelation. Two practical rules follow.</p>
 <ul>
 <li><b>Look at them.</b> Positively autocorrelated innovations mean that the filter lags behind and $q$ is too small. Negatively autocorrelated ones mean that it chases noise.</li>
 <li><b>Maximise the likelihood.</b> Each innovation $e_t$ with variance $S_t=P_t^-+r$ contributes $-\frac12\big(\ln S_t+\frac{e_t^2}{S_t}\big)$ to the log-likelihood. Add them up and choose the $q$ and $r$ that make the sum largest, as in {{estimation}}.</li></ul>
 <div class="trap"><p><b>Common mistake: smoothing with the future.</b> A filter uses data up to today. A <b>smoother</b> uses the whole sample, and its line is much closer to the truth. Many software packages return the smoothed series by default. A backtest that trades on it knows the future.</p></div>
-<div class="trap"><p><b>Common mistake: trusting the band.</b> The variance $P_t$ is computed from $q$ and $r$ alone and never looks at the data. If the model is wrong, the band stays narrow while the estimate is far off. Choose the preset “Stubborn filter” and watch the truth leave the band for good.</p></div>`,
+<div class="trap"><p><b>Common mistake: trusting the band.</b> The variance $P_t$ is computed from $q$ and $r$ alone and never looks at the data. If the model is wrong, the band stays narrow while the estimate is far off. Choose the preset “Stubborn filter” and watch the truth leave the band for good.</p></div>
+
+<h3>Back to the 60 days</h3>
+<p>Sixty is an answer to a question that nobody asked. The right question is how fast the truth moves compared with the noise, $\lambda=\frac qr$. It fixes the gain, and the gain fixes the memory. With $\lambda=0.04$ the gain settles at 0.181, the memory is 5.5 steps, and the error falls from 1 for a single measurement to 0.425. For a hedge ratio the gain also changes from day to day, because a quiet market teaches nothing. What remains is to estimate $q$ and $r$, and to check the surprises for a sign that they are wrong.</p>`,
 ex:[
 [String.raw`<p>You estimate a fair price of 100 with a variance of 4. Overnight the true price moves with variance 1. In the morning a quote with error variance 5 shows 106. Compute the prediction, the gain, the new estimate and its variance.</p>`,
  String.raw`<p>Prediction: the estimate stays 100 and the variance becomes $P^-=4+1=5$.</p><p>Gain: $K=\frac{5}{5+5}=0.5$. The prediction and the quote are equally reliable, so they get equal weight.</p><p>Update: $100+0.5\,(106-100)=103$. New variance: $(1-0.5)\times5=2.5$.</p><p>The new variance is smaller than that of either source. Precisions add: $\frac15+\frac15=\frac25$, and $1/0.4=2.5$. Two poor opinions with independent errors make one better opinion. That is the entire mechanism of the filter, repeated at every step.</p>`],
@@ -288,22 +329,23 @@ ex:[
  String.raw`<p>Prediction variance: $P^-=0.041$. The predicted return is $1.2\times2=2.4$, so the surprise is $0.7$.</p><p>First day: $K=\frac{0.041\times2}{4\times0.041+0.25}=\frac{0.082}{0.414}=0.1981$. New estimate: $1.2+0.1981\times0.7=1.339$, with variance $(1-0.1981\times2)\times0.041=0.0248$.</p><p>Second day: $K=\frac{0.041\times0.2}{0.04\times0.041+0.25}=\frac{0.0082}{0.25164}=0.0326$. New estimate: $1.2+0.0326\times0.7=1.223$, with variance $(1-0.0065)\times0.041=0.0407$.</p><p>The surprise was identical, the lesson was not. When the second asset moves by 2%, a wrong $\beta$ produces a visible error, so the error is informative about $\beta$. When it moves by 0.2%, the surprise is almost surely noise. A rolling regression has the same logic hidden inside, since days with large moves dominate its sums. The filter shows it openly, day by day.</p>`]],
 f:[['Scalar Kalman filter',String.raw`\begin{aligned}P_t^-&=P_{t-1}+q,\quad K_t=\frac{P_t^-}{P_t^-+r}\\ \hat x_t&=\hat x_{t-1}+K_t(y_t-\hat x_{t-1}),\quad P_t=(1-K_t)P_t^-\end{aligned}`,String.raw`State moves with variance $q$, measurement noise has variance $r$.`],
  ['Steady-state gain',String.raw`K_\infty=\frac{-\lambda+\sqrt{\lambda^2+4\lambda}}2,\qquad\lambda=\frac qr`,String.raw`Error variance $K_\infty r$. The filter is then exponential smoothing with weight $K_\infty$.`],
+ ['Kalman filter with several states',String.raw`\begin{aligned}\hat x_t^-&=F\hat x_{t-1},\quad P_t^-=FP_{t-1}F^\top+Q,\quad K_t=\frac{P_t^-H_t^\top}{H_tP_t^-H_t^\top+r}\\ \hat x_t&=\hat x_t^-+K_t(y_t-H_t\hat x_t^-),\quad P_t=(I-K_tH_t)P_t^-\end{aligned}`,String.raw`State $x_t=Fx_{t-1}+w_t$ with shock covariance $Q$, observation $y_t=H_tx_t+v_t$ with noise variance $r$.`],
  ['Dynamic hedge ratio',String.raw`K_t=\frac{P_t^-z_t}{z_t^2P_t^-+r},\qquad\hat\beta_t=\hat\beta_{t-1}+K_t(y_t-\hat\beta_{t-1}z_t)`,String.raw`Return $y_t=\beta_tz_t+$ noise, with $\beta_t$ a random walk of step variance $q$.`]],
 read:[['kalman','','The original, with a beautiful idea of projection behind it.'],['hamilton','The chapter on the Kalman filter','State-space models and estimation by maximum likelihood.']]});
 Q.theory('backtest-overfitting',{needs:['confidence-and-tests','sharpe-and-drawdown','bias-variance'],
 body:String.raw`
 <h3>The question</h3>
 <p>A colleague shows you a strategy with a Sharpe ratio of 1.4 over four years of data. The curve is smooth and the story is convincing. One question decides whether it is worth anything, and it is never on the slide: how many other versions were tried before this one?</p>
-<p>If the answer is “none”, the result is strong evidence. If it is “about a hundred”, it is what pure luck produces. The same chart, the same number, two opposite conclusions. This page shows how to compute the difference.</p>
+<p>If the answer is “none”, the result is strong evidence. If it is “about a hundred”, it is what pure luck produces. The same chart, the same number, two opposite conclusions.</p>
 
-<h3>Setting it up: a Sharpe ratio is an estimate</h3>
-<p>Let a strategy have true yearly Sharpe ratio $S$. You observe $y$ years of returns and compute $\hat S$. The average yearly return has standard error $\sigma/\sqrt y$, and dividing by the volatility gives the error of the Sharpe ratio:</p>
+<h3>A Sharpe ratio is an estimate, with a large error</h3>
+<p>Start with a single strategy, tested once. Let it have true yearly Sharpe ratio $S$. You observe $y$ years of returns and compute $\hat S$. The average yearly return has standard error $\sigma/\sqrt y$, and dividing by the volatility gives the error of the Sharpe ratio:</p>
 $$\hat S\approx N\Big(S,\ \frac1y\Big)$$
 <p>Here the small extra error from estimating the volatility is left out. Lo (2002) gives the full version. With four years of data the standard error is $\frac12$. A useless strategy, $S=0$, will therefore show a value above $0.5$ about one time in six.</p>
 <div class="def"><p><b>Definition.</b> <b>Selection bias</b> is the error made by reporting the best of several results as if it had been the only one. <b>Backtest overfitting</b> is choosing rules or parameters because they fit the accidents of one particular history.</p></div>
 
 <h3>How good is the best of many useless strategies?</h3>
-<p>Try $n$ independent strategies with no skill. In units of the standard error, their scores are independent standard normals $Z_1,\dots,Z_n$. You keep the largest, $M_n$. What is it on average?</p>
+<p>One useless strategy seldom reaches 1.4. A search gives luck many chances. Try $n$ independent strategies with no skill. In units of the standard error, their scores are independent standard normals $Z_1,\dots,Z_n$. You keep the largest, $M_n$. What is it on average?</p>
 <ol class="steps">
 <li><p><b>Find its distribution.</b> The largest is below $x$ exactly when all are below $x$, so $P(M_n\le x)=N(x)^n$.</p></li>
 <li><p><b>Find where it typically lies.</b> Choose $u$ so that on average one of the $n$ values exceeds it: $n\,(1-N(u))=1$, or $u=N^{-1}\big(1-\frac1n\big)$. For $n=100$ this is $2.33$.</p></li>
@@ -320,29 +362,37 @@ $$\hat S\approx N\Big(S,\ \frac1y\Big)$$
 <p>Read it both ways. Going from 100 to 1,000 tries raises the bar by only 29%, because the normal tail is so thin. This is comforting and dangerous: the first hundred tries have already done the damage. Quadrupling the years halves the bar. History protects you far better than restraint does.</p>
 
 <h3>How much history is enough?</h3>
-<p>Turn the formula round. If you intend to try $n$ versions and would accept a Sharpe ratio $S^*$, luck alone should not be expected to reach it. That requires</p>
+<p>If years lower the bar, how many do you need? Turn the formula round. If you intend to try $n$ versions and would accept a Sharpe ratio $S^*$, luck alone should not be expected to reach it. That requires</p>
 $$y\ \ge\ \Big(\frac{E[M_n]}{S^*}\Big)^2$$
 <p>This is the <b>minimum backtest length</b> of Bailey and co-authors. For $S^*=1$ and 45 tries it is $2.236^2=5.0$ years. So with five years of data, the forty-fifth variation already makes a Sharpe ratio of 1 the expected result of nothing. A grid of 10 fast averages and 10 slow ones is well beyond that.</p>
 
 <h3>Correcting a reported Sharpe ratio</h3>
-<p>The <b>deflated Sharpe ratio</b> puts the pieces together. Test the observed value against the bar of luck $S_0=E[\max\hat S]$ instead of against zero. With $T$ observations and $\hat S$, $S_0$ measured per observation,</p>
+<p>Usually the history is given and the search is over. Then the reported number has to be corrected. The <b>deflated Sharpe ratio</b> puts the pieces together. Test the observed value against the bar of luck $S_0=E[\max\hat S]$ instead of against zero. With $T$ observations and $\hat S$, $S_0$ measured per observation,</p>
 $$\text{DSR}=N\left(\frac{(\hat S-S_0)\sqrt{T-1}}{\sqrt{1-\gamma_3\hat S+\frac{\gamma_4-1}4\hat S^2}}\right)$$
-<p>$\gamma_3$ is the skewness of the returns and $\gamma_4$ their kurtosis, 3 for a normal distribution. The denominator corrects the standard error: negative skew and fat tails make a Sharpe ratio less reliable. The result is read as the probability that the true Sharpe ratio is above zero after allowing for the search.</p>
+<p>$\gamma_3$ is the skewness of the returns and $\gamma_4$ their kurtosis, 3 for a normal distribution. The denominator corrects the standard error: negative skew and fat tails make a Sharpe ratio less reliable. Read the result as one minus a p-value: the chance that a strategy which owes its level to luck, with a true value of only $S_0$, would have shown less than you saw.</p>
 <p>For the amber strategy in the chart, $\hat S=1.42$ a year from 208 weekly returns with a bar of 1.265, the result is $62\%$. Without the correction for selection it would have been $99.7\%$. The first is close to a coin toss, the second looks like certainty. To use the formula you need the number of trials, and that is why it has to be written down.</p>
 
-<h3>Other ways to know the future by accident</h3>
-<ul>
-<li><b>Look-ahead.</b> The rule uses something that was not known at the time: today’s close to trade at today’s close, accounts before their publication date, a mean computed over the entire sample. Ask of every number: at what hour could I have had it?</li>
-<li><b>Survivorship.</b> The list of shares is today’s index. Companies that went bankrupt are missing, so buying what has fallen looks wonderful: every fall in your data was followed by a recovery. Use the membership list of each date.</li>
-<li><b>Free trading.</b> Profits at the mid price, unlimited size, shares that could not be borrowed. {{order-book}} has the bill.</li></ul>
+<h3>How many tries was it really?</h3>
+<p>The bar assumes that all tries are independent. Versions of one idea win and lose together. If their scores have correlation $\rho$, the shared part of the luck is the same for all of them, so choosing among them cannot exploit it. Only the separate part is left to choose from, and the bar, in standard errors, becomes $\sqrt{1-\rho}\;E[M_n]$ (exercise 4). A thousand versions with $\rho=0.8$ give $\sqrt{0.2}\times3.26=1.46$, the bar of about eight independent ideas. Count ideas, and be generous when you count.</p>
+<p>If no count exists, but the returns of all versions were kept, the data can show what the choice was worth. Cut the history into 16 blocks. There are 12,870 ways to pick 8 of them. For each way, find the best version on the chosen half and look up its rank on the other half. The share of cases in which the winner lands in the lower half is the <b>probability of backtest overfitting</b> of Bailey and co-authors. If all versions are useless it is about $\frac12$, because winning one half says nothing about the other. Near zero, the choice has found something that lasts through this history.</p>
+
+<h3>Keeping several ideas instead of one</h3>
+<p>So far one winner was chosen. A research desk tests $m$ ideas and wants to keep a list. A few false ones may slip in, if they are few. Suppose every idea with a p-value below $p$ is kept. Useless ideas produce at most $mp$ false alarms on average, so if $k$ ideas pass, a share of about $\frac{mp}k$ of the list is false. This share is the <b>false discovery rate</b>. With 1,000 ideas, the usual 5% and 80 on the list, it is up to $\frac{50}{80}=63\%$.</p>
+<p>Benjamini and Hochberg turn this into a rule. Choose the share $q$ you can live with, sort the p-values from small to large, and keep the first $k$, where $k$ is the largest number with</p>
+$$p_{(k)}\le\frac{k}{m}\,q$$
+<p>For independent tests the false share is then at most $q$ on average. For $q=10\%$ a list of 80 needs its eightieth p-value to be at most 0.008. The rule is milder than Bonferroni’s, which guards against even a single error, and much stricter than 5% for everyone.</p>
 
 <h3>Testing honestly</h3>
+<p>All this repairs a search that has already happened. It is better to plan the test, with a program that passes the checklist of {{building-a-backtest}}, because no statistic corrects a look-ahead error.</p>
 <p><b>Hold data back.</b> Choose the rule on one part of history and test it once on another. The live section of the chart is such a test: the winner has a Sharpe ratio of 1.42 before the line and −0.16 after. The second test is honest only the first time. If you look, adjust and look again, the reserve has become part of the training data.</p>
 <p><b>Walk forward.</b> Fit on years 1 to 5, trade year 6, fit on 2 to 6, trade year 7, and join the traded years. This imitates real life and uses more of the data. It still tests one single path of history, and repeating it for many ideas brings the selection problem back.</p>
-<p><b>Purge and embargo.</b> When labels overlap in time, ordinary cross-validation leaks. If the target is the return over the next 20 days, a training day just before the test period shares 19 days with a test label. <b>Purging</b> removes from the training set every observation whose label overlaps the test period. An <b>embargo</b> removes a further stretch after it, because of autocorrelation. López de Prado describes both.</p>
+<p>If the thing to be predicted spans several days, such as the return over the next 20, the days next to the border must be left out as well, since they share most of their result with the other side. {{time-series-validation}} works out how many.</p>
 <p><b>Keep a research journal.</b> Before running a test write down the idea, why it should work, what result would refute it and which data it uses. Afterwards record the result, above all when it is bad. The number of entries is your $n$. No statistic can be repaired later if this count is missing.</p>
 <div class="trap"><p><b>Common mistake.</b> “I tried only one strategy.” You chose the period, the market, the signal after reading papers whose authors had tried many, and the version that did not look silly on the first plot. Each choice made with an eye on the result is a trial. Harvey, Liu and Zhu argue that, after decades of searching by the whole profession, a new factor should show a $t$-statistic above 3 instead of the usual 2.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Judging robustness by the best parameter. Look at its neighbours. If averages of 20 and 100 days earn 1.4 and those of 22 and 95 days earn nothing, you have found an accident. A real effect forms a broad plateau.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Judging robustness by the best parameter. Look at its neighbours. If averages of 20 and 100 days earn 1.4 and those of 22 and 95 days earn nothing, you have found an accident. A real effect forms a broad plateau.</p></div>
+
+<h3>Back to the colleague’s slide</h3>
+<p>A Sharpe ratio of 1.4 over four years stands 2.8 standard errors above zero. As the only test ever made, it would happen to a useless strategy once in about 390 cases. As the best of a hundred, it happens almost one time in four, because luck alone sets the bar at 1.27. Corrected for the search, the winner of the chart drops from near certainty to 62%. So the first question is how many versions were tried, and the second is what the rule did on data that nobody had touched. If neither can be answered, the slide shows nothing.</p>`,
 ex:[
 [String.raw`<p>You test 20 useless signals, each at the 5% level. What is the chance that at least one looks significant? At which level must you test each one so that this chance is 5%? Which $t$-value does that need (one-sided)?</p>`,
  String.raw`<p>All 20 stay silent with probability $0.95^{20}=0.358$ if they are independent. So at least one false discovery occurs with probability $64\%$.</p><p>Bonferroni’s rule divides the level by the number of tests: $\frac{0.05}{20}=0.0025$ each. The chance of at least one false alarm is then at most 5%, whether or not the tests are independent, because probabilities of a union never exceed the sum.</p><p>The one-sided critical value is $N^{-1}(0.9975)=2.81$ instead of $1.64$. The bar rises by 70%, although you did nothing worse than being thorough. The price of searching is paid in evidence, and more data is the only currency.</p>`],
@@ -355,24 +405,26 @@ ex:[
 f:[['Expected best Sharpe ratio from luck',String.raw`E[\max\hat S]\approx\frac{(1-\gamma_E)N^{-1}(1-\frac1n)+\gamma_EN^{-1}(1-\frac1{ne})}{\sqrt y}`,String.raw`$n$ independent strategies without skill, $y$ years, $\gamma_E\approx0.5772$.`],
  ['Minimum backtest length',String.raw`y\ge\Big(\frac{E[M_n]}{S^*}\Big)^2`,String.raw`Years needed so that $n$ useless tries are not expected to reach the Sharpe ratio $S^*$.`],
  ['Deflated Sharpe ratio',String.raw`N\left(\frac{(\hat S-S_0)\sqrt{T-1}}{\sqrt{1-\gamma_3\hat S+\frac{\gamma_4-1}4\hat S^2}}\right)`,String.raw`Per-period $\hat S$ and luck bar $S_0$, $T$ returns with skewness $\gamma_3$ and kurtosis $\gamma_4$.`],
+ ['Benjamini-Hochberg rule',String.raw`\text{keep the first }k\text{, the largest with }p_{(k)}\le\frac km\,q`,String.raw`$m$ p-values sorted from small to large. On average at most a share $q$ of the kept ideas is false, for independent tests.`],
  ['Chance of at least one false discovery',String.raw`1-(1-\alpha)^n`,String.raw`$n$ independent tests of useless ideas at level $\alpha$.`]],
 read:[['bailey','','The deflated Sharpe ratio.'],['minbacktest','','A readable and angry account of how easily a backtest can be made to shine, with the minimum length.'],['lopez','The chapters on cross-validation in finance and on backtesting','Purging, embargo and the discipline of research.'],['lo02','','The sampling error of a Sharpe ratio, including autocorrelated returns.'],['hlz','','What decades of collective searching do to significance.']]});
 Q.theory('optimal-execution',{needs:['order-book','differential-equations','optimization','efficient-frontier'],
 body:String.raw`
 <h3>The question</h3>
 <p>You have decided to sell a million shares of a 50 dollar stock. The decision is worth 50 million on paper. How do you turn it into money? Sell everything now and you walk far down the book. Sell a little every hour for a week and your impact is small, but for a week you own shares you no longer want, and the price can fall in the meantime.</p>
-<p>So there are two costs that pull in opposite directions: <b>impact</b>, which punishes haste, and <b>timing risk</b>, which punishes patience. Almgren and Chriss turned this into a problem of the same kind as portfolio choice, with an exact solution.</p>
+<p>So there are two costs that pull in opposite directions: <b>impact</b>, which punishes haste, and <b>timing risk</b>, which punishes patience. Somewhere between them lies the best schedule. Almgren and Chriss found that it can be computed exactly.</p>
 
-<h3>Setting it up</h3>
+<h3>A schedule, and three forces on the price</h3>
 <p>You start with $X$ shares and must be finished at time $T$. Cut the time into $N$ intervals of length $\tau=T/N$. Let $x_j$ be the shares left after interval $j$, so $x_0=X$ and $x_N=0$, and let $n_j=x_{j-1}-x_j$ be what you sell in interval $j$. The list $x_0,\dots,x_N$ is the <b>trajectory</b>, and choosing it is the problem.</p>
 <p>Three forces move the price.</p>
 <ul>
 <li><b>Chance.</b> In each interval the price changes by $\sigma\sqrt\tau\,\xi_j$, with independent $\xi_j$ of mean 0 and variance 1. Here $\sigma$ is in dollars per share per square root of a day. No drift is assumed.</li>
-<li><b>Permanent impact.</b> Selling $n_j$ shares tells the market something and lowers the price for good by $\gamma\,n_j$.</li>
-<li><b>Temporary impact.</b> Selling at speed $n_j/\tau$ uses up the waiting buyers, so in this interval you get $\eta\,\frac{n_j}\tau$ less per share. Then the book refills.</li></ul>
+<li><b>Permanent impact.</b> Selling $n_j$ shares tells the market something and lowers the price for good by $\gamma\,n_j$. In the chart $\gamma=2.5\times10^{-7}$, so the full million takes 25 cents off the price.</li>
+<li><b>Temporary impact.</b> Selling at speed $n_j/\tau$ uses up the waiting buyers, so in this interval you get $\eta\,\frac{n_j}\tau$ less per share. Then the book refills. In the chart $\eta=2.5\times10^{-6}$, so selling 200,000 shares in one day costs 50 cents on each of them.</li></ul>
 <div class="def"><p><b>Definition.</b> The <b>implementation shortfall</b> is the value of the position at the price when you decided, $X S_0$, minus the money you finally received. It is the honest cost of trading, because it compares with the portfolio you had on paper.</p></div>
 
-<h3>Expected cost and risk of any trajectory</h3>
+<h3>What a schedule costs, and how uncertain the cost is</h3>
+<p>The shortfall is random, so every schedule has an expected cost $E$ and a variance $V$. Collect the three forces one by one.</p>
 <ol class="steps">
 <li><p><b>Chance.</b> A price change in interval $j$ hurts the shares you still hold, $x_j$. Summed over all intervals the random part of the cost is $-\sum_j\sigma\sqrt\tau\,\xi_jx_j$. Its mean is zero and, by independence, its variance is $$V=\sigma^2\tau\sum_{j=1}^Nx_j^2$$</p></li>
 <li><p><b>Temporary impact.</b> You sell $n_j$ shares at a discount of $\eta\,n_j/\tau$ each, which costs $\frac\eta\tau\sum n_j^2$.</p></li>
@@ -380,8 +432,8 @@ body:String.raw`
 <li><p><b>Add up.</b> With $\tilde\eta=\eta-\frac12\gamma\tau$, $$E=\tfrac12\gamma X^2+\frac{\tilde\eta}\tau\sum_{j=1}^Nn_j^2$$</p></li></ol>
 <p>The first term is remarkable. Permanent impact costs $\frac12\gamma X^2$ <em>whatever you do</em>. You cannot hide from it by being clever, so it plays no role in choosing the path. Only temporary impact rewards patience.</p>
 
-<h3>The best trajectory</h3>
-<p>Among all trajectories with the same risk we want the cheapest. As in {{efficient-frontier}}, put a price $\lambda$ on variance and minimise $E+\lambda V$.</p>
+<h3>The best schedule</h3>
+<p>Among all trajectories with the same risk we want the cheapest. As in {{efficient-frontier}}, put a price $\lambda$ on variance and minimise $E+\lambda V$. The number $\lambda$ is your dislike of risk. With $\lambda=10^{-6}$ per dollar you would pay one dollar to remove a variance of $(1{,}000\text{ dollars})^2$.</p>
 <ol class="steps">
 <li><p><b>Differentiate with respect to one $x_j$.</b> It appears in $n_j=x_{j-1}-x_j$, in $n_{j+1}=x_j-x_{j+1}$ and in the variance: $$\frac{2\tilde\eta}\tau\big(-(x_{j-1}-x_j)+(x_j-x_{j+1})\big)+2\lambda\sigma^2\tau\,x_j=0$$</p></li>
 <li><p><b>Rearrange.</b> $$\frac{x_{j-1}-2x_j+x_{j+1}}{\tau^2}=\tilde\kappa^2x_j,\qquad\tilde\kappa^2=\frac{\lambda\sigma^2}{\tilde\eta}$$ The left side is the discrete version of a second derivative. The objective is a sum of squares with positive coefficients, hence convex, so this condition gives the minimum.</p></li>
@@ -398,21 +450,27 @@ $$x''=\kappa^2x,\qquad\kappa=\sqrt{\frac{\lambda\sigma^2}\eta}$$
 <tr><td>Sold that day</td><td></td><td>458,044</td><td>252,101</td><td>141,957</td><td>85,756</td><td>62,142</td></tr></table>
 <p>Expected cost: $125{,}000+723{,}727=848{,}727$ dollars. Standard deviation: $\sqrt{0.9025\times4.0347\times10^{11}}=603{,}431$. Five equal slices would cost $600{,}000$ with a standard deviation of $1{,}040{,}673$. For 249,000 more in expectation you remove 437,000 of uncertainty.</p></div>
 
-<h3>Why it looks like that</h3>
+<h3>Why you hurry first and slow down later</h3>
 <p>Risk is proportional to the square of what you hold, so it is largest at the start, and that is when it pays to hurry. Later there is little left to lose and you can trade gently. The number $\frac1\kappa$, here 1.65 days, is the natural pace: without a deadline the position would shrink by the factor $e$ in that time. If $T$ is much longer than $\frac1\kappa$, the deadline hardly matters.</p>
+<p><b>Should you change the plan when the price falls on the second day?</b> In this model, no. The price level appears nowhere in $E+\lambda V$, and future changes do not depend on past ones. Solve the problem again on any day for the shares and the time that are left, and you get the rest of the same curve. A plan changes only when the inputs change: the volatility, the liquidity, or your view of the price.</p>
 <p><b>No fear.</b> When $\lambda\to0$ the condition becomes $x_{j-1}-2x_j+x_{j+1}=0$, a straight line. Equal slices are the cheapest schedule for someone who does not care about risk.</p>
 <p><b>The frontier.</b> Letting $\lambda$ run through all values draws the curve of the second chart. At equal slices the curve is flat, because that point is a minimum of cost: a small step away from it changes the cost only to second order and the risk to first order. So a trader who dislikes risk even slightly should not use equal slices.</p>
 
+<h3>What the model leaves out</h3>
+<p>The curve is exact, and its inputs are not. Impact is assumed to be linear in speed. Measurements suggest a concave law, with an exponent near 0.6 in the study of Almgren and co-authors, as discussed in {{order-book}}. Impact also decays over minutes to hours instead of vanishing. If you have a view on the price, a drift term is added and tilts the path. The parameters $\eta$ and $\gamma$ are estimated with large errors, and the honest use of the model is to compare schedules more than to predict a bill.</p>
+
 <h3>The schedules of practice</h3>
+<p>Traders order these schedules by name. Most of them are special cases of the curve.</p>
 <ul>
 <li><b>TWAP</b>, time-weighted average price: equal amounts in equal times. The $\lambda=0$ solution.</li>
 <li><b>VWAP</b>, volume-weighted average price: follow the usual daily volume, heavy at the open and close. If impact depends on your share of the volume, measure time in traded shares instead of minutes, and VWAP is TWAP in that clock.</li>
 <li><b>Participation</b>: trade a fixed share, say 10%, of whatever volume arrives. The end time is then uncertain.</li>
 <li><b>Arrival price</b> algorithms: the front-loaded curve of this page, judged against the price at the decision.</li></ul>
 <div class="trap"><p><b>Common mistake: a benchmark you can move.</b> A trader judged against the day’s VWAP looks perfect by being a large part of the volume, because the own trades then determine the average. The market may have fallen 5% through the selling and the report says “on benchmark”. The implementation shortfall cannot be flattered in this way, since the decision price was fixed before the first trade.</p></div>
-<div class="trap"><p><b>Common mistake: forgetting the shares you did not trade.</b> If you cancel an order because the price ran away, the missed profit is a cost. Exercise 1 shows that it can be the largest part.</p></div>
-<h3>What the model leaves out</h3>
-<p>Impact is assumed to be linear in speed. Measurements suggest a concave law, with an exponent near 0.6 in the study of Almgren and co-authors, as discussed in {{order-book}}. Impact also decays over minutes to hours instead of vanishing. If you have a view on the price, a drift term is added and tilts the path. The parameters $\eta$ and $\gamma$ are estimated with large errors, and the honest use of the model is to compare schedules more than to predict a bill.</p>`,
+<div class="trap"><p><b>Common mistake: forgetting the shares you did not trade.</b> If you cancel an order because the price ran away, the missed profit is a cost. In exercise 1 it is almost half of the bill.</p></div>
+
+<h3>Back to the million shares</h3>
+<p>Selling a million shares costs 125,000 dollars in permanent impact, whatever you do. The rest is a choice between speed and risk. Five equal slices are the cheapest schedule: 600,000 dollars on average, with an uncertainty of more than a million. The seller of our example prefers 458,000 shares on the first day and 62,000 on the last. That costs 249,000 more and takes away 437,000 of the uncertainty. Which schedule is right depends on one number, the price $\lambda$ that you put on risk. The shape then follows: fast while the position is large, slow when little is left.</p>`,
 ex:[
 [String.raw`<p>You decide to buy 10,000 shares when the price is 50.00. You buy 8,000 at an average of 50.12 and pay fees of 0.01 per share. The price closes at 50.40 and you give up on the rest. Compute the implementation shortfall in dollars and in basis points of the intended trade, and split it into its parts.</p>`,
  String.raw`<p>On paper you own 10,000 shares bought at 50.00. In reality:</p><p>Execution cost: $8000\times(50.12-50.00)=960$. Fees: $8000\times0.01=80$. Missed shares: $2000\times(50.40-50.00)=800$.</p><p>The total is $1{,}840$ dollars. The intended trade was $500{,}000$, so this is $\frac{1840}{500000}=36.8$ basis points.</p><p>A report on “average price against the decision price” would show 24 basis points on the shares bought and mention nothing else. Almost half of the true cost comes from shares that never traded. A passive algorithm that often leaves orders unfinished can look cheap for exactly this reason.</p>`],
@@ -432,19 +490,19 @@ body:String.raw`
 <p>Someone must always be ready to buy when others want to sell, and to sell when others want to buy. This dealer quotes two prices, earns the difference when both sides trade, and does not try to guess where the market goes. It sounds like free money.</p>
 <p>It is not, because buyers and sellers do not arrive in pairs. After an hour of selling you own a large pile of shares, and the profit of a hundred small spreads can vanish in one price move. How wide should the quotes be, and how should they change when the pile grows?</p>
 
-<h3>Setting it up</h3>
+<h3>Two quotes and a stream of orders</h3>
 <p>Let $s$ be the mid price now, moving like $dS=\sigma\,dW$ without drift until the close at time $T$. You hold $x$ in cash and $q$ shares, where $q$ may be negative. You post a bid at $s-\delta^b$ and an ask at $s+\delta^a$. The numbers $\delta^a,\delta^b$ are your distances from the mid price, and choosing them is your entire job.</p>
 <p>Wide quotes earn more per trade and trade less often. The model of Avellaneda and Stoikov describes this by a rate of arrival: orders hit a quote at distance $\delta$ with intensity</p>
 $$\Lambda(\delta)=A\,e^{-k\delta}$$
-<p>per unit of time. $A$ is the traffic at the mid price and $k$ says how fast customers lose interest.</p>
+<p>per unit of time. $A$ is the traffic at the mid price and $k$ says how fast customers lose interest: each step further away loses the same fraction of them. In the chart $A=140$ per day and $k=1.5$. A quote at the mid price is hit 140 times a day, one at a distance of 0.5 only 66 times, and one at a distance of 1 only 31 times.</p>
 
-<h3>First case: no fear of risk</h3>
+<h3>A dealer without fear</h3>
 <p>If only average profit matters, each side is a shop with one product. Profit per unit of time is $\delta\cdot Ae^{-k\delta}$. The derivative $Ae^{-k\delta}(1-k\delta)$ is zero at</p>
 $$\delta=\frac1k$$
 <p>Charge $\frac1k$ on each side, whatever you hold. In the chart $k=1.5$, so the full spread would be $\frac2k=1.33$. The volatility does not appear at all. That is a warning that something is missing.</p>
 
-<h3>What is a share worth to you?</h3>
-<p>Now let the dealer dislike risk. Use exponential utility, $U(w)=-e^{-\gamma w}$, where $\gamma>0$ measures the fear. It has a convenient property: how you feel about a bet does not depend on your wealth. First freeze the inventory and ask what holding it until the close feels like.</p>
+<h3>What is one more share worth to you?</h3>
+<p>What is missing is the pile of shares. Now let the dealer dislike risk. Use exponential utility, $U(w)=-e^{-\gamma w}$, where $\gamma>0$ measures the fear. It has a convenient property: how you feel about a bet does not depend on your wealth. First freeze the inventory and ask what holding it until the close feels like.</p>
 <ol class="steps">
 <li><p><b>Final wealth.</b> Holding $q$ shares gives $w=x+qS_T$, which is normal with mean $x+qs$ and variance $q^2\sigma^2(T-t)$.</p></li>
 <li><p><b>Average the utility.</b> For a normal variable, $E[e^{-\gamma w}]=e^{-\gamma\,\text{mean}+\frac12\gamma^2\text{variance}}$. So $$v(x,q)=-\exp\Big(-\gamma\Big[x+qs-\tfrac12\gamma q^2\sigma^2(T-t)\Big]\Big)$$ The square bracket is the certain amount you would accept instead. Inventory is charged $\frac12\gamma\sigma^2(T-t)$ times its square, whether you are long or short.</p></li>
@@ -454,7 +512,7 @@ $$\delta=\frac1k$$
 <p>This step is exact. It says that a dealer who is long does not believe in the market price. The next share would add to a risk already carried, so it is worth less to this dealer than to the world. All quotes should be centred on $r$, not on $s$. This is the lean you see in the chart.</p>
 
 <h3>How far from the reservation price?</h3>
-<p>Take the bid side and let $d=s-r^b$ be the distance at which you are indifferent. A fill at distance $\delta$ leaves you better off by $\delta-d$ in certain money, which multiplies utility by $e^{-\gamma(\delta-d)}$. The gain in utility per unit of time is therefore proportional to</p>
+<p>The reservation price says where to centre the quotes. It does not say how wide to make them. Take the bid side and let $d=s-r^b$ be the distance at which you are indifferent. A fill at distance $\delta$ leaves you better off by $\delta-d$ in certain money, which multiplies utility by $e^{-\gamma(\delta-d)}$. The gain in utility per unit of time is therefore proportional to</p>
 $$A\,e^{-k\delta}\Big(1-e^{-\gamma(\delta-d)}\Big)$$
 <ol class="steps">
 <li><p><b>Differentiate and set to zero.</b> $-k\big(1-e^{-\gamma(\delta-d)}\big)+\gamma\,e^{-\gamma(\delta-d)}=0$.</p></li>
@@ -468,26 +526,32 @@ $$A\,e^{-k\delta}\Big(1-e^{-\gamma(\delta-d)}\Big)$$
 <p>Now you hold one share. The centre falls to $r=100-0.4=99.60$ and you quote $98.755$ and $100.445$. The rate of buying falls to $140\,e^{-1.5\times1.245}=22$ and that of selling rises to $140\,e^{-1.5\times0.445}=72$. The quotes themselves pull you back to zero. You did not have to sell in a panic.</p>
 <p>With three shares the centre is $98.80$ and your ask $99.645$ lies below the mid price. The model pays to be rid of the risk. In a real book this would be a market order.</p></div>
 
-<h3>Does it help?</h3>
+<h3>Does leaning help?</h3>
 <p>The page simulates 250 days with the same random orders and price moves for two dealers. One leans, the other always centres on the mid price with the same average spread.</p>
 <table><tr><th></th><th>Average daily profit</th><th>Standard deviation</th></tr>
 <tr><td>Leaning</td><td>64.6</td><td>6.7</td></tr>
 <tr><td>Never leaning</td><td>67.5</td><td>14.1</td></tr></table>
 <p>The profit falls by 4% and the risk by more than half. The numbers for the second dealer can be checked by hand. The average half spread is $0.745$, so both sides together trade $2\times140\,e^{-1.5\times0.745}=91.5$ times a day and earn $91.5\times0.745=68$. The inventory is a random walk of 91.5 steps, so by the close it has a standard deviation of $\sqrt{91.5}=9.6$ shares, and nothing pulls it back. The day’s price move then decides the result.</p>
 
-<h3>The cost the model does not see</h3>
+<h3>The cost the model does not see: customers who know more</h3>
 <p>Here orders arrive at random. Real customers sometimes know something. {{order-book}} showed that trading with them costs money on average, and this <b>adverse selection</b> falls on the dealer in a specific way: you are filled on the bid just before the price falls.</p>
-<p>Dealers measure it with <b>markouts</b>. Take every fill and look at the mid price one second, one minute and ten minutes later. If you bought at distance $\delta$ below the mid and the mid price then falls on average by $m$, your true gain is $\delta-m$. A quote is worth posting only when $\delta>m$. So the total result splits into</p>
+<p>Dealers measure it with <b>markouts</b>. Take every fill and look at the mid price one second, one minute and ten minutes later. If you bought at distance $\delta$ below the mid and the mid price then falls on average by $m$, your true gain is $\delta-m$. A quote is worth posting only when $\delta>m$.</p>
+<p>How should the quote respond? Take the fearless dealer again. The profit per unit of time is now $(\delta-m)\,A\,e^{-k\delta}$, and its derivative is zero at</p>
+$$\delta=m+\frac1k$$
+<p>What the informed take is passed on to every customer in full. It is the result of Glosten and Milgrom once more, seen from the dealer’s desk. If the dealer in the table does not notice a markout of $m=0.3$, the 91.5 trades a day earn $91.5\times(0.745-0.3)=41$ instead of 68. The total result of a day splits into</p>
 $$\text{profit}=\text{spread earned}-\text{adverse selection}\pm\text{price moves on inventory}-\text{fees}$$
 <p>and a dealer who does not know the size of each term does not know the business.</p>
-<h3>In practice</h3>
+<h3>How it is used, and where it goes wrong</h3>
 <ul>
 <li><b>A better centre than the mid.</b> Quotes are built around an estimate of the fair price that uses the imbalance of the book, related futures and recent trades. Being slow with this estimate is what makes you the victim.</li>
 <li><b>Hard limits.</b> Beyond a fixed inventory you quote one side only. No formula replaces the limit.</li>
 <li><b>Hedging.</b> Offsetting the position with a correlated instrument reduces $\sigma$ in the formula, and with it both the lean and the spread.</li>
 <li><b>News.</b> Before announcements $\sigma$ and the share of informed traders jump together. The right spread may be infinite: do not quote.</li></ul>
 <div class="trap"><p><b>Common mistake.</b> Counting the spread as profit. A strategy that earns half a cent per share and shows a high share of winning trades can still lose, because winners are small and frequent while the losing inventories are large and rare. Judge it by markouts and by profit after inventory is valued at the mid price.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Backtesting with the assumption that a limit order is filled whenever the price touches it. You stand in a queue. When the price touches and returns, those at the front were filled and you were not. When it goes through you, everyone was. The simulation then contains all the good fills that you would have missed.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Backtesting with the assumption that a limit order is filled whenever the price touches it. You stand in a queue. When the price touches and returns, those at the front were filled and you were not. When it goes through you, everyone was. The simulation then contains all the good fills that you would have missed.</p></div>
+
+<h3>Back to the free money</h3>
+<p>The dealer is paid for three services, and each has its place in the quotes. Serving customers who react to price earns a mark-up of about $\frac1k$ on each side. Holding a risk that nobody asked for widens the spread by $\gamma\sigma^2(T-t)$ and moves its centre by $\gamma\sigma^2(T-t)$ for each share held. Trading with people who know more adds the markout $m$. In the chart, leaning gives up 4% of the profit and removes more than half of the risk. The money is not free. It is the price of standing ready when others want to trade.</p>`,
 ex:[
 [String.raw`<p>At the middle of the day ($T-t=0.5$) you are short two shares. The mid price is 100 and the parameters are those of the chart. Compute the reservation price, the spread and both quotes. In which direction do the quotes push you?</p>`,
  String.raw`<p>The reservation price is $r=100-(-2)\times0.1\times4\times0.5=100+0.4=100.40$.</p><p>The spread is $0.1\times4\times0.5+1.291=0.200+1.291=1.491$, half of it $0.745$.</p><p>You quote a bid of $99.655$ and an ask of $101.145$. The bid is only $0.345$ from the mid price and the ask $1.145$, so buying happens at the rate $140e^{-0.518}=83$ a day and selling at $140e^{-1.718}=25$. The flow brings you back to zero.</p><p>Compared with the open the lean per share has halved, from 0.4 to 0.2, because a position held for half a day carries half the variance.</p>`],
@@ -499,5 +563,6 @@ ex:[
  String.raw`<p>After a fraction $t$ of the day the inventory $q_t$ is a sum of $nt$ steps of $\pm1$, so $E[q_t^2]=nt$. The profit on inventory is $\int_0^1q_t\sigma\,dW_t$. Its mean is zero and by the isometry of {{ito-lemma|stochastic integrals}} its variance is $\sigma^2\int_0^1E[q_t^2]\,dt=\sigma^2n\int_0^1t\,dt=\frac{\sigma^2n}2$. The square root is the claim.</p><p>For the chart $n=91.5$, $h=0.745$, $\sigma=2$: the mean is $nh=68.2$ and the deviation $2\sqrt{45.75}=13.5$. The simulation gives 67.5 and 14.1. The number of trades is itself random and adds a little: $h\sqrt n=7.1$, and $\sqrt{13.5^2+7.1^2}=15.3$ is slightly too high, because the simulation allows at most one order per side in each of its 200 time steps, which makes the number of fills less random.</p><p>The daily Sharpe ratio is about $68/14\approx5$ and the yearly one about $5\sqrt{252}\approx77$. No real business looks like that. The average grows with $n$ and the risk only with $\sqrt n$, so any constant edge becomes a certainty with enough trades. The conclusion is that the assumption fails: in reality orders are not independent of the price. When everybody sells at once, inventory and price move against you together, and the edge $h$ is mostly eaten by adverse selection. Dealers fail on the few days when orders and price are strongly related, which this model excludes by assumption.</p>`]],
 f:[['Reservation price',String.raw`r=s-q\,\gamma\sigma^2(T-t)`,String.raw`Mid price $s$, inventory $q$, risk aversion $\gamma$, time to the close $T-t$.`],
  ['Avellaneda-Stoikov spread',String.raw`\delta^a+\delta^b=\gamma\sigma^2(T-t)+\frac2\gamma\ln\Big(1+\frac\gamma k\Big)`,String.raw`Orders arrive at rate $Ae^{-k\delta}$ at distance $\delta$ from the mid price. As $\gamma\to0$ the spread tends to $\frac2k$.`],
+ ['Best distance with adverse selection',String.raw`\delta=m+\frac1k`,String.raw`Dealer without risk aversion. $m$ is the average move of the mid price against you after a fill.`],
  ['Certain value of an inventory',String.raw`x+qs-\tfrac12\gamma q^2\sigma^2(T-t)`,String.raw`Exponential utility and a frozen position of $q$ shares with cash $x$.`]],
 read:[['avellaneda','','The original paper and the source of the default numbers.'],['hostoll','','The earlier model of a dealer with inventory, on which it builds.'],['gueant','','The full solution with inventory limits.'],['cartea','The chapter on market making','Adverse selection and signals added to the same framework.'],['glosten','','The other half of the spread: information.']]});

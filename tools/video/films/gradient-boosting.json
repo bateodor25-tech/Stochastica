@@ -1,0 +1,77 @@
+{
+"title": "Gradient boosting",
+"poster": [
+11,
+0.95
+],
+"lines": [
+[
+"A small tree explains a little, and misses a lot. Can you build a strong model out of weak ones?",
+0.8
+],
+[
+"You could grow many large trees and average them. That is a random forest, and its trees know nothing of each other. But there is a second way.",
+0.8
+],
+[
+"Fit one small tree. Look at what it got wrong. Then fit the next small tree to the mistakes, and repeat.",
+0.8
+],
+[
+"It sounds like a trick. In fact, it is gradient descent. With squared loss, the error of a prediction is exactly the direction in which the loss falls fastest.",
+0.4
+],
+[
+"But a new stock has no error yet. So we fit a tree to the errors, and the tree gives an answer for every stock, old or new.",
+0.8
+],
+[
+"In words, the new model is the old model, plus the learning rate times the new tree. You choose the learning rate.",
+0.8
+],
+[
+"Take six stocks, sorted by momentum. Next month they returned minus three, minus one, minus two, then two, five and five. Our first guess is the average, which is one.",
+0.4
+],
+[
+"The first tree cuts after the third stock. We add only half of it, and the sum of squared errors falls from sixty-two to twenty-nine.",
+0.4
+],
+[
+"The second tree sees only the errors that remain, so it cuts somewhere else, after the fourth stock. The sum falls to about fifteen. Two trees have made three levels.",
+0.9
+],
+[
+"Why add only half? It is tempting to take every correction in full. But the data is noisy, and a choice made in full cannot be undone.",
+0.4
+],
+[
+"With a small step, a wrong cut is only a small mistake. The price is time. Halve the step, and you need about twice as many trees.",
+0.9
+],
+[
+"Here are a hundred and twenty stocks, and the true relation in white. After twenty-two small trees, the model is close to it.",
+0.4
+],
+[
+"Now take five hundred deeper trees, and a larger step. The model chases single dots. It has learnt the noise by heart.",
+0.9
+],
+[
+"So when do you stop? The error on the training stocks falls with every tree. The error on fresh stocks falls, turns, and climbs. With our small trees, the lowest point is at twenty-two.",
+0.8
+],
+[
+"In a market, the signal is weak, so you stop sooner. And you choose that moment on a later block of time, after a gap. Otherwise, overlapping returns leak the answers.",
+0.9
+],
+[
+"So repair a little, again and again. And stop before you repair the noise.",
+0.6
+],
+[
+"Now open the chapter, and add the trees yourself.",
+2.2
+]
+]
+}

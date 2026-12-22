@@ -16,9 +16,9 @@ Q.theory('counting-and-probability',{needs:['sums-and-limits','exponentials-and-
 body:String.raw`
 <h3>The question</h3>
 <p>A price moves up or down once a day. After eight days, how likely is it that exactly five of them were up days? Nobody can say which days will be up. Yet the question has a precise answer, and the way to get it is to count.</p>
-<p>That is the oldest idea in probability: list everything that can happen, count the cases you care about, and divide. To use it safely we need three things. We need words for “everything that can happen”, rules that any sensible probability must follow, and methods for counting sets that are far too large to list.</p>
+<p>That is the oldest idea in probability: list everything that can happen, count the cases you care about, and divide. Two things stand in the way. The list may be far too long to write down, and the cases on it may not be equally likely. So we first need rules that hold for every probability, and then a way to count without listing.</p>
 
-<h3>Setting it up: outcomes and events</h3>
+<h3>Everything that can happen: outcomes and events</h3>
 <div class="def"><p><b>Definition: sample space and event.</b> The <em>sample space</em> $\Omega$ is the set of all possible outcomes, chosen so that exactly one of them happens. An <em>event</em> $A$ is a set of outcomes, a part of $\Omega$. The event happens if the outcome that occurs is in the set.</p></div>
 <p>For two days with moves U (up) and D (down), $\Omega=\{UU,UD,DU,DD\}$. The event “exactly one up day” is the set $\{UD,DU\}$. Because events are sets, everyday words translate into set operations.</p>
 <table><tr><th>In words</th><th>In symbols</th><th>In the two-day example</th></tr>
@@ -27,7 +27,7 @@ body:String.raw`
 <tr><td>not $A$</td><td>$A^c$ (complement)</td><td>not both up: $\{UD,DU,DD\}$</td></tr>
 <tr><td>$A$ and $B$ cannot both happen</td><td>$A\cap B=\varnothing$ (disjoint)</td><td>$\{UU\}$ and $\{DD\}$</td></tr></table>
 
-<h3>The three rules</h3>
+<h3>Three rules that every probability obeys</h3>
 <p>A probability gives every event a number. In 1933 Kolmogorov wrote down three rules, called axioms, that are enough to build the whole subject.</p>
 <div class="def"><p><b>Definition: the axioms of probability.</b></p>
 <ul><li>$P(A)\ge0$ for every event $A$.</li><li>$P(\Omega)=1$: something happens.</li><li>If $A_1,A_2,\dots$ are disjoint, then $P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots$. Probabilities of events that exclude each other add.</li></ul></div>
@@ -37,8 +37,10 @@ body:String.raw`
 <li><p><b>Equally likely outcomes.</b> Suppose $\Omega$ has $N$ outcomes and symmetry gives us no reason to prefer one. Each must have the same probability $p$. They are disjoint, so $Np=1$ and $p=\frac1N$. An event with $|A|$ outcomes is a disjoint union of them, so $$P(A)=\frac{|A|}{|\Omega|}$$ This is the “count and divide” rule. It is a consequence of equal likelihood, and it is false without it.</p></li>
 <li><p><b>Overlapping events.</b> Split $A\cup B$ into the part only in $A$, the part only in $B$ and the overlap. Adding $P(A)+P(B)$ counts the overlap twice, so subtract it once: $$P(A\cup B)=P(A)+P(B)-P(A\cap B)$$</p></li>
 </ol>
+<p>The rules say how probabilities fit together. They do not say where the first numbers come from. There are three sources. Symmetry gives them for coins and cards. A long record gives them as the share of times that something happened, and {{law-of-large-numbers}} shows why this works. Judgement gives them when nothing can be repeated, and {{bayesian-updating}} shows how to correct it with data. The same three rules hold in every case.</p>
 
 <h3>How to count without listing</h3>
+<p>With symmetry, a probability is a ratio of two counts. Both counts for the eight days can be found without writing out a single sequence.</p>
 <p><b>The multiplication rule of counting.</b> If a first choice has $a$ options and, whatever was chosen, a second choice has $b$ options, there are $ab$ combinations. Picture a table with $a$ rows and $b$ columns. Eight days with two moves each give $2\times2\times\cdots\times2=2^8=256$ sequences.</p>
 <p><b>Orderings.</b> To line up $n$ different objects you have $n$ choices for the first place, $n-1$ for the second and so on down to 1. The number of orderings is $n!=n(n-1)\cdots2\cdot1$, read “$n$ factorial”. We set $0!=1$, because there is one way to arrange nothing.</p>
 <p><b>Picking $k$ out of $n$ when the order matters.</b> Stop the same product after $k$ choices: $n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}$.</p>
@@ -46,33 +48,39 @@ body:String.raw`
 $$\binom nk=\frac{n!}{k!\,(n-k)!}$$</div>
 <p>The proof is one idea: count the ordered picks in two ways. Directly, there are $\frac{n!}{(n-k)!}$. Alternatively, first choose the group of $k$ objects, in $\binom nk$ ways, then put that group in order, in $k!$ ways. That makes $\binom nk\,k!$. Both counts describe the same thing, so they are equal, and dividing by $k!$ gives the result. Whenever order should not matter but your count includes it, divide by the number of orders.</p>
 <p>“Exactly five up days in eight” is such a choice: pick which five of the eight days are up. So $\binom85$ sequences fit.</p>
-
-<h3>Why the picture above works</h3>
-<p>On the chart every point shows the number of routes leading to it, and each number is the sum of the two before it. In symbols this is <b>Pascal’s rule</b>:</p>
-$$\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}$$
-<p>The reason is the last day. If it was up, the first $n-1$ days contain $k-1$ ups. If it was down, they already contain all $k$. These two groups of sequences do not overlap and nothing is left out, so their sizes add. The {{binomial-tree}} page prices options on exactly this lattice.</p>
-<p>The same coefficients appear when you multiply out a power, which explains their name:</p>
-$$(a+b)^n=\sum_{k=0}^{n}\binom nk a^kb^{n-k}$$
-<p>Write the left side as $n$ brackets. Each term of the product takes either $a$ or $b$ from every bracket. The term $a^kb^{n-k}$ appears once for every way to choose which $k$ brackets supply the $a$, and that is $\binom nk$ times. Put $a=b=1$ and you get $\sum_k\binom nk=2^n$: the counts in the last column of the chart add up to all sequences.</p>
-
-<h3>A worked example</h3>
 <div class="eg"><p><b>Five up days in eight.</b> These are the default settings of the chart.</p>
 <p>All sequences: $2^8=256$. Sequences with exactly five ups: $$\binom85=\frac{8!}{5!\,3!}=\frac{8\cdot7\cdot6}{3\cdot2\cdot1}=\frac{336}{6}=56$$</p>
 <p>If up and down are equally likely and the days do not influence each other, all 256 sequences are equally likely and the probability is $\frac{56}{256}=21.9\%$.</p>
 <p>At least five ups means five, six, seven or eight. These cases exclude each other, so their counts add: $56+28+8+1=93$, and $\frac{93}{256}=36.3\%$.</p>
 <p>At least one up day would need eight additions. The complement needs one: only the sequence of eight downs has no up day, so the probability is $1-\frac1{256}=99.6\%$.</p></div>
 
-<h3>Many overlapping events: inclusion and exclusion</h3>
-<p>For three events, adding the single probabilities counts pairs twice. Subtracting the pairs then removes the triple overlap one time too many, so it must be added back:</p>
+<h3>The same count, built day by day</h3>
+<p>The chart finds the 56 without any factorial. Every point shows the number of routes leading to it, and each number is the sum of the two before it: $56=35+21$. In symbols this is <b>Pascal’s rule</b>:</p>
+$$\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}$$
+<p>The reason is the last day. If it was up, the first $n-1$ days contain $k-1$ ups. If it was down, they already contain all $k$. These two groups of sequences do not overlap and nothing is left out, so their sizes add. The {{binomial-tree}} page prices options on exactly this lattice.</p>
+<p>The same coefficients appear when you multiply out a power, which explains their name:</p>
+$$(a+b)^n=\sum_{k=0}^{n}\binom nk a^kb^{n-k}$$
+<p>Write the left side as $n$ brackets. Each term of the product takes either $a$ or $b$ from every bracket. The term $a^kb^{n-k}$ appears once for every way to choose which $k$ brackets supply the $a$, and that is $\binom nk$ times. Put $a=b=1$ and you get $\sum_k\binom nk=2^n$: the counts in the last column of the chart add up to all sequences.</p>
+
+<h3>When the cases are not equally likely</h3>
+<p>So far up and down had the same chance. Suppose an up day has probability $p=55\%$. The 256 sequences are no longer equally likely, so “count and divide” fails. The count itself survives. If the days do not influence each other, their probabilities multiply (the next page makes this precise), and every sequence with $k$ ups among $n$ days has the same probability $p^k(1-p)^{n-k}$, in whatever order the ups come. There are still $\binom nk$ such sequences, and they exclude each other:</p>
+$$P(k\text{ ups in }n\text{ days})=\binom nkp^k(1-p)^{n-k}$$
+<p>For five ups in eight days this is $56\times0.55^5\times0.45^3=25.7\%$, instead of $21.9\%$. This is the binomial distribution, studied in {{distributions}}.</p>
+<div class="trap"><p><b>Common mistake.</b> Treating outcomes as equally likely because you can list them. For two coins the list “no heads, one head, two heads” has three entries, but their probabilities are $\frac14,\frac12,\frac14$. One head can happen in two ways. Always count at the level where symmetry holds, here the ordered sequences.</p></div>
+
+<h3>When events overlap: inclusion and exclusion</h3>
+<p>Every sum above was safe because the cases excluded each other. Often they do not. For three events, adding the single probabilities counts pairs twice. Subtracting the pairs then removes the triple overlap one time too many, so it must be added back:</p>
 $$P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(A\cap B)-P(A\cap C)-P(B\cap C)+P(A\cap B\cap C)$$
 <p>The pattern continues for any number of events: add the singles, subtract the pairs, add the triples, and so on. To see that this always counts correctly, take one outcome that lies in exactly $m\ge1$ of the events. It is counted $\binom m1-\binom m2+\binom m3-\cdots$ times. The binomial theorem with $a=-1$ and $b=1$ says $0=(1-1)^m=1-\binom m1+\binom m2-\cdots$, so that alternating sum equals exactly 1. Every outcome in the union is counted once, as it should be.</p>
+<div class="trap"><p><b>Common mistake.</b> Adding probabilities of events that can happen together. If each of two bonds defaults with probability 60%, the chance that at least one defaults is certainly not 120%. The overlap must be subtracted. If the two defaults have nothing to do with each other, it is $0.6\times0.6=36\%$, and the answer is $84\%$.</p></div>
 <p>Because the singles alone overcount, you always have the simple bound $P(A\cup B\cup\cdots)\le P(A)+P(B)+\cdots$. It is the simplest way to stay safe when you run many tests at once, the problem studied in {{backtest-overfitting}}.</p>
 
-<h3>How it is used, and where it goes wrong</h3>
-<p>Counting is the right tool whenever symmetry makes cases equally likely: fair coins, shuffled cards, random samples. In finance pure symmetry is rare, but the counts stay useful. When an up day has probability $p$ instead of $\frac12$, each sequence with $k$ ups has the same probability $p^k(1-p)^{n-k}$, and there are still $\binom nk$ of them. That is the binomial distribution of the {{distributions}} page.</p>
-<div class="trap"><p><b>Common mistake.</b> Treating outcomes as equally likely because you can list them. For two coins the list “no heads, one head, two heads” has three entries, but their probabilities are $\frac14,\frac12,\frac14$. One head can happen in two ways. Always count at the level where symmetry holds, here the ordered sequences.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Adding probabilities of events that can happen together. If each of two bonds defaults with probability 60%, the chance that at least one defaults is certainly not 120%. The missing overlap must be subtracted.</p></div>
-<p>If outcomes form a continuum, such as a point thrown at a line, no counting is possible and every single point has probability zero. Rule 3 still works, with lengths and areas in place of counts. That step is taken in {{random-variables}}.</p>`,
+<h3>Where counting stops</h3>
+<p>Counting needs a finite list and some symmetry: fair coins, shuffled cards, random samples, the steps of a price lattice.</p>
+<p>If outcomes form a continuum, such as a point thrown at a line, no counting is possible and every single point has probability zero. Rule 3 still works, with lengths and areas in place of counts. That step is taken in {{random-variables}}.</p>
+
+<h3>Back to the eight days</h3>
+<p>Nobody knows which days will be up, and yet the answer is exact. The rules of probability turn equal likelihood into a ratio of counts. The multiplication rule gives 256 sequences, and dividing out the order gives 56 with exactly five ups. So the probability is $21.9\%$. If an up day has a 55% chance, the 56 stays and only the weight of each sequence changes, which gives $25.7\%$. Counting tells you in how many ways something can happen. The model tells you what each way is worth.</p>`,
 ex:[
 [String.raw`<p>A fund holds 3 stocks chosen at random from a list of 10. How many different portfolios are possible? What is the probability that one particular stock, say number 7, is in the portfolio?</p>`,
  String.raw`<p>The order of buying does not matter, so the number of portfolios is $\binom{10}3=\frac{10\cdot9\cdot8}{3\cdot2\cdot1}=\frac{720}{6}=120$. The 720 is the number of ordered picks, and each portfolio appears in it $3!=6$ times.</p><p>Now count the portfolios that contain stock 7. It takes one place, and the other two places are filled from the remaining 9 stocks: $\binom92=\frac{9\cdot8}{2}=36$.</p><p>All portfolios are equally likely, so the probability is $\frac{36}{120}=0.3$.</p><p>The answer $\frac3{10}$ could have been found by symmetry. Three of ten stocks are chosen, and no stock is special, so each is chosen three times in ten. A short symmetry argument like this is a good check on a long count.</p>`],
@@ -96,7 +104,7 @@ body:String.raw`
 <p>You test trading ideas on past data. The test is decent: it recognises 80% of the ideas that truly work, and it is fooled by only 10% of the worthless ones. An idea passes. What is the chance that it truly works?</p>
 <p>The tempting answer is something near 80%. With one real idea in twenty the correct answer is below 30%. The mistake comes from mixing up two questions that sound alike: “how often do real ideas pass?” and “how often are passes real?”. We need a way to update a probability when new information arrives, and to keep track of what is given and what is asked.</p>
 
-<h3>Setting it up: shrinking the world</h3>
+<h3>Learning something shrinks the world</h3>
 <p>Learning that $B$ happened removes every outcome in which $B$ did not happen. What remains is a smaller world. Inside it, $A$ happens on the outcomes that are in both, $A\cap B$. The relative weights of the surviving outcomes have not changed, but they no longer add up to 1. Dividing by $P(B)$ repairs that.</p>
 <div class="def"><p><b>Definition: conditional probability.</b> If $P(B)>0$, the probability of $A$ given $B$ is</p>
 $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$$</div>
@@ -105,10 +113,15 @@ $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$$</div>
 <p>Multiplying the definition by $P(B)$ gives the <b>multiplication rule</b>, the way to build up a chain of events one step at a time:</p>
 $$P(A\cap B)=P(B)\,P(A\mid B),\qquad P(A\cap B\cap C)=P(A)\,P(B\mid A)\,P(C\mid A\cap B)$$
 
-<h3>Two results that do most of the work</h3>
+<h3>Splitting into cases: total probability</h3>
+<p>To use the definition we need $P(B)$, here the share of all ideas that pass. We are not given it. We only know how real ideas behave and how worthless ones behave. So treat the two groups separately and put them together.</p>
 <div class="thm"><p><b>Result: total probability.</b> If $B_1,\dots,B_n$ are disjoint and together cover everything, then</p>
 $$P(A)=\sum_{i=1}^nP(A\mid B_i)\,P(B_i)$$</div>
 <p>Proof: the pieces $A\cap B_1,\dots,A\cap B_n$ are disjoint and together make $A$, so their probabilities add. By the multiplication rule each piece equals $P(A\mid B_i)P(B_i)$. In words: split the problem into cases, solve each case, and average the answers with the weights of the cases.</p>
+<p>For the test, 5% of the ideas are real and 80% of those pass, while 95% are worthless and 10% of those pass. The share that passes is $0.05\times0.8+0.95\times0.1=0.04+0.095=13.5\%$. These are the 135 squares.</p>
+
+<h3>Turning the question round: Bayes’ rule</h3>
+<p>We know $P(\text{pass}\mid\text{works})$ and want $P(\text{works}\mid\text{pass})$. The overlap of the two events is the bridge.</p>
 <div class="thm"><p><b>Result: Bayes’ rule.</b></p>
 $$P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)}=\frac{P(B\mid A)\,P(A)}{P(B\mid A)\,P(A)+P(B\mid A^c)\,P(A^c)}$$</div>
 <ol class="steps">
@@ -117,27 +130,33 @@ $$P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)}=\frac{P(B\mid A)\,P(A)}{P(B\mid A)\,P
 <li><p><b>Expand the denominator.</b> Use total probability with the two cases $A$ and $A^c$.</p></li>
 </ol>
 <p>Bayes’ rule turns a conditional probability round. The quantity we know, how the test behaves for real ideas, becomes the quantity we want, how likely a passed idea is to be real. The price of turning it round is that you must supply $P(A)$, the <b>base rate</b>.</p>
+
+<div class="eg"><p><b>The passed idea.</b> The default settings of the chart: $P(\text{works})=0.05$, $P(\text{pass}\mid\text{works})=0.8$, $P(\text{pass}\mid\text{worthless})=0.1$. Then</p>
+$$P(\text{works}\mid\text{pass})=\frac{0.05\times0.8}{0.135}=\frac{0.04}{0.135}=29.6\%$$
+<p>If only one idea in a hundred works, the same test gives $\frac{0.008}{0.107}=7.5\%$: more than nine passes in ten are false. If instead the false alarms fall from 10% to 1%, the answer rises to $\frac{0.04}{0.0495}=81\%$.</p></div>
+<p>Ignoring the base rate is called the <b>base-rate fallacy</b>. When real ideas are rare, the false alarms come from a much larger crowd: 10% of 950 is more than 80% of 50.</p>
 <p>There is a second form that is easier to use in your head. Write Bayes’ rule for $A$ and for $A^c$ and divide one by the other. The denominator $P(B)$ cancels:</p>
 $$\underbrace{\frac{P(A\mid B)}{P(A^c\mid B)}}_{\text{odds after}}=\underbrace{\frac{P(A)}{P(A^c)}}_{\text{odds before}}\times\underbrace{\frac{P(B\mid A)}{P(B\mid A^c)}}_{\text{strength of evidence}}$$
 <p>Evidence multiplies the odds. Its strength is how much more often you would see it if $A$ were true than if it were false.</p>
+<p>Before the test the odds are 1 to 19. A pass is worth a factor $\frac{0.8}{0.1}=8$. After the test the odds are 8 to 19, and $\frac8{8+19}=29.6\%$ again.</p>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>The passed idea.</b> The default settings of the chart: $P(\text{works})=0.05$, $P(\text{pass}\mid\text{works})=0.8$, $P(\text{pass}\mid\text{worthless})=0.1$.</p>
-<p>Total probability gives the share of ideas that pass: $0.05\times0.8+0.95\times0.1=0.04+0.095=0.135$.</p>
-<p>Bayes’ rule: $P(\text{works}\mid\text{pass})=\frac{0.04}{0.135}=29.6\%$.</p>
-<p>The same with odds: before the test the odds are 1 to 19. A pass is worth a factor $\frac{0.8}{0.1}=8$. After the test the odds are 8 to 19, and $\frac8{8+19}=29.6\%$.</p>
-<p>Suppose the idea also passes a second test of the same quality, on fresh data that is independent of the first. Multiply again: odds of 64 to 19, or $\frac{64}{83}=77.1\%$. Independent evidence compounds quickly. That is why testing on new data is worth so much more than polishing the first test.</p></div>
-<p>Ignoring the base rate is called the <b>base-rate fallacy</b>. When real ideas are rare, the false alarms come from a much larger crowd: 10% of 950 is more than 80% of 50.</p>
-
-<h3>Independence</h3>
+<h3>When does a second piece of evidence count? Independence</h3>
+<p>A probability near 30% is not enough to trade on, so you test the idea again. How much is a second pass worth? That depends on whether it tells you anything new.</p>
 <div class="def"><p><b>Definition: independent events.</b> $A$ and $B$ are independent if $P(A\cap B)=P(A)\,P(B)$. When $P(B)>0$ this is the same as $P(A\mid B)=P(A)$: learning $B$ does not change the probability of $A$.</p></div>
 <p>For several events we ask for the product rule to hold for <em>every</em> sub-collection. Pairs alone are not enough. Toss two fair coins, and let $A$ be “first is heads”, $B$ “second is heads” and $C$ “the two are equal”. Every pair is independent, but $A$ and $B$ together settle $C$ completely.</p>
 <div class="trap"><p><b>Common mistake.</b> Confusing independent with mutually exclusive. They are nearly opposites. If $A$ and $B$ exclude each other, learning that $B$ happened drops the probability of $A$ to zero, which is as dependent as events can be. Two events that both have positive probability can never be independent and mutually exclusive at the same time.</p></div>
 
-<h3>Conditional expectation</h3>
-<p>The same idea works for numbers. Let $X$ be a random quantity, such as tomorrow’s profit, that takes values $x$ with probabilities $P(X=x)$. Its <b>expectation</b> is the probability-weighted average $E[X]=\sum_xx\,P(X=x)$, studied fully in {{random-variables}}. If we learn that another quantity $Y$ has the value $y$, we take the average with the updated probabilities:</p>
+<p>Two tests of the same idea are <em>not</em> independent. A first pass makes it likelier that the idea is real, and so a second pass becomes likelier too: $0.296\times0.8+0.704\times0.1=30.7\%$ instead of $13.5\%$. What we can hope for is weaker. Once we know whether the idea works, one result should say nothing more about the other.</p>
+<div class="def"><p><b>Definition: conditional independence.</b> $B_1$ and $B_2$ are independent given $A$ if $P(B_1\cap B_2\mid A)=P(B_1\mid A)\,P(B_2\mid A)$.</p></div>
+<p>If this holds given “works” and also given “worthless”, the strength of the two results together is the product of the two strengths. Each result multiplies the odds in turn.</p>
+<div class="eg"><p><b>A second pass.</b> The idea passes a second test of the same quality, on fresh data that the first test never saw. Multiply again by 8: the odds become 64 to 19, a probability of $\frac{64}{83}=77.1\%$. Fresh evidence compounds quickly. That is why testing on new data is worth so much more than polishing the first test.</p></div>
+<div class="trap"><p><b>Common mistake.</b> Multiplying evidence that is not independent. Ten backtests on the same ten years of data are nearly one test. Treating them as ten multiplies the odds by the same fact again and again.</p></div>
+
+<h3>From chances to amounts: conditional expectation</h3>
+<p>Whether the idea works is half of the decision. The other half is how much it earns. The same shrinking of the world answers that. Let $X$ be a random quantity, such as tomorrow’s profit, that takes values $x$ with probabilities $P(X=x)$. Its <b>expectation</b> is the probability-weighted average $E[X]=\sum_xx\,P(X=x)$, studied fully in {{random-variables}}. If we learn that another quantity $Y$ has the value $y$, we take the average with the updated probabilities:</p>
 $$E[X\mid Y=y]=\sum_xx\,P(X=x\mid Y=y)$$
-<p>This is one number for each $y$. Before we know $Y$, the result is itself uncertain, and we write $E[X\mid Y]$ for that random quantity. It is the best forecast of $X$ that uses only $Y$.</p>
+<p>This is one number for each $y$. Before we know $Y$, the result is itself uncertain, and we write $E[X\mid Y]$ for that random quantity. It is the best forecast of $X$ that uses only $Y$, in a sense made exact below.</p>
+<div class="eg"><p><b>What a pass is worth.</b> Say that a real idea earns 10 a year on average and a worthless one loses 2 in trading costs, whatever the test said. After a pass the forecast is $0.296\times10-0.704\times2=1.56$. After a fail only $\frac{0.01}{0.865}=1.16\%$ of the ideas are real, and the forecast is $0.0116\times10-0.9884\times2=-1.86$. So $E[X\mid Y]$ takes the value $1.56$ with probability $0.135$ and $-1.86$ with probability $0.865$.</p></div>
 <div class="thm"><p><b>Result: the tower property.</b> The average of the conditional averages is the overall average:</p>
 $$E\big[E[X\mid Y]\big]=E[X]$$</div>
 <ol class="steps">
@@ -146,23 +165,26 @@ $$E\big[E[X\mid Y]\big]=E[X]$$</div>
 <li><p><b>Swap the sums.</b> We get $\sum_xx\sum_yP(X=x,\,Y=y)$. Swapping is allowed whenever the average of $|X|$ is finite.</p></li>
 <li><p><b>Add over $y$.</b> By total probability the inner sum is $P(X=x)$, and what remains is $\sum_xx\,P(X=x)=E[X]$.</p></li>
 </ol>
+<p>In the example, $0.135\times1.56-0.865\times1.86=-1.4$. Without any test an idea is worth $0.05\times10-0.95\times2=-1.4$, the same. The test does not improve the average idea. It tells you which ones to leave alone.</p>
 <p>In plain words: today’s forecast must equal the average of the forecasts you will make tomorrow. If you already knew that tomorrow’s forecast would be higher on average, you should raise today’s. The {{martingales}} page is built on this sentence.</p>
 <p>Two companions are used all the time.</p>
 <ul><li><b>More information, then less.</b> $E\big[E[X\mid Y,Z]\,\big|\,Y\big]=E[X\mid Y]$. This is the tower property applied inside the world where $Y=y$ is already known.</li>
 <li><b>Taking out what is known.</b> $E[h(Y)\,X\mid Y]=h(Y)\,E[X\mid Y]$. Once $Y$ is given, $h(Y)$ is an ordinary number and can be moved in front of the average.</li></ul>
 <p>They also show in what sense $E[X\mid Y]$ is the <b>best forecast</b>. Take any other forecast $h(Y)$ and split its error into $X-E[X\mid Y]$ and $D=E[X\mid Y]-h(Y)$. In the average of the squared error the cross term is $2E\big[D\,(X-E[X\mid Y])\big]$. Given $Y$, the factor $D$ is a constant and $X-E[X\mid Y]$ averages to zero, so the cross term vanishes. What is left is the squared error of $E[X\mid Y]$ plus $E[D^2]\ge0$. No other forecast can do better.</p>
 
-<h3>Where uncertainty comes from: total variance</h3>
-<p>The variance of $X$ is its average squared distance from the mean, $\operatorname{Var}(X)=E[(X-E[X])^2]=E[X^2]-E[X]^2$.</p>
+<h3>How much does knowing Y help? Total variance</h3>
+<p>The best forecast still misses. How much of the uncertainty has $Y$ removed? The variance of $X$ is its average squared distance from the mean, $\operatorname{Var}(X)=E[(X-E[X])^2]=E[X^2]-E[X]^2$.</p>
 <div class="thm"><p><b>Result: the law of total variance.</b></p>
 $$\operatorname{Var}(X)=E\big[\operatorname{Var}(X\mid Y)\big]+\operatorname{Var}\big(E[X\mid Y]\big)$$</div>
 <p>Proof. Inside the world $Y=y$ we have $E[X^2\mid Y]=\operatorname{Var}(X\mid Y)+E[X\mid Y]^2$. Average both sides. By the tower property the left side becomes $E[X^2]$, so $E[X^2]=E[\operatorname{Var}(X\mid Y)]+E\big[E[X\mid Y]^2\big]$. Now subtract $E[X]^2$ from both sides. The left becomes $\operatorname{Var}(X)$. On the right, write $E[X]^2$ as $\big(E[E[X\mid Y]]\big)^2$, again by the tower property. Then the mean of the square of $E[X\mid Y]$ minus the square of its mean is exactly its variance.</p>
 <p>The first term is the average uncertainty that remains after learning $Y$. The second is the uncertainty that $Y$ itself resolves. If calm days have a volatility of 0.5% and make up 80% of all days, stormy days have 2%, and both have mean zero, the total variance is $0.8\times0.25+0.2\times4=1$. That is an overall volatility of 1%, a level seen on neither kind of day.</p>
 
 <h3>How it is used, and where it goes wrong</h3>
-<p>Every filter, credit score and default model is conditional probability at work. Three habits keep it honest. Write down what is given and what is asked before calculating. Ask for the base rate. And use counts of 1,000 people or ideas when a formula feels confusing, because counts are harder to misread.</p>
+<p>Every spam filter, credit score and default model works this way. Three habits keep it honest. Write down what is given and what is asked before calculating. Ask for the base rate. And use counts of 1,000 people or ideas when a formula feels confusing, because counts are harder to misread.</p>
 <div class="trap"><p><b>Common mistake.</b> Reading a p-value of 1% as “a 1% chance that the idea is worthless”. A p-value is the probability of such data <em>given</em> that nothing is there. Turning it round needs Bayes’ rule and a base rate. Ioannidis used this arithmetic to argue that many published findings must be false.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Multiplying evidence that is not independent. Ten backtests on the same ten years of data are nearly one test. Treating them as ten multiplies the odds by the same fact again and again.</p></div>`,
+
+<h3>Back to the idea that passed</h3>
+<p>A pass removes every idea that failed, and 135 of 1,000 remain. Only 40 of them are real, so the chance is $29.6\%$ and not 80%. Bayes’ rule does this count for any numbers, and it needs the base rate. A second pass on fresh data multiplies the odds by 8 again and lifts the chance to $77\%$. The same averaging over cases turns probabilities into forecasts: today’s forecast is the average of tomorrow’s, and the variance splits into what you can learn and what you cannot.</p>`,
 ex:[
 [String.raw`<p>A loan book has 70% of its loans rated A, 25% rated B and 5% rated C. Within a year 1% of the A loans, 4% of the B loans and 20% of the C loans default. What share of the book defaults? If a loan has just defaulted, what is the probability that it was rated C?</p>`,
  String.raw`<p>The three ratings are disjoint and cover the book, so split by rating and use total probability: $$0.70\times0.01+0.25\times0.04+0.05\times0.20=0.007+0.010+0.010=0.027$$ So 2.7% of the loans default.</p><p>For the second question the default is given and the rating is asked, so turn round with Bayes: $P(C\mid\text{default})=\frac{0.05\times0.20}{0.027}=\frac{0.010}{0.027}=37.0\%$.</p><p>C loans are only 5% of the book but more than a third of the defaults. The A loans, by far the safest, still cause $\frac{0.007}{0.027}=25.9\%$ of defaults, because there are so many of them. Risk per loan and share of the total risk are different questions.</p>`],
@@ -175,6 +197,7 @@ ex:[
 f:[['Conditional probability',String.raw`P(A\mid B)=\frac{P(A\cap B)}{P(B)}`,'Keep only the outcomes where $B$ happened, then rescale so that they add up to 1.'],
  ['Bayes’ rule',String.raw`P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B\mid A)P(A)+P(B\mid A^c)P(A^c)}`,String.raw`$P(A)$ is the base rate. In odds form: odds after = odds before $\times\frac{P(B\mid A)}{P(B\mid A^c)}$.`],
  ['Total probability',String.raw`P(A)=\sum_iP(A\mid B_i)P(B_i)`,'The cases $B_i$ exclude each other and cover everything.'],
+ ['Independence',String.raw`P(A\cap B)=P(A)P(B),\qquad P(B_1\cap B_2\mid A)=P(B_1\mid A)P(B_2\mid A)`,'Left: independent events. Right: independent once $A$ is known, the condition for multiplying evidence.'],
  ['Tower property',String.raw`E\big[E[X\mid Y]\big]=E[X],\qquad E\big[E[X\mid Y,Z]\,\big|\,Y\big]=E[X\mid Y]`,'Forecasting a future forecast gives today’s forecast.'],
  ['Total variance',String.raw`\operatorname{Var}(X)=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}(E[X\mid Y])`,'What stays uncertain after learning $Y$, plus what learning $Y$ resolves.']],
 read:[['blitzstein','Chapters 2 and 9, Conditional probability and Conditional expectation','Chapter 9 gives the geometric picture of the best forecast as a projection.'],['ioannidis','','The argument of this page applied to medical research, with the base rate as the main character.'],['shreve1','The chapter on probability theory on coin toss space','The tower property and “taking out what is known” in the setting where option pricing uses them.']]});
@@ -183,27 +206,49 @@ Q.theory('random-variables',{needs:['sums-and-limits','integrals','counting-and-
 body:String.raw`
 <h3>The question</h3>
 <p>Someone offers you a bet: lose 20% with probability 30%, stay level with probability 20%, or gain 30% with probability 50%. Is it a good bet? How risky is it? And if you were paid some function of the result, such as only the gains, what would that be worth?</p>
-<p>All three questions replace a whole list of possible results by a few numbers. This page builds those numbers, proves the rules for working with them, and shows the one mistake that costs people the most: treating the average of a function as the function of the average.</p>
+<p>Each question asks for one number in place of a whole list of possible results. To find it we first need a way to describe a number that chance decides.</p>
 
-<h3>Setting it up</h3>
+<h3>A number that chance decides</h3>
 <div class="def"><p><b>Definition: random variable.</b> A random variable $X$ is a rule that attaches a number to every outcome $\omega$ in the sample space $\Omega$. The outcome is random, so the number is too.</p></div>
 <p>Capital letters are used for the random quantity, small letters for a particular value. “$X=x$” is the event that the number turns out to be $x$.</p>
-<p>A <b>discrete</b> variable takes separate values that can be listed, like the number of defaults. It is described by its <b>mass function</b> $p(x)=P(X=x)$, whose values are at least 0 and add up to 1.</p>
+<p>A <b>discrete</b> variable takes separate values that can be listed, like the number of defaults. It is described by its <b>mass function</b> $p(x)=P(X=x)$, whose values are at least 0 and add up to 1. For the bet, $p(-0.20)=0.3$, $p(0)=0.2$ and $p(0.30)=0.5$.</p>
 <p>A <b>continuous</b> variable can take any value in an interval, like a return. Probability is then spread out smoothly, like sand along a line, and described by a <b>density</b> $f$. The probability of an interval is the area under $f$ over it:</p>
 $$P(a\le X\le b)=\int_a^bf(x)\,dx,\qquad f\ge0,\qquad \int_{-\infty}^{\infty}f(x)\,dx=1$$
-<p>A single exact value has an interval of width zero, hence area zero: $P(X=x)=0$. The density itself is not a probability, and it can be larger than 1. A variable spread evenly over an interval of length $0.1$ has density 10 there.</p>
-<p>One object covers both cases, the <b>distribution function</b> $F(x)=P(X\le x)$. It climbs from 0 to 1. For a discrete variable it jumps by $p(x)$ at each value, and for a continuous one its slope is the density, $F'(x)=f(x)$, by the fundamental theorem of calculus in {{integrals}}.</p>
+<p>A single exact value has an interval of width zero, hence area zero: $P(X=x)=0$. Take a second bet that can end anywhere between $-20\%$ and $+30\%$, all equally likely. The interval has length $0.5$, so the density must be $f=2$ on it to give area 1. A loss has probability $2\times0.2=40\%$. The density itself is not a probability, and as you see it can be larger than 1.</p>
+
+<h3>One description for both kinds: the distribution function</h3>
+<div class="def"><p><b>Definition: distribution function.</b> $F(x)=P(X\le x)$, the probability of ending at $x$ or below.</p></div>
+<p>It exists for every random variable, and it climbs from 0 to 1. For a discrete variable it jumps by $p(x)$ at each value: for the first bet it jumps to $0.3$ at $-20\%$, to $0.5$ at zero and to 1 at $+30\%$. For a continuous variable it climbs smoothly. It is the area under the density up to $x$, so its slope is the density, $F'(x)=f(x)$, by the fundamental theorem of calculus in {{integrals}}. For the second bet it is the straight line $F(x)=\frac{x+0.2}{0.5}$.</p>
+<p>Any interval follows by subtraction: $P(a\lt X\le b)=F(b)-F(a)$. For the second bet, $P(0\lt X\le0.1)=0.6-0.4=20\%$.</p>
+<p>Read $F$ backwards and you get the <b>quantiles</b>. The $q$-quantile is the smallest $x$ with $F(x)\ge q$, the level that $X$ stays at or below with probability $q$. For the second bet, solve $\frac{x+0.2}{0.5}=0.05$: the 5% quantile is $-17.5\%$. In one case out of twenty you lose more than that. Risk departments report exactly this number, see {{value-at-risk}}. The 50% quantile is the <b>median</b>, here $5\%$: half of the results lie on each side.</p>
+
+<h3>A function of a random number is random too</h3>
+<p>You are often paid or judged on something computed from $X$: the gains only, the logarithm of your wealth, the square of a miss. $Y=g(X)$ is a new random variable. What is its distribution?</p>
+<p><b>Discrete.</b> Collect all values of $X$ that lead to the same $y$ and add their probabilities. With $g(x)=\max(x,0)$ on the first bet, both the loss and the level result pay nothing. So $Y=0$ with probability $0.3+0.2=0.5$, and $Y=0.30$ with probability $0.5$.</p>
+<p><b>Continuous.</b> Densities cannot be carried over point by point, but probabilities can. So go through the distribution function.</p>
+<div class="thm"><p><b>Result: the density of $g(X)$.</b> If $g$ is always increasing or always decreasing, with a smooth inverse $h$, then $Y=g(X)$ has density</p>
+$$f_Y(y)=f_X\big(h(y)\big)\,|h'(y)|$$</div>
+<ol class="steps">
+<li><p><b>Translate the event.</b> For increasing $g$, $g(X)\le y$ happens exactly when $X\le h(y)$. Hence $F_Y(y)=F_X(h(y))$.</p></li>
+<li><p><b>Differentiate with the chain rule.</b> $f_Y(y)=f_X(h(y))\,h'(y)$.</p></li>
+<li><p><b>Decreasing $g$.</b> Now $g(X)\le y$ means $X\ge h(y)$, so $F_Y(y)=1-F_X(h(y))$. The slope of $h$ is negative, and the two minus signs cancel. The absolute value covers both cases.</p></li>
+</ol>
+<p>The factor $|h'(y)|$ says how much $g$ stretches or squeezes the line. Sand that is spread over a longer stretch lies thinner. If $g$ goes up and down, start again from step 1. For the square, $P(X^2\le y)=F_X(\sqrt y)-F_X(-\sqrt y)$ when $X$ is continuous.</p>
+<div class="eg"><p><b>The log of the second bet.</b> Wealth of 1 becomes $1+X$, and $Y=\ln(1+X)$. The inverse is $h(y)=e^y-1$ with slope $e^y$. So $f_Y(y)=2e^y$ between $\ln0.8=-0.223$ and $\ln1.3=0.262$. The area is $2(1.3-0.8)=1$, as it must be. An even spread in returns is an uneven one in logs.</p></div>
 
 <h3>Expectation: the balance point</h3>
+<p>A distribution says everything, and that is too much for a decision. Is the bet a good one? For that we want a single number in the middle.</p>
 <div class="def"><p><b>Definition: expectation.</b> The expectation or mean of $X$ is the average of its values, weighted by probability:</p>
 $$E[X]=\sum_xx\,p(x)\qquad\text{or}\qquad E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx$$</div>
 <p>The formulas say the same thing in two languages: the density version is what the sum becomes when the values are packed ever closer together. Proofs below are written with sums, and the same steps hold for integrals.</p>
 <p>Place the probabilities as weights on a plank, as on the first chart. The plank balances at the point $c$ where the turning forces on the left and right cancel, $\sum_x(x-c)\,p(x)=0$. Since the weights add up to 1, this gives $c=\sum_xx\,p(x)=E[X]$. The mean is the balance point, and it need not be a possible value.</p>
+<div class="eg"><p><b>The bet at the top.</b> These are the default settings of the chart: $E[X]=0.3(-0.20)+0.2(0)+0.5(0.30)=-0.06+0.15=0.09$. It earns 9% on average, although it never returns 9%. For the second bet $E[X]=\int_{-0.2}^{0.3}2x\,dx=0.3^2-0.2^2=0.05$, the middle of the interval.</p></div>
 <p><b>Expectation of a function.</b> If you are paid $g(X)$, you do not need the distribution of $g(X)$. Average the payments directly:</p>
 $$E[g(X)]=\sum_xg(x)\,p(x)$$
-<p>This is true because the outcomes that share the same $x$ also share the same payment $g(x)$. Grouping outcomes by $x$, or by the value of $g(x)$, adds the same products in a different order.</p>
+<p>This is true because the outcomes that share the same $x$ also share the same payment $g(x)$. Grouping outcomes by $x$, or by the value of $g(x)$, adds the same products in a different order. For the gains only, $0.3\times0+0.2\times0+0.5\times0.30=0.15$.</p>
 
-<h3>Linearity: the most useful rule in probability</h3>
+<h3>Linearity: averages of sums are easy</h3>
+<p>One bet is rarely alone. For several bets together the average needs no new work.</p>
 <div class="thm"><p><b>Result: linearity.</b> For any random variables $X$ and $Y$ with finite means, and any constants $a,b,c$,</p>
 $$E[aX+bY+c]=a\,E[X]+b\,E[Y]+c$$
 <p>Independence is not needed.</p></div>
@@ -214,6 +259,7 @@ $$E[aX+bY+c]=\sum_\omega\big(aX(\omega)+bY(\omega)+c\big)P(\omega)=a\sum_\omega 
 <p><b>Products need independence.</b> $X$ and $Y$ are independent if $P(X=x,Y=y)=P(X=x)P(Y=y)$ for all values. Then the double sum factorises: $$E[XY]=\sum_x\sum_yxy\,P(X=x)P(Y=y)=\Big(\sum_xx\,P(X=x)\Big)\Big(\sum_yy\,P(Y=y)\Big)=E[X]\,E[Y]$$</p>
 
 <h3>Variance: the size of the surprise</h3>
+<p>The mean of 9% hides that you may lose 20%. The second question, how risky the bet is, asks how far the result usually lands from its mean.</p>
 <div class="def"><p><b>Definition: variance and standard deviation.</b> With $\mu=E[X]$,</p>
 $$\operatorname{Var}(X)=E\big[(X-\mu)^2\big],\qquad \sigma=\sqrt{\operatorname{Var}(X)}$$</div>
 <p>Why square? The plain deviation $X-\mu$ always averages to zero, because left and right cancel at the balance point. Squaring removes the sign, punishes large misses more, and leads to simple algebra. The square root brings the result back to the original units.</p>
@@ -223,10 +269,24 @@ $$\operatorname{Var}(X)=E\big[(X-\mu)^2\big],\qquad \sigma=\sqrt{\operatorname{V
 <li><p><b>Sums.</b> Let $Y$ have mean $\nu$. The deviation of $X+Y$ is $(X-\mu)+(Y-\nu)$. Square it and take expectations: $$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\,E\big[(X-\mu)(Y-\nu)\big]$$ The last average is the <b>covariance</b> of $X$ and $Y$, the subject of {{joint-and-correlation}}.</p></li>
 <li><p><b>Independent sums.</b> If $X$ and $Y$ are independent, so are their deviations. The product rule splits the covariance into $E[X-\mu]\,E[Y-\nu]=0\cdot0=0$, so <b>variances add</b>. For $n$ independent copies, $\operatorname{Var}(X_1+\dots+X_n)=n\sigma^2$, and the standard deviation grows only like $\sigma\sqrt n$.</p></li>
 </ol>
-<p>That last line is behind the square root of time for volatility, the error of a sample mean, and the benefit of diversification.</p>
+<div class="eg"><p><b>The risk of the bet.</b> Mean square: $E[X^2]=0.3(0.04)+0.5(0.09)=0.012+0.045=0.057$. Variance: $0.057-0.09^2=0.0489$. Standard deviation: $\sqrt{0.0489}=22.1\%$. The spread is more than twice the mean.</p></div>
+<div class="trap"><p><b>Common mistake.</b> Adding standard deviations. Two independent bets with a risk of 10 each have a combined risk of $\sqrt{100+100}=14.1$, not 20. Only variances add, and only when the covariance is zero.</p></div>
+
+<h3>How far can it stray? Two bounds for any shape</h3>
+<p>What does a standard deviation of 22% promise about bad outcomes? Without knowing the shape, only this much.</p>
+<p><b>Markov’s inequality.</b> If $X\ge0$ and $a>0$ then $P(X\ge a)\le\frac{E[X]}{a}$. Proof: $X\ge a\,\mathbf 1_{\{X\ge a\}}$ in every outcome, since the right side is either $a$ or 0. Take expectations and divide by $a$.</p>
+<p><b>Chebyshev’s inequality.</b> Apply Markov to the non-negative variable $(X-\mu)^2$ with $a=k^2\sigma^2$:</p>
+$$P\big(|X-\mu|\ge k\sigma\big)\le\frac1{k^2}$$
+<p>At most 25% of the probability can lie two or more standard deviations out, and at most 11.1% three or more, for <em>any</em> distribution with a variance. For the normal the true figures are 4.6% and 0.27%. The bound is weak because it promises something for every shape, including the worst one.</p>
+
+<h3>What mean and variance leave out: higher moments</h3>
+<p>Two variables can share mean and variance and still look different. The next two averages describe the shape. Standardise first, so that units and size drop out, and take the third and the fourth power:</p>
+$$\text{skewness}=\frac{E[(X-\mu)^3]}{\sigma^3},\qquad\text{excess kurtosis}=\frac{E[(X-\mu)^4]}{\sigma^4}-3$$
+<p>The third power keeps the sign, so <b>skewness</b> is negative when the long side is on the left. For the bet it is $-0.26$: the loss lies further from the mean than the gain. The fourth power is ruled by the largest distances, so <b>kurtosis</b> measures how much of the spread comes from rare large moves. The 3 is subtracted so that the normal distribution scores zero. {{fat-tails}} is about this number.</p>
+<p>All the averages $E[X^k]$, called <b>moments</b>, fit into one function, the <b>moment generating function</b> $M_X(t)=E[e^{tX}]$. Expanding $e^{tX}=1+tX+\frac{t^2X^2}2+\cdots$ and averaging shows that it stores all the moments: $M_X'(0)=E[X]$ and $M_X''(0)=E[X^2]$. Two properties make it valuable. For independent variables $M_{X+Y}(t)=E[e^{tX}e^{tY}]=M_X(t)\,M_Y(t)$, so adding variables becomes multiplying functions. And if $M_X$ is finite near $t=0$, it determines the distribution completely. (The proof of that needs more analysis than this book uses.) Both are put to work in {{distributions}} and {{central-limit-theorem}}.</p>
 
 <h3>Jensen’s inequality: bending changes the average</h3>
-<p>A function is <b>convex</b> if it curves upward, so that it never dips below any of its tangent lines. $x^2$, $e^x$ and the call payoff $\max(x-K,0)$ are convex. A function that curves downward, like $\ln x$, is <b>concave</b>. (At a corner, as in the call payoff, any line that touches the corner and stays below the graph serves as tangent.)</p>
+<p>The third question is still open. The payment at the average result is $\max(0.09,0)=0.09$, but the average payment is $0.15$. Which way does such a gap go, and how large is it? A function is <b>convex</b> if it curves upward, so that it never dips below any of its tangent lines. $x^2$, $e^x$ and the call payoff $\max(x-K,0)$ are convex. A function that curves downward, like $\ln x$, is <b>concave</b>. (At a corner, as in the call payoff, any line that touches the corner and stays below the graph serves as tangent.)</p>
 <div class="thm"><p><b>Result: Jensen’s inequality.</b> If $g$ is convex and the means exist, then $E[g(X)]\ge g(E[X])$. If $g$ is concave the inequality is reversed.</p></div>
 <ol class="steps">
 <li><p><b>Draw the tangent at the mean.</b> It is the line $g(\mu)+m(x-\mu)$, where $m$ is its slope.</p></li>
@@ -234,39 +294,31 @@ $$\operatorname{Var}(X)=E\big[(X-\mu)^2\big],\qquad \sigma=\sqrt{\operatorname{V
 <li><p><b>Take expectations.</b> An inequality that holds for every outcome survives averaging: $$E[g(X)]\ge g(\mu)+m\,E[X-\mu]=g(\mu)$$ because the average deviation is zero.</p></li>
 <li><p><b>Concave case.</b> Apply the result to $-g$, which is convex.</p></li>
 </ol>
-<p>The picture on the second chart says the same. The average of points on a curve that bends up lies inside the region above the curve. With small spread the gap is about $\frac12g''(\mu)\sigma^2$, from a second-order {{taylor-series|Taylor expansion}}: curvature times variance. That one product is the time value of an option, the volatility drag of {{geometric-brownian-motion}} and the convexity of a bond.</p>
+<p>The picture on the second chart says the same. The average of points on a curve that bends up lies inside the region above the curve. With small spread the gap is about $\frac12g''(\mu)\sigma^2$, from a second-order {{taylor-series|Taylor expansion}}. Here the gap is $0.15-0.09=0.06$, what the right to walk away from losses is worth. It comes entirely from the losing case: $0.3\times0.20=0.06$. A concave function turns the sign round: if you win or lose half of your money with equal chance, the mean is zero, but the average log wealth falls by $0.144$ a round.</p>
+<p>Curvature times variance is the time value of an option, the volatility drag of {{geometric-brownian-motion}} and the convexity of a bond.</p>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>The bet at the top.</b> These are the default settings of the chart.</p>
-<p>Mean: $E[X]=0.3(-0.20)+0.2(0)+0.5(0.30)=-0.06+0.15=0.09$.</p>
-<p>Mean square: $E[X^2]=0.3(0.04)+0.5(0.09)=0.012+0.045=0.057$. Variance: $0.057-0.09^2=0.0489$. Standard deviation: $\sqrt{0.0489}=22.1\%$.</p>
-<p>Now a payment of $\max(X,0)$, only the gains. Its average is $0.5\times0.30=0.15$. The payment at the average result is $\max(0.09,0)=0.09$. The gap of $0.06$ is what the right to walk away from losses is worth here. It comes entirely from the losing case: $0.3\times0.20=0.06$.</p></div>
-
-<h3>How far can it stray? Two bounds for any shape</h3>
-<p><b>Markov’s inequality.</b> If $X\ge0$ and $a>0$ then $P(X\ge a)\le\frac{E[X]}{a}$. Proof: $X\ge a\,\mathbf 1_{\{X\ge a\}}$ in every outcome, since the right side is either $a$ or 0. Take expectations and divide by $a$.</p>
-<p><b>Chebyshev’s inequality.</b> Apply Markov to the non-negative variable $(X-\mu)^2$ with $a=k^2\sigma^2$:</p>
-$$P\big(|X-\mu|\ge k\sigma\big)\le\frac1{k^2}$$
-<p>At most 25% of the probability can lie two or more standard deviations out, and at most 11.1% three or more, for <em>any</em> distribution with a variance. For the normal the true figures are 4.6% and 0.27%. The bound is weak because it promises something for every shape, including the worst one.</p>
-
-<h3>The moment generating function, briefly</h3>
-<p>Define $M_X(t)=E[e^{tX}]$. Expanding $e^{tX}=1+tX+\frac{t^2X^2}2+\cdots$ and averaging shows that it stores all the moments: $M_X'(0)=E[X]$ and $M_X''(0)=E[X^2]$. Two properties make it valuable. For independent variables $M_{X+Y}(t)=E[e^{tX}e^{tY}]=M_X(t)\,M_Y(t)$, so adding variables becomes multiplying functions. And if $M_X$ is finite near $t=0$, it determines the distribution completely. (The proof of that needs more analysis than this book uses.) Both are put to work in {{distributions}} and {{central-limit-theorem}}.</p>
-
-<h3>Where it goes wrong</h3>
+<h3>How it is used, and where it goes wrong</h3>
+<p>Later a price will be an expectation, and a risk number a variance or a quantile. Two errors spoil both.</p>
 <div class="trap"><p><b>Common mistake.</b> Swapping the average and the function. $E[1/X]$ is not $1/E[X]$, $E[\ln X]$ is not $\ln E[X]$, and the value of an option at the average price is not the average value of the option. Jensen tells you which side is larger.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Adding standard deviations. Two independent bets with a risk of 10 each have a combined risk of $\sqrt{100+100}=14.1$, not 20. Only variances add, and only when the covariance is zero.</p></div>
-<p>Finally, a mean may fail to exist. If large values are likely enough, the sum or integral of $|x|$ grows without limit. The Cauchy distribution in {{law-of-large-numbers}} is the standard example, and {{fat-tails}} shows why this matters for markets.</p>`,
+<p>The second error is to use a mean that does not exist. If large values are likely enough, the sum or integral of $|x|$ grows without limit. The Cauchy distribution in {{law-of-large-numbers}} is the standard example, and {{fat-tails}} shows why this matters for markets.</p>
+
+<h3>Back to the bet</h3>
+<p>The bet earns $9\%$ on average, its balance point, so on average it is a good one. Its standard deviation is $22.1\%$, so a single round says little about that. Means of several bets always add, and variances add when the bets are independent. The right to keep only the gains is worth $15\%$ and not $9\%$, because the average of a bent function is not the function of the average. The difference of $6$ points is the price of the losses you avoid.</p>`,
 ex:[
 [String.raw`<p>A bond pays 105 with probability 95% and 40 with probability 5%. Find the mean and standard deviation of the payment. You buy 10 such bonds from the same issuer, or one bond each from 10 independent issuers. Compare the standard deviations of the total.</p>`,
  String.raw`<p>Mean: $0.95\times105+0.05\times40=99.75+2=101.75$.</p><p>Variance by the shortcut: $E[X^2]=0.95\times11025+0.05\times1600=10473.75+80=10553.75$, minus $101.75^2=10353.06$, gives $200.69$. The standard deviation is $14.17$.</p><p><b>One issuer.</b> All ten bonds default together, so the total is $10X$. By the scaling rule its standard deviation is $10\times14.17=141.7$.</p><p><b>Ten independent issuers.</b> The total is a sum of ten independent variables, so variances add: $10\times200.69=2006.9$, a standard deviation of $44.8$.</p><p>The mean total is $1{,}017.5$ in both cases, by linearity. The risk differs by a factor of $\sqrt{10}=3.16$. Ten times the same bet is very different from ten bets.</p>`],
 [String.raw`<p>In the phone experiment of {{counting-and-probability}}, $n$ traders get their phones back in random order. What is the expected number of traders who get their own phone? Does it matter how many traders there are?</p>`,
  String.raw`<p>Finding the full distribution of the number of matches is hard work. Linearity avoids it.</p><p>Let $I_i$ be the indicator that trader $i$ gets the right phone. By symmetry each of the $n$ phones is equally likely to reach trader $i$, so $E[I_i]=\frac1n$.</p><p>The number of matches is $I_1+\dots+I_n$. These indicators are <em>not</em> independent (if $n-1$ traders have the right phone, so has the last), but linearity does not care: $$E[I_1+\dots+I_n]=n\times\frac1n=1$$</p><p>The expected number is exactly 1, for three traders or three million. More people means more chances, each proportionally smaller. Whenever a question asks for an expected count, write the count as a sum of indicators before trying anything else.</p>`],
+[String.raw`<p>A computer draws $U$ evenly between 0 and 1. Find the distribution function and the density of $U^2$ and of $-\ln U$. Then compute $E[U^2]$ in two ways.</p>`,
+ String.raw`<p>For $U$ the density is 1 on $[0,1]$ and $P(U\le u)=u$.</p><p><b>The square.</b> For $0\le y\le1$, $P(U^2\le y)=P(U\le\sqrt y)=\sqrt y$. The slope is the density, $\frac1{2\sqrt y}$. It grows without limit near zero, because all $U$ below $0.1$ are squeezed into squares below $0.01$. The area is still 1.</p><p><b>The logarithm.</b> For $y\ge0$, $-\ln U\le y$ means $U\ge e^{-y}$. So $P(-\ln U\le y)=1-e^{-y}$, with density $e^{-y}$. This is the exponential distribution, the law of waiting times in {{distributions}}. One line of code has turned even numbers into waiting times.</p><p><b>The mean of the square.</b> Directly from $U$: $\int_0^1u^2du=\frac13$. From the new density: $\int_0^1y\,\frac1{2\sqrt y}dy=\frac12\int_0^1\sqrt y\,dy=\frac12\cdot\frac23=\frac13$. The first way did not need the new density at all. If you only want the average, average $g(X)$ directly. The distribution of $g(X)$ is needed for probabilities and quantiles.</p>`],
 [String.raw`<p>Each year a stock gains 50% or loses 40% with equal probability. Find its expected yearly return. Then find the expected yearly <em>logarithmic</em> growth and say what happens to a typical long-term holder. Which result on this page explains the difference?</p>`,
  String.raw`<p>The expected return is $\frac12(0.50)+\frac12(-0.40)=+5\%$ per year. On average the stock makes money.</p><p>The log growth is $\ln1.5=0.4055$ or $\ln0.6=-0.5108$, with mean $\frac12(0.4055-0.5108)=-0.0527$ per year.</p><p>After many years, half of them good and half bad, the money has been multiplied by $1.5\times0.6=0.9$ for every pair of years, or $\sqrt{0.9}=0.949$ per year. The typical holder loses about 5% a year, although the average return is plus 5%.</p><p>Jensen explains it. The logarithm is concave, so $E[\ln(1+R)]\le\ln(1+E[R])$: here $-0.0527$ against $\ln1.05=+0.0488$. The average of 5% is real, but it is carried by a few holders with many good years, while most people lose. {{kelly-criterion}} turns this into a rule for bet size: holding only part of your money in this stock would give positive growth.</p>`],
 [String.raw`<p>Show that for any constant $c$, $E[(X-c)^2]=\operatorname{Var}(X)+(\mu-c)^2$. What does this say about the best single-number forecast of $X$?</p>`,
  String.raw`<p>Split the error at the mean: $X-c=(X-\mu)+(\mu-c)$. The second part is a constant.</p><p>Square and take expectations: $$E[(X-c)^2]=E[(X-\mu)^2]+2(\mu-c)E[X-\mu]+(\mu-c)^2$$ The middle term vanishes because $E[X-\mu]=0$. What remains is $\operatorname{Var}(X)+(\mu-c)^2$.</p><p>The first term does not depend on $c$, and the second is smallest, namely zero, at $c=\mu$. So the mean is the best forecast if errors are punished by their square, and the variance is the error you cannot avoid.</p><p>The same split, error equals unavoidable noise plus squared bias, returns in {{bias-variance}}. If errors were punished by their absolute size instead, the best forecast would be the median. The “right” forecast depends on how mistakes hurt you.</p>`],
 [String.raw`<p><b>Harder.</b> Chebyshev’s bound looks wasteful. Show that it cannot be improved: for any $k\ge1$ construct a variable with mean 0 and standard deviation $\sigma$ for which $P(|X|\ge k\sigma)$ equals exactly $\frac1{k^2}$. What does such a variable look like for $k=5$, and what does it teach about risk?</p>`,
  String.raw`<p>In the proof, information is lost at $X^2\ge a\,\mathbf 1_{\{X^2\ge a\}}$ with $a=k^2\sigma^2$. The bound is exact only if this is an equality in every outcome: $X^2$ must be either 0 or exactly $k^2\sigma^2$. So try three values: $$P(X=k\sigma)=P(X=-k\sigma)=\frac1{2k^2},\qquad P(X=0)=1-\frac1{k^2}$$</p><p>The probabilities are valid because $k\ge1$. The mean is 0 by symmetry. The variance is $2\times\frac1{2k^2}\times k^2\sigma^2=\sigma^2$, as required. And $P(|X|\ge k\sigma)=\frac1{k^2}$, which meets the bound.</p><p>For $k=5$ the variable is zero 96% of the time and jumps five standard deviations up or down in the other 4%. A normal variable does that with probability $5.7\times10^{-7}$, about 70,000 times less often.</p><p>Both variables have the same mean and the same standard deviation. Volatility alone therefore says very little about extreme losses. A strategy that sits still for months and then jumps can report the same volatility as a gentle one.</p>`]],
-f:[['Expectation',String.raw`E[X]=\sum_xx\,p(x)=\int x\,f(x)\,dx`,'The probability-weighted average, the balance point of the distribution.'],
+f:[['Distribution function and density',String.raw`F(x)=P(X\le x),\quad F'(x)=f(x),\quad f_{g(X)}(y)=f_X\big(h(y)\big)\,|h'(y)|`,'$h$ is the inverse of a function $g$ that only rises or only falls. The $q$-quantile is the smallest $x$ with $F(x)\\ge q$.'],
+ ['Expectation',String.raw`E[X]=\sum_xx\,p(x)=\int x\,f(x)\,dx`,'The probability-weighted average, the balance point of the distribution.'],
  ['Linearity',String.raw`E[aX+bY+c]=aE[X]+bE[Y]+c`,'Always true. No independence needed.'],
  ['Variance',String.raw`\operatorname{Var}(X)=E[X^2]-E[X]^2,\qquad \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)`,'For independent variables $\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)$.'],
  ['Jensen’s inequality',String.raw`E[g(X)]\ge g(E[X])\ \text{ for convex }g,\qquad E[g(X)]-g(\mu)\approx\tfrac12g''(\mu)\sigma^2`,'Reversed for concave $g$. The approximation holds for small spread.'],
@@ -277,21 +329,24 @@ Q.theory('distributions',{needs:['exponentials-and-logs','integrals','counting-a
 body:String.raw`
 <h3>The question</h3>
 <p>You must put a number on something uncertain: how many of 50 loans default, how long until the next order arrives, what a share costs in a year. You could collect data and draw a histogram. But data are short, and the rare cases you fear most are missing from it. A distribution fills the gap with a story. If you know how the number comes about, the mathematics gives you the shape, including the parts you have never observed.</p>
-<p>Eight shapes cover most of what follows in this book. Each is derived here from its story, because the story tells you when you may use it.</p>
+<p>Eight shapes cover most of what follows in this book. We take them in the order in which one story leads to the next: count, wait, add up, multiply.</p>
 
 <h3>Counting successes: Bernoulli and binomial</h3>
 <p>A <b>Bernoulli</b> variable is a single yes or no: 1 with probability $p$ and 0 with probability $q=1-p$. Its mean is $p$. Because $1^2=1$ and $0^2=0$, also $E[X^2]=p$, so the variance is $p-p^2=pq$.</p>
 <p>The <b>binomial</b> variable counts the successes in $n$ independent tries with the same $p$. One particular sequence with $k$ successes has probability $p^kq^{n-k}$, by independence. There are $\binom nk$ such sequences, by {{counting-and-probability}}, and they exclude each other:</p>
 $$P(X=k)=\binom nkp^kq^{n-k},\qquad E[X]=np,\qquad \operatorname{Var}(X)=npq$$
 <p>The probabilities add up to 1 by the binomial theorem, $(p+q)^n=1$. For the mean and variance no sum is needed: $X$ is a sum of $n$ independent Bernoulli variables, so means add and variances add.</p>
+<div class="eg"><p><b>Fifty loans, 4% each.</b> The default settings of the chart: binomial with $n=50$, $p=0.04$.</p>
+<p>Mean $np=2$. Variance $npq=2\times0.96=1.92$, a standard deviation of $1.39$.</p>
+<p>No default at all: $0.96^{50}=0.1299$. Exactly two: $\binom{50}2(0.04)^2(0.96)^{48}=1225\times0.0016\times0.1409=0.2762$. Five or more: $4.90\%$.</p></div>
 
 <h3>Waiting for a success: geometric</h3>
-<p>Repeat independent tries until the first success, and let $X$ be the number of tries. To need exactly $k$ you must fail $k-1$ times and then succeed: $P(X=k)=q^{k-1}p$ for $k=1,2,\dots$ The mean follows from an argument worth remembering. After the first try either you are done, or, with probability $q$, you are back where you started having used one try:</p>
+<p>The binomial fixes the number of tries and counts the successes. Now turn it round. Repeat independent tries until the first success, and let $X$ be the number of tries. To need exactly $k$ you must fail $k-1$ times and then succeed: $P(X=k)=q^{k-1}p$ for $k=1,2,\dots$ The mean follows from an argument worth remembering. After the first try either you are done, or, with probability $q$, you are back where you started having used one try:</p>
 $$E[X]=1+q\,E[X]\quad\Longrightarrow\quad E[X]=\frac1{1-q}=\frac1p$$
 <p>(The mean is finite because the probabilities shrink by the factor $q$ at every step.) An event with a 1% chance per day takes 100 days on average. The variance is $q/p^2$.</p>
 
 <h3>Rare events: Poisson</h3>
-<p>Take many tries, each with a tiny chance, so that the average number of successes $\lambda=np$ is moderate: thousands of clients who may each place an order in the next minute.</p>
+<p>Thousands of clients may each place an order in the next minute. You know neither their number $n$ nor the tiny chance $p$ of each, so the binomial cannot be used. But you do know the average number of orders, $\lambda=np$. That turns out to be enough.</p>
 <div class="thm"><p><b>Result: the Poisson limit.</b> If $n\to\infty$ and $p=\lambda/n$, then the binomial probabilities tend to</p>
 $$P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k=0,1,2,\dots$$</div>
 <ol class="steps">
@@ -302,38 +357,41 @@ $$P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k=0,1,2,\dots$$</div>
 </ol>
 <p>The new probabilities add up to 1, because $\sum\lambda^k/k!=e^\lambda$. The mean is $\sum_{k\ge1}k\,e^{-\lambda}\frac{\lambda^k}{k!}=\lambda\sum_{k\ge1}e^{-\lambda}\frac{\lambda^{k-1}}{(k-1)!}=\lambda$. The same trick gives $E[X(X-1)]=\lambda^2$, so $E[X^2]=\lambda^2+\lambda$ and the variance is also $\lambda$. Mean equal to variance is a quick test: if counts in your data vary much more than their average, the events are not independent.</p>
 
+<div class="eg"><p><b>The fifty loans again.</b> Use only the mean, $\lambda=2$. No default: $e^{-2}=0.1353$. Exactly two: $e^{-2}\frac{2^2}{2!}=0.2707$. Five or more: $5.27\%$, against the exact $4.90\%$. The shortcut is slightly pessimistic because its variance is 2 and not 1.92.</p></div>
+
 <h3>Waiting in continuous time: exponential</h3>
-<p>Let events arrive at a constant rate of $\lambda$ per unit of time, independently in separate intervals. The number in a time $t$ is Poisson with mean $\lambda t$. The waiting time $T$ to the first event exceeds $t$ exactly when no event arrives before $t$:</p>
+<p>The Poisson counts the orders. How long do you wait for the next one? Let events arrive at a constant rate of $\lambda$ per unit of time, independently in separate intervals. The number in a time $t$ is Poisson with mean $\lambda t$. The waiting time $T$ to the first event exceeds $t$ exactly when no event arrives before $t$:</p>
 $$P(T>t)=e^{-\lambda t},\qquad f(t)=\lambda e^{-\lambda t}\quad(t\ge0),\qquad E[T]=\frac1\lambda,\quad\operatorname{Var}(T)=\frac1{\lambda^2}$$
-<p>The density is minus the slope of $P(T>t)$. For the mean, integrate by parts: $\int_0^\infty t\lambda e^{-\lambda t}dt=\big[-te^{-\lambda t}\big]_0^\infty+\int_0^\infty e^{-\lambda t}dt=0+\frac1\lambda$. Once more for $E[T^2]=\frac2{\lambda^2}$.</p>
+<p>The density is minus the slope of $P(T>t)$. For the mean, integrate by parts: $\int_0^\infty t\lambda e^{-\lambda t}dt=\big[-te^{-\lambda t}\big]_0^\infty+\int_0^\infty e^{-\lambda t}dt=0+\frac1\lambda$. Once more for $E[T^2]=\frac2{\lambda^2}$. With orders arriving at 3 per minute, the average wait is 20 seconds, and the chance of waiting longer than a minute is $e^{-3}=5.0\%$.</p>
 <div class="thm"><p><b>Result: no memory.</b> For the exponential, $P(T>s+t\mid T>s)=P(T>t)$. Having waited $s$ already changes nothing. It is the only continuous distribution with this property.</p></div>
 <p>Proof. If $T>s+t$ then also $T>s$, so the conditional probability is $\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}$. For the converse, write $G(t)=P(T>t)$. No memory says $G(s+t)=G(s)G(t)$. Taking logs turns this into $\ln G(s+t)=\ln G(s)+\ln G(t)$, and the only decreasing functions that turn sums into sums are straight lines through zero, $\ln G(t)=-\lambda t$.</p>
 <p>The geometric distribution has the same property in discrete time. In credit models $\lambda$ is called the <b>hazard rate</b>, and $e^{-\lambda t}$ is the probability of surviving until $t$, see {{credit-risk}}.</p>
 
-<h3>Uniform: the raw material of simulation</h3>
-<p>A <b>uniform</b> variable on $[a,b]$ has constant density $\frac1{b-a}$. Its mean is the midpoint $\frac{a+b}2$ and its variance $\frac{(b-a)^2}{12}$. Computers produce uniform numbers on $[0,1]$, and one line converts them into any other shape: if $F$ is a continuous increasing distribution function, then $X=F^{-1}(U)$ has distribution function $F$, because $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$. Every histogram on this page is made that way.</p>
-
 <h3>Normal: the shape of sums</h3>
-<p>The <b>standard normal</b> has density $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, mean 0 and variance 1. If $Z$ is standard normal, $X=\mu+\sigma Z$ is normal with mean $\mu$ and variance $\sigma^2$, written $X\sim N(\mu,\sigma^2)$. To find a probability, standardise: $P(X\le x)=N\big(\frac{x-\mu}\sigma\big)$, where $N(\cdot)$ is the standard normal distribution function. The story behind it, many small independent influences added together, is proved in {{central-limit-theorem}}.</p>
+<p>So far we counted and waited. Many other quantities are totals: a yearly log return is the sum of hundreds of daily ones, a measurement error the sum of many small errors. The <b>standard normal</b> has density $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, mean 0 and variance 1. If $Z$ is standard normal, $X=\mu+\sigma Z$ is normal with mean $\mu$ and variance $\sigma^2$, written $X\sim N(\mu,\sigma^2)$. To find a probability, standardise: $P(X\le x)=N\big(\frac{x-\mu}\sigma\big)$, where $N(\cdot)$ is the standard normal distribution function. That sums of many small independent influences take this shape is proved in {{central-limit-theorem}}.</p>
+<p>A few values are worth knowing by heart. A normal variable lies within one standard deviation of its mean with probability $68.3\%$, within two with $95.4\%$ and within three with $99.7\%$. The central 95% lies within $1.96$ standard deviations, and 5% lies more than $1.645$ of them below it. If a yearly log return is normal with mean $5\%$ and standard deviation $20\%$, a result below $-15\%$ is one deviation down and has probability $N(-1)=15.9\%$.</p>
 <p>One calculation about the normal is used again and again in finance.</p>
 <div class="thm"><p><b>Result: the normal moment generating function.</b> $E[e^{tZ}]=e^{t^2/2}$ for every $t$, and for $X\sim N(\mu,\sigma^2)$, $E[e^{tX}]=e^{\mu t+\sigma^2t^2/2}$.</p></div>
 <ol class="steps">
 <li><p><b>Write the integral.</b> $E[e^{tZ}]=\frac1{\sqrt{2\pi}}\int e^{tz-z^2/2}dz$.</p></li>
 <li><p><b>Complete the square.</b> $tz-\frac{z^2}2=\frac{t^2}2-\frac{(z-t)^2}2$. Multiply out to check.</p></li>
-<li><p><b>Take out the constant.</b> $E[e^{tZ}]=e^{t^2/2}\cdot\frac1{\sqrt{2\pi}}\int e^{-(z-t)^2/2}dz$. What remains is the area under a normal density centred at $t$, which is 1.</p></li>
+<li><p><b>Take out the constant.</b> $E[e^{tZ}]=e^{t^2/2}\cdot\frac1{\sqrt{2\pi}}\int e^{-(z-t)^2/2}dz$. What remains is the area under a normal density centred at $t$, which is 1 (see {{integrals}}).</p></li>
 <li><p><b>General case.</b> $E[e^{t(\mu+\sigma Z)}]=e^{\mu t}E[e^{(t\sigma)Z}]=e^{\mu t+\sigma^2t^2/2}$.</p></li>
 </ol>
 <p>It also shows that independent normals add up to a normal: the generating functions multiply, $e^{\mu_1t+\sigma_1^2t^2/2}\cdot e^{\mu_2t+\sigma_2^2t^2/2}$, and the product is again of the same form, with mean $\mu_1+\mu_2$ and variance $\sigma_1^2+\sigma_2^2$.</p>
 
 <h3>Lognormal: the shape of products</h3>
-<p>Prices move by percentages, so they are products of many small factors. The logarithm of a product is a sum, and sums tend to the normal. So if $\ln S$ is normal, we call $S=e^X$ with $X\sim N(\mu,\sigma^2)$ <b>lognormal</b>. It can never be negative.</p>
+<p>What does a normal log return say about the price itself? Prices move by percentages, so they are products of many small factors. The logarithm of a product is a sum, and sums tend to the normal. So if $\ln S$ is normal, we call $S=e^X$ with $X\sim N(\mu,\sigma^2)$ <b>lognormal</b>. It can never be negative.</p>
 <div class="thm"><p><b>Result: lognormal moments.</b></p>
 $$E[S]=e^{\mu+\sigma^2/2},\qquad \operatorname{Var}(S)=e^{2\mu+\sigma^2}\big(e^{\sigma^2}-1\big),\qquad\text{median}=e^\mu$$</div>
 <p>Derivation. The mean is the generating function at $t=1$. The mean square is $E[e^{2X}]$, the same function at $t=2$, equal to $e^{2\mu+2\sigma^2}$. Subtract the squared mean $e^{2\mu+\sigma^2}$ and take out the common factor to get the variance. For the median, $S\le e^\mu$ exactly when $X\le\mu$, which has probability one half.</p>
-<p>The mean lies above the median by the factor $e^{\sigma^2/2}$. This is {{random-variables|Jensen’s inequality}} for $e^x$, now with the exact size of the gap. The density follows from $P(S\le s)=N\big(\frac{\ln s-\mu}\sigma\big)$. Differentiate with the chain rule: $f(s)=\frac1{s\sigma}\varphi\big(\frac{\ln s-\mu}\sigma\big)$.</p>
+<p>The mean lies above the median by the factor $e^{\sigma^2/2}$. With $\sigma=20\%$ that is $e^{0.02}$, about 2%. This is {{random-variables|Jensen’s inequality}} for $e^x$, now with the exact size of the gap. The density comes from the distribution function, as for every function of a random variable: $P(S\le s)=N\big(\frac{\ln s-\mu}\sigma\big)$, and by the chain rule $f(s)=\frac1{s\sigma}\varphi\big(\frac{\ln s-\mu}\sigma\big)$.</p>
 
 <h3>Student t: normal with an uncertain spread</h3>
-<p>Divide a standard normal $Z$ by an independent random spread: $T=\frac{Z}{\sqrt{V/\nu}}$, where $V$ is the sum of $\nu$ squared standard normals. The result is the <b>Student t</b> with $\nu$ degrees of freedom. It looks like the normal in the middle, but its tails fall like a power of $x$, far more slowly than $e^{-x^2/2}$. Its variance is $\frac\nu{\nu-2}$ for $\nu>2$ and infinite for $1\lt\nu\le2$. As $\nu$ grows, $V/\nu$ settles at 1 by the law of large numbers and $T$ becomes normal. The density is derived in {{fat-tails}}, where it models returns. In {{confidence-and-tests}} it appears because the spread of a small sample is itself uncertain.</p>
+<p>The normal takes its spread as known and constant. In practice the spread is uncertain, and then large values are more frequent. Divide a standard normal $Z$ by an independent random spread: $T=\frac{Z}{\sqrt{V/\nu}}$, where $V$ is the sum of $\nu$ squared standard normals (a <b>chi-squared</b> variable, with mean $\nu$). The result is the <b>Student t</b> with $\nu$ degrees of freedom. It looks like the normal in the middle, but its tails fall like a power of $x$, far more slowly than $e^{-x^2/2}$. Its variance is $\frac\nu{\nu-2}$ for $\nu>2$ and infinite for $1\lt\nu\le2$. As $\nu$ grows, $V/\nu$ settles at 1 by the law of large numbers and $T$ becomes normal. The density is derived in {{fat-tails}}, where it models returns. In {{confidence-and-tests}} it appears because the spread of a small sample is itself uncertain.</p>
+
+<h3>Uniform: one source for all shapes</h3>
+<p>The last shape is the plainest, and all the others can be made from it. A <b>uniform</b> variable on $[a,b]$ has constant density $\frac1{b-a}$. Its mean is the midpoint $\frac{a+b}2$ and its variance $\frac{(b-a)^2}{12}$. Computers produce uniform numbers on $[0,1]$. If $F$ is a continuous increasing distribution function, then $X=F^{-1}(U)$ has distribution function $F$, because $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$. In words: draw a probability at random and read off the quantile. For the exponential, solve $u=1-e^{-\lambda t}$ to get $t=-\frac1\lambda\ln(1-u)$. A draw of $u=0.5$ with $\lambda=3$ per minute gives a wait of $0.231$ minutes, about 14 seconds. Every histogram on this page is made that way.</p>
 
 <h3>The family at a glance</h3>
 <table><tr><th>Distribution</th><th>Story</th><th>Mean, variance</th><th>In finance</th></tr>
@@ -346,17 +404,13 @@ $$E[S]=e^{\mu+\sigma^2/2},\qquad \operatorname{Var}(S)=e^{2\mu+\sigma^2}\big(e^{
 <tr><td>Lognormal</td><td>Product of many small factors</td><td>$e^{\mu+\sigma^2/2}$, above</td><td>Prices in Black-Scholes</td></tr>
 <tr><td>Student t</td><td>Normal with random spread</td><td>$0,\ \frac\nu{\nu-2}$</td><td>Daily returns, small samples</td></tr></table>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>Fifty loans, 4% each.</b> The default settings of the chart: binomial with $n=50$, $p=0.04$.</p>
-<p>Mean $np=2$. Variance $npq=2\times0.96=1.92$, a standard deviation of $1.39$.</p>
-<p>No default at all: $0.96^{50}=0.1299$. Exactly two: $\binom{50}2(0.04)^2(0.96)^{48}=1225\times0.0016\times0.1409=0.2762$.</p>
-<p>The Poisson shortcut with $\lambda=2$ gives $e^{-2}=0.1353$ and $e^{-2}\frac{2^2}{2!}=0.2707$. Only the mean was needed, neither $n$ nor $p$.</p>
-<p>Five or more defaults: $4.90\%$ by the binomial and $5.27\%$ by Poisson. The shortcut is slightly pessimistic because its variance is 2 and not 1.92.</p></div>
-
 <h3>How it is used, and where it goes wrong</h3>
 <p>Start with the story. Does the quantity count, wait, add up or multiply? Then check the assumptions one by one: independent tries, constant chance, constant rate. The formula is never the weak part. The assumptions are.</p>
 <div class="trap"><p><b>Common mistake.</b> Using the binomial for loans that share an economy. In a recession all default chances rise together. The average number of defaults may still be 2, but ten or more defaults become far more likely than the binomial says. A risk manager who trusts the binomial here is measuring a world without recessions.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Quoting the mean of a lognormal price as the typical outcome. More than half of all outcomes lie below the mean, and the gap widens with volatility and time.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Quoting the mean of a lognormal price as the typical outcome. More than half of all outcomes lie below the mean, and the gap widens with volatility and time.</p></div>
+
+<h3>Back to the three uncertain numbers</h3>
+<p>Each of the three numbers now has a shape, and the shape came from its story. Fifty loans at 4% each are counted: none defaults with probability $13.0\%$, five or more with $4.9\%$, as long as they fail independently. The next order is waited for, without memory, 20 seconds on average at 3 per minute. The share price is a product, so its logarithm is normal and its mean lies above its median. These shapes speak about cases you have never seen. They are right about them only if the story is.</p>`,
 ex:[
 [String.raw`<p>A strategy wins 40% of its trades, independently. What is the probability of losing five trades in a row, starting now? How many trades does it take on average to get the next win? After five losses, has the average waiting time for a win become shorter?</p>`,
  String.raw`<p>Five losses in a row: $0.6^5=0.0778$, about 1 in 13. A sound strategy with a 40% win rate will have such streaks regularly.</p><p>The number of trades until the next win is geometric with $p=0.4$, so the mean is $\frac1{0.4}=2.5$ trades.</p><p>After five losses nothing has changed. The geometric distribution has no memory: $P(X>5+k\mid X>5)=\frac{q^{5+k}}{q^5}=q^k=P(X>k)$. The expected wait is still 2.5 trades. A win is never “due”.</p><p>The practical point is about size. If five losses in a row would hurt you badly, you are betting too much, because this event will certainly come if you trade long enough.</p>`],
@@ -379,9 +433,9 @@ Q.theory('joint-and-correlation',{needs:['vectors-and-matrices','conditional-pro
 body:String.raw`
 <h3>The question</h3>
 <p>You own two stocks, each with a volatility of 20%. How risky is the pair? The answer can be anything from zero to 20%, and the two separate distributions cannot tell you which. What you need is how they behave <em>together</em>: when one falls, what does the other tend to do?</p>
-<p>This page builds the description of two or more random variables at once, squeezes it into one number, the correlation, and then shows what that number leaves out.</p>
+<p>A full description of the pair answers every question about it. Often a single number, the correlation, is enough. We build both, and then see what the single number leaves out.</p>
 
-<h3>Setting it up: joint, marginal, conditional</h3>
+<h3>One table for two random numbers</h3>
 <div class="def"><p><b>Definition: joint distribution.</b> For discrete variables the joint mass function is $p(x,y)=P(X=x,\,Y=y)$. For continuous variables the joint density $f(x,y)$ gives the probability of a region as the volume above it.</p></div>
 <p>Take two bonds, with 1 for default and 0 for survival:</p>
 <table><tr><th></th><th>$Y=0$</th><th>$Y=1$</th><th>Sum</th></tr>
@@ -390,15 +444,18 @@ body:String.raw`
 <li>A row divided by its sum is a <b>conditional</b> distribution: $P(Y=1\mid X=1)=\frac{0.03}{0.05}=60\%$. After one default the other bond is twelve times as likely to default as before. For densities the same recipe reads $f(y\mid x)=\frac{f(x,y)}{f_X(x)}$.</li>
 <li>$X$ and $Y$ are <b>independent</b> if the table is the product of its margins, $p(x,y)=P(X=x)P(Y=y)$ in every cell. Here $0.05\times0.05=0.0025$, far below $0.03$, so these bonds are not independent.</li></ul>
 <p>On the chart the amber slice does the dividing for you. It keeps the days with $X$ close to a chosen value, and the lower picture shows the distribution of $Y$ on those days only.</p>
+<p>A conditional distribution has a mean like any other: $E[Y\mid X=x]=\sum_yy\,P(Y=y\mid X=x)$, or $\int y\,f(y\mid x)\,dy$ with a density. This is the conditional expectation of {{conditional-probability}}, and its rules carry over with integrals in place of sums. It is still the best forecast of $Y$ from $X$, and averaged over $X$ it gives back $E[Y]$. In the table, $E[Y\mid X=1]=0.6$ and $E[Y\mid X=0]=\frac{0.02}{0.95}=0.021$, and $0.05\times0.6+0.95\times0.021=0.05$.</p>
+<p>The table also gives the distribution of any combination of the two. For the number of defaults $X+Y$, add up the cells with the same total: 0 with probability $0.93$, 1 with $0.04$, 2 with $0.03$. For independent continuous variables the same sum along a diagonal is an integral, called a <b>convolution</b>: $f_{X+Y}(s)=\int f_X(x)\,f_Y(s-x)\,dx$.</p>
 
-<h3>Covariance and correlation</h3>
+<h3>One number for “together”: covariance and correlation</h3>
+<p>For two stocks nobody has the full table. We want one number that says whether they tend to move to the same side, and how strongly.</p>
 <div class="def"><p><b>Definition: covariance and correlation.</b> With means $\mu_X,\mu_Y$ and standard deviations $\sigma_X,\sigma_Y$,</p>
 $$\operatorname{Cov}(X,Y)=E\big[(X-\mu_X)(Y-\mu_Y)\big],\qquad \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}$$</div>
 <p>The product is positive when both are on the same side of their mean and negative when they are on opposite sides. The average of the product tells you which case dominates. Multiplying out gives the shortcut $\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]$. Three rules follow from linearity of expectation:</p>
 <ul><li>$\operatorname{Cov}(X,X)=\operatorname{Var}(X)$, and adding constants changes nothing.</li>
 <li>$\operatorname{Cov}(aX+bY,\,Z)=a\operatorname{Cov}(X,Z)+b\operatorname{Cov}(Y,Z)$. Covariance can be multiplied out like a product.</li>
 <li>If $X$ and $Y$ are independent, the covariance is zero, because $E[XY]=E[X]E[Y]$.</li></ul>
-<p>Covariance has awkward units, percent squared for returns. Dividing by both standard deviations removes the units and gives a number on a fixed scale.</p>
+<p>Covariance has awkward units, percent squared for returns. Dividing by both standard deviations removes the units and gives a number on a fixed scale. Two stocks with volatilities of 20% and a correlation of $0.6$ have covariance $0.6\times0.2\times0.2=0.024$.</p>
 <div class="thm"><p><b>Result: correlation lies between $-1$ and $1$.</b> Moreover $\rho=1$ or $\rho=-1$ only if one variable is a straight-line function of the other.</p></div>
 <ol class="steps">
 <li><p><b>Standardise.</b> Let $A=\frac{X-\mu_X}{\sigma_X}$ and $B=\frac{Y-\mu_Y}{\sigma_Y}$. Both have mean 0 and variance 1, and $E[AB]=\rho$.</p></li>
@@ -406,44 +463,52 @@ $$\operatorname{Cov}(X,Y)=E\big[(X-\mu_X)(Y-\mu_Y)\big],\qquad \rho=\frac{\opera
 <li><p><b>Conclude.</b> So $\rho^2\le1$, which is $-1\le\rho\le1$.</p></li>
 <li><p><b>The extreme case.</b> If $\rho^2=1$ the average of a square is zero, so the square is zero with probability one. Then $B=\rho A$, a straight line.</p></li>
 </ol>
-<p>In its general form, $E[XY]^2\le E[X^2]\,E[Y^2]$, this is the <b>Cauchy-Schwarz inequality</b>. The quantity $1-\rho^2$ has a meaning too: it is the share of the variance of $Y$ that no straight line in $X$ can explain.</p>
+<p>In its general form, $E[XY]^2\le E[X^2]\,E[Y^2]$, this is the <b>Cauchy-Schwarz inequality</b>. The quantity $1-\rho^2$ has a meaning too: it is the share of the variance of $Y$ that no straight line in $X$ can explain. (With another slope $\beta$ the error is $1-2\beta\rho+\beta^2$, which is smallest at $\beta=\rho$.)</p>
 
-<h3>The variance of a sum, and of a portfolio</h3>
+<h3>The risk of the pair, and of a portfolio</h3>
 <p>In {{random-variables}} we found $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$. Now take a portfolio with weights $w_1,\dots,w_n$ and returns $R_1,\dots,R_n$. Use $\operatorname{Var}(Z)=\operatorname{Cov}(Z,Z)$ and multiply out both sides:</p>
 $$\operatorname{Var}\Big(\sum_iw_iR_i\Big)=\sum_i\sum_jw_iw_j\operatorname{Cov}(R_i,R_j)=w^\top\Sigma\,w$$
 <p>$\Sigma$ is the [[cov|covariance matrix]] with entries $\Sigma_{ij}=\rho_{ij}\sigma_i\sigma_j$. For two assets this is</p>
 $$\sigma_p^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\rho\,\sigma_1\sigma_2$$
-<p>The formula answers the opening question. With half in each of two stocks of volatility $\sigma$, $\sigma_p=\sigma\sqrt{\frac{1+\rho}2}$. At $\rho=1$ nothing is gained, at $\rho=0$ the risk falls to $70.7\%$, at $\rho=-1$ it disappears. A variance can never be negative, so $w^\top\Sigma w\ge0$ for every $w$. A matrix with this property is called [[psd|positive semidefinite]], and not every table of numbers between $-1$ and $1$ has it. {{diversification}} and {{efficient-frontier}} start from here.</p>
+<p>The formula answers the opening question. With half in each of two stocks of volatility $\sigma$, $\sigma_p=\sigma\sqrt{\frac{1+\rho}2}$. At $\rho=1$ nothing is gained, at $\rho=0$ the risk falls to $70.7\%$, at $\rho=-1$ it disappears. In between, $\rho=0.6$ leaves $\sqrt{\frac{1.6}2}=89.4\%$: two stocks of 20% make a pair of $17.9\%$. At that correlation diversification removes only a tenth of the risk.</p>
+<p>A variance can never be negative, so $w^\top\Sigma w\ge0$ for every $w$. A matrix with this property is called [[psd|positive semidefinite]], and not every table of numbers between $-1$ and $1$ has it. {{diversification}} and {{efficient-frontier}} start from here.</p>
 
-<h3>The bivariate normal: a complete model of two variables</h3>
+<h3>What one stock says about the other: the bivariate normal</h3>
+<p>Mean, variance and correlation do not fix the whole joint distribution. To turn them into forecasts and probabilities we need a complete model of two variables.</p>
 <p>Start with two <em>independent</em> standard normals $X$ and $Z$, and mix them:</p>
 $$Y=\rho X+\sqrt{1-\rho^2}\,Z$$
 <p>$Y$ is a sum of independent normals, so it is normal. Its mean is 0 and its variance $\rho^2+(1-\rho^2)=1$. Its covariance with $X$ is $\rho\operatorname{Var}(X)+\sqrt{1-\rho^2}\operatorname{Cov}(Z,X)=\rho$. So we have built two standard normals with correlation exactly $\rho$. Such a pair, possibly shifted and scaled, is called <b>bivariate normal</b>.</p>
 <div class="thm"><p><b>Result: the conditional distribution.</b> For a bivariate normal pair with means $\mu_X,\mu_Y$ and standard deviations $\sigma_X,\sigma_Y$, given $X=x$ the variable $Y$ is normal with</p>
 $$E[Y\mid X=x]=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X),\qquad\operatorname{Var}(Y\mid X=x)=\sigma_Y^2(1-\rho^2)$$</div>
 <p>Proof. In the standard case, fix $X=x$ in the construction. $Z$ is independent of $X$, so learning $x$ does not change it, and $Y=\rho x+\sqrt{1-\rho^2}Z$ is a constant plus a scaled normal. Its mean is $\rho x$ and its variance $1-\rho^2$. For general units apply this to $\frac{X-\mu_X}{\sigma_X}$ and $\frac{Y-\mu_Y}{\sigma_Y}$ and multiply back.</p>
-<p>Three features deserve attention. The forecast is a straight line, the regression line of {{linear-regression}}. The remaining uncertainty is the same for every $x$. And since $|\rho|\lt1$, a surprise of two standard deviations in $X$ predicts less than two in $Y$. This pull back towards the average is called <b>regression to the mean</b>. It needs no force: it happens whenever two things are imperfectly related.</p>
+<div class="eg"><p><b>What one stock says about another.</b> The default settings: $\rho=0.6$ and we learn that $X$ is $1.5$ standard deviations above its mean.</p>
+<p>The best forecast for $Y$ is $\rho x=0.6\times1.5=0.9$ standard deviations. The remaining spread is $\sqrt{1-0.36}=0.8$. Learning $X$ has removed 36% of the variance but only 20% of the standard deviation.</p>
+<p>How likely is it that $Y$ also rose above its mean? $P(Y\gt0\mid X=1.5)=N\big(\frac{0.9}{0.8}\big)=N(1.125)=87.0\%$, compared with 50% before.</p>
+<p>In units: if daily moves of $X$ have a standard deviation of $2\%$ and those of $Y$ of $1\%$, both with mean zero, then $X=+3\%$ gives a forecast of $0.6\times\frac{1}{2}\times3\%=0.9\%$ for $Y$, with a spread of $0.8\%$.</p></div>
+<p>Three features deserve attention. The forecast is a straight line, the regression line of {{linear-regression}}. The remaining uncertainty is the same for every $x$. In standard units the forecast $\rho X$ has variance $\rho^2$ and the rest is $1-\rho^2$: together 1, the law of total variance at work. And since $|\rho|\lt1$, a surprise of two standard deviations in $X$ predicts less than two in $Y$. This pull back towards the average is called <b>regression to the mean</b>. It needs no force: it happens whenever two things are imperfectly related.</p>
+<p>The result also gives the joint density of a standard pair. It is the density of $X$ times the density of $Y$ given $X=x$. Multiply the two and collect the exponents:</p>
+$$f(x,y)=\frac{e^{-x^2/2}}{\sqrt{2\pi}}\cdot\frac{e^{-(y-\rho x)^2/(2(1-\rho^2))}}{\sqrt{2\pi(1-\rho^2)}}=\frac1{2\pi\sqrt{1-\rho^2}}\exp\Big(-\frac{x^2-2\rho xy+y^2}{2(1-\rho^2)}\Big)$$
+<p>The density is constant where $x^2-2\rho xy+y^2$ is constant. These curves are ellipses, and they are the outline of the cloud on the chart.</p>
 
-<h3>Zero correlation is weaker than independence</h3>
-<p>Independent variables have zero correlation. The reverse is false. Let $X$ be symmetric around zero, such as a standard normal, and let $Y=X^2$. Then $\operatorname{Cov}(X,Y)=E[X^3]-E[X]E[X^2]=0-0=0$, although $Y$ is completely determined by $X$. Correlation only asks whether a straight line helps, and here the best straight line is flat. The “Curved link” setting shows this with some noise added.</p>
+<h3>From two assets to many</h3>
+<p>The construction extends to any number of assets, and it is also the recipe for simulation. For two, draw two independent standard normals $z_1,z_2$, keep $x=z_1$ and set $y=\rho z_1+\sqrt{1-\rho^2}\,z_2$. For $n$ assets find a lower-triangular matrix $L$ with $LL^\top=\Sigma$, called the <b>Cholesky factor</b>, and use $\mu+Lz$. The covariance is right because $E[(Lz)(Lz)^\top]=L\,E[zz^\top]L^\top=LL^\top=\Sigma$. For two standard variables $L$ has rows $(1,\,0)$ and $(\rho,\,\sqrt{1-\rho^2})$, which is the recipe again.</p>
+<p>Variables built as $\mu+Lz$ are called <b>jointly normal</b> (or multivariate normal). Every weighted sum of them is a weighted sum of the independent normals $z$ plus a constant, so it is normal too. For a portfolio this means</p>
+$$w^\top R\sim N\big(w^\top\mu,\;w^\top\Sigma w\big)$$
+<p>Mean and covariance matrix are then all you need. If both stocks have a mean of 8% and a volatility of 20%, one alone loses money in a year with probability $N\big(-\frac{8}{20}\big)=34.5\%$. The half-and-half pair at $\rho=0.6$ loses with probability $N\big(-\frac{8}{17.9}\big)=32.7\%$.</p>
+
+<h3>What the number cannot see: zero correlation is not independence</h3>
+<p>Outside the normal world a correlation can mislead. Independent variables have zero correlation. The reverse is false. Let $X$ be symmetric around zero, such as a standard normal, and let $Y=X^2$. Then $\operatorname{Cov}(X,Y)=E[X^3]-E[X]E[X^2]=0-0=0$, although $Y$ is completely determined by $X$. Correlation only asks whether a straight line helps, and here the best straight line is flat. The “Curved link” setting shows this with some noise added.</p>
 <p>The “Shared storms” setting is closer to markets. Two assets have independent directions but share the same volatility $V$: $X=VZ_1$, $Y=VZ_2$. Then $E[XY]=E[V^2]E[Z_1]E[Z_2]=0$, so the correlation is zero. Yet a huge move in $X$ tells you that $V$ is high today, and a huge move in $Y$ becomes likely.</p>
 <p>For the bivariate normal, and this is special to it, zero correlation does imply independence: put $\rho=0$ in the construction and $Y=Z$, which was independent of $X$ from the start.</p>
 <div class="trap"><p><b>Common mistake.</b> Assuming that two normal variables with zero correlation must be independent. The statement needs them to be <em>jointly</em> normal. Take $Y=SX$, where $S$ is $+1$ or $-1$ by a fair coin flip. Then $Y$ is normal and uncorrelated with $X$, but $|Y|=|X|$ always.</p></div>
 
-<h3>Simulating correlated numbers</h3>
-<p>The construction above is also the recipe for simulation: draw two independent standard normals $z_1,z_2$, keep $x=z_1$ and set $y=\rho z_1+\sqrt{1-\rho^2}\,z_2$. For $n$ assets find a lower-triangular matrix $L$ with $LL^\top=\Sigma$, called the <b>Cholesky factor</b>, and use $\mu+Lz$. The covariance is right because $E[(Lz)(Lz)^\top]=L\,E[zz^\top]L^\top=LL^\top=\Sigma$. For two standard variables $L$ has rows $(1,\,0)$ and $(\rho,\,\sqrt{1-\rho^2})$, which is the recipe again.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>What one stock says about another.</b> The default settings: $\rho=0.6$ and we learn that $X$ is $1.5$ standard deviations above its mean.</p>
-<p>The best forecast for $Y$ is $\rho x=0.6\times1.5=0.9$ standard deviations. The remaining spread is $\sqrt{1-0.36}=0.8$. Learning $X$ has removed 36% of the variance but only 20% of the standard deviation.</p>
-<p>How likely is it that $Y$ also rose above its mean? $P(Y\gt0\mid X=1.5)=N\big(\frac{0.9}{0.8}\big)=N(1.125)=87.0\%$, compared with 50% before.</p>
-<p>In units: if daily moves of $X$ have a standard deviation of $2\%$ and those of $Y$ of $1\%$, both with mean zero, then $X=+3\%$ gives a forecast of $0.6\times\frac{1}{2}\times3\%=0.9\%$ for $Y$, with a spread of $0.8\%$.</p>
-<p>Half in each of two equally volatile assets has $\sqrt{\frac{1.6}2}=89.4\%$ of the volatility of one. At a correlation of $0.6$ diversification removes only a tenth of the risk.</p></div>
-
 <h3>How it is used, and where it goes wrong</h3>
 <p>Correlations are estimated from past returns, and they move. In a crisis many of them rise together, so a portfolio is least diversified on the day it matters most. Treat every correlation as an estimate with an error bar, and ask how the portfolio behaves if all correlations rise.</p>
 <div class="trap"><p><b>Common mistake.</b> Correlating prices instead of returns. Two prices that both drift upward look strongly correlated even if their daily moves have nothing to do with each other. Use returns. Whether two price levels are truly tied together is a different question, treated in {{pairs-trading}}.</p></div>
-<p>When the shape of the dependence matters, above all in the joint extremes, one number is not enough. {{copulas}} separates the dependence from the individual distributions.</p>`,
+<p>When the shape of the dependence matters, above all in the joint extremes, one number is not enough. {{copulas}} separates the dependence from the individual distributions.</p>
+
+<h3>Back to the two stocks</h3>
+<p>Two stocks with a volatility of 20% each make a pair with a risk anywhere from zero to 20%, and the correlation decides where. In equal halves, zero correlation leaves $14.1\%$ and a correlation of $0.6$ leaves $17.9\%$. The same number says what one stock tells you about the other: at $0.6$ a rise of $1.5$ deviations predicts $0.9$, and 80% of the spread remains. For jointly normal returns that is the whole story. For others it is only the part that a straight line can see.</p>`,
 ex:[
 [String.raw`<p>Use the table of the two bonds above. Compute the covariance and the correlation of the two defaults. A bank holds one unit of each. What is the standard deviation of the number of defaults, and what would it be if the bonds were independent?</p>`,
  String.raw`<p>Each default is a Bernoulli variable with mean $0.05$ and variance $0.05\times0.95=0.0475$.</p><p>The product $XY$ is 1 only if both default, so $E[XY]=0.03$. Covariance: $0.03-0.05\times0.05=0.0275$. Correlation: $\frac{0.0275}{0.0475}=0.579$.</p><p>Variance of the number of defaults: $0.0475+0.0475+2\times0.0275=0.15$, a standard deviation of $0.387$. With independence the variance would be $0.095$, a standard deviation of $0.308$.</p><p>The expected number, $0.1$, is the same in both cases. But the chance that both default is $3\%$ here and only $0.25\%$ with independence, twelve times less. Dependence leaves the average alone and moves probability into the worst case.</p>`],
@@ -463,9 +528,9 @@ Q.theory('law-of-large-numbers',{needs:['sums-and-limits','random-variables','jo
 body:String.raw`
 <h3>The question</h3>
 <p>A casino does not know who will win tonight, yet it knows almost exactly what it will earn this year. An insurer cannot predict your accident but can price your policy. A trader with a tiny edge can live from it, provided there are enough trades. All three rely on one belief: averages of many independent results are predictable even when single results are not.</p>
-<p>Is that belief true, and when? How many repetitions are enough? And are there situations where it fails completely? The first two questions have a short and beautiful answer. The third one matters for markets.</p>
+<p>Is that belief true? How many repetitions are enough? And when does it fail? Take the casino’s simplest game: it wins 1 with probability 51% and loses 1 otherwise. One round is almost a coin flip. What do ten thousand rounds look like?</p>
 
-<h3>Setting it up</h3>
+<h3>How far off is an average?</h3>
 <p>Let $X_1,X_2,\dots$ be independent draws from the same distribution, with mean $\mu$ and standard deviation $\sigma$. (“Independent and identically distributed” is shortened to i.i.d.) The <b>sample average</b> after $n$ draws is</p>
 $$\bar X_n=\frac{X_1+X_2+\dots+X_n}n$$
 <p>It is itself a random variable: another run of the experiment gives another average, as the grey paths on the chart show. Its mean and variance follow from the rules in {{random-variables}}.</p>
@@ -474,8 +539,10 @@ $$\bar X_n=\frac{X_1+X_2+\dots+X_n}n$$
 <div class="def"><p><b>Definition: standard error.</b> The standard deviation of the sample average,</p>
 $$\operatorname{SE}(\bar X_n)=\frac\sigma{\sqrt n}$$
 <p>It measures how far an average based on $n$ draws typically lies from the true mean.</p></div>
+<p>One round of the casino’s game has mean $0.51-0.49=0.02$ and a standard deviation of almost 1. After 10,000 rounds the average has a standard error of $\frac1{100}=0.01$. The edge is now twice the typical error. After one round it was a fiftieth of it.</p>
 
-<h3>The law, with proof</h3>
+<h3>The law: averages settle</h3>
+<p>A small standard error suggests that large misses become rare. That can be proved for any distribution with a finite variance.</p>
 <div class="thm"><p><b>Result: the weak law of large numbers.</b> If the draws are independent with the same mean $\mu$ and a finite variance, then for every tolerance $\varepsilon\gt0$, however small,</p>
 $$P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\,\varepsilon^2}\ \longrightarrow\ 0\quad\text{as }n\to\infty$$</div>
 <ol class="steps">
@@ -483,17 +550,23 @@ $$P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\,\varepsilon^2}\ \
 <li><p><b>Apply it to the average.</b> Put $Y=\bar X_n$, with $m=\mu$ and variance $\frac{\sigma^2}n$. The bound becomes $\frac{\sigma^2}{n\varepsilon^2}$.</p></li>
 <li><p><b>Let $n$ grow.</b> $\sigma$ and $\varepsilon$ are fixed, so the right side goes to zero. The probability of missing the mean by $\varepsilon$ or more can be made as small as you like.</p></li>
 </ol>
-<p>In plain words: choose how close is close enough, and choose how sure you want to be. There is a number of draws that delivers both.</p>
+<p>In plain words: choose how close is close enough, and choose how sure you want to be. There is a number of draws that delivers both. Statisticians say that $\bar X_n$ converges to $\mu$ <b>in probability</b>.</p>
+<div class="eg"><p><b>One thousand dice.</b> The default settings of the chart. One die has mean $3.5$ and variance $\frac{1+4+9+16+25+36}6-3.5^2=15.1667-12.25=2.9167$, so $\sigma=1.708$.</p>
+<p>Standard error after 1,000 rolls: $\frac{1.708}{\sqrt{1000}}=0.054$. The run in amber ends at $3.517$, a miss of $0.017$, about a third of a standard error. Nothing unusual.</p>
+<p>Chebyshev promises that a miss of $0.1$ or more has probability at most $\frac{2.9167}{1000\times0.01}=29\%$. The true probability is about $6.4\%$. Chebyshev is safe and crude. Its strength is that it needs no knowledge of the shape.</p></div>
 <p><b>What the assumptions do.</b> Independence was used once, to make the variances add. Zero correlation between the draws would have been enough. The finite variance made Chebyshev available. With more work one can show that a finite mean suffices, but without a finite mean the law fails.</p>
-<p><b>The strong law.</b> The weak law speaks about one large $n$ at a time. The strong law speaks about a whole path: with probability 1, the running average $\bar X_1,\bar X_2,\bar X_3,\dots$ converges to $\mu$. For a single player who keeps betting, this is the statement that counts. You see it on the chart when a path enters the band and stays near the centre. It holds under the same condition of a finite mean, and the proof is in the textbooks listed below.</p>
+<p><b>The strong law.</b> The weak law speaks about one large $n$ at a time. The strong law speaks about a whole path: with probability 1, the running average $\bar X_1,\bar X_2,\bar X_3,\dots$ converges to $\mu$. For a single player who keeps betting, this is the statement that counts. It is called <b>almost sure</b> convergence. You see it on the chart when a path enters the band and stays near the centre. It holds under the same condition of a finite mean, and the proof is in the textbooks listed below.</p>
 
-<h3>Why it is true, in plain words</h3>
-<p>A sum of $n$ draws has two parts. The predictable part $n\mu$ grows in proportion to $n$. The random part grows only like $\sqrt n$, because surprises point in different directions and partly cancel. Divide both by $n$: the first stays at $\mu$, the second shrinks like $\frac1{\sqrt n}$. Randomness is not removed. It is outgrown.</p>
-<p>The square root sets the price of precision. Half the error costs four times the draws, and one more correct decimal costs a hundred times as many.</p>
+<h3>What a probability means</h3>
+<p>The law also covers single events. Let $X_i$ be 1 if an event $A$ happens in trial $i$ and 0 if not. The average is then the share of trials in which $A$ happened, and the mean of $X_i$ is $P(A)$. So <b>the share of successes converges to the probability</b>. This is why a long record can stand in for a probability, and why a histogram of many draws takes the shape of the distribution. The standard error of a share is $\sqrt{\frac{p(1-p)}n}$: for a fair coin and 10,000 flips it is half a percentage point.</p>
+
+<h3>Randomness is outgrown</h3>
+<p>How can noise add up to certainty? A sum of $n$ draws has two parts. The predictable part $n\mu$ grows in proportion to $n$. The random part grows only like $\sqrt n$, because surprises point in different directions and partly cancel. Divide both by $n$: the first stays at $\mu$, the second shrinks like $\frac1{\sqrt n}$. Randomness is not removed. It is outgrown.</p>
+<p>The square root sets the price of precision. Half the error costs four times the draws, and one more correct decimal costs a hundred times as many. To know the mean of a die to within $\pm0.01$, set $1.96$ standard errors equal to $0.01$ (the normal shape of the misses, which justifies the $1.96$, is proved in {{central-limit-theorem}}). Then $n=\big(\frac{1.96\times1.708}{0.01}\big)^2\approx112{,}000$ rolls.</p>
 <div class="trap"><p><b>Common mistake: the gambler’s fallacy.</b> “After ten heads, tails must catch up, or the average would not converge.” Nothing catches up. After ten extra heads, a further 10,000 fair flips leave those ten in place and dilute them: ten out of 10,010 is invisible. The distance between heads and tails actually tends to <em>grow</em>, like $\sqrt n$. Only its share of $n$ goes to zero.</p></div>
 
-<h3>When it fails: no mean, no law</h3>
-<p>Select “No mean (Cauchy)” on the chart. The averages wander, seem to settle, and then jump. More data does not help. The Cauchy distribution has density $f(x)=\frac1{\pi(1+x^2)}$, a symmetric hill that looks harmless. But for large $x$ the density behaves like $\frac1{\pi x^2}$, so $\int x\,f(x)\,dx$ behaves like $\int\frac1{\pi x}dx$, a logarithm, which has no limit. The mean does not exist.</p>
+<h3>The first way to fail: no mean</h3>
+<p>The proof needed a finite variance, and the law itself needs a mean. What happens without one? Select “No mean (Cauchy)” on the chart. The averages wander, seem to settle, and then jump. More data does not help. The Cauchy distribution has density $f(x)=\frac1{\pi(1+x^2)}$, a symmetric hill that looks harmless. But for large $x$ the density behaves like $\frac1{\pi x^2}$, so $\int x\,f(x)\,dx$ behaves like $\int\frac1{\pi x}dx$, a logarithm, which has no limit. The mean does not exist.</p>
 <div class="thm"><p><b>Result.</b> The average of $n$ independent Cauchy draws has exactly the same distribution as one single draw, for every $n$.</p></div>
 <ol class="steps">
 <li><p><b>A fingerprint for symmetric distributions.</b> For a symmetric variable define $c_X(t)=E[\cos(tX)]$. It always exists, since the cosine is bounded, and it determines the distribution. (It is the {{central-limit-theorem|characteristic function}} without complex numbers.)</p></li>
@@ -503,17 +576,17 @@ $$P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\,\varepsilon^2}\ \
 </ol>
 <p>There is an intuitive reason as well. The chance that one draw exceeds a large level $x$ in size is about $\frac2{\pi x}$. Among $n$ draws, the expected number larger than $n$ is therefore about $n\cdot\frac2{\pi n}=0.64$, no matter how large $n$ is. So there is usually a draw about as large as $n$ itself, and it moves the average by about 1. One observation always matters. Markets are not this extreme, but they lean in this direction, as {{fat-tails}} shows.</p>
 
-<h3>A worked example</h3>
-<div class="eg"><p><b>One thousand dice.</b> The default settings of the chart. One die has mean $3.5$ and variance $\frac{1+4+9+16+25+36}6-3.5^2=15.1667-12.25=2.9167$, so $\sigma=1.708$.</p>
-<p>Standard error after 1,000 rolls: $\frac{1.708}{\sqrt{1000}}=0.054$. The run in amber ends at $3.517$, a miss of $0.017$, about a third of a standard error. Nothing unusual.</p>
-<p>Chebyshev promises that a miss of $0.1$ or more has probability at most $\frac{2.9167}{1000\times0.01}=29\%$. The true probability is about $6.4\%$, by the {{central-limit-theorem}}. Chebyshev is safe and crude. Its strength is that it needs no knowledge of the shape.</p>
-<p>How many rolls give the mean to within $\pm0.01$ with 95% confidence? Set $1.96\times\frac{1.708}{\sqrt n}=0.01$, so $n=\big(\frac{1.96\times1.708}{0.01}\big)^2\approx112{,}000$.</p></div>
+<h3>The second way to fail: no independence</h3>
+<p>Independence made the variances add. If all draws share a common influence, part of the noise never cancels.</p>
+<div class="trap"><p><b>Common mistake.</b> Counting dependent observations as if they were independent. If $n$ draws have a common pairwise correlation $\rho\gt0$, the variance of their average is $\sigma^2\big(\rho+\frac{1-\rho}n\big)$, which stops falling at $\rho\sigma^2$. A thousand insurance policies in one flood zone, or a thousand mortgages in one housing market, do not average out.</p></div>
 
 <h3>How it is used</h3>
+<p><b>Volume.</b> A trader with the casino’s edge wins 51% of all bets. After 300 bets the chance of being behind is still about 34%. After 10,000 bets it is about 2.2%, and after 100,000 it is of the order of one in ten billion.</p>
 <p><b>Monte Carlo.</b> Any quantity that can be written as an expectation can be computed by simulating and averaging. The law guarantees that it works, and the standard error says how well. An option price is such an expectation, see {{monte-carlo-pricing}}.</p>
 <p><b>Track records.</b> Turn the formula round to ask how long you must wait to recognise an edge. For a strategy with yearly mean $\mu$ and volatility $\sigma$, the average after $T$ years is $\frac{\mu}{\sigma/\sqrt T}=\frac\mu\sigma\sqrt T$ standard errors away from zero. With $\frac\mu\sigma=0.5$ it takes 16 years to reach two standard errors.</p>
-<p><b>Volume.</b> A bet that wins $1$ with probability 51% and loses $1$ otherwise earns $0.02$ on average with a standard deviation of almost 1. After 300 bets the chance of being behind is still about 34%. After 10,000 bets it is about 2.2%, and after 100,000 it is of the order of one in ten billion.</p>
-<div class="trap"><p><b>Common mistake.</b> Counting dependent observations as if they were independent. If $n$ draws have a common pairwise correlation $\rho\gt0$, the variance of their average is $\sigma^2\big(\rho+\frac{1-\rho}n\big)$, which stops falling at $\rho\sigma^2$. A thousand insurance policies in one flood zone, or a thousand mortgages in one housing market, do not average out.</p></div>`,
+
+<h3>Back to the casino</h3>
+<p>The casino cannot predict one round, and it does not need to. Its edge of $0.02$ per round stays, while the typical error of the average falls like $\frac1{\sqrt n}$, to $0.01$ after 10,000 rounds. The chance of being behind is then about $2.2\%$. Nothing pays back past luck. The noise is only outgrown. Two conditions carry the result: a mean must exist, and the rounds must not share one common shock. Where either is missing, more data does not bring certainty.</p>`,
 ex:[
 [String.raw`<p>A simulation with 10,000 runs prices an option at 4.12 with a standard error of 0.06. How many runs are needed for a standard error of 0.01? The computer handles a million runs in 2 seconds. How long will it take?</p>`,
  String.raw`<p>The standard error is $\frac\sigma{\sqrt n}$, so the spread of one run is $\sigma=0.06\times\sqrt{10{,}000}=6$.</p><p>We need $\frac6{\sqrt n}=0.01$, so $\sqrt n=600$ and $n=360{,}000$. A shortcut gives the same: the error must fall by a factor of 6, so the work rises by $6^2=36$.</p><p>Time: $0.36$ million runs at 2 seconds per million take $0.72$ seconds.</p><p>The next digit, a standard error of $0.001$, would need 100 times more: 36 million runs and 72 seconds. Brute force gets expensive fast. That is why good simulation methods, some of them on {{monte-carlo-pricing}}, try to reduce $\sigma$ instead.</p>`],
@@ -534,15 +607,18 @@ body:String.raw`
 <p>The {{law-of-large-numbers}} says that an average ends up near the true mean. It does not say how the misses are distributed. If your average is off by one standard error, is that common? Is a miss of three rare? To put a probability on an error you need its shape.</p>
 <p>You might expect the shape to depend on what is being averaged: coins, waiting times, trading profits. The surprise is that it hardly does. Whatever you start with, as long as its variance is finite, the misses follow one and the same curve.</p>
 
-<h3>Setting it up: looking through a magnifying glass</h3>
+<h3>Looking at the misses through a magnifying glass</h3>
 <p>Let $X_1,\dots,X_n$ be independent draws with mean $\mu$ and standard deviation $\sigma$. The miss $\bar X_n-\mu$ shrinks like $\frac1{\sqrt n}$, so to see its shape we must enlarge it by just the right factor. Divide by the standard error:</p>
 $$Z_n=\frac{\bar X_n-\mu}{\sigma/\sqrt n}=\frac{X_1+\dots+X_n-n\mu}{\sigma\sqrt n}$$
 <p>For every $n$ this <b>standardised average</b> has mean 0 and variance 1. The chart shows its histogram. Only the shape can still change with $n$.</p>
 <div class="thm"><p><b>Result: the central limit theorem.</b> If the draws are independent with the same distribution and a finite variance, then for every number $z$</p>
 $$P(Z_n\le z)\ \longrightarrow\ N(z)=\int_{-\infty}^z\frac1{\sqrt{2\pi}}e^{-u^2/2}du\qquad\text{as }n\to\infty$$</div>
 
-<h3>The proof</h3>
-<p>The tool is the moment generating function $M(t)=E[e^{tX}]$ from {{random-variables}}. It turns sums of independent variables into products, and it identifies distributions. We assume here that it is finite near $t=0$. The remark at the end removes this assumption.</p>
+<h3>Why a bell: adding smooths</h3>
+<p>Why should coins and waiting times end on the same curve? Adding independent variables smooths. Two dice already give a triangle, because 7 can be reached in six ways and 12 in only one. Each new term blurs the shape again. Lopsidedness and odd bumps are details of the third and higher moments, and these fade relative to the spread. What survives is the only shape that adding and rescaling leaves unchanged: the sum of two independent normals is again normal. The bell curve is where the smoothing stops, because there is nothing left to smooth.</p>
+
+<h3>The proof: only two moments survive</h3>
+<p>The picture says that the odd details fade. The proof says which details, and what is left. The tool is the moment generating function $M(t)=E[e^{tX}]$ from {{random-variables}}. It turns sums of independent variables into products, and it identifies distributions. We assume here that it is finite near $t=0$. The remark at the end removes this assumption.</p>
 <ol class="steps">
 <li><p><b>Standardise the draws.</b> Let $Y_i=\frac{X_i-\mu}\sigma$, so $E[Y]=0$ and $E[Y^2]=1$. Then $Z_n=\frac{Y_1+\dots+Y_n}{\sqrt n}$.</p></li>
 <li><p><b>Turn the sum into a product.</b> The $Y_i$ are independent with the same generating function $M$, so $$E\big[e^{tZ_n}\big]=E\big[e^{\frac t{\sqrt n}Y_1}\big]\cdots E\big[e^{\frac t{\sqrt n}Y_n}\big]=\Big[M\Big(\frac t{\sqrt n}\Big)\Big]^n$$</p></li>
@@ -551,33 +627,37 @@ $$P(Z_n\le z)\ \longrightarrow\ N(z)=\int_{-\infty}^z\frac1{\sqrt{2\pi}}e^{-u^2/
 <li><p><b>Recognise the limit.</b> $e^{t^2/2}$ is the generating function of the standard normal, computed in {{distributions}}. When generating functions converge to that of a known distribution near $t=0$, the distribution functions converge too. This is the continuity theorem, which we use without proof.</p></li>
 </ol>
 <p><b>The general version.</b> Some variables with finite variance, such as a Student t, have no generating function because $E[e^{tX}]$ is infinite. The cure is the characteristic function $\phi(t)=E[e^{itX}]=E[\cos tX]+i\,E[\sin tX]$ with $i^2=-1$. It exists for every variable, since sine and cosine are bounded. The five steps go through line by line, with $1-\frac{t^2}{2n}$ in step 3 and the limit $e^{-t^2/2}$ in step 4. Only the first two moments are used, which is why a finite variance is all the theorem needs.</p>
+<p>The draws need not even have the same distribution. For independent terms of different kinds the result still holds, as long as no single large term can dominate the sum. Lindeberg’s condition makes this precise.</p>
 
-<h3>Why it is true, in plain words</h3>
-<p>Adding independent variables smooths. Two dice already give a triangle, because 7 can be reached in six ways and 12 in only one. Each new term blurs the shape again. Lopsidedness and odd bumps are details of the third and higher moments, and these fade relative to the spread. What survives is the only shape that adding and rescaling leaves unchanged: the sum of two independent normals is again normal. The bell curve is where the smoothing stops, because there is nothing left to smooth.</p>
+<h3>What the theorem lets you calculate</h3>
+<p>For a large number of draws you may treat the average as normal with mean $\mu$ and variance $\frac{\sigma^2}n$, and the total as normal with mean $n\mu$ and variance $n\sigma^2$. The opening questions now have numbers. A miss of more than one standard error happens in $31.7\%$ of cases, so it is common. A miss of more than three happens in $0.27\%$, so it is rare. And 95% of all averages lie within $1.96$ standard errors of the true mean, the basis of {{confidence-and-tests}}.</p>
+<p>Take the casino game of {{law-of-large-numbers}}, with mean $0.02$ and standard deviation 1 per round. The total after 10,000 rounds has mean $200$ and standard deviation $100$. The chance of being behind is $N(-2)=2.3\%$, close to the exact $2.2\%$, and nothing but a mean and a standard deviation was needed.</p>
 
-<h3>How fast?</h3>
-<p>Keep one more term in step 3. The skewness of one draw is $\gamma=E[Y^3]$, and the expansion becomes $1+\frac{t^2}{2n}+\frac{\gamma t^3}{6n^{3/2}}+\cdots$. After the power $n$ the leading correction in the exponent is $\frac{\gamma t^3}{6\sqrt n}$. So the skewness of $Z_n$ is $\frac\gamma{\sqrt n}$. In the same way its excess kurtosis is the original one divided by $n$. These are the two numbers under the chart.</p>
+<h3>How fast does the bell appear?</h3>
+<p>“Large” is not a number. How many draws are enough? Keep one more term in step 3. The skewness of one draw (from {{random-variables}}) is $\gamma=E[Y^3]$, and the expansion becomes $1+\frac{t^2}{2n}+\frac{\gamma t^3}{6n^{3/2}}+\cdots$. After the power $n$ the leading correction in the exponent is $\frac{\gamma t^3}{6\sqrt n}$. So the skewness of $Z_n$ is $\frac\gamma{\sqrt n}$. In the same way its excess kurtosis is the original one divided by $n$. These are the two numbers under the chart.</p>
 <p>The <b>Berry-Esseen theorem</b> turns this into a guarantee for every $n$:</p>
 $$\max_z\big|P(Z_n\le z)-N(z)\big|\le\frac{C\,E|Y|^3}{\sqrt n},\qquad C\lt\tfrac12$$
 <p>Three lessons hide in these formulas. The speed is $\frac1{\sqrt n}$, so a hundred times more data gain one decimal. Lopsided draws converge more slowly than symmetric ones. And the guarantee is about <em>absolute</em> error. An error of 0.01 is nothing in the centre, where probabilities are near one half, and enormous in the tail, where the probability itself is 0.001.</p>
-
-<h3>A worked example</h3>
 <div class="eg"><p><b>Averages of five waiting times.</b> The default settings of the chart. One exponential waiting time has mean 1, standard deviation 1, skewness 2 and excess kurtosis 6.</p>
 <p>For $n=5$ the skewness left is $\frac2{\sqrt5}=0.89$ and the excess kurtosis left is $\frac65=1.2$. You can see the lean to the left with the long tail on the right.</p>
 <p>The largest gap between the true distribution function and the normal one is $0.060$, near the centre. At $n=100$ it is $0.013$.</p>
 <p>Now the right tail. The exact probability of being more than three deviations above the mean is $0.93\%$ for $n=5$ and $0.28\%$ for $n=100$. The normal curve says $0.135\%$. With five draws the normal answer is wrong by a factor of 7, and even with a hundred draws by a factor of 2. The centre is fine long before the tail is.</p></div>
 
 <h3>The square root of time</h3>
-<p>Log returns add up: the log return of a year is the sum of its 252 daily log returns. If daily returns are uncorrelated with the same volatility $\sigma_d$, variances add and</p>
+<p>The sum that matters most in finance runs through time. Log returns add up: the log return of a year is the sum of its 252 daily log returns. If daily returns are uncorrelated with the same volatility $\sigma_d$, variances add and</p>
 $$\sigma_{\text{year}}=\sigma_d\sqrt{252}\approx15.9\,\sigma_d$$
 <p>A daily volatility of 1% is a yearly volatility of 15.9%. This part needs only zero correlation. The theorem adds the shape: the yearly log return is closer to normal than the daily one, and so the price, its exponential, is closer to {{distributions|lognormal}}. Empirical studies do find that return distributions look more normal as the horizon grows, but slowly.</p>
 
 <h3>Where it fails</h3>
+<p>The proof used a finite variance and independence. Either can be missing. And even when both hold, $n$ may be too small.</p>
 <ul><li><b>Infinite variance.</b> If the tails are so heavy that the variance is infinite, sums do not become normal. After suitable rescaling they approach one of the so-called <b>stable laws</b>, a family with power-law tails that contains the Cauchy and, as its only member with finite variance, the normal.</li>
 <li><b>Dependence.</b> A thousand loans that share one economy are not a thousand independent draws. The sum keeps the shape of the common factor, however many loans you add. See {{credit-risk}}.</li>
 <li><b>Rare large outcomes.</b> With a win probability of 5% the sum of 10 draws is still far from normal. As a rule of thumb the expected number of rare events, $np$, should be well above 10.</li></ul>
 <div class="trap"><p><b>Common mistake.</b> “Returns are normal because of the central limit theorem.” A daily return is one sum of trades whose number and size vary with news, and trades arrive in clusters. The assumptions fail, and so does the conclusion. The theorem describes sums of many similar independent pieces. It is no licence to call any data normal.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Using the normal for extreme risk because $n$ is large. For fixed $n$ there is always a tail far enough out where the approximation is useless. That is exactly where {{value-at-risk}} looks.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Using the normal for extreme risk because $n$ is large. For fixed $n$ there is always a tail far enough out where the approximation is useless. That is exactly where {{value-at-risk}} looks.</p></div>
+
+<h3>Back to the shape of the misses</h3>
+<p>Divide a miss by its standard error, and after many draws its shape no longer depends on what was averaged. Only the first two moments survive the averaging, and they are the same for everything once standardised. What remains is the bell curve. So one standard error is a common miss, with $32\%$ beyond it, and three are rare, with $0.27\%$. This is reliable in the centre. In the tail it comes late: with five waiting times the bell promises $0.135\%$ beyond three deviations, and the truth is $0.93\%$.</p>`,
 ex:[
 [String.raw`<p>A strategy earns 0.1 per trade on average with a standard deviation of 2. After 400 independent trades, what is the probability that the total profit is negative? How many trades bring it down to 2.5%?</p>`,
  String.raw`<p>The total has mean $400\times0.1=40$ and standard deviation $2\sqrt{400}=40$. With 400 terms the normal approximation is reasonable in the centre.</p><p>$P(\text{total}\lt0)=N\big(\frac{0-40}{40}\big)=N(-1)=15.9\%$.</p><p>In general the number of deviations above zero is $\frac{0.1n}{2\sqrt n}=0.05\sqrt n$. For $2.5\%$ we need $1.96$ of them: $\sqrt n=39.2$, so $n\approx1{,}537$ trades.</p><p>A real edge can lose money over 400 trades with probability one in six. The edge of 5% of a standard deviation per trade is what decides how long you must wait, and it enters squared.</p>`],
@@ -599,14 +679,15 @@ body:String.raw`
 <p>Suppose daily returns were normal. Then a fall of four standard deviations would come once in 125 years, and one of seven about once in three billion years. Anyone who has watched markets for a decade or two has seen falls that the model says should almost never happen.</p>
 <p>The normal distribution is wrong in one specific way: it makes large moves far too rare. We need to say what “too rare” means, find a model that gets it right, and learn how to measure it. Risk management depends on the answer, because the money is lost in the tail.</p>
 
-<h3>Setting it up: two kinds of tail</h3>
+<h3>Two kinds of tail</h3>
 <p>The <b>tail</b> of a distribution is the function $P(X\gt x)$ for large $x$: how fast does the probability of an extreme value disappear?</p>
 <p><b>Thin tails.</b> For the standard normal, $P(Z\gt x)\approx\frac{\varphi(x)}x$ for large $x$. (To see it, note that for $u\ge x$ the density satisfies $\varphi(u)\le\frac ux\varphi(u)$, and $\int_x^\infty u\,\varphi(u)\,du=\varphi(x)$. This gives an upper bound that becomes exact as $x$ grows.) The probability falls like $e^{-x^2/2}$. Each further step costs more than the last.</p>
 <p><b>Fat tails.</b> A distribution has a <em>power-law tail</em> with <b>tail index</b> $\alpha$ if</p>
 $$P(X\gt x)\approx C\,x^{-\alpha}\qquad\text{for large }x$$
 <p>Compare how the two react when the size of the move doubles. For a power law $\frac{P(X\gt2x)}{P(X\gt x)}=2^{-\alpha}$, whatever $x$ is. With $\alpha=3$ a move twice as large is 8 times rarer, and one twice as large again is another 8 times rarer. For the normal, going from 4 to 8 standard deviations makes the event about $5\times10^{10}$ times rarer. A power law has no scale at which extremes stop. On a chart with logarithms on both axes it is a straight line of slope $-\alpha$.</p>
 
-<h3>Which moments exist</h3>
+<h3>A fat tail can destroy the averages</h3>
+<p>If extremes stay possible at every size, do averages still make sense? {{law-of-large-numbers}} showed a case without a mean. The tail index says exactly how far you can go.</p>
 <div class="thm"><p><b>Result.</b> If the tails follow a power law with index $\alpha$, then $E[|X|^k]$ is finite for $k\lt\alpha$ and infinite for $k\ge\alpha$.</p></div>
 <ol class="steps">
 <li><p><b>Find the density.</b> The density is minus the slope of the tail: $f(x)\approx C\alpha x^{-\alpha-1}$.</p></li>
@@ -615,15 +696,18 @@ $$P(X\gt x)\approx C\,x^{-\alpha}\qquad\text{for large }x$$
 </ol>
 <p>So the index decides which statistics make sense. With $\alpha\le2$ there is no variance, and with $\alpha\le4$ there is no kurtosis. A computer will still print a number for them. That number does not settle as data arrive. It jumps whenever a new record is set.</p>
 
-<h3>Kurtosis, and what it can say</h3>
+<h3>One number for the tail: kurtosis</h3>
+<p>When the fourth moment exists, it gives a first measure of the tail.</p>
 <div class="def"><p><b>Definition: excess kurtosis.</b> $\kappa=\frac{E[(X-\mu)^4]}{\sigma^4}-3$.</p></div>
-<p>The fourth power gives extreme values an enormous weight: a day at five standard deviations counts 625 times as much as a day at one. The 3 is the value for a normal, so that the normal scores zero. It can be read off the generating function in {{distributions}}: $E[e^{tZ}]=e^{t^2/2}=1+\frac{t^2}2+\frac{t^4}8+\cdots$, and the coefficient of $t^4$ is also $\frac{E[Z^4]}{4!}$. Hence $E[Z^4]=\frac{24}8=3$.</p>
+<p>The fourth power gives extreme values an enormous weight: a day at five standard deviations counts 625 times as much as a day at one. The 3 is the value for a normal. It can be read off the generating function in {{distributions}}: $E[e^{tZ}]=e^{t^2/2}=1+\frac{t^2}2+\frac{t^4}8+\cdots$, and the coefficient of $t^4$ is also $\frac{E[Z^4]}{4!}$. Hence $E[Z^4]=\frac{24}8=3$.</p>
 
-<h3>Where fat tails come from: uncertain volatility</h3>
-<p>Take a normal move whose volatility is itself random. Write $X=\sqrt V\,Z$ with $Z$ standard normal and $V\ge0$ an independent random variance. By independence $E[X^2]=E[V]$ and $E[X^4]=E[V^2]\,E[Z^4]=3E[V^2]$. Therefore</p>
+<h3>Where fat tails come from: changing volatility</h3>
+<p>The central limit theorem pulls sums of many small trades towards the normal. What pushes daily returns away from it? One simple cause is enough. Take a normal move whose volatility is itself random. Write $X=\sqrt V\,Z$ with $Z$ standard normal and $V\ge0$ an independent random variance. By independence $E[X^2]=E[V]$ and $E[X^4]=E[V^2]\,E[Z^4]=3E[V^2]$. Therefore</p>
 $$\kappa=3\,\frac{E[V^2]}{E[V]^2}-3=3\,\frac{\operatorname{Var}(V)}{E[V]^2}\ \ge\ 0$$
-<p><b>Every mixture of calm and wild normal days has fatter tails than a normal day.</b> No news shocks or panics are needed, only a volatility that varies. If 80% of days have a volatility of 0.5% and 20% have 2%, the overall variance is $0.8\times0.25+0.2\times4=1$, and $E[V^2]=0.8\times0.0625+0.2\times16=3.25$, so $\kappa=6.75$. Clark modelled cotton prices in this way in 1973, with a random variance driven by the pace of trading. The idea returns in {{volatility-clustering}} and {{markov-chains}}.</p>
-<p>The most useful special case leads to the Student t.</p>
+<p><b>Every mixture of calm and wild normal days has fatter tails than a normal day.</b> No news shocks or panics are needed, only a volatility that varies. Take the calm and stormy days of {{conditional-probability}}. If 80% of days have a volatility of 0.5% and 20% have 2%, the overall variance is $0.8\times0.25+0.2\times4=1$, and $E[V^2]=0.8\times0.0625+0.2\times16=3.25$, so $\kappa=6.75$. Clark modelled cotton prices in this way in 1973, with a random variance driven by the pace of trading. The idea returns in {{volatility-clustering}} and {{markov-chains}}.</p>
+
+<h3>A model with a dial for the tail: the Student t</h3>
+<p>Two kinds of day are a rough picture. Let the variance take any positive value, with a smooth distribution, and the mixture can be computed exactly. It is convenient to describe the random variance through its inverse, the precision.</p>
 <div class="thm"><p><b>Result: the Student t is a normal with random precision.</b> Let $G=1/V$ have a gamma density $h(g)=\frac{(\nu/2)^{\nu/2}}{\Gamma(\nu/2)}g^{\nu/2-1}e^{-\nu g/2}$, which has mean 1. Then $X=Z/\sqrt G$ has the density</p>
 $$f(x)=\frac{\Gamma(\frac{\nu+1}2)}{\Gamma(\frac\nu2)\sqrt{\nu\pi}}\Big(1+\frac{x^2}\nu\Big)^{-\frac{\nu+1}2}$$</div>
 <ol class="steps">
@@ -634,16 +718,16 @@ $$f(x)=\frac{\Gamma(\frac{\nu+1}2)}{\Gamma(\frac\nu2)\sqrt{\nu\pi}}\Big(1+\frac{
 </ol>
 <p>For large $x$ the density behaves like $x^{-(\nu+1)}$, so $P(X\gt x)$ falls like $x^{-\nu}$: <b>the degrees of freedom are the tail index</b>. The variance is $\frac\nu{\nu-2}$ for $\nu\gt2$ and the excess kurtosis $\frac6{\nu-4}$ for $\nu\gt4$. To compare with a normal of the same volatility, the chart rescales the t by $\sqrt{\frac{\nu-2}\nu}$. Blattberg and Gonedes tested the Student t as a model for stock prices in 1974, against the infinite-variance laws that Mandelbrot had proposed.</p>
 
-<h3>A worked example</h3>
 <div class="eg"><p><b>A fall of four standard deviations.</b> The default settings: $\nu=3.5$ and a move of $k=4$.</p>
 <p>Normal: $N(-4)=3.17\times10^{-5}$. With 252 trading days a year that is once in $\frac1{252\times3.17\times10^{-5}}=125$ years.</p>
 <p>Student t with the same volatility: four standard deviations are $4\sqrt{\frac{3.5}{1.5}}=6.11$ on the t scale, and $P(T\lt-6.11)=0.00278$. That is once in 360 trading days, about 17 months. The fat-tailed model expects such a day 88 times as often.</p>
+<p>For a fall of seven standard deviations the gap is enormous: once in 3.1 billion years under the normal, once in 9.3 years under this t.</p>
 <p>At $k=1.5$ the two models differ by less than half: 6.7% against 4.7% of days, and here it is the <em>normal</em> that gives the larger number. In quiet times nobody can tell which model is right.</p></div>
 
-<h3>Measuring the tail</h3>
-<p>Take the $k$ largest losses $x_1,\dots,x_k$ out of the data, all above a threshold $u$. If the tail is a power law beyond $u$, then $P(X\gt x\mid X\gt u)=(x/u)^{-\alpha}$. Substitute $y=\ln\frac xu$: the probability of exceeding $y$ is $e^{-\alpha y}$. So <b>the logarithms of the relative excesses are exponential with rate $\alpha$</b>, and their mean is $\frac1\alpha$. Estimating a mean by an average gives the <b>Hill estimator</b>:</p>
+<h3>Measuring the tail index from data</h3>
+<p>The model needs $\alpha$, and only the rare large losses carry information about it. Take the $k$ largest losses $x_1,\dots,x_k$ out of the data, all above a threshold $u$. If the tail is a power law beyond $u$, then $P(X\gt x\mid X\gt u)=(x/u)^{-\alpha}$. Substitute $y=\ln\frac xu$: the probability of exceeding $y$ is $e^{-\alpha y}$. So <b>the logarithms of the relative excesses are exponential with rate $\alpha$</b>, and their mean is $\frac1\alpha$. Estimating a mean by an average gives the <b>Hill estimator</b>:</p>
 $$\hat\alpha=\frac k{\sum_{i=1}^k\ln(x_i/u)},\qquad\text{standard error about }\frac{\hat\alpha}{\sqrt k}$$
-<p>The hard part is choosing $u$. If it is low you include ordinary days that do not follow the power law. If it is high only a handful of points remain. There is no choice that removes both problems, so careful people report the estimate for a range of thresholds. Clauset, Shalizi and Newman describe how to choose the threshold by a rule and how to test whether a power law fits at all.</p>
+<p>The hard part is choosing $u$. If it is low you include ordinary days that do not follow the power law. If it is high only a handful of points remain. There is no choice that removes both problems, so careful people report the estimate for a range of thresholds. Clauset, Shalizi and Newman describe how to choose the threshold by a rule and how to test whether a power law fits at all. {{extreme-values}} puts this into a general theory of the largest losses.</p>
 <p><b>What has been found.</b> Mandelbrot proposed in 1963 that cotton price changes have infinite variance, with $\alpha$ below 2. Later work with more data points to thinner but still fat tails. Cont’s survey reports tail indices above 2 and below 5 for most series studied. Gopikrishnan and co-authors find $\alpha\approx3$ for the S&amp;P 500 at horizons up to about four days, and a slow approach to the normal at longer ones. An index near 3 means a finite variance and an infinite kurtosis.</p>
 
 <h3>What it changes in practice</h3>
@@ -651,7 +735,10 @@ $$\hat\alpha=\frac k{\sum_{i=1}^k\ln(x_i/u)},\qquad\text{standard error about }\
 <li><b>Estimates.</b> When $\alpha\lt4$ the sample variance itself has infinite variance, so measured volatility jumps after every extreme day and settles slowly.</li>
 <li><b>Stress.</b> Several extreme days are likelier to follow each other, because high volatility lasts. The Student t alone, with independent days, misses this.</li></ul>
 <div class="trap"><p><b>Common mistake.</b> Saying “that was a 10-sigma event” as if nature had been unlucky. Under the normal, a move of ten standard deviations has probability of about $10^{-23}$. When it happens, the reasonable conclusion is that the model was wrong. Exercise 3 makes this precise.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Judging tails from kurtosis in a short sample. With an index near 3 the true kurtosis is infinite, and the sample value mostly reports whether the biggest day happened to fall inside your window.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Judging tails from kurtosis in a short sample. With an index near 3 the true kurtosis is infinite, and the sample value mostly reports whether the biggest day happened to fall inside your window.</p></div>
+
+<h3>Back to the falls that should not happen</h3>
+<p>The normal tail falls like $e^{-x^2/2}$, so it calls a four-deviation day once in 125 years and a seven-deviation day practically impossible. Return data look more like a power law with an index near 3, where doubling the size divides the frequency by about 8 and nothing sets a limit. A volatility that changes is enough to make tails fat. The Student t captures them with one more number, and expects the four-deviation day every 17 months. Both models have the same volatility. The difference is all in the tail.</p>`,
 ex:[
 [String.raw`<p>Large losses of an index follow a power law with $\alpha=3$. A daily loss of more than 3% occurs on average four times a year. How often should you expect a loss of more than 6%? More than 9%? How would the answers change with $\alpha=4$?</p>`,
  String.raw`<p>For a power law, multiplying the size by $m$ divides the frequency by $m^\alpha$. The constant $C$ is not needed.</p><p>A loss of 6% is twice as large, so its frequency is $4\times2^{-3}=0.5$ a year: once in two years. A loss of 9% is three times as large: $4\times3^{-3}=0.148$ a year, once in $6.75$ years.</p><p>With $\alpha=4$ the factors are $2^{-4}=\frac1{16}$ and $3^{-4}=\frac1{81}$, giving once in 4 years and once in $20$ years.</p><p>The scaling rule lets you extend from losses you have seen to losses you have not. It also shows the danger: moving $\alpha$ from 3 to 4, a difference that a few years of data cannot rule out, changes the frequency of the 9% day by a factor of three.</p>`],
@@ -673,7 +760,7 @@ body:String.raw`
 <p>You believe that a strategy wins about half of its trades. Then you watch 40 trades and 24 of them win. That is 60%. Do you now believe 60%? Surely not completely, because 40 trades are few and you had reasons for your first opinion. Do you still believe 50%? Not that either. The right answer lies in between, and the question is where.</p>
 <p>In {{conditional-probability}}, Bayes’ rule updated the probability of a yes-or-no statement. Here the unknown is a number that can take any value. The same rule then moves a whole curve of plausibility.</p>
 
-<h3>Setting it up</h3>
+<h3>A curve of belief</h3>
 <p>Let $\theta$ be the unknown quantity, for example the true win rate. We describe what we know about it by a probability density. That is a different use of probability from coin tossing: $\theta$ is a fixed number, and the density expresses our uncertainty about it.</p>
 <div class="def"><p><b>Definition: prior, likelihood, posterior.</b></p>
 <ul><li>The <b>prior</b> $p(\theta)$ is what you believe before the data.</li><li>The <b>likelihood</b> $p(x\mid\theta)$ is the probability of the observed data $x$ if the true value were $\theta$. It is read as a function of $\theta$.</li><li>The <b>posterior</b> $p(\theta\mid x)$ is what you should believe after the data.</li></ul></div>
@@ -681,8 +768,8 @@ body:String.raw`
 $$p(\theta\mid x)=\frac{p(x\mid\theta)\,p(\theta)}{\int p(x\mid u)\,p(u)\,du}\qquad\text{or in short}\qquad\text{posterior}\propto\text{likelihood}\times\text{prior}$$</div>
 <p>Proof. Write the joint density of $\theta$ and $x$ in two ways, exactly as for events: $p(\theta\mid x)\,p(x)=p(x\mid\theta)\,p(\theta)$. Divide by $p(x)$, and find $p(x)$ by summing the right side over all possible values of $\theta$. The denominator does not depend on $\theta$. It only makes the area equal to 1. So we may ignore constants during the calculation and restore the correct one at the end. The sign $\propto$, “proportional to”, records that.</p>
 
-<h3>Win rates: the Beta distribution</h3>
-<p>For a probability $\theta$ between 0 and 1 a convenient family of priors is the <b>Beta distribution</b> with parameters $a,b\gt0$:</p>
+<h3>Counting wins: the Beta distribution</h3>
+<p>To use the rule on the 40 trades we need a prior curve that is easy to multiply. For a probability $\theta$ between 0 and 1 a convenient family of priors is the <b>Beta distribution</b> with parameters $a,b\gt0$:</p>
 $$p(\theta)=\frac{\theta^{a-1}(1-\theta)^{b-1}}{B(a,b)},\qquad B(a,b)=\int_0^1u^{a-1}(1-u)^{b-1}du=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$$
 <p>Its mean is $\frac{B(a+1,b)}{B(a,b)}=\frac a{a+b}$, because $\Gamma(a+1)=a\Gamma(a)$. The same trick gives the variance $\frac{m(1-m)}{a+b+1}$ with $m=\frac a{a+b}$. So $m$ sets the centre and $a+b$ the certainty. Beta(1,1) is flat: every win rate equally plausible.</p>
 <div class="thm"><p><b>Result: the Beta-binomial update.</b> Prior Beta$(a,b)$ and $w$ wins and $l$ losses in independent trades give the posterior Beta$(a+w,\;b+l)$.</p></div>
@@ -694,9 +781,15 @@ $$p(\theta)=\frac{\theta^{a-1}(1-\theta)^{b-1}}{B(a,b)},\qquad B(a,b)=\int_0^1u^
 <p>The parameters behave like results you had already seen: $a$ earlier wins and $b$ earlier losses. A prior whose shape survives the update is called <b>conjugate</b>. The posterior mean splits into two parts. With $n=w+l$,</p>
 $$\frac{a+w}{a+b+n}=\frac{a+b}{a+b+n}\cdot\underbrace{\frac a{a+b}}_{\text{prior guess}}+\frac n{a+b+n}\cdot\underbrace{\frac wn}_{\text{observed rate}}$$
 <p>It is a weighted average, and the weights are the amounts of evidence on each side. With little data the prior dominates. With much data it is forgotten. Updating after every trade or once at the end gives the same result, since only the totals $w$ and $l$ enter. Today’s posterior is tomorrow’s prior.</p>
+<div class="eg"><p><b>Forty trades.</b> The default settings: a prior guess of 50% worth 20 trades, so Beta(10,10), and 24 wins in 40 trades.</p>
+<p>Posterior: Beta$(10+24,\,10+16)$ = Beta(34,26). Its mean is $\frac{34}{60}=56.7\%$, which is $\frac{20}{60}\times50\%+\frac{40}{60}\times60\%$.</p>
+<p>Its standard deviation is $\sqrt{\frac{0.567\times0.433}{61}}=6.3$ percentage points. The central 95% of the posterior runs from $44.1\%$ to $68.8\%$, and the probability that the win rate exceeds 50% is $85.1\%$. The evidence points to an edge and does not prove one.</p></div>
 
-<h3>Returns: the normal case and precision</h3>
-<p>Expected returns, factor exposures and hidden price levels can take any real value. Here the normal distribution plays the role of the Beta. This calculation is worth learning by heart: {{black-litterman}} and the {{kalman-filter}} are this formula in larger clothes.</p>
+<h3>How sure are you now? Credible intervals</h3>
+<p>The posterior is the full answer. To report it in short, give a centre and a range. The posterior mean is the best single number if errors are punished by their square, as for any distribution in {{random-variables}}. For the range, a 95% <b>credible interval</b>, such as the one from $44.1\%$ to $68.8\%$, contains the unknown with probability 95%, given your prior and the data. It answers the question people actually ask. A 95% <b>confidence interval</b>, treated in {{confidence-and-tests}}, is a recipe that catches the true value in 95% of repeated experiments. It uses no prior and makes no probability statement about this one case. With much data and a mild prior the two are nearly equal in numbers. With little data they can differ a lot, and then the prior is doing the work, for better or worse.</p>
+
+<h3>Measuring returns: the normal case and precision</h3>
+<p>Win rates lie between 0 and 1. Expected returns, factor exposures and hidden price levels can take any real value. Here the normal distribution plays the role of the Beta. This calculation is worth learning by heart: {{black-litterman}} and the {{kalman-filter}} are this formula in larger clothes.</p>
 <p>Let the unknown be $\mu$ with prior $\mu\sim N(m_0,\tau_0^2)$. We observe $x=\mu+\text{noise}$, where the noise is normal with mean 0 and <em>known</em> variance $s^2$. Call one over a variance the <b>precision</b>.</p>
 <div class="thm"><p><b>Result: the normal-normal update.</b> The posterior is normal, $\mu\mid x\sim N(m_1,\tau_1^2)$, with</p>
 $$\frac1{\tau_1^2}=\frac1{\tau_0^2}+\frac1{s^2},\qquad m_1=\frac{\frac1{\tau_0^2}m_0+\frac1{s^2}x}{\frac1{\tau_0^2}+\frac1{s^2}}$$
@@ -709,24 +802,20 @@ $$\frac1{\tau_1^2}=\frac1{\tau_0^2}+\frac1{s^2},\qquad m_1=\frac{\frac1{\tau_0^2
 </ol>
 <p>With $n$ observations of variance $\sigma^2$ each, use their average, whose variance is $s^2=\frac{\sigma^2}n$. An equivalent form shows the update as a correction:</p>
 $$m_1=m_0+K\,(x-m_0),\qquad K=\frac{\tau_0^2}{\tau_0^2+s^2},\qquad\tau_1^2=(1-K)\,\tau_0^2$$
-<p>$x-m_0$ is the surprise, and $K$, between 0 and 1, is the share of it you accept. If the data are precise compared with your prior, $K$ is near 1. If they are noisy, $K$ is near 0. This $K$ is the Kalman gain. For several unknowns at once the same algebra holds with matrices: inverse covariance matrices add, and means are averaged with them as weights. Finally, the next observation has two sources of uncertainty, $\mu$ and the noise, so its variance is $\tau_1^2+s^2$.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>Forty trades.</b> The default settings: a prior guess of 50% worth 20 trades, so Beta(10,10), and 24 wins in 40 trades.</p>
-<p>Posterior: Beta$(10+24,\,10+16)$ = Beta(34,26). Its mean is $\frac{34}{60}=56.7\%$, which is $\frac{20}{60}\times50\%+\frac{40}{60}\times60\%$.</p>
-<p>Its standard deviation is $\sqrt{\frac{0.567\times0.433}{61}}=6.3$ percentage points. The central 95% of the posterior runs from $44.1\%$ to $68.8\%$, and the probability that the win rate exceeds 50% is $85.1\%$. The evidence points to an edge and does not prove one.</p></div>
+<p>$x-m_0$ is the surprise, and $K$, between 0 and 1, is the share of it you accept. If the data are precise compared with your prior, $K$ is near 1. If they are noisy, $K$ is near 0. This $K$ is the Kalman gain. Finally, the next observation has two sources of uncertainty, $\mu$ and the noise, so its variance is $\tau_1^2+s^2$.</p>
 <div class="eg"><p><b>A manager’s track record.</b> Before seeing data you believe that the yearly excess return $\mu$ of a manager is normal with mean 0 and standard deviation 5%. Over 4 years the manager averages $+12\%$ with a volatility of 20%.</p>
 <p>The average has variance $s^2=\frac{0.20^2}4=0.01$, a standard error of 10%. The gain is $K=\frac{0.0025}{0.0025+0.01}=0.2$.</p>
 <p>The posterior mean is $0.2\times12\%=2.4\%$, with standard deviation $\sqrt{0.8}\times5\%=4.5\%$. Four excellent years are worth 2.4%, because one fifth of the result is information and four fifths are noise. After 16 years with the same average the estimate would be $6\%$, and after 64 years $9.6\%$.</p></div>
-
-<h3>Credible and confidence intervals</h3>
-<p>A 95% <b>credible interval</b> contains the unknown with probability 95%, given your prior and the data. It answers the question people actually ask. A 95% <b>confidence interval</b>, treated in {{confidence-and-tests}}, is a recipe that catches the true value in 95% of repeated experiments. It uses no prior and makes no probability statement about this one case. With much data and a mild prior the two are nearly equal in numbers. With little data they can differ a lot, and then the prior is doing the work, for better or worse.</p>
+<p>For several unknowns at once the same algebra holds with matrices: inverse covariance matrices add, and means are averaged with them as weights.</p>
 
 <h3>How it is used, and where it goes wrong</h3>
 <p>The most valuable habit it teaches is <b>shrinkage</b>: pull extreme estimates towards something sensible, and pull harder when the data are noisy. That applies to expected returns, betas, default rates and analyst rankings alike. When prior and likelihood do not fit together neatly, the integral is computed on a grid or by simulation, but the logic is the same.</p>
 <div class="trap"><p><b>Common mistake.</b> A prior that rules things out. If $p(\theta)=0$ somewhere, the product is zero there whatever the data say. Never give zero probability to anything that is merely unlikely.</p></div>
 <div class="trap"><p><b>Common mistake.</b> Using the data twice. If you looked at the track record before choosing your “prior”, the same evidence is counted two times and you become too sure. The prior must come from somewhere else, such as the results of similar strategies.</p></div>
-<p>There is also no prior without content. A flat prior on the win rate is not flat on the odds. Report how the conclusion changes under two or three reasonable priors. If it changes a lot, the data have not decided yet.</p>`,
+<p>There is also no prior without content. A flat prior on the win rate is not flat on the odds. Report how the conclusion changes under two or three reasonable priors. If it changes a lot, the data have not decided yet.</p>
+
+<h3>Back to the forty trades</h3>
+<p>You began with 50% and saw 60%. The answer between them is $56.7\%$, and it lies there because your opinion was worth 20 trades and the data are worth 40. The posterior curve also says how much doubt remains: the win rate is above one half with probability $85\%$. For returns the same average is taken with precisions as weights, and noisy data then move you little. What the method asks in exchange is a prior that you can defend.</p>`,
 ex:[
 [String.raw`<p>Start from a Beta(2,2) prior for a win rate and observe 7 wins in 10 trades. Find the posterior, its mean and its standard deviation. Compare the mean with the observed 70%. What would 70 wins in 100 give?</p>`,
  String.raw`<p>Add wins to the first parameter and losses to the second: Beta$(2+7,\,2+3)$ = Beta(9,5).</p><p>Mean: $\frac9{14}=64.3\%$. Standard deviation: $\sqrt{\frac{0.643\times0.357}{15}}=12.4$ points.</p><p>The estimate is below 70% because the prior acts like four earlier trades with two wins, which pulls the rate towards 50%.</p><p>With 70 wins in 100 the posterior is Beta(72,32), with mean $\frac{72}{104}=69.2\%$ and standard deviation $\sqrt{\frac{0.692\times0.308}{105}}=4.5$ points. The same observed rate, ten times the evidence: the prior has nearly disappeared and the uncertainty has shrunk by almost a factor of three, close to $\sqrt{10}$.</p>`],
@@ -748,12 +837,12 @@ body:String.raw`
 <p>Markets have moods. Calm days follow calm days for months, then a storm breaks out and lasts for weeks. If today is stormy, what is the chance of a calm market in ten days? How long do storms last? What share of all days is stormy in the long run?</p>
 <p>Independent draws cannot answer this, because then today would say nothing about tomorrow. A full history of everything that ever happened would be impossible to handle. Between the two lies a simple compromise that turns out to be very powerful: tomorrow depends on today, and on nothing else.</p>
 
-<h3>Setting it up</h3>
+<h3>Tomorrow depends only on today</h3>
 <div class="def"><p><b>Definition: Markov chain.</b> A sequence $X_0,X_1,X_2,\dots$ that moves among a finite number of states is a Markov chain if</p>
 $$P(X_{t+1}=j\mid X_t=i,\ \text{and the whole past})=P(X_{t+1}=j\mid X_t=i)=p_{ij}$$
 <p>The numbers $p_{ij}$ form the <b>transition matrix</b> $\mathbf P$: row $i$ is where you are, column $j$ is where you go. Every row adds up to 1.</p></div>
 <p>With states “calm” and “storm”, a probability $a$ that calm stays calm and $b$ that a storm stays a storm,</p>
-$$\mathbf P=\begin{pmatrix}a&1-a\\1-b&b\end{pmatrix}$$
+$$\mathbf P=\begin{pmatrix}a&1-a\\1-b&b\end{pmatrix},\qquad\text{on the chart}\quad\begin{pmatrix}0.985&0.015\\0.05&0.95\end{pmatrix}$$
 <p>The present state must contain everything from the past that matters. If it does not, enlarge it. A chain that depends on the last two days becomes a Markov chain when the state is the pair of days.</p>
 
 <h3>Looking several steps ahead</h3>
@@ -762,8 +851,8 @@ $$P(X_2=j\mid X_0=i)=\sum_kp_{ik}\,p_{kj}=(\mathbf P^2)_{ij}$$
 <p>This is the rule for multiplying matrices. Repeating it gives</p>
 <div class="thm"><p><b>Result: $n$ steps are the $n$-th power.</b> $P(X_n=j\mid X_0=i)=(\mathbf P^n)_{ij}$. If the starting state is itself uncertain with probabilities in a row vector $\pi_0$, the probabilities after $n$ steps are $\pi_n=\pi_0\mathbf P^n$.</p></div>
 
-<h3>Two states, solved completely</h3>
-<p>Let $c_t$ be the probability of calm on day $t$. You can be calm tomorrow by staying calm or by leaving a storm:</p>
+<h3>Calm in ten days? Two states, solved completely</h3>
+<p>Multiplying a matrix by itself ten times gives a number and no insight. With two states there is a formula that shows what happens. Let $c_t$ be the probability of calm on day $t$. You can be calm tomorrow by staying calm or by leaving a storm:</p>
 $$c_{t+1}=a\,c_t+(1-b)(1-c_t)=(1-b)+(a+b-1)\,c_t$$
 <ol class="steps">
 <li><p><b>Look for a resting point.</b> A value $\pi$ that reproduces itself satisfies $\pi=(1-b)+(a+b-1)\pi$. Solve: $\pi(2-a-b)=1-b$, so $$\pi=\frac{1-b}{2-a-b}$$ (unless $a=b=1$, when nothing ever changes).</p></li>
@@ -773,9 +862,22 @@ $$c_{t+1}=a\,c_t+(1-b)(1-c_t)=(1-b)+(a+b-1)\,c_t$$
 </ol>
 <p>$\lambda$ is the <b>second eigenvalue</b> of $\mathbf P$. (The first is always 1. The two must add up to the sum of the diagonal, $a+b$, as shown in {{eigenvalues}}.) It measures memory. At $\lambda=0$ the days are independent. Near 1 the chain is sticky, and the present says a lot about the future.</p>
 
-<h3>The long run in general</h3>
+<div class="eg"><p><b>Ten days after a stormy day.</b> The default settings: $a=0.985$, $b=0.95$, and today is stormy.</p>
+<p>Long-run share of calm: $\pi=\frac{0.05}{0.015+0.05}=\frac{0.05}{0.065}=76.9\%$. Memory: $\lambda=0.985+0.95-1=0.935$.</p>
+<p>Start in a storm, $c_0=0$. After ten days $c_{10}=0.769\,(1-0.935^{10})=0.769\times0.489=37.6\%$. The storm is still the better guess.</p>
+<p>The distance to the long run halves every $\frac{\ln0.5}{\ln0.935}=10.3$ days.</p></div>
+
+<h3>How long does a mood last?</h3>
+<p>A calm spell that has just begun lasts exactly $k$ days if it survives $k-1$ transitions and then ends: $a^{k-1}(1-a)$. That is the geometric distribution of {{distributions}}, with mean $\frac1{1-a}$. A calm spell lasts $\frac1{0.015}=67$ days on average, a storm $\frac1{0.05}=20$ days. The geometric distribution has no memory: a storm that has raged for a month is no closer to its end than a new one. If real storms do age, the two-state chain is the wrong model for them.</p>
+
+<h3>What share of all days is stormy?</h3>
+<p>The number $\pi$ was the resting point of the forecast. It exists for any number of states.</p>
 <div class="def"><p><b>Definition: stationary distribution.</b> Probabilities $\pi=(\pi_1,\dots,\pi_m)$ with $\pi\mathbf P=\pi$ and $\sum_i\pi_i=1$. If the chain starts with these probabilities, it keeps them for ever.</p></div>
 <p>To find it, read $\pi\mathbf P=\pi$ as a balance: for every state, the probability flowing in equals the probability flowing out. These are $m$ linear equations, one of which is redundant. Replace it by $\sum\pi_i=1$ and solve. For two states the balance is $\pi_{\text{calm}}(1-a)=\pi_{\text{storm}}(1-b)$, which gives the formula above in one line.</p>
+<p>Is $\pi$ also the share of days, as the opening question asks? Yes. The expected share of calm days among the first $n$ is the average of $c_1,\dots,c_n$, and if these numbers tend to $\pi$, so does their average. A single long history gives the same share. Cut it into cycles of one calm spell and one storm. The cycles are independent, so by the {{law-of-large-numbers}} the calm part tends to $\frac{67}{67+20}=77\%$ and the stormy part to $23\%$. This agreement between the share of time and the probability is called the <b>ergodic theorem</b>.</p>
+
+<h3>Does every chain forget its start?</h3>
+<p>With two states the distance from $\pi$ shrank by a constant factor. For more states the same is true under one condition.</p>
 <div class="thm"><p><b>Result: convergence.</b> If for some number of steps every state can be reached from every state with positive probability, then there is exactly one stationary distribution, and $\pi_0\mathbf P^n\to\pi$ from every start.</p></div>
 <p>Here is the argument for the case where every entry of $\mathbf P$ is at least $\delta\gt0$. (Otherwise use $\mathbf P^k$ in place of $\mathbf P$.)</p>
 <ol class="steps">
@@ -786,11 +888,8 @@ $$c_{t+1}=a\,c_t+(1-b)(1-c_t)=(1-b)+(a+b-1)\,c_t$$
 </ol>
 <p>In general the speed is set by the eigenvalue with the second-largest size, for the same reason as with two states: write the start as a combination of eigenvectors, and every part except the stationary one is multiplied by its $\lambda_i^n$. The condition matters. A chain that alternates strictly, $a=b=0$, has $\lambda=-1$ and never settles. A chain that splits into two separate parts has $\lambda=1$ twice and remembers for ever where it began.</p>
 
-<h3>How long does a mood last?</h3>
-<p>A calm spell that has just begun lasts exactly $k$ days if it survives $k-1$ transitions and then ends: $a^{k-1}(1-a)$. That is the geometric distribution of {{distributions}}, with mean $\frac1{1-a}$. It has no memory: a storm that has raged for a month is no closer to its end than a new one. If real storms do age, the two-state chain is the wrong model for them.</p>
-
-<h3>Absorbing states and first-step analysis</h3>
-<p>Some states are never left: default, ruin, a target that ends the game. The questions are then where the chain ends and how long it takes. One technique answers both. <b>Condition on the first step.</b> After it, you face the same problem from a new starting point, so the unknowns satisfy simple equations.</p>
+<h3>When the story ends: absorbing states</h3>
+<p>A chain that forgets its start keeps moving for ever. Other stories end. Some states are never left: default, ruin, a target that ends the game. The questions are then where the chain ends and how long it takes. One technique answers both. <b>Condition on the first step.</b> After it, you face the same problem from a new starting point, so the unknowns satisfy simple equations.</p>
 <p><b>Gambler’s ruin.</b> You have $i$ units and bet 1 unit at a time, winning with probability $p$ and losing with $q=1-p$, until you reach $N$ or 0. Let $h_i$ be the probability of reaching $N$ first.</p>
 <ol class="steps">
 <li><p><b>First step.</b> After one bet you hold $i+1$ or $i-1$ units: $$h_i=p\,h_{i+1}+q\,h_{i-1},\qquad h_0=0,\quad h_N=1$$</p></li>
@@ -798,21 +897,18 @@ $$c_{t+1}=a\,c_t+(1-b)(1-c_t)=(1-b)+(a+b-1)\,c_t$$
 <li><p><b>Add the steps.</b> With $d=h_1-h_0$ the steps are $d,\,dr,\,dr^2,\dots$ For $p\ne q$ the {{sums-and-limits|geometric sum}} gives $h_i=d\,\frac{1-r^i}{1-r}$. For $p=q$ all steps are equal and $h_i=di$.</p></li>
 <li><p><b>Fix $d$ with $h_N=1$.</b> $$h_i=\frac{1-(q/p)^i}{1-(q/p)^N}\quad(p\ne q),\qquad h_i=\frac iN\quad(p=q)$$</p></li>
 </ol>
-<p>With an edge and no upper target, let $N\to\infty$. Then $(q/p)^N\to0$ and the probability of ever being ruined is $(q/p)^i$. It falls exponentially with your capital.</p>
-<p>The same step gives durations. If $t_i$ is the expected number of steps until absorption, then $t_i=1+\sum_kp_{ik}t_k$ over the states that are not absorbing. In matrix form, with $\mathbf T$ the part of $\mathbf P$ among those states, $t=(I-\mathbf T)^{-1}\mathbf 1$. In the fair game the solution is $t_i=i(N-i)$, which you can check by inserting it.</p>
-
-<h3>A worked example</h3>
-<div class="eg"><p><b>Ten days after a stormy day.</b> The default settings: $a=0.985$, $b=0.95$, and today is stormy.</p>
-<p>Long-run share of calm: $\pi=\frac{0.05}{0.015+0.05}=\frac{0.05}{0.065}=76.9\%$. Memory: $\lambda=0.985+0.95-1=0.935$.</p>
-<p>Start in a storm, $c_0=0$. After ten days $c_{10}=0.769\,(1-0.935^{10})=0.769\times0.489=37.6\%$. The storm is still the better guess.</p>
-<p>The distance to the long run halves every $\frac{\ln0.5}{\ln0.935}=10.3$ days. A calm spell lasts $\frac1{0.015}=67$ days on average, a storm $\frac1{0.05}=20$ days. Check: $\frac{67}{67+20}=77\%$, the long-run share again.</p></div>
+<p>With an edge and no upper target, let $N\to\infty$. Then $(q/p)^N\to0$ and the probability of ever being ruined is $(q/p)^i$. It falls exponentially with your capital: with $p=0.51$ it is $96\%$ from one unit and $13.5\%$ from 50.</p>
+<p>The same step gives durations. If $t_i$ is the expected number of steps until absorption, then $t_i=1+\sum_kp_{ik}t_k$ over the states that are not absorbing. In matrix form, with $\mathbf T$ the part of $\mathbf P$ among those states, $t=(I-\mathbf T)^{-1}\mathbf 1$. In the fair game the solution is $t_i=i(N-i)$, which you can check by inserting it: from 50 units, 2,500 bets on average until you reach 100 or nothing.</p>
 
 <h3>How it is used, and where it goes wrong</h3>
 <p><b>Regime switching.</b> Let returns be normal with a volatility that depends on the hidden state. With the volatilities of the chart, 0.7% in calm and 2% in storms, the overall daily volatility is about $1.14\%$, and storms, 23% of the days, cause 71% of the variance. The mixture has fat tails and clusters of large moves without any further assumption. Hamilton introduced this model for the business cycle in 1989.</p>
 <p>The state is not observed. You infer it by repeating two moves. <em>Predict</em> with $\mathbf P$: today’s probabilities become tomorrow’s. Then <em>update</em> with {{bayesian-updating|Bayes’ rule}}: multiply by the density of the observed return in each state and rescale. This is the Hamilton filter.</p>
 <p><b>Credit ratings.</b> Rating agencies publish yearly transition tables. Default is an absorbing state, and powers of the table give default probabilities over several years.</p>
 <div class="trap"><p><b>Common mistake.</b> Thinking that a stationary chain has stopped moving. The <em>probabilities</em> have settled, while the state keeps jumping. “77% calm” describes many days, not tomorrow.</p></div>
-<div class="trap"><p><b>Common mistake.</b> Trusting the model’s smooth regimes in real time. With hindsight the shaded periods look clear. On the day itself you know only the probabilities from the filter, and by the time they are close to 1 part of the move is over.</p></div>`,
+<div class="trap"><p><b>Common mistake.</b> Trusting the model’s smooth regimes in real time. With hindsight the shaded periods look clear. On the day itself you know only the probabilities from the filter, and by the time they are close to 1 part of the move is over.</p></div>
+
+<h3>Back to the storm</h3>
+<p>One assumption, that tomorrow depends only on today, answered all three questions. After a stormy day the chance of calm in ten days is $37.6\%$, because the forecast moves towards its resting point by a factor of $0.935$ a day. A storm lasts 20 days on average, and its age says nothing about its end. In the long run $23\%$ of all days are stormy, wherever you start. The answers are as good as the assumption: if today’s state leaves out something that matters, enlarge the state.</p>`,
 ex:[
 [String.raw`<p>Use $a=0.985$ and $b=0.95$. Today is calm. Compute the probability of a storm the day after tomorrow, first by following the paths, then with the general formula.</p>`,
  String.raw`<p><b>Paths.</b> There are two ways to be in a storm after two days. Calm then storm: $0.985\times0.015=0.014775$. Storm then storm: $0.015\times0.95=0.01425$. They exclude each other, so add: $0.029025$, about $2.9\%$.</p><p><b>Formula.</b> The probability of calm is $c_2=\pi+(1-\pi)\lambda^2$ with $\pi=0.76923$ and $\lambda^2=0.874225$. That is $0.76923+0.23077\times0.874225=0.970975$. The storm probability is $1-0.970975=0.029025$, the same.</p><p>For tomorrow the risk is 1.5%, for the day after 2.9%, and in the long run 23.1%. A calm day protects you for a while, and the protection wears off at the rate $\lambda$.</p>`],

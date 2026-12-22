@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:06.095
+Ask an experienced credit officer how she decides, and you hear no equation.
+
+00:00:06.095 --> 00:00:10.425
+If debt is above sixty percent, I look at the interest cover.
+
+00:00:10.425 --> 00:00:12.625
+If that is below two, I refuse.
+
+00:00:13.025 --> 00:00:16.199
+Can a machine learn such a checklist from data?
+
+00:00:16.199 --> 00:00:18.225
+Yes, and the method is simple.
+
+00:00:18.225 --> 00:00:20.791
+The hard part is knowing when to stop.
+
+00:00:21.641 --> 00:00:23.042
+Here are past cases.
+
+00:00:23.042 --> 00:00:25.914
+Momentum runs from left to right, and the
+
+00:00:25.914 --> 00:00:28.856
+height shows the return of the next month.
+
+00:00:28.856 --> 00:00:30.747
+The tree asks one question.
+
+00:00:30.747 --> 00:00:32.778
+Is momentum below this point?
+
+00:00:33.178 --> 00:00:37.030
+Each side gives one answer, the average of its own cases.
+
+00:00:37.030 --> 00:00:39.665
+So everything depends on where you cut.
+
+00:00:40.465 --> 00:00:46.005
+A good cut makes two groups with different averages, both of reasonable size.
+
+00:00:46.005 --> 00:00:48.379
+The gain puts this in one number.
+
+00:00:48.379 --> 00:00:51.545
+Multiply the two sizes, divide by their sum,
+
+00:00:51.545 --> 00:00:55.718
+and multiply by the squared distance between the averages.
+
+00:00:56.618 --> 00:00:59.125
+Take six companies, ordered by debt.
+
+00:00:59.125 --> 00:01:02.607
+Next year they return two, one, and three percent.
+
+00:01:02.607 --> 00:01:05.601
+Then minus two, minus three, and minus one.
+
+00:01:06.001 --> 00:01:08.248
+The variation is twenty-eight.
+
+00:01:08.248 --> 00:01:09.895
+Now try all five cuts.
+
+00:01:09.895 --> 00:01:12.966
+The first has a gain of four point eight.
+
+00:01:12.966 --> 00:01:16.411
+The third has a gain of twenty-four, and wins.
+
+00:01:16.811 --> 00:01:19.258
+The left group now has an average of
+
+00:01:19.258 --> 00:01:21.978
+plus two, and the right group minus two.
+
+00:01:21.978 --> 00:01:25.173
+Only fourteen percent of the variation is left.
+
+00:01:26.023 --> 00:01:30.087
+Then search again inside each group, and inside the new ones.
+
+00:01:30.087 --> 00:01:32.818
+After three questions in a row, this tree
+
+00:01:32.818 --> 00:01:36.149
+has eight answers, and starts to follow the truth.
+
+00:01:36.549 --> 00:01:37.777
+Why not ask more?
+
+00:01:37.777 --> 00:01:41.677
+Every cut improves the fit on old data, useful or not.
+
+00:01:41.677 --> 00:01:44.494
+In the end, each case has its own leaf,
+
+00:01:44.494 --> 00:01:47.600
+and the tree has written down the data set.
+
+00:01:48.400 --> 00:01:51.339
+These are averages over many samples.
+
+00:01:51.339 --> 00:01:53.959
+The error on old data only falls.
+
+00:01:53.959 --> 00:01:56.660
+The error on new data is about one
+
+00:01:56.660 --> 00:02:00.313
+point seven at three questions, then it rises.
+
+00:02:01.113 --> 00:02:03.177
+Even pure noise offers a cut.
+
+00:02:03.177 --> 00:02:07.162
+With one hundred and twenty cases, the best cut explains
+
+00:02:07.162 --> 00:02:11.289
+about four percent of the variation, with nothing to find.
+
+00:02:12.089 --> 00:02:15.850
+One cure is to grow a large tree, then cut it back.
+
+00:02:15.850 --> 00:02:17.546
+Every leaf pays a rent.
+
+00:02:17.546 --> 00:02:20.275
+A branch stays only if it earns more.
+
+00:02:21.075 --> 00:02:22.580
+Two weaknesses remain.
+
+00:02:22.580 --> 00:02:28.051
+Take another sample, and an early cut can move, and everything below it changes.
+
+00:02:28.451 --> 00:02:31.409
+And every answer is an average of the past.
+
+00:02:31.409 --> 00:02:36.431
+Outside the range it has seen, the tree repeats its last answer for ever.
+
+00:02:37.331 --> 00:02:40.071
+A tree can always ask one more question.
+
+00:02:40.071 --> 00:02:41.920
+You must know when to stop.
+
+00:02:42.520 --> 00:02:46.766
+Now open the chapter, and add the questions one by one yourself.
+
