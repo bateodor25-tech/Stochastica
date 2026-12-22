@@ -1,0 +1,18 @@
+{"title":"Monte Carlo pricing","poster":[6,0.95],"lines":[
+["What is the price of an option on the average of two hundred and fifty days? There is no formula. So how do you find an average that you cannot calculate?",0.8],
+["You try it many times. Draw a random future, compute what the option pays, and discount it to today. Then do it again, and again, and take the mean.",0.8],
+["Let us test this on a plain call, because there we know the answer. The share costs one hundred, the strike is one hundred and five, and the exact price is nine point one two.",0.4],
+["With ten thousand paths, the simulation says nine point two four. It is tempting to report that number and stop.",0.8],
+["But most paths pay nothing, and a few pay a lot. So every new sample gives a slightly different mean.",0.8],
+["An honest answer has two numbers. The estimate, and an error bar. The bar is about two times the spread of the payoffs, divided by the square root of the number of paths.",0.45],
+["Here, that is nine point two four, plus or minus zero point three two. The true price lies inside, as it does for about ninety-five samples in a hundred.",0.8],
+["The square root is the catch. To make the error ten times smaller, you need a hundred times the paths.",0.8],
+["So why use it at all? Because the number of dimensions is nowhere in that formula. A grid must cover the whole space. A random sample only has to be representative.",0.9],
+["And you can be clever. For every random shock, also use its opposite. If the first path was too lucky, the second is unlucky, and the errors partly cancel.",0.8],
+["Better still, use something you already know. The discounted share price must average one hundred. If the simulated share came out too high, the option probably did too, and you can correct it.",0.4],
+["For the same work, the error bar is now less than half as wide.",0.8],
+["But the bar covers only the randomness of the draw. It knows nothing about a wrong volatility, or a mistake in the code. If the model is wrong, a million paths give you a very precise wrong answer.",0.8],
+["So always price first something whose value you know.",0.9],
+["The first number without the second is not a result.",0.6],
+["Now open the chapter, and draw a new random sample yourself.",2.2]
+]}

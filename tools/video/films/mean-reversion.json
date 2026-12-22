@@ -1,0 +1,19 @@
+{"title":"Mean reversion","poster":[4,0.95],"lines":[
+["Interest rates of thirty percent come back down. Volatility rises in a crisis, and calms afterwards. What kind of randomness behaves like that?",0.8],
+["Brownian motion does not. It has no memory of where it started. Its spread grows for ever, and it will visit any level you name.",0.8],
+["So we keep the noise, and add a pull towards a normal level. The further away you are, the stronger the pull, like the force of a spring.",0.45],
+["In words, the next small change is the speed, times the distance to the normal level, plus a random shock.",0.8],
+["Take a speed of two per year, and start at a distance of three. After eighty-seven trading days, the expected gap is one and a half. That time is called the half-life.",0.45],
+["After one year, the expected gap is about zero point four. But this is only the average. Some paths move further away first.",0.8],
+["Why does the process forget? Because every old shock counts a little less each day. For Brownian motion, every shock counts fully, for ever.",0.8],
+["So the range stops growing. The noise spreads the paths, the pull gathers them, and the two balance at a standard deviation of one half.",0.9],
+["Now the trap. Nobody hands us the speed. We have to estimate it from old prices, and on average, the estimate is too high.",0.4],
+["Look at this path. It is a pure random walk, with no pull at all. Yet it crosses the middle of its own range. Looking back, it seems attracted to its own average.",0.8],
+["We simulated twenty thousand histories of five years each. With a true speed of one, the average estimate was almost two.",0.4],
+["With no pull at all, the average estimate was still about one. That suggests a half-life of eight months, where none exists.",0.8],
+["The error is about four, divided by the number of years. Collecting data more often does not help. Only more years do.",0.8],
+["And the normal level itself can move. After a merger or a new regulation, the model keeps calling the spread cheap, although it has no reason to return.",0.8],
+["So before you trade a gap, test whether a random walk can be rejected at all. And expect the true pull to be slower than your estimate.",0.9],
+["Every path seems pulled towards its own average. Ask for proof.",0.6],
+["Now open the chapter, and weaken the pull yourself.",2.2]
+]}

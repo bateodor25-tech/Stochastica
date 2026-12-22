@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.894
+What is the price of an option on
+
+00:00:02.894 --> 00:00:05.685
+the average of two hundred and fifty days?
+
+00:00:05.685 --> 00:00:07.015
+There is no formula.
+
+00:00:07.015 --> 00:00:10.737
+So how do you find an average that you cannot calculate?
+
+00:00:11.537 --> 00:00:13.080
+You try it many times.
+
+00:00:13.080 --> 00:00:18.479
+Draw a random future, compute what the option pays, and discount it to today.
+
+00:00:18.479 --> 00:00:21.775
+Then do it again, and again, and take the mean.
+
+00:00:22.575 --> 00:00:27.078
+Let us test this on a plain call, because there we know the answer.
+
+00:00:27.078 --> 00:00:30.707
+The share costs one hundred, the strike is one hundred
+
+00:00:30.707 --> 00:00:34.202
+and five, and the exact price is nine point one two.
+
+00:00:34.602 --> 00:00:39.075
+With ten thousand paths, the simulation says nine point two four.
+
+00:00:39.075 --> 00:00:42.240
+It is tempting to report that number and stop.
+
+00:00:43.040 --> 00:00:46.246
+But most paths pay nothing, and a few pay a lot.
+
+00:00:46.246 --> 00:00:49.720
+So every new sample gives a slightly different mean.
+
+00:00:50.520 --> 00:00:52.737
+An honest answer has two numbers.
+
+00:00:52.737 --> 00:00:54.820
+The estimate, and an error bar.
+
+00:00:54.820 --> 00:00:57.777
+The bar is about two times the spread of the
+
+00:00:57.777 --> 00:01:01.741
+payoffs, divided by the square root of the number of paths.
+
+00:01:02.191 --> 00:01:07.551
+Here, that is nine point two four, plus or minus zero point three two.
+
+00:01:07.551 --> 00:01:10.078
+The true price lies inside, as it
+
+00:01:10.078 --> 00:01:13.754
+does for about ninety-five samples in a hundred.
+
+00:01:14.554 --> 00:01:16.447
+The square root is the catch.
+
+00:01:16.447 --> 00:01:21.146
+To make the error ten times smaller, you need a hundred times the paths.
+
+00:01:21.946 --> 00:01:23.393
+So why use it at all?
+
+00:01:23.393 --> 00:01:27.527
+Because the number of dimensions is nowhere in that formula.
+
+00:01:27.527 --> 00:01:29.870
+A grid must cover the whole space.
+
+00:01:29.870 --> 00:01:33.039
+A random sample only has to be representative.
+
+00:01:33.939 --> 00:01:35.519
+And you can be clever.
+
+00:01:35.519 --> 00:01:38.822
+For every random shock, also use its opposite.
+
+00:01:38.822 --> 00:01:41.407
+If the first path was too lucky, the
+
+00:01:41.407 --> 00:01:44.854
+second is unlucky, and the errors partly cancel.
+
+00:01:45.654 --> 00:01:48.629
+Better still, use something you already know.
+
+00:01:48.629 --> 00:01:52.068
+The discounted share price must average one hundred.
+
+00:01:52.068 --> 00:01:55.043
+If the simulated share came out too high, the
+
+00:01:55.043 --> 00:01:58.217
+option probably did too, and you can correct it.
+
+00:01:58.617 --> 00:02:02.538
+For the same work, the error bar is now less than half as wide.
+
+00:02:03.338 --> 00:02:06.967
+But the bar covers only the randomness of the draw.
+
+00:02:06.967 --> 00:02:11.805
+It knows nothing about a wrong volatility, or a mistake in the code.
+
+00:02:11.805 --> 00:02:14.082
+If the model is wrong, a million
+
+00:02:14.082 --> 00:02:17.141
+paths give you a very precise wrong answer.
+
+00:02:17.941 --> 00:02:21.045
+So always price first something whose value you know.
+
+00:02:21.945 --> 00:02:25.145
+The first number without the second is not a result.
+
+00:02:25.745 --> 00:02:29.905
+Now open the chapter, and draw a new random sample yourself.
+

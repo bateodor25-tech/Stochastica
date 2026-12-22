@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.421
+Will the market go up or down tomorrow?
+
+00:00:03.421 --> 00:00:04.816
+Nobody can tell you.
+
+00:00:04.816 --> 00:00:07.747
+Will tomorrow be a big day or a small day?
+
+00:00:07.747 --> 00:00:09.212
+That can be forecast.
+
+00:00:10.012 --> 00:00:14.001
+The simplest model gives every day the same volatility.
+
+00:00:14.001 --> 00:00:16.540
+Its chart is an even band of noise.
+
+00:00:16.940 --> 00:00:18.942
+Real markets look different.
+
+00:00:18.942 --> 00:00:24.162
+Quiet months are followed by quiet months, and wild weeks come in groups.
+
+00:00:24.162 --> 00:00:28.953
+Large changes tend to be followed by large changes, of either sign.
+
+00:00:29.853 --> 00:00:31.299
+You can measure this.
+
+00:00:31.299 --> 00:00:34.123
+Compare each day with the days before it.
+
+00:00:34.123 --> 00:00:37.016
+The direction shows almost no correlation.
+
+00:00:37.016 --> 00:00:41.010
+The size does, and it fades slowly, over weeks and months.
+
+00:00:41.810 --> 00:00:44.437
+So split every return into two parts.
+
+00:00:44.437 --> 00:00:47.917
+One is a size, which is known the evening before.
+
+00:00:47.917 --> 00:00:51.325
+The other is a random shock, which nobody knows.
+
+00:00:52.125 --> 00:00:55.835
+The model called GARCH updates the size every evening.
+
+00:00:55.835 --> 00:00:59.957
+Tomorrow's variance is a weighted average of three opinions.
+
+00:00:59.957 --> 00:01:04.904
+The long-run level, what just happened, and what was believed yesterday.
+
+00:01:05.304 --> 00:01:09.985
+In our example, the weights are two percent, ten percent, and eighty-eight percent.
+
+00:01:10.885 --> 00:01:13.128
+Start on an average day, with a
+
+00:01:13.128 --> 00:01:16.456
+daily volatility of one point two six percent.
+
+00:01:16.456 --> 00:01:19.205
+Then the market falls by four percent.
+
+00:01:19.605 --> 00:01:24.201
+The forecast for tomorrow jumps to one point seven four percent.
+
+00:01:24.201 --> 00:01:27.505
+The loss that is exceeded on one day in twenty
+
+00:01:27.505 --> 00:01:31.957
+rises from two point one to two point nine percent, overnight.
+
+00:01:32.357 --> 00:01:34.270
+After that, the shock fades.
+
+00:01:34.270 --> 00:01:38.234
+Each day keeps ninety-eight percent of the extra variance.
+
+00:01:38.234 --> 00:01:41.172
+After thirty-four days, half of it is gone.
+
+00:01:42.072 --> 00:01:44.785
+This is why the square-root rule fails.
+
+00:01:44.785 --> 00:01:50.351
+If you stretch tomorrow's volatility over a month, you get almost eight percent.
+
+00:01:50.351 --> 00:01:55.638
+The correct number is seven point six, because volatility returns to normal.
+
+00:01:56.538 --> 00:01:58.912
+The model also holds a surprise.
+
+00:01:58.912 --> 00:02:02.103
+Every single shock comes from a bell curve.
+
+00:02:02.103 --> 00:02:04.922
+And still, the returns have fat tails.
+
+00:02:05.322 --> 00:02:06.804
+The reason is mixing.
+
+00:02:06.804 --> 00:02:10.474
+Calm days have a narrow curve, wild days a wide one.
+
+00:02:10.474 --> 00:02:15.626
+Put them together, and the kurtosis is six, where a bell curve has three.
+
+00:02:16.526 --> 00:02:17.996
+Where does it break?
+
+00:02:17.996 --> 00:02:20.642
+The return is squared, so a fall and
+
+00:02:20.642 --> 00:02:23.434
+a rise of four percent count the same.
+
+00:02:23.434 --> 00:02:29.902
+In stock markets, falls raise volatility more, so practitioners use asymmetric versions.
+
+00:02:30.702 --> 00:02:35.189
+Be careful, too, when the last two weights add up to almost one.
+
+00:02:35.189 --> 00:02:38.765
+If the long-run level itself has changed, the model
+
+00:02:38.765 --> 00:02:42.201
+explains the change as a shock that hardly fades.
+
+00:02:43.101 --> 00:02:45.325
+You cannot forecast the direction.
+
+00:02:45.325 --> 00:02:47.026
+You can forecast the size.
+
+00:02:47.626 --> 00:02:50.997
+Now open the chapter, and move the memory yourself.
+

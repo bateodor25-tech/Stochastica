@@ -1,10 +1,10 @@
-# Where the project stands (22 December 2026)
+# Where the project stands (23 December 2026)
 
 Live: https://bateodor25-tech.github.io/Stochastica/ · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 45 lesson films.
+**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 50 lesson films.
 
-**In progress: a film for every lesson.** `node tools/video/status.mjs` lists the 55 that remain. Next five, already proposed: principal-components (3.6), volatility-clustering (4.9), mean-reversion (4.7), monte-carlo-pricing (6.7), volatility-smile (6.8).
+**In progress: a film for every lesson.** `node tools/video/status.mjs` lists the 50 that remain. Next five, proposed: time-series (3.5), martingales (4.2), yield-curve (5.5), factor-models (7.5), markov-chains (2.10).
 
 ## How a series is made
 1. Clone the repository, then `sh tools/video/setup.sh` (about 350 MB of voice model). The scripts expect the clone at `/home/claude/stochastica`.

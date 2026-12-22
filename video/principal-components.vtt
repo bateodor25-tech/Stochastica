@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.552
+You hold two hundred stocks.
+
+00:00:02.552 --> 00:00:07.381
+Their covariance matrix contains about twenty thousand different numbers.
+
+00:00:07.381 --> 00:00:10.556
+Nobody can look at them and understand anything.
+
+00:00:10.956 --> 00:00:14.924
+Yet on most days, you can describe the market in one sentence.
+
+00:00:14.924 --> 00:00:17.612
+Everything fell, banks more than the rest.
+
+00:00:18.012 --> 00:00:22.627
+You might think that two hundred stocks need two hundred explanations.
+
+00:00:22.627 --> 00:00:23.419
+They do not.
+
+00:00:23.419 --> 00:00:29.155
+A few hidden directions stand behind them, and principal component analysis finds them.
+
+00:00:30.055 --> 00:00:31.701
+Take only two stocks.
+
+00:00:31.701 --> 00:00:33.269
+Each dot is one day.
+
+00:00:33.269 --> 00:00:37.425
+A has a daily volatility of one point five percent, B
+
+00:00:37.425 --> 00:00:42.364
+of one percent, and their correlation is zero point seven five.
+
+00:00:42.764 --> 00:00:46.584
+Now choose a direction, and project every day onto it.
+
+00:00:46.584 --> 00:00:49.414
+A direction is a portfolio, and each day
+
+00:00:49.414 --> 00:00:52.881
+becomes one number, the return of that portfolio.
+
+00:00:53.281 --> 00:00:56.946
+Turn the direction, and the spread of these numbers changes.
+
+00:00:56.946 --> 00:01:00.001
+We want the direction in which the data move most.
+
+00:01:00.801 --> 00:01:05.870
+There, the covariance matrix only stretches the arrow, and does not turn it.
+
+00:01:05.870 --> 00:01:07.737
+The arrow is an eigenvector.
+
+00:01:07.737 --> 00:01:12.806
+The stretch is its eigenvalue, and it equals the variance in that direction.
+
+00:01:13.206 --> 00:01:18.364
+Here the two eigenvalues are two point nine one and zero point three four.
+
+00:01:18.364 --> 00:01:23.870
+So the first direction alone carries almost ninety percent of all the movement.
+
+00:01:24.770 --> 00:01:26.204
+Look at what it found.
+
+00:01:26.204 --> 00:01:29.464
+In the first component, both stocks rise together.
+
+00:01:29.464 --> 00:01:30.703
+That is the market.
+
+00:01:30.703 --> 00:01:33.506
+In the second, one moves against the other.
+
+00:01:33.506 --> 00:01:34.745
+That is the spread.
+
+00:01:35.145 --> 00:01:39.521
+When A gains two percent and B gains one, it is a market day.
+
+00:01:39.521 --> 00:01:41.530
+When A gains one and B loses
+
+00:01:41.530 --> 00:01:43.754
+one, it is a day of the spread.
+
+00:01:44.554 --> 00:01:46.646
+This changes how you see risk.
+
+00:01:46.646 --> 00:01:49.367
+Put half your money in A and half in B.
+
+00:01:49.367 --> 00:01:53.342
+Ninety-nine percent of the variance is still market risk.
+
+00:01:53.342 --> 00:01:56.202
+Holding both has diversified very little.
+
+00:01:57.002 --> 00:01:59.583
+In a large market, the first component
+
+00:01:59.583 --> 00:02:02.978
+explains a share equal to the average correlation.
+
+00:02:02.978 --> 00:02:05.763
+With two hundred stocks and a correlation
+
+00:02:05.763 --> 00:02:08.751
+of zero point three, that is thirty percent.
+
+00:02:09.551 --> 00:02:12.166
+The most famous case is interest rates.
+
+00:02:12.166 --> 00:02:15.854
+Three shapes appear, called level, slope and curvature.
+
+00:02:15.854 --> 00:02:20.548
+In our small illustration, they explain ninety-seven percent together.
+
+00:02:21.448 --> 00:02:22.676
+Now the warnings.
+
+00:02:22.676 --> 00:02:26.649
+The method follows variance, so the loudest stock wins.
+
+00:02:26.649 --> 00:02:32.862
+If the volatilities are very different, divide each stock by its own volatility first.
+
+00:02:33.262 --> 00:02:35.501
+And it knows nothing about profit.
+
+00:02:35.501 --> 00:02:38.992
+In pairs trading, the money is in the last component,
+
+00:02:38.992 --> 00:02:42.417
+the spread that barely moves and tends to come back.
+
+00:02:43.317 --> 00:02:45.031
+So do not count the stocks.
+
+00:02:45.031 --> 00:02:46.365
+Count the directions.
+
+00:02:46.965 --> 00:02:50.790
+Now open the chapter, and change the correlation yourself.
+

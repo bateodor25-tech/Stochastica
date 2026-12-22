@@ -1,0 +1,77 @@
+{
+"title": "Principal component analysis",
+"poster": [
+8,
+0.95
+],
+"lines": [
+[
+"You hold two hundred stocks. Their covariance matrix contains about twenty thousand different numbers. Nobody can look at them and understand anything.",
+0.4
+],
+[
+"Yet on most days, you can describe the market in one sentence. Everything fell, banks more than the rest.",
+0.4
+],
+[
+"You might think that two hundred stocks need two hundred explanations. They do not. A few hidden directions stand behind them, and principal component analysis finds them.",
+0.9
+],
+[
+"Take only two stocks. Each dot is one day. A has a daily volatility of one point five percent, B of one percent, and their correlation is zero point seven five.",
+0.4
+],
+[
+"Now choose a direction, and project every day onto it. A direction is a portfolio, and each day becomes one number, the return of that portfolio.",
+0.4
+],
+[
+"Turn the direction, and the spread of these numbers changes. We want the direction in which the data move most.",
+0.8
+],
+[
+"There, the covariance matrix only stretches the arrow, and does not turn it. The arrow is an eigenvector. The stretch is its eigenvalue, and it equals the variance in that direction.",
+0.4
+],
+[
+"Here the two eigenvalues are two point nine one and zero point three four. So the first direction alone carries almost ninety percent of all the movement.",
+0.9
+],
+[
+"Look at what it found. In the first component, both stocks rise together. That is the market. In the second, one moves against the other. That is the spread.",
+0.4
+],
+[
+"When A gains two percent and B gains one, it is a market day. When A gains one and B loses one, it is a day of the spread.",
+0.8
+],
+[
+"This changes how you see risk. Put half your money in A and half in B. Ninety-nine percent of the variance is still market risk. Holding both has diversified very little.",
+0.8
+],
+[
+"In a large market, the first component explains a share equal to the average correlation. With two hundred stocks and a correlation of zero point three, that is thirty percent.",
+0.8
+],
+[
+"The most famous case is interest rates. Three shapes appear, called level, slope and curvature. In our small illustration, they explain ninety-seven percent together.",
+0.9
+],
+[
+"Now the warnings. The method follows variance, so the loudest stock wins. If the volatilities are very different, divide each stock by its own volatility first.",
+0.4
+],
+[
+"And it knows nothing about profit. In pairs trading, the money is in the last component, the spread that barely moves and tends to come back.",
+0.9
+],
+[
+"So do not count the stocks. Count the directions.",
+0.6
+],
+[
+"Now open the chapter, and change the correlation yourself.",
+2.2
+]
+]
+}

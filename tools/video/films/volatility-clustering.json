@@ -1,0 +1,77 @@
+{
+"title": "Volatility clustering and GARCH",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"Will the market go up or down tomorrow? Nobody can tell you. Will tomorrow be a big day or a small day? That can be forecast.",
+0.8
+],
+[
+"The simplest model gives every day the same volatility. Its chart is an even band of noise.",
+0.4
+],
+[
+"Real markets look different. Quiet months are followed by quiet months, and wild weeks come in groups. Large changes tend to be followed by large changes, of either sign.",
+0.9
+],
+[
+"You can measure this. Compare each day with the days before it. The direction shows almost no correlation. The size does, and it fades slowly, over weeks and months.",
+0.8
+],
+[
+"So split every return into two parts. One is a size, which is known the evening before. The other is a random shock, which nobody knows.",
+0.8
+],
+[
+"The model called GARCH updates the size every evening. Tomorrow's variance is a weighted average of three opinions. The long-run level, what just happened, and what was believed yesterday.",
+0.4
+],
+[
+"In our example, the weights are two percent, ten percent, and eighty-eight percent.",
+0.9
+],
+[
+"Start on an average day, with a daily volatility of one point two six percent. Then the market falls by four percent.",
+0.4
+],
+[
+"The forecast for tomorrow jumps to one point seven four percent. The loss that is exceeded on one day in twenty rises from two point one to two point nine percent, overnight.",
+0.4
+],
+[
+"After that, the shock fades. Each day keeps ninety-eight percent of the extra variance. After thirty-four days, half of it is gone.",
+0.9
+],
+[
+"This is why the square-root rule fails. If you stretch tomorrow's volatility over a month, you get almost eight percent. The correct number is seven point six, because volatility returns to normal.",
+0.9
+],
+[
+"The model also holds a surprise. Every single shock comes from a bell curve. And still, the returns have fat tails.",
+0.4
+],
+[
+"The reason is mixing. Calm days have a narrow curve, wild days a wide one. Put them together, and the kurtosis is six, where a bell curve has three.",
+0.9
+],
+[
+"Where does it break? The return is squared, so a fall and a rise of four percent count the same. In stock markets, falls raise volatility more, so practitioners use asymmetric versions.",
+0.8
+],
+[
+"Be careful, too, when the last two weights add up to almost one. If the long-run level itself has changed, the model explains the change as a shock that hardly fades.",
+0.9
+],
+[
+"You cannot forecast the direction. You can forecast the size.",
+0.6
+],
+[
+"Now open the chapter, and move the memory yourself.",
+2.2
+]
+]
+}

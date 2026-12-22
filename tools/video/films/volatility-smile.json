@@ -1,0 +1,20 @@
+{"title":"Implied volatility and the smile","poster":[2,0.95],"lines":[
+["Take one share, and look at all of its options with the same expiry. For each strike, ask one question. Which volatility explains the market price?",0.8],
+["If the Black-Scholes model were right, every strike would give the same answer. You would see a flat line.",0.4],
+["Here is what you see instead. Twenty-three point four percent at a strike of ninety. Eighteen point four at one hundred. And sixteen point nine at one hundred and ten.",0.4],
+["One share cannot have three volatilities at once. So this curve must be telling us something else.",0.9],
+["First, what is this number? The implied volatility is the one that makes the formula match the market price. When volatility rises, the option price always rises. So every fair price has exactly one.",0.4],
+["There is no formula for it. A computer tries a value, compares the two prices, and tries again, until they agree.",0.9],
+["Now let us read the message. Take three calls, with strikes of seventy-nine, eighty and eighty-one. Buy the outer two, and sell the middle one twice. This pays only if the share ends close to eighty.",0.4],
+["So its price measures how likely that ending is. This market asks almost four times as much as the model with one flat volatility.",0.8],
+["Do the same at every strike, and you have drawn the whole distribution that the market uses. It is the bend of the call price, as the strike moves.",0.4],
+["Look at its left side. The chance of ending below eighty-five is four point four percent. The model says one point six.",0.8],
+["That is why the put with a strike of ninety costs sixty cents. With one flat volatility, it would cost twenty-five.",0.8],
+["Why the left side? Large sudden moves of an index are mostly down. When prices fall, volatility rises. And many funds buy insurance, while few naturally sell it.",0.8],
+["Before the crash of nineteen eighty-seven, the index smile was nearly flat. After that day, it never was again.",0.8],
+["So are these puts too expensive? Not necessarily. A fire insurance premium is also higher than the expected damage.",0.35],
+["The curve is not a forecast. It contains the price of fear. A chance of four point four percent in the prices may correspond to a real chance of two.",0.8],
+["This picture has a limit. With one year to expiry, many small shocks average out, and the smile flattens. Real smiles do not fade so fast. They need a volatility that is itself random.",0.9],
+["The smile is not an error in the prices. It is an error in the model that reads them.",0.6],
+["Now open the chapter, and remove the jumps yourself.",2.2]
+]}
