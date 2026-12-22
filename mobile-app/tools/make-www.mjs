@@ -6,6 +6,9 @@ const put=(f,b)=>{const p=path.join(W,f);fs.mkdirSync(path.dirname(p),{recursive
 const files=['assets','concepts','puzzles','simulators'].flatMap(d=>list(S,d)).concat(fs.readdirSync(S).filter(f=>f.endsWith('.html')));
 for(const f of files){let b=fs.readFileSync(path.join(S,f));if(f.endsWith('.html')){const up=/[\\/]/.test(f)?'../':'';b=b.toString().replace('initial-scale=1"','initial-scale=1, viewport-fit=cover"').replace('</head>',`<link rel="stylesheet" href="${up}app.css">\n<link rel="manifest" href="${up}manifest.webmanifest">\n<link rel="apple-touch-icon" href="${up}icon-180.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n</head>`).replace(/<script>(Q\.\w+\()/,`<script src="${up}app.js"></script>\n<script>$1`);
     if(f==='index.html')b=b.replace(/puzzles-count\.js/,'puzzles-app.js');}put(f,b);}
+/* lesson videos: pictures and subtitles travel with the app, the films themselves are streamed from the site */
+const V0=path.join(S,'video');if(fs.existsSync(V0))for(const f of fs.readdirSync(V0))if(/\.(jpg|js)$/.test(f))put('video/'+f,fs.readFileSync(path.join(V0,f)));
+fs.appendFileSync(path.join(W,'assets/js/config.js'),"\nQ.filmHost='https://bateodor25-tech.github.io/Stochastica/video/';\n");
 /* the home screen shows a puzzle by name */
 const {load}=await import('../../tools/load.mjs');const{Q}=load();put('assets/js/puzzles-app.js','Q.puzzles='+JSON.stringify(Q.puzzles.map(p=>({id:p.id,title:p.title,tease:p.tease})))+';Q.sims='+JSON.stringify(Q.sims.map(s=>({id:s.id})))+';\n');
 for(const f of fs.readdirSync(path.join(A,'src')))put(f,fs.readFileSync(path.join(A,'src',f)));

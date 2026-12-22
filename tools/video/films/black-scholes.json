@@ -1,0 +1,85 @@
+{
+"title": "The Black-Scholes formula",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"An option lets you buy a share later, at a price that is fixed today. If the share ends above that price, you keep the difference. If it ends below, the option pays nothing.",
+0.4
+],
+[
+"What is that right worth today? It seems to depend on where the share is going. And nobody knows that.",
+0.35
+],
+[
+"In nineteen seventy-three, Black and Scholes found a way around the problem. You do not need to know.",
+0.9
+],
+[
+"Here is the trick. You own one option. When the share moves a little, the option moves by a fraction of that. The fraction is called delta.",
+0.35
+],
+[
+"So you sell delta shares against it. If the share rises, the option gains what the shares lose. For the next instant, the noise cancels.",
+0.4
+],
+[
+"And something else leaves with the noise. The expected return of the share. It is not in the equation any more.",
+0.4
+],
+[
+"What remains has no risk. And something without risk can only earn the interest rate. Otherwise there would be free money.",
+0.8
+],
+[
+"So you can price the option in a pretend world, where the share simply grows at the interest rate.",
+0.35
+],
+[
+"In that world, the price is an average. Take every value the share could reach. Weight each payoff by its probability. Then discount it to today.",
+0.35
+],
+[
+"Below the strike, the option pays nothing. Above the strike, it pays the difference. Add it all up, and you get the formula.",
+0.9
+],
+[
+"The first part is the value today of the share you receive. The second part is the value today of the strike you pay.",
+0.4
+],
+[
+"Each part only counts if you exercise. N of d two is the chance of that, in the pretend world. And N of d one is delta, the number of shares in the hedge.",
+0.9
+],
+[
+"Now with numbers. The share and the strike are both one hundred. There is one year to go, interest is five percent, and volatility is twenty percent.",
+0.35
+],
+[
+"The chance of exercise is fifty-six percent. When it happens, you gain about nineteen sixty on average. Multiply, discount, and the option is worth ten forty-five.",
+0.9
+],
+[
+"Now turn up the volatility. The curve spreads to both sides. But the option only collects the good side, so its price goes up.",
+0.9
+],
+[
+"Is the formula true? It assumes one constant volatility, no jumps, and free trading at every moment. Every one of these is false.",
+0.35
+],
+[
+"So the market keeps it as a language. Traders quote a different volatility for every strike and every date.",
+0.9
+],
+[
+"Remove the risk, and what is left is an average.",
+0.6
+],
+[
+"Now open the chapter, and drag the strike yourself.",
+2.2
+]
+]
+}

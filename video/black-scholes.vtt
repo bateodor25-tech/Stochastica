@@ -1,0 +1,161 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.661
+An option lets you buy a share
+
+00:00:02.661 --> 00:00:05.146
+later, at a price that is fixed today.
+
+00:00:05.146 --> 00:00:09.069
+If the share ends above that price, you keep the difference.
+
+00:00:09.069 --> 00:00:11.815
+If it ends below, the option pays nothing.
+
+00:00:12.215 --> 00:00:14.130
+What is that right worth today?
+
+00:00:14.130 --> 00:00:17.034
+It seems to depend on where the share is going.
+
+00:00:17.034 --> 00:00:18.393
+And nobody knows that.
+
+00:00:18.743 --> 00:00:23.626
+In nineteen seventy-three, Black and Scholes found a way around the problem.
+
+00:00:23.626 --> 00:00:25.168
+You do not need to know.
+
+00:00:26.068 --> 00:00:27.247
+Here is the trick.
+
+00:00:27.247 --> 00:00:28.492
+You own one option.
+
+00:00:28.492 --> 00:00:33.079
+When the share moves a little, the option moves by a fraction of that.
+
+00:00:33.079 --> 00:00:34.979
+The fraction is called delta.
+
+00:00:35.329 --> 00:00:37.792
+So you sell delta shares against it.
+
+00:00:37.792 --> 00:00:41.761
+If the share rises, the option gains what the shares lose.
+
+00:00:41.761 --> 00:00:44.498
+For the next instant, the noise cancels.
+
+00:00:44.898 --> 00:00:47.601
+And something else leaves with the noise.
+
+00:00:47.601 --> 00:00:49.777
+The expected return of the share.
+
+00:00:49.777 --> 00:00:52.085
+It is not in the equation any more.
+
+00:00:52.485 --> 00:00:54.094
+What remains has no risk.
+
+00:00:54.094 --> 00:00:57.891
+And something without risk can only earn the interest rate.
+
+00:00:57.891 --> 00:01:00.208
+Otherwise there would be free money.
+
+00:01:01.008 --> 00:01:03.374
+So you can price the option in a pretend
+
+00:01:03.374 --> 00:01:06.746
+world, where the share simply grows at the interest rate.
+
+00:01:07.096 --> 00:01:09.697
+In that world, the price is an average.
+
+00:01:09.697 --> 00:01:12.299
+Take every value the share could reach.
+
+00:01:12.299 --> 00:01:14.834
+Weight each payoff by its probability.
+
+00:01:14.834 --> 00:01:16.568
+Then discount it to today.
+
+00:01:16.918 --> 00:01:19.525
+Below the strike, the option pays nothing.
+
+00:01:19.525 --> 00:01:22.071
+Above the strike, it pays the difference.
+
+00:01:22.071 --> 00:01:24.492
+Add it all up, and you get the formula.
+
+00:01:25.392 --> 00:01:29.233
+The first part is the value today of the share you receive.
+
+00:01:29.233 --> 00:01:32.944
+The second part is the value today of the strike you pay.
+
+00:01:33.344 --> 00:01:36.154
+Each part only counts if you exercise.
+
+00:01:36.154 --> 00:01:40.220
+N of d two is the chance of that, in the pretend world.
+
+00:01:40.220 --> 00:01:44.583
+And N of d one is delta, the number of shares in the hedge.
+
+00:01:45.483 --> 00:01:46.638
+Now with numbers.
+
+00:01:46.638 --> 00:01:49.764
+The share and the strike are both one hundred.
+
+00:01:49.764 --> 00:01:52.006
+There is one year to go, interest
+
+00:01:52.006 --> 00:01:55.403
+is five percent, and volatility is twenty percent.
+
+00:01:55.753 --> 00:01:58.983
+The chance of exercise is fifty-six percent.
+
+00:01:58.983 --> 00:02:03.241
+When it happens, you gain about nineteen sixty on average.
+
+00:02:03.241 --> 00:02:07.572
+Multiply, discount, and the option is worth ten forty-five.
+
+00:02:08.472 --> 00:02:10.325
+Now turn up the volatility.
+
+00:02:10.325 --> 00:02:12.522
+The curve spreads to both sides.
+
+00:02:12.522 --> 00:02:16.984
+But the option only collects the good side, so its price goes up.
+
+00:02:17.884 --> 00:02:19.349
+Is the formula true?
+
+00:02:19.349 --> 00:02:25.135
+It assumes one constant volatility, no jumps, and free trading at every moment.
+
+00:02:25.135 --> 00:02:27.186
+Every one of these is false.
+
+00:02:27.536 --> 00:02:29.858
+So the market keeps it as a language.
+
+00:02:29.858 --> 00:02:34.188
+Traders quote a different volatility for every strike and every date.
+
+00:02:35.088 --> 00:02:38.181
+Remove the risk, and what is left is an average.
+
+00:02:38.781 --> 00:02:42.094
+Now open the chapter, and drag the strike yourself.
+

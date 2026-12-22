@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.749
+Take something very lopsided.
+
+00:00:02.749 --> 00:00:04.727
+A waiting time, for example.
+
+00:00:04.727 --> 00:00:07.976
+Most waits are short, and a few are very long.
+
+00:00:08.326 --> 00:00:12.215
+Now take five of them, and write down only their average.
+
+00:00:12.215 --> 00:00:14.740
+Then do it again, thousands of times.
+
+00:00:15.090 --> 00:00:17.165
+What shape do those averages make?
+
+00:00:18.065 --> 00:00:20.972
+With one draw at a time, you see the raw shape.
+
+00:00:20.972 --> 00:00:23.137
+Nothing about it looks like a bell.
+
+00:00:23.487 --> 00:00:25.981
+With two, the spike at zero is gone.
+
+00:00:25.981 --> 00:00:27.782
+With five, a hump appears.
+
+00:00:27.782 --> 00:00:30.761
+With thirty, it is close to a perfect bell.
+
+00:00:31.561 --> 00:00:34.318
+And it hardly matters where you start.
+
+00:00:34.318 --> 00:00:37.729
+Coin flips, a flat distribution, waiting times.
+
+00:00:37.729 --> 00:00:40.196
+As long as the variance is finite,
+
+00:00:40.196 --> 00:00:42.953
+the averages end up on the same curve.
+
+00:00:43.303 --> 00:00:45.442
+This is the central limit theorem.
+
+00:00:46.342 --> 00:00:47.543
+Why does it happen?
+
+00:00:47.543 --> 00:00:48.681
+Think of two dice.
+
+00:00:48.681 --> 00:00:51.147
+There is only one way to roll a twelve,
+
+00:00:51.147 --> 00:00:53.613
+but there are six ways to roll a seven.
+
+00:00:53.963 --> 00:00:58.274
+The middle can be reached in many ways, the edges in almost none.
+
+00:00:58.274 --> 00:01:01.192
+And every die you add blurs the shape again.
+
+00:01:01.542 --> 00:01:04.927
+The odd details fade, until only the bell is left.
+
+00:01:04.927 --> 00:01:07.635
+Add two bells, and you get another bell.
+
+00:01:07.635 --> 00:01:09.801
+There is nothing left to smooth.
+
+00:01:10.601 --> 00:01:11.889
+One detail matters.
+
+00:01:11.889 --> 00:01:16.500
+The misses of an average shrink, like one over the square root of n.
+
+00:01:16.500 --> 00:01:20.094
+To see their shape, you divide by the standard error.
+
+00:01:20.444 --> 00:01:25.173
+After that, the centre is always zero, and the spread is always one.
+
+00:01:25.173 --> 00:01:27.399
+Only the shape can still change.
+
+00:01:28.199 --> 00:01:31.258
+And then one curve answers many questions.
+
+00:01:31.258 --> 00:01:36.285
+A strategy earns a tenth per trade, with a standard deviation of two.
+
+00:01:36.285 --> 00:01:39.854
+After four hundred trades, the expected profit is
+
+00:01:39.854 --> 00:01:43.569
+forty, and the standard deviation is forty as well.
+
+00:01:43.919 --> 00:01:47.262
+So the chance of a loss is about sixteen percent.
+
+00:01:47.262 --> 00:01:51.151
+You have a real edge, and still you lose one time in six.
+
+00:01:52.051 --> 00:01:53.145
+Now the warning.
+
+00:01:53.145 --> 00:01:54.648
+The centre fits first.
+
+00:01:54.648 --> 00:01:58.408
+The tail comes last, and tails are where money is lost.
+
+00:01:58.758 --> 00:02:01.416
+Take averages of five waiting times.
+
+00:02:01.416 --> 00:02:07.395
+The real chance of landing three deviations above the mean is almost one percent.
+
+00:02:07.395 --> 00:02:09.979
+The bell promises seven times less.
+
+00:02:10.329 --> 00:02:14.441
+Even with a hundred draws, it is still wrong by a factor of two.
+
+00:02:15.241 --> 00:02:18.284
+And the theorem needs independent pieces.
+
+00:02:18.284 --> 00:02:23.184
+A thousand loans in one economy are not a thousand separate draws.
+
+00:02:23.184 --> 00:02:25.559
+In a crisis, they fall together.
+
+00:02:26.459 --> 00:02:29.860
+So trust the bell in the centre, and doubt it in the tail.
+
+00:02:30.460 --> 00:02:33.710
+Now open the chapter, and add the draws yourself.
+

@@ -20,6 +20,7 @@ assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js hol
 assets/css/noir.css              the whole design
 tools/build.mjs                  writes the HTML shells and assets/js/index.js
 tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, length
+video/, tools/video/             the lesson films and how they are made (docs/VIDEOS.md)
 mobile-app/                      the phone app: a layer over the same pages (see its README)
 tests/run.mjs                    maths checks, one *.test.mjs per part
 ```

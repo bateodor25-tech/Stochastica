@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.023
+You know how a random quantity moves.
+
+00:00:03.023 --> 00:00:07.354
+And you hold something that depends on it, like an option on a share.
+
+00:00:07.354 --> 00:00:09.174
+How does that something move?
+
+00:00:09.774 --> 00:00:12.571
+For smooth motion, calculus has an answer.
+
+00:00:12.571 --> 00:00:14.436
+It is called the chain rule.
+
+00:00:14.436 --> 00:00:16.900
+You take the slope, times the change.
+
+00:00:17.300 --> 00:00:20.311
+Try it on a random path, and it goes wrong.
+
+00:00:20.311 --> 00:00:23.533
+The white line is the square of a random path.
+
+00:00:23.533 --> 00:00:26.474
+The blue line is what the chain rule says.
+
+00:00:26.474 --> 00:00:27.665
+They drift apart.
+
+00:00:28.065 --> 00:00:30.115
+And smaller steps do not help.
+
+00:00:30.115 --> 00:00:34.899
+After one unit of time, the gap is about one, however finely you look.
+
+00:00:35.799 --> 00:00:38.928
+To see why, stand on a curve that bends upwards.
+
+00:00:38.928 --> 00:00:42.775
+Take a step to the left or to the right, with equal chance.
+
+00:00:43.125 --> 00:00:46.152
+One landing point is lower, and one is higher.
+
+00:00:46.152 --> 00:00:49.641
+But their average is above the place where you stood.
+
+00:00:49.641 --> 00:00:50.891
+The bend lifts you.
+
+00:00:51.241 --> 00:00:54.989
+The lift is one half, times the bend, times the step squared.
+
+00:00:55.789 --> 00:01:00.380
+For smooth motion, the squared steps vanish when the steps get small.
+
+00:01:00.380 --> 00:01:03.440
+That is why ordinary calculus can ignore them.
+
+00:01:03.790 --> 00:01:07.892
+But a random path shakes so hard that its squared steps add up.
+
+00:01:07.892 --> 00:01:10.821
+And they add up to something you can predict.
+
+00:01:10.821 --> 00:01:11.928
+The elapsed time.
+
+00:01:12.278 --> 00:01:14.853
+With a few steps, it is a matter of luck.
+
+00:01:14.853 --> 00:01:17.804
+With thousands of steps, it is a straight line.
+
+00:01:17.804 --> 00:01:20.630
+Randomness has turned into something certain.
+
+00:01:21.530 --> 00:01:25.197
+Put that into the chain rule, and you have Itô's lemma.
+
+00:01:25.197 --> 00:01:27.530
+The slope, times the random change.
+
+00:01:27.530 --> 00:01:31.130
+Plus one half of the bend, times the time that passed.
+
+00:01:31.530 --> 00:01:34.850
+The first part is luck, and on average it is zero.
+
+00:01:34.850 --> 00:01:38.634
+The second part is the lift, and it does not average out.
+
+00:01:39.434 --> 00:01:41.015
+Go back to the square.
+
+00:01:41.015 --> 00:01:43.962
+The slope part alone gives about a tenth.
+
+00:01:43.962 --> 00:01:45.830
+The elapsed time adds one.
+
+00:01:45.830 --> 00:01:48.202
+That makes one point one, and the
+
+00:01:48.202 --> 00:01:51.077
+path really ends at one point zero nine.
+
+00:01:51.977 --> 00:01:54.638
+Now the case behind every stock model.
+
+00:01:54.638 --> 00:01:57.159
+Take the logarithm of a share price.
+
+00:01:57.159 --> 00:02:01.990
+The logarithm bends downwards, so here the correction pulls you down.
+
+00:02:02.340 --> 00:02:05.732
+Its growth is mu, minus half of sigma squared.
+
+00:02:05.732 --> 00:02:10.894
+Volatility costs you growth, and the lemma tells you exactly how much.
+
+00:02:11.794 --> 00:02:15.422
+For the owner of a hedged option, the same term is gamma.
+
+00:02:15.422 --> 00:02:18.159
+It is the money earned from movement alone.
+
+00:02:18.959 --> 00:02:19.883
+Two warnings.
+
+00:02:19.883 --> 00:02:23.151
+The curve must be smooth, so the rule fails at
+
+00:02:23.151 --> 00:02:26.704
+a corner, like an option at the moment it expires.
+
+00:02:26.704 --> 00:02:28.622
+And the path must not jump.
+
+00:02:29.522 --> 00:02:32.230
+So when something shakes, follow the slope.
+
+00:02:32.230 --> 00:02:33.678
+Then add half the bend.
+
+00:02:34.278 --> 00:02:38.192
+Now open the chapter, and change the number of steps yourself.
+

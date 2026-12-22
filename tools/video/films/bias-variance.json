@@ -1,0 +1,89 @@
+{
+"title": "Overfitting: bias and variance",
+"poster": [
+1,
+0.95
+],
+"lines": [
+[
+"You have a signal, and twenty months of data. You want to predict next month's return.",
+0.35
+],
+[
+"A straight line explains a little. A curve explains more. With twelve terms, it runs close to nearly every point, and the backtest looks wonderful.",
+0.4
+],
+[
+"Then you trade it, and it loses. What happened?",
+0.8
+],
+[
+"The model did not break. It learned the noise. And noise does not repeat.",
+0.4
+],
+[
+"Here is the truth behind the data. Every point is that truth, plus some luck. A good model finds the curve. A model with too much freedom also memorises the luck.",
+0.9
+],
+[
+"There are two ways to be wrong. The first is called bias. A straight line cannot bend, so it misses in every sample. More data does not cure it.",
+0.4
+],
+[
+"The second is called variance. A very flexible curve follows the luck of the sample it saw. Give it another sample, and you get another curve.",
+0.4
+],
+[
+"Between them is a model that is flexible enough, and calm enough.",
+0.8
+],
+[
+"The error on new data is the sum of three parts. Bias squared, plus variance, plus noise that nobody can remove.",
+0.8
+],
+[
+"Now draw the error for every level of complexity. The error on old data only goes down. It can never warn you.",
+0.4
+],
+[
+"The error on new data falls at first, and then it rises. The best model sits at the bottom. Here, that is degree three.",
+0.4
+],
+[
+"Go from degree three to degree twelve. The error in the backtest falls by more than half. The real error grows by half.",
+0.9
+],
+[
+"There is a simple rule behind this. Every parameter flatters the old error, and hurts the new one by the same amount. What counts is parameters per observation.",
+0.4
+],
+[
+"Ten parameters are nothing for a million data points. For sixty months, they are fatal.",
+0.9
+],
+[
+"But in real life you never see the truth. So how do you find the bottom? Hide some of your data. Fit on the rest, predict the hidden part, and repeat.",
+0.4
+],
+[
+"In finance, respect the arrow of time. Train on the past, and test on what comes after.",
+0.8
+],
+[
+"There is a second cure. Keep the model, but make large coefficients expensive. This is called ridge. You buy a little bias, and sell a lot of variance.",
+0.9
+],
+[
+"One last trap. Every time you look at the test result and change the model, the test data becomes training data.",
+0.8
+],
+[
+"So judge a model by what it has not seen. And look only once.",
+0.6
+],
+[
+"Now open the chapter, and add the degrees yourself.",
+2.2
+]
+]
+}

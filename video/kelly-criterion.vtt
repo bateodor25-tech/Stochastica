@@ -1,0 +1,188 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.871
+You have found a bet with an edge.
+
+00:00:02.871 --> 00:00:07.404
+A coin that lands heads sixty percent of the time, and pays even money.
+
+00:00:07.754 --> 00:00:10.100
+Nobody disputes that you should play.
+
+00:00:10.100 --> 00:00:14.158
+The question is, how much of your money do you put on each flip?
+
+00:00:14.958 --> 00:00:17.404
+Two obvious answers are both wrong.
+
+00:00:17.404 --> 00:00:20.688
+If you bet everything, one tails ends the game.
+
+00:00:20.688 --> 00:00:23.693
+In a long game, a tails is certain to come.
+
+00:00:24.143 --> 00:00:28.059
+If you bet a token amount, your edge earns almost nothing.
+
+00:00:28.059 --> 00:00:30.557
+Somewhere between lies the best size.
+
+00:00:31.357 --> 00:00:32.537
+Here is the key.
+
+00:00:32.537 --> 00:00:36.742
+You stake the same fraction of what you have, every time.
+
+00:00:36.742 --> 00:00:38.586
+So money does not add up.
+
+00:00:38.586 --> 00:00:39.619
+It multiplies.
+
+00:00:40.019 --> 00:00:41.347
+Say you stake half.
+
+00:00:41.347 --> 00:00:41.906
+You win:
+
+00:00:41.906 --> 00:00:43.094
+up fifty percent.
+
+00:00:43.094 --> 00:00:43.723
+You lose:
+
+00:00:43.723 --> 00:00:45.051
+down fifty percent.
+
+00:00:45.401 --> 00:00:49.182
+One win, one loss, and you are not back where you started.
+
+00:00:49.182 --> 00:00:52.051
+You have seventy-five left out of a hundred.
+
+00:00:52.851 --> 00:00:56.909
+After many flips, the order of wins and losses disappears.
+
+00:00:56.909 --> 00:00:59.148
+Only the number of wins matters.
+
+00:00:59.498 --> 00:01:03.790
+And the law of large numbers settles that number, at sixty percent.
+
+00:01:04.140 --> 00:01:07.654
+So the growth you actually experience becomes one fixed
+
+00:01:07.654 --> 00:01:11.167
+number, and it depends only on the fraction you choose.
+
+00:01:11.967 --> 00:01:15.266
+Draw that growth for every fraction, and you get a hill.
+
+00:01:15.766 --> 00:01:17.410
+At zero, nothing happens.
+
+00:01:17.410 --> 00:01:20.501
+Then the curve rises, because you have an edge.
+
+00:01:20.851 --> 00:01:23.013
+At the top, the slope is zero.
+
+00:01:23.013 --> 00:01:26.834
+Solve for that point, and you get the Kelly fraction:
+
+00:01:26.834 --> 00:01:29.068
+your edge, divided by the odds.
+
+00:01:29.518 --> 00:01:33.229
+For our coin, that is sixty percent minus forty percent.
+
+00:01:33.229 --> 00:01:34.620
+Stake twenty percent.
+
+00:01:35.520 --> 00:01:36.503
+Now keep going.
+
+00:01:36.503 --> 00:01:39.189
+Every single bet is still in your favour.
+
+00:01:39.189 --> 00:01:41.024
+But the growth is shrinking.
+
+00:01:41.424 --> 00:01:44.505
+At about double the Kelly fraction, it is gone.
+
+00:01:44.505 --> 00:01:46.668
+All the risk, none of the reward.
+
+00:01:47.068 --> 00:01:49.365
+Go further, and in the long run you
+
+00:01:49.365 --> 00:01:51.924
+lose money, with an edge on every flip.
+
+00:01:52.824 --> 00:01:54.081
+Watch four players.
+
+00:01:54.081 --> 00:01:56.464
+They see the same two hundred flips.
+
+00:01:56.464 --> 00:01:58.648
+Only their bet size is different.
+
+00:02:00.248 --> 00:02:04.960
+At ten percent, the typical player ends with twenty times the money.
+
+00:02:04.960 --> 00:02:07.385
+At twenty percent, fifty-six times.
+
+00:02:07.785 --> 00:02:10.400
+At forty percent, less than at the start.
+
+00:02:10.400 --> 00:02:13.270
+And at fifty percent, almost nothing is left.
+
+00:02:14.170 --> 00:02:15.279
+Here is the trap.
+
+00:02:15.279 --> 00:02:18.215
+At fifty percent, the average result is about
+
+00:02:18.215 --> 00:02:21.151
+a hundred and ninety million times the money.
+
+00:02:21.551 --> 00:02:25.696
+The average is enormous, and the typical player is broke.
+
+00:02:25.696 --> 00:02:29.987
+A handful of impossibly lucky runs carry the whole average.
+
+00:02:30.887 --> 00:02:34.070
+In real life, you never know the edge exactly.
+
+00:02:34.070 --> 00:02:37.253
+Suppose the coin is really fifty-five percent.
+
+00:02:37.253 --> 00:02:41.959
+Then the best stake is ten percent, and at twenty, you earn nothing.
+
+00:02:42.409 --> 00:02:44.718
+And the hill is steeper on the right.
+
+00:02:44.718 --> 00:02:46.841
+So professionals stay on the left.
+
+00:02:46.841 --> 00:02:51.522
+Half Kelly keeps three quarters of the growth, and cuts the swings in half.
+
+00:02:52.422 --> 00:02:52.635
+So:
+
+00:02:52.635 --> 00:02:55.268
+stake your edge, divided by the odds.
+
+00:02:55.268 --> 00:02:56.335
+Then take less.
+
+00:02:56.935 --> 00:03:00.315
+Now open the chapter, and move the slider yourself.
+

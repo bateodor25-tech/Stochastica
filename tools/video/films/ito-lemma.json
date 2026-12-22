@@ -1,0 +1,85 @@
+{
+"title": "Itô’s lemma",
+"poster": [
+14,
+0.97
+],
+"lines": [
+[
+"You know how a random quantity moves. And you hold something that depends on it, like an option on a share. How does that something move?",
+0.6
+],
+[
+"For smooth motion, calculus has an answer. It is called the chain rule. You take the slope, times the change.",
+0.4
+],
+[
+"Try it on a random path, and it goes wrong. The white line is the square of a random path. The blue line is what the chain rule says. They drift apart.",
+0.4
+],
+[
+"And smaller steps do not help. After one unit of time, the gap is about one, however finely you look.",
+0.9
+],
+[
+"To see why, stand on a curve that bends upwards. Take a step to the left or to the right, with equal chance.",
+0.35
+],
+[
+"One landing point is lower, and one is higher. But their average is above the place where you stood. The bend lifts you.",
+0.35
+],
+[
+"The lift is one half, times the bend, times the step squared.",
+0.8
+],
+[
+"For smooth motion, the squared steps vanish when the steps get small. That is why ordinary calculus can ignore them.",
+0.35
+],
+[
+"But a random path shakes so hard that its squared steps add up. And they add up to something you can predict. The elapsed time.",
+0.35
+],
+[
+"With a few steps, it is a matter of luck. With thousands of steps, it is a straight line. Randomness has turned into something certain.",
+0.9
+],
+[
+"Put that into the chain rule, and you have Itô's lemma. The slope, times the random change. Plus one half of the bend, times the time that passed.",
+0.4
+],
+[
+"The first part is luck, and on average it is zero. The second part is the lift, and it does not average out.",
+0.8
+],
+[
+"Go back to the square. The slope part alone gives about a tenth. The elapsed time adds one. That makes one point one, and the path really ends at one point zero nine.",
+0.9
+],
+[
+"Now the case behind every stock model. Take the logarithm of a share price. The logarithm bends downwards, so here the correction pulls you down.",
+0.35
+],
+[
+"Its growth is mu, minus half of sigma squared. Volatility costs you growth, and the lemma tells you exactly how much.",
+0.9
+],
+[
+"For the owner of a hedged option, the same term is gamma. It is the money earned from movement alone.",
+0.8
+],
+[
+"Two warnings. The curve must be smooth, so the rule fails at a corner, like an option at the moment it expires. And the path must not jump.",
+0.9
+],
+[
+"So when something shakes, follow the slope. Then add half the bend.",
+0.6
+],
+[
+"Now open the chapter, and change the number of steps yourself.",
+2.2
+]
+]
+}

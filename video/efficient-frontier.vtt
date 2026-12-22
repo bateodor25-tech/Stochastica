@@ -1,0 +1,164 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.175
+You have three assets.
+
+00:00:02.175 --> 00:00:05.259
+They are expected to return eight, twelve, and
+
+00:00:05.259 --> 00:00:08.210
+five percent, and each one has its own risk.
+
+00:00:08.210 --> 00:00:10.087
+How much do you put in each?
+
+00:00:10.487 --> 00:00:12.458
+Put every mix on one chart.
+
+00:00:12.458 --> 00:00:15.596
+Risk goes to the right, and return goes up.
+
+00:00:15.596 --> 00:00:17.421
+Every dot is a portfolio.
+
+00:00:17.771 --> 00:00:19.368
+Now look at the left edge.
+
+00:00:19.368 --> 00:00:23.055
+There are mixes with less risk than the safest single asset.
+
+00:00:23.855 --> 00:00:25.287
+How is that possible?
+
+00:00:25.287 --> 00:00:27.469
+The assets do not move together.
+
+00:00:27.469 --> 00:00:31.833
+When one falls, another may rise, and part of the noise cancels.
+
+00:00:32.233 --> 00:00:34.922
+The return of a mix is a plain average.
+
+00:00:34.922 --> 00:00:36.439
+The risk is different.
+
+00:00:36.439 --> 00:00:40.713
+If two assets move in step, mixing them draws a straight line.
+
+00:00:40.713 --> 00:00:44.436
+Lower the correlation, and the line bends to the left.
+
+00:00:45.336 --> 00:00:46.910
+Now keep only the best.
+
+00:00:46.910 --> 00:00:51.426
+For every return you ask for, take the mix with the smallest risk.
+
+00:00:51.426 --> 00:00:53.205
+That edge is the frontier.
+
+00:00:53.205 --> 00:00:55.395
+Nothing lives to the left of it.
+
+00:00:55.795 --> 00:00:59.583
+Harry Markowitz wrote this down in nineteen fifty-two.
+
+00:00:59.583 --> 00:01:02.739
+Make the variance as small as possible, for a
+
+00:01:02.739 --> 00:01:05.966
+given return, with weights that add up to one.
+
+00:01:06.366 --> 00:01:09.727
+The tip on the left is the mix with the least risk.
+
+00:01:09.727 --> 00:01:11.771
+Here it is about eight percent.
+
+00:01:11.771 --> 00:01:15.198
+To find it, you do not need expected returns at all.
+
+00:01:16.098 --> 00:01:19.583
+Now add cash, which pays three percent without risk.
+
+00:01:19.583 --> 00:01:21.593
+Put a ruler on that point, and
+
+00:01:21.593 --> 00:01:24.475
+turn it upwards, until it leaves the cloud.
+
+00:01:24.825 --> 00:01:28.515
+The last point it touches is the tangency portfolio.
+
+00:01:28.515 --> 00:01:31.353
+It has the best return per unit of risk.
+
+00:01:31.753 --> 00:01:36.326
+In this model, cautious and bold investors all hold that same mix.
+
+00:01:36.326 --> 00:01:39.583
+They only differ in how much they keep in cash.
+
+00:01:39.983 --> 00:01:41.621
+And look at asset three.
+
+00:01:41.621 --> 00:01:44.556
+It is the dull one, with the lowest return.
+
+00:01:44.556 --> 00:01:49.539
+Yet it gets almost half of the money, because it moves against asset two.
+
+00:01:50.439 --> 00:01:51.898
+Now the real problem.
+
+00:01:51.898 --> 00:01:55.165
+The maths is exact, but the inputs are guesses.
+
+00:01:55.515 --> 00:01:58.936
+Raise one expected return by a single point, from
+
+00:01:58.936 --> 00:02:02.147
+eight percent to nine, and the best mix jumps.
+
+00:02:02.497 --> 00:02:04.616
+And one point is a small error.
+
+00:02:04.616 --> 00:02:07.281
+After twenty years of data, that number
+
+00:02:07.281 --> 00:02:10.356
+is still uncertain by more than three points.
+
+00:02:10.756 --> 00:02:15.307
+So the optimiser puts the most money where the errors look best.
+
+00:02:15.307 --> 00:02:17.867
+With five years of data, it promises
+
+00:02:17.867 --> 00:02:20.782
+a Sharpe ratio of zero point eight eight.
+
+00:02:20.782 --> 00:02:23.698
+What you truly get is zero point two six.
+
+00:02:24.098 --> 00:02:26.249
+One third in each asset, with no
+
+00:02:26.249 --> 00:02:29.006
+data at all, gives zero point four eight.
+
+00:02:29.806 --> 00:02:32.353
+That is why people limit the weights,
+
+00:02:32.353 --> 00:02:36.483
+shrink the estimates, or ignore expected returns altogether.
+
+00:02:37.383 --> 00:02:39.418
+So mix things that move apart.
+
+00:02:39.418 --> 00:02:40.911
+And doubt the promise.
+
+00:02:41.511 --> 00:02:44.903
+Now open the chapter, and bend the frontier yourself.
+

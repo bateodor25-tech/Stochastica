@@ -1,0 +1,113 @@
+{
+"title": "The Kelly criterion",
+"poster": [
+18,
+0.9
+],
+"lines": [
+[
+"You have found a bet with an edge. A coin that lands heads sixty percent of the time, and pays even money.",
+0.35
+],
+[
+"Nobody disputes that you should play. The question is, how much of your money do you put on each flip?",
+0.8
+],
+[
+"Two obvious answers are both wrong. If you bet everything, one tails ends the game. In a long game, a tails is certain to come.",
+0.45
+],
+[
+"If you bet a token amount, your edge earns almost nothing. Somewhere between lies the best size.",
+0.8
+],
+[
+"Here is the key. You stake the same fraction of what you have, every time. So money does not add up. It multiplies.",
+0.4
+],
+[
+"Say you stake half. You win: up fifty percent. You lose: down fifty percent.",
+0.35
+],
+[
+"One win, one loss, and you are not back where you started. You have seventy-five left out of a hundred.",
+0.8
+],
+[
+"After many flips, the order of wins and losses disappears. Only the number of wins matters.",
+0.35
+],
+[
+"And the law of large numbers settles that number, at sixty percent.",
+0.35
+],
+[
+"So the growth you actually experience becomes one fixed number, and it depends only on the fraction you choose.",
+0.8
+],
+[
+"Draw that growth for every fraction, and you get a hill.",
+0.5
+],
+[
+"At zero, nothing happens. Then the curve rises, because you have an edge.",
+0.35
+],
+[
+"At the top, the slope is zero. Solve for that point, and you get the Kelly fraction: your edge, divided by the odds.",
+0.45
+],
+[
+"For our coin, that is sixty percent minus forty percent. Stake twenty percent.",
+0.9
+],
+[
+"Now keep going. Every single bet is still in your favour. But the growth is shrinking.",
+0.4
+],
+[
+"At about double the Kelly fraction, it is gone. All the risk, none of the reward.",
+0.4
+],
+[
+"Go further, and in the long run you lose money, with an edge on every flip.",
+0.9
+],
+[
+"Watch four players. They see the same two hundred flips. Only their bet size is different.",
+1.6
+],
+[
+"At ten percent, the typical player ends with twenty times the money. At twenty percent, fifty-six times.",
+0.4
+],
+[
+"At forty percent, less than at the start. And at fifty percent, almost nothing is left.",
+0.9
+],
+[
+"Here is the trap. At fifty percent, the average result is about a hundred and ninety million times the money.",
+0.4
+],
+[
+"The average is enormous, and the typical player is broke. A handful of impossibly lucky runs carry the whole average.",
+0.9
+],
+[
+"In real life, you never know the edge exactly. Suppose the coin is really fifty-five percent. Then the best stake is ten percent, and at twenty, you earn nothing.",
+0.45
+],
+[
+"And the hill is steeper on the right. So professionals stay on the left. Half Kelly keeps three quarters of the growth, and cuts the swings in half.",
+0.9
+],
+[
+"So: stake your edge, divided by the odds. Then take less.",
+0.6
+],
+[
+"Now open the chapter, and move the slider yourself.",
+2.2
+]
+]
+}

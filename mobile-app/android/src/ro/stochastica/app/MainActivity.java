@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.content.pm.ActivityInfo;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -26,10 +28,12 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
     private static final int SAVE = 1, OPEN = 2;
     private static final Map<String, String> TYPES = new HashMap<>();
-    static { TYPES.put("html", "text/html"); TYPES.put("js", "text/javascript"); TYPES.put("css", "text/css"); TYPES.put("png", "image/png"); TYPES.put("webmanifest", "application/manifest+json"); }
+    static { TYPES.put("html", "text/html"); TYPES.put("js", "text/javascript"); TYPES.put("css", "text/css"); TYPES.put("png", "image/png"); TYPES.put("jpg", "image/jpeg"); TYPES.put("webmanifest", "application/manifest+json"); }
     private WebView web;
     private String pending;
     private ValueCallback<Uri[]> chosen;
+    private View film;
+    private WebChromeClient.CustomViewCallback filmDone;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -55,6 +59,15 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            /* a lesson video in full screen: turn the phone and hide the bars */
+            @Override public void onShowCustomView(View v, CustomViewCallback done) {
+                if (film != null) { done.onCustomViewHidden(); return; }
+                film = v; filmDone = done; v.setBackgroundColor(0xFF000000);
+                ((ViewGroup) getWindow().getDecorView()).addView(v, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                v.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+            }
+            @Override public void onHideCustomView() { closeFilm(); }
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> done, FileChooserParams p) {
                 if (chosen != null) chosen.onReceiveValue(null);
                 chosen = done;
@@ -64,6 +77,14 @@ public class MainActivity extends Activity {
             }
         });
         if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+    }
+
+    private void closeFilm() {
+        if (film == null) return;
+        ((ViewGroup) getWindow().getDecorView()).removeView(film);
+        film = null; WebChromeClient.CustomViewCallback done = filmDone; filmDone = null;
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        if (done != null) done.onCustomViewHidden();
     }
 
     private WebResourceResponse asset(String path) {
@@ -102,5 +123,5 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); web.onResume(); }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
     @SuppressWarnings("deprecation")
-    @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+    @Override public void onBackPressed() { if (film != null) closeFilm(); else if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
 }

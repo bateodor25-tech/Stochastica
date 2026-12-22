@@ -1,0 +1,170 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.434
+You have a signal, and twenty months of data.
+
+00:00:03.434 --> 00:00:05.864
+You want to predict next month's return.
+
+00:00:06.214 --> 00:00:08.468
+A straight line explains a little.
+
+00:00:08.468 --> 00:00:09.927
+A curve explains more.
+
+00:00:09.927 --> 00:00:12.248
+With twelve terms, it runs close to
+
+00:00:12.248 --> 00:00:15.762
+nearly every point, and the backtest looks wonderful.
+
+00:00:16.162 --> 00:00:18.133
+Then you trade it, and it loses.
+
+00:00:18.133 --> 00:00:18.996
+What happened?
+
+00:00:19.796 --> 00:00:21.431
+The model did not break.
+
+00:00:21.431 --> 00:00:22.862
+It learned the noise.
+
+00:00:22.862 --> 00:00:24.633
+And noise does not repeat.
+
+00:00:25.033 --> 00:00:27.446
+Here is the truth behind the data.
+
+00:00:27.446 --> 00:00:30.428
+Every point is that truth, plus some luck.
+
+00:00:30.428 --> 00:00:32.486
+A good model finds the curve.
+
+00:00:32.486 --> 00:00:36.319
+A model with too much freedom also memorises the luck.
+
+00:00:37.219 --> 00:00:39.341
+There are two ways to be wrong.
+
+00:00:39.341 --> 00:00:41.052
+The first is called bias.
+
+00:00:41.052 --> 00:00:45.022
+A straight line cannot bend, so it misses in every sample.
+
+00:00:45.022 --> 00:00:46.870
+More data does not cure it.
+
+00:00:47.270 --> 00:00:49.208
+The second is called variance.
+
+00:00:49.208 --> 00:00:53.085
+A very flexible curve follows the luck of the sample it saw.
+
+00:00:53.085 --> 00:00:56.316
+Give it another sample, and you get another curve.
+
+00:00:56.716 --> 00:01:00.766
+Between them is a model that is flexible enough, and calm enough.
+
+00:01:01.566 --> 00:01:05.090
+The error on new data is the sum of three parts.
+
+00:01:05.090 --> 00:01:09.715
+Bias squared, plus variance, plus noise that nobody can remove.
+
+00:01:10.515 --> 00:01:14.043
+Now draw the error for every level of complexity.
+
+00:01:14.043 --> 00:01:16.706
+The error on old data only goes down.
+
+00:01:16.706 --> 00:01:18.290
+It can never warn you.
+
+00:01:18.690 --> 00:01:22.641
+The error on new data falls at first, and then it rises.
+
+00:01:22.641 --> 00:01:25.039
+The best model sits at the bottom.
+
+00:01:25.039 --> 00:01:26.944
+Here, that is degree three.
+
+00:01:27.344 --> 00:01:30.005
+Go from degree three to degree twelve.
+
+00:01:30.005 --> 00:01:33.506
+The error in the backtest falls by more than half.
+
+00:01:33.506 --> 00:01:35.536
+The real error grows by half.
+
+00:01:36.436 --> 00:01:38.800
+There is a simple rule behind this.
+
+00:01:38.800 --> 00:01:41.705
+Every parameter flatters the old error, and
+
+00:01:41.705 --> 00:01:44.204
+hurts the new one by the same amount.
+
+00:01:44.204 --> 00:01:47.041
+What counts is parameters per observation.
+
+00:01:47.441 --> 00:01:50.959
+Ten parameters are nothing for a million data points.
+
+00:01:50.959 --> 00:01:53.150
+For sixty months, they are fatal.
+
+00:01:54.050 --> 00:01:56.691
+But in real life you never see the truth.
+
+00:01:56.691 --> 00:01:58.623
+So how do you find the bottom?
+
+00:01:58.623 --> 00:02:00.105
+Hide some of your data.
+
+00:02:00.105 --> 00:02:03.519
+Fit on the rest, predict the hidden part, and repeat.
+
+00:02:03.919 --> 00:02:06.511
+In finance, respect the arrow of time.
+
+00:02:06.511 --> 00:02:09.785
+Train on the past, and test on what comes after.
+
+00:02:10.585 --> 00:02:12.192
+There is a second cure.
+
+00:02:12.192 --> 00:02:15.965
+Keep the model, but make large coefficients expensive.
+
+00:02:15.965 --> 00:02:17.432
+This is called ridge.
+
+00:02:17.432 --> 00:02:20.925
+You buy a little bias, and sell a lot of variance.
+
+00:02:21.825 --> 00:02:22.747
+One last trap.
+
+00:02:22.747 --> 00:02:25.514
+Every time you look at the test result and
+
+00:02:25.514 --> 00:02:29.072
+change the model, the test data becomes training data.
+
+00:02:29.872 --> 00:02:32.773
+So judge a model by what it has not seen.
+
+00:02:32.773 --> 00:02:34.117
+And look only once.
+
+00:02:34.717 --> 00:02:38.109
+Now open the chapter, and add the degrees yourself.
+

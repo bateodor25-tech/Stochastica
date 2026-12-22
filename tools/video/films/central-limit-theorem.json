@@ -1,0 +1,89 @@
+{
+"title": "The central limit theorem",
+"poster": [
+5,
+0.97
+],
+"lines": [
+[
+"Take something very lopsided. A waiting time, for example. Most waits are short, and a few are very long.",
+0.35
+],
+[
+"Now take five of them, and write down only their average. Then do it again, thousands of times.",
+0.35
+],
+[
+"What shape do those averages make?",
+0.9
+],
+[
+"With one draw at a time, you see the raw shape. Nothing about it looks like a bell.",
+0.35
+],
+[
+"With two, the spike at zero is gone. With five, a hump appears. With thirty, it is close to a perfect bell.",
+0.8
+],
+[
+"And it hardly matters where you start. Coin flips, a flat distribution, waiting times. As long as the variance is finite, the averages end up on the same curve.",
+0.35
+],
+[
+"This is the central limit theorem.",
+0.9
+],
+[
+"Why does it happen? Think of two dice. There is only one way to roll a twelve, but there are six ways to roll a seven.",
+0.35
+],
+[
+"The middle can be reached in many ways, the edges in almost none. And every die you add blurs the shape again.",
+0.35
+],
+[
+"The odd details fade, until only the bell is left. Add two bells, and you get another bell. There is nothing left to smooth.",
+0.8
+],
+[
+"One detail matters. The misses of an average shrink, like one over the square root of n. To see their shape, you divide by the standard error.",
+0.35
+],
+[
+"After that, the centre is always zero, and the spread is always one. Only the shape can still change.",
+0.8
+],
+[
+"And then one curve answers many questions. A strategy earns a tenth per trade, with a standard deviation of two. After four hundred trades, the expected profit is forty, and the standard deviation is forty as well.",
+0.35
+],
+[
+"So the chance of a loss is about sixteen percent. You have a real edge, and still you lose one time in six.",
+0.9
+],
+[
+"Now the warning. The centre fits first. The tail comes last, and tails are where money is lost.",
+0.35
+],
+[
+"Take averages of five waiting times. The real chance of landing three deviations above the mean is almost one percent. The bell promises seven times less.",
+0.35
+],
+[
+"Even with a hundred draws, it is still wrong by a factor of two.",
+0.8
+],
+[
+"And the theorem needs independent pieces. A thousand loans in one economy are not a thousand separate draws. In a crisis, they fall together.",
+0.9
+],
+[
+"So trust the bell in the centre, and doubt it in the tail.",
+0.6
+],
+[
+"Now open the chapter, and add the draws yourself.",
+2.2
+]
+]
+}
