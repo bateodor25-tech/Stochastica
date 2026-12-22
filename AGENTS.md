@@ -1,0 +1,29 @@
+# Working on Stochastica
+
+A quant manual in English: 9 parts, one live chart per page, full theory, solved exercises, simulators, puzzles. The goal is that a motivated student can start at 1.1 and reach the end without needing another source to understand it.
+
+**Read `docs/AUTHORING.md` before writing any content.** It holds the page format, the drawing API, the writing standard and the source policy.
+
+```
+assets/js/manual.js              the table of contents: parts, page order
+assets/js/concepts/<part>.js     the interactive pages of a part (a big part may continue in <part>-2.js)
+assets/js/theory/<part>.js       the written chapters of a part (same)
+assets/js/library.js             every source, once
+assets/js/glossary.js            hover terms
+assets/js/puzzles, sims          puzzles and simulators
+assets/js/level-test.js          the placement test
+assets/js/math.js, markowitz-math.js   shared maths, no DOM
+assets/js/plot.js                canvas plotter
+assets/js/lab.js, pages.js       page builders: chapters and puzzles; welcome, manual, formulas, library, simulators
+assets/js/hero.js                the 3D surface (index.html) and the fan of paths (manual.html)
+assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js holds the two public keys (docs/ACCOUNTS.md)
+assets/css/noir.css              the whole design
+tools/build.mjs                  writes the HTML shells and assets/js/index.js
+tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, length
+mobile-app/                      the phone app: a layer over the same pages (see its README)
+tests/run.mjs                    maths checks, one *.test.mjs per part
+```
+
+After any change: `node tools/build.mjs && node tools/check.mjs && node tests/run.mjs`.
+
+Hard rules: works from `file://` (classic scripts, no CDN; the only network calls are in cloud.js and only when accounts are switched on); no framework; never edit generated HTML in `concepts/`, `puzzles/`, `simulators/`, `assets/js/index.js` or `assets/js/puzzles-count.js` by hand; save reader data only through `Q.mem.set`, so that it syncs; seeded random numbers only; every formula has an independent check.

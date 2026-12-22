@@ -1,0 +1,4 @@
+*.keystore
+*.jks
+mobile-app/android/signing/
+_archive/

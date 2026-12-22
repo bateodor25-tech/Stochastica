@@ -1,0 +1,41 @@
+/* The phone app. Loaded after noir.css: same look, app layout. */
+:root{--top:calc(50px + env(safe-area-inset-top,0px));--tab:calc(58px + env(safe-area-inset-bottom,0px));--gut:18px}
+@view-transition{navigation:auto} ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;overscroll-behavior-y:none} body{padding:var(--top) env(safe-area-inset-right,0) calc(var(--tab) + 8px) env(safe-area-inset-left,0);-webkit-tap-highlight-color:transparent}
+button,a,summary,label,.tabs,.abar{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.nav,footer,.crumb{display:none!important}
+/* bars */
+.abar{position:fixed;inset:0 0 auto;z-index:30;height:var(--top);padding:env(safe-area-inset-top,0) 6px 0;background:#000;display:flex;align-items:center;gap:4px;view-transition-name:abar} .abar b{flex:1;font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px} .abar b small{color:var(--dim);font-size:14px;font-weight:400;margin-right:6px}
+.abar a,.abar button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--mut);flex:none} .abar .on{color:var(--amber)} .abar.root b{font:500 18px var(--disp);padding:3px 0 0 12px}
+.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs{position:fixed;inset:auto 0 0;z-index:30;height:var(--tab);padding-bottom:env(safe-area-inset-bottom,0);background:#000;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);view-transition-name:tabs} .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--dim)} .tabs a[aria-current]{color:var(--amber)} .tabs a:active,.row2:active{opacity:.6}
+/* switch under the top bar */
+.sw{position:sticky;top:var(--top);z-index:20;display:flex;background:#000;border-bottom:1px solid var(--line);margin:0 calc(-1*var(--gut));padding:0 var(--gut);gap:22px} .sw>*{background:none;border:0;padding:0;min-height:44px;display:flex;align-items:center;color:var(--dim);font-size:15.5px;border-bottom:2px solid transparent;margin-bottom:-1px} .sw>[aria-pressed=true],.sw>[aria-current]{color:var(--ink);border-color:var(--amber)}
+/* a chapter in three views */
+[data-v=explore] .theory,[data-v=explore] .src{display:none} [data-v=theory] .head,[data-v=theory] .lab,[data-v=theory] .read,[data-v=theory] #exbox,[data-v=ex] .head,[data-v=ex] .lab,[data-v=ex] .read,[data-v=ex] .prose>:not(#exbox),[data-v=ex] .side,[data-v=ex] .src{display:none}
+.theory{border:0;margin-top:0;padding-top:20px;gap:18px} .prose{font-size:16.5px;overflow-wrap:break-word} .prose h3{scroll-margin-top:calc(var(--top) + 56px);margin-top:34px;font-size:20px} #exbox>h3{margin-top:0}
+.theory .side{max-height:none;border:1px solid var(--line);border-radius:10px;padding:0 14px} .theory .side summary{list-style:none;padding:12px 0;color:var(--mut);display:flex;justify-content:space-between} .theory .side summary::-webkit-details-marker{display:none} .theory .side summary::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:5px 4px 0 0} .theory .side nav{columns:1;padding-bottom:10px} .theory .side nav a{padding:8px 0;font-size:15px;color:var(--mut)}
+.def,.thm,.eg,.trap{padding-left:14px} ol.steps>li{padding-left:28px} ol.steps>li::before{width:18px} .exo summary{padding:8px 0}
+.head{padding:16px 0 14px;gap:10px} .head h1{font-size:33px} .head p{font-size:15.5px}
+/* the chart stays in view while you move its controls */
+.stick{order:1;margin-bottom:22px} .stick>.chart{position:sticky;top:calc(var(--top) + 45px);z-index:10;background:#000;margin:0 calc(-1*var(--gut)) 8px;padding:6px var(--gut) 6px;border-bottom:1px solid var(--line)}
+@media (max-height:620px){.stick>.chart{position:static}}
+.legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;gap:2px 16px;font-size:13px} .legend::-webkit-scrollbar{display:none} .legend .drag{display:none}
+/* fingers */
+.ctl{margin-bottom:10px} input[type=range]{height:40px} input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-11px} input[type=range]::-moz-range-thumb{width:24px;height:24px} .seg button{min-height:42px} .tries button.t{padding:11px 0} .btn{min-height:46px;padding:6px 20px} .link{min-height:40px} .opt{padding:17px 4px} input,select{font-size:16px!important}
+/* explanations open as a sheet above the tab bar, never under the finger */
+.tip{left:12px!important;right:12px;top:auto!important;bottom:calc(var(--tab) + 12px);max-width:none;border-radius:12px;padding:14px 16px;font-size:15px;box-shadow:0 -8px 40px #000}
+.read{margin-top:30px;gap:26px} .read h2{font-size:23px;margin-bottom:8px} .fin{margin-top:26px} .pager{margin-top:26px;padding:18px 0 22px} .pager a{font-size:19px} .solution{margin-top:28px} .solution h2{font-size:28px}
+.lead{padding:18px 0 20px} .lead h1{font-size:33px} .lead p{font-size:15.5px;margin-top:10px} .bar{padding:8px 0 16px}
+.find{position:relative;width:100%} .find input{width:calc(100% - 46px);min-width:0} .fp summary{min-height:52px} .fp>summary{padding:14px 0} .fp>summary h2{font-size:22px} .fpart{padding:22px 0}
+.acc{padding-top:18px;gap:28px} .acc h1{font-size:33px} .acc .pf{grid-template-columns:130px minmax(0,1fr) 62px;font-size:14px} .fld input{padding:11px 2px}
+/* home */
+.sheet{position:relative;height:min(42svh,360px);margin:0 calc(-1*var(--gut))} .sheet canvas{width:100%;height:100%;display:block;touch-action:pan-y} .cap{display:block;color:var(--mut);font-size:14px;line-height:1.5;min-height:42px;margin-bottom:18px} .cap b{color:var(--ink);font-weight:500}
+.card{display:block;border-top:1px solid var(--line);padding:16px 0} .card small{color:var(--dim);font-size:14px;display:block} .card h2{font-size:27px;line-height:1.18;margin:3px 0 5px} .card p{color:var(--mut);font-size:15px;line-height:1.5} .card .btn{margin-top:14px} .card .prog{margin-top:10px} .card .prog i{flex:1}
+/* chapter list */
+.pt2{border-top:1px solid var(--line);scroll-margin-top:var(--top)} .pt2:last-child{border-bottom:1px solid var(--line)} .pt2>summary{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:15px 0;min-height:60px} .pt2>summary::-webkit-details-marker{display:none} .pt2>summary>i{font-style:normal;font-weight:500;color:var(--dim);font-size:18px} .pt2 h2{font-size:23px;line-height:1.2;padding-top:3px} .pt2 .k{color:var(--dim);font-size:14px}
+.row2{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:0 10px;align-items:center;padding:11px 0;border-top:1px solid #171717;min-height:56px} .row2 i{font-style:normal;color:var(--dim);font-size:14px} .row2 b{font-weight:500;display:block;line-height:1.35} .row2 small{color:var(--dim);font-size:13.5px;line-height:1.4;display:block} .row2 .ic{color:var(--amber);width:20px} .row2.next b{color:var(--amber)}
+@media (min-width:760px){.wrap{max-width:720px}}
+.bar.two{display:block} .bar.two .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut)} .bar.two .seg::-webkit-scrollbar{display:none} .bar.two .seg button{white-space:nowrap} .shelf{padding:20px 0 30px} .shelf h2{font-size:24px}
+[data-v=explore] .thread.on{display:block} .thread.on{margin-top:26px;font-size:16.5px} .pt2 .can{color:var(--mut);font-size:14px;line-height:1.5;padding:0 0 12px 38px}
+.prose pre.code{font-size:12.5px;padding:12px 14px}
