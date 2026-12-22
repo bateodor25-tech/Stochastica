@@ -1,0 +1,19 @@
+{"title":"Forwards and arbitrage","poster":[9,0.95],"lines":[
+["A factory needs one tonne of copper in a year, and wants to agree on the price today. What number should the bank write down?",0.8],
+["The natural answer is to forecast the price of copper in a year. That answer is wrong.",0.8],
+["The bank does not need to know where the price will go. It can borrow money, buy the copper today, store it, and hand it over in a year. What that costs is the price to quote.",0.9],
+["So the rule is short. Take the price today, and let it grow at the interest rate, minus the income that the asset pays you while you hold it.",0.9],
+["Here is an example. A share trades at one hundred. The interest rate is five percent, the dividend yield is two percent, and delivery is in one year.",0.4],
+["The fair forward price is one hundred and three point zero five.",0.4],
+["Now somebody quotes one hundred and six. That is too high by two point nine five.",0.8],
+["So you borrow the money, buy the share, and sell the forward. Today, this costs you nothing.",0.4],
+["In a year, you deliver the share, receive one hundred and six, and repay one hundred and three point zero five. The difference is yours.",0.8],
+["And look at what is missing. The gain is the same whether the share ends at forty or at two hundred and sixty. What you win on the share, you lose on the forward, and the sum is flat.",0.9],
+["If the quote is too low, the trade runs backwards. You sell the share short, invest the cash, and buy the forward. Only one price gives nothing away.",0.9],
+["This is why the forward is not a forecast. Two people can disagree wildly about the share, and they must still agree on the forward.",0.4],
+["Raise the dividend yield above the interest rate, and the forward falls below the price today. Nobody changed their mind about the company.",0.9],
+["But the argument needs somebody who can borrow, store, and sell short. Electricity cannot be stored. Some shares cannot be borrowed.",0.45],
+["And trading has a cost. If the trade costs three point two per share, a quote that is wrong by almost three can survive, because nobody can profit from it.",0.9],
+["So do not ask where the price will go. Ask what it costs to carry.",0.6],
+["Now open the chapter, and quote a wrong price yourself.",2.2]
+]}

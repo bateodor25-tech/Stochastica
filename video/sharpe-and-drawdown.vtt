@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:01.323
+Two funds.
+
+00:00:01.323 --> 00:00:04.438
+One earned twelve percent a year, the other eight.
+
+00:00:04.438 --> 00:00:05.684
+Which one is better?
+
+00:00:06.084 --> 00:00:07.606
+The first, you might say.
+
+00:00:07.606 --> 00:00:11.379
+But you could have doubled the second one with borrowed money.
+
+00:00:11.379 --> 00:00:14.361
+So we need a number that borrowing cannot change.
+
+00:00:15.161 --> 00:00:19.921
+Take the average return above cash, and divide it by the volatility.
+
+00:00:19.921 --> 00:00:21.670
+That is the Sharpe ratio.
+
+00:00:21.670 --> 00:00:26.500
+Hold the strategy twice, and the top doubles, but so does the bottom.
+
+00:00:26.500 --> 00:00:27.620
+The two cancels.
+
+00:00:28.020 --> 00:00:30.395
+So the ratio describes the strategy.
+
+00:00:30.395 --> 00:00:33.495
+How much of it you hold is a separate decision.
+
+00:00:34.294 --> 00:00:35.693
+Now take a good one.
+
+00:00:35.693 --> 00:00:40.800
+A Sharpe ratio of zero point eight, with a volatility of fifteen percent.
+
+00:00:40.800 --> 00:00:42.899
+What does it feel like to own?
+
+00:00:43.299 --> 00:00:47.532
+On a single day, the chance of a loss is forty-eight percent.
+
+00:00:47.532 --> 00:00:49.406
+That is almost a coin toss.
+
+00:00:49.406 --> 00:00:52.182
+Over a year, it is twenty-three percent.
+
+00:00:52.182 --> 00:00:54.542
+Over ten years, about one percent.
+
+00:00:54.942 --> 00:00:57.501
+It is the same strategy every time.
+
+00:00:57.501 --> 00:01:01.084
+If you check it daily, you see almost only noise.
+
+00:01:01.984 --> 00:01:05.506
+There is something else that the fact sheet leaves out.
+
+00:01:05.506 --> 00:01:08.259
+At any moment, look at the highest value so
+
+00:01:08.259 --> 00:01:10.948
+far, and measure how far below it you are.
+
+00:01:10.948 --> 00:01:13.317
+That distance is called the drawdown.
+
+00:01:13.717 --> 00:01:15.896
+Even with a good strategy, you are
+
+00:01:15.896 --> 00:01:18.331
+below your last peak most of the time.
+
+00:01:18.731 --> 00:01:21.961
+At a random moment, there is a chance of thirty-six
+
+00:01:21.961 --> 00:01:25.382
+percent that you are more than a tenth below the peak.
+
+00:01:25.382 --> 00:01:27.598
+And a chance of twelve percent that
+
+00:01:27.598 --> 00:01:29.752
+you are down by more than a fifth.
+
+00:01:30.652 --> 00:01:33.092
+The worst fall also grows with time.
+
+00:01:33.092 --> 00:01:36.007
+So the worst drawdown is always still ahead
+
+00:01:36.007 --> 00:01:39.600
+of you, and it arrives without anything being broken.
+
+00:01:40.400 --> 00:01:43.041
+How far can we trust the number itself?
+
+00:01:43.041 --> 00:01:47.376
+The error is about one, divided by the square root of the years.
+
+00:01:47.776 --> 00:01:51.692
+Measure zero point eight over ten years, and the truth could
+
+00:01:51.692 --> 00:01:55.346
+be anything from about zero point two to one point four.
+
+00:01:56.146 --> 00:01:58.203
+The ratio can also fool you.
+
+00:01:58.203 --> 00:02:02.611
+Selling insurance against rare disasters gives small, steady
+
+00:02:02.611 --> 00:02:06.578
+gains and a wonderful ratio, until the disaster comes.
+
+00:02:07.478 --> 00:02:10.837
+So before you start, write down the drawdown that
+
+00:02:10.837 --> 00:02:14.540
+the model itself produces in one career out of twenty.
+
+00:02:14.540 --> 00:02:16.665
+Here it is about forty percent.
+
+00:02:16.665 --> 00:02:19.339
+Only something worse than that is news.
+
+00:02:20.139 --> 00:02:23.297
+A good strategy still feels bad most of the time.
+
+00:02:23.897 --> 00:02:27.950
+Now open the chapter, and change the Sharpe ratio yourself.
+

@@ -1,0 +1,77 @@
+{
+"title": "Bayesian updating",
+"poster": [
+8,
+0.95
+],
+"lines": [
+[
+"You believe that a trading strategy wins about half of its trades. Then you watch forty trades, and twenty-four of them win. That is sixty percent. What should you believe now?",
+0.8
+],
+[
+"The tempting answer is sixty percent. After all, that is what you saw. But forty trades are few, and you had reasons for your first opinion.",
+0.4
+],
+[
+"Fifty percent is not right either, because you have learned something. The answer lies in between, and the question is where.",
+0.8
+],
+[
+"So draw your belief as a curve. The height says how plausible each win rate is. Before the data, this curve is called the prior.",
+0.4
+],
+[
+"How strong is your opinion? Measure it in trades. Say that your guess is worth twenty trades. That is like ten wins and ten losses you had already seen.",
+0.9
+],
+[
+"Now comes the rule of Bayes. Take what you believed. Multiply it by how well each win rate explains the data. The result is your new belief, called the posterior.",
+0.8
+],
+[
+"For win rates, this is simple counting. Ten old wins and twenty-four new ones make thirty-four. Ten old losses and sixteen new ones make twenty-six.",
+0.35
+],
+[
+"So the best estimate is thirty-four out of sixty. That is fifty-six point seven percent.",
+0.8
+],
+[
+"It is a weighted average. Your opinion carries twenty trades, and the data carry forty. With little data, the opinion dominates. With much data, it is forgotten.",
+0.8
+],
+[
+"But look at the width of the curve. The central range still runs from forty-four to sixty-nine percent. The chance of a real edge is eighty-five percent. That points to an edge, and does not prove one.",
+0.9
+],
+[
+"The same idea works for returns. A manager earns an excess return of twelve percent a year, over four years, with a volatility of twenty percent.",
+0.4
+],
+[
+"Before the data, you expected zero, give or take five percent. Now you should expect only two point four. One fifth of the result is information, and four fifths are noise.",
+0.4
+],
+[
+"After sixteen such years, the estimate would be six percent. After sixty-four years, nine point six.",
+0.9
+],
+[
+"Two mistakes can ruin this. The first is a prior that gives zero probability to something. Zero times anything is zero, so no data can ever change your mind.",
+0.4
+],
+[
+"The second is using the data twice. If you saw the track record before you chose your prior, you become too sure.",
+0.9
+],
+[
+"So hold an opinion, and know how many trades it is worth. Then let the evidence move it.",
+0.6
+],
+[
+"Now open the chapter, and change the strength of the prior yourself.",
+2.2
+]
+]
+}

@@ -1,0 +1,20 @@
+{"title":"Neural networks","poster":[10,0.95],"lines":[
+["Momentum pays when markets are calm, and fails when they are wild. How would you teach that to a machine?",0.4],
+["The obvious tool is a straight line. It has one weight for momentum, positive or negative, and that sign holds everywhere. But here, the right sign changes with volatility.",0.8],
+["A neural network starts from something small. One neuron takes the inputs, forms a weighted sum, and bends the result.",0.35],
+["Each neuron owns one line in the picture. At that line, its answer switches from one side to the other.",0.8],
+["The bend is essential. Without it, a stack of straight lines is still one straight line, with more work.",0.8],
+["Now add bent lines together. Each neuron changes the slope once. With enough neurons, you can follow any continuous curve, as closely as you like, inside a bounded region.",0.9],
+["How does it learn? It compares the forecast with what happened. Then it passes the blame backwards, from the last layer to the first, and each weight gets its share.",0.4],
+["Take one stock that rose. The network gave it a chance of sixty-nine percent. So the error is about minus zero point three.",0.35],
+["All nine weights take one small step, and the same stock now gets almost seventy-nine percent.",0.8],
+["Now watch eight neurons learn from one hundred stocks. At first, the map is nonsense. After fifty steps, the pattern is there.",0.4],
+["On fresh stocks, the network is right about eighty-one times in a hundred. Even with the true probabilities, nobody can beat eighty-two.",0.8],
+["So why not use more? Take sixteen neurons and six hundred steps. Every single training stock is now correct.",0.35],
+["But small islands have grown around single stocks. On fresh stocks, the score falls to seventy percent. The network has memorised the noise.",0.9],
+["The cure is restraint. You can stop early, or charge a small price for large weights. With that price, the same sixteen neurons get back to almost eighty-two.",0.8],
+["Even then, do not expect miracles. For monthly stock returns, the best network in one large study explained zero point four zero percent. Boosted trees explained zero point three four.",0.8],
+["And outside the data, a network extends its last colours for ever, with full confidence. In a crisis, markets go exactly there.",0.9],
+["A network can draw any shape. Ask whether it is drawing the noise.",0.6],
+["Now open the chapter, and train the network yourself.",2.2]
+]}

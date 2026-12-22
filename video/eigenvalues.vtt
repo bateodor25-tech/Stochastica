@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.377
+Two stocks move together.
+
+00:00:02.377 --> 00:00:05.329
+Which mix of the two is the riskiest of all?
+
+00:00:05.329 --> 00:00:07.207
+And which mix is the safest?
+
+00:00:07.607 --> 00:00:10.390
+The answer hides in the covariance matrix.
+
+00:00:10.390 --> 00:00:12.443
+Think of a matrix as a machine.
+
+00:00:12.443 --> 00:00:16.021
+You feed it an arrow, and it gives back another arrow.
+
+00:00:16.421 --> 00:00:19.015
+You might expect it to turn every arrow.
+
+00:00:19.015 --> 00:00:20.766
+And almost always, it does.
+
+00:00:20.766 --> 00:00:24.851
+The image points somewhere else, and it has a different length.
+
+00:00:25.651 --> 00:00:27.545
+But turn your arrow slowly.
+
+00:00:27.545 --> 00:00:32.525
+At about twenty-seven degrees, the arrow and its image lie on one line.
+
+00:00:32.525 --> 00:00:34.489
+The matrix does not turn it.
+
+00:00:34.489 --> 00:00:37.084
+It only makes it three times as long.
+
+00:00:37.484 --> 00:00:40.017
+A quarter turn further, it happens again.
+
+00:00:40.017 --> 00:00:42.983
+This time, the arrow shrinks to half its length.
+
+00:00:43.783 --> 00:00:47.274
+These special directions are called eigenvectors.
+
+00:00:47.274 --> 00:00:50.337
+The factor of stretching is the eigenvalue.
+
+00:00:50.337 --> 00:00:54.897
+The matrix times the arrow equals a number times the same arrow.
+
+00:00:55.697 --> 00:00:57.249
+Check it with numbers.
+
+00:00:57.249 --> 00:01:02.328
+The two variances are two point five and one, and the covariance is one.
+
+00:01:02.328 --> 00:01:04.232
+Feed in the arrow two, one.
+
+00:01:04.232 --> 00:01:05.714
+Out comes six, three.
+
+00:01:05.714 --> 00:01:07.830
+That is three times the arrow.
+
+00:01:08.230 --> 00:01:10.128
+There are two quick checks.
+
+00:01:10.128 --> 00:01:14.977
+The eigenvalues add up to the sum of the variances, three point five.
+
+00:01:14.977 --> 00:01:18.702
+And they multiply to the determinant, one point five.
+
+00:01:19.602 --> 00:01:21.486
+What does this mean for risk?
+
+00:01:21.486 --> 00:01:23.435
+Each direction is a portfolio.
+
+00:01:23.435 --> 00:01:26.424
+Go through all of them, and draw the variance.
+
+00:01:26.424 --> 00:01:30.127
+The curve peaks at three, and it bottoms out at one half.
+
+00:01:30.527 --> 00:01:33.397
+So among all mixes of length one, the first
+
+00:01:33.397 --> 00:01:37.268
+eigenvector is the riskiest, and the second is the safest.
+
+00:01:37.268 --> 00:01:39.738
+They stand at right angles, and their
+
+00:01:39.738 --> 00:01:42.474
+risks have nothing to do with each other.
+
+00:01:43.374 --> 00:01:47.101
+Eigenvalues can also expose an impossible table.
+
+00:01:47.101 --> 00:01:49.663
+A variance can never be negative.
+
+00:01:49.663 --> 00:01:53.934
+So a true covariance matrix has no negative eigenvalue.
+
+00:01:54.334 --> 00:01:58.791
+Suppose stock A moves with stock B, at zero point nine.
+
+00:01:58.791 --> 00:02:02.600
+It also moves with stock C, at zero point nine.
+
+00:02:02.600 --> 00:02:07.625
+But B and C move against each other, at minus zero point nine.
+
+00:02:07.975 --> 00:02:09.856
+Each number looks possible.
+
+00:02:09.856 --> 00:02:14.035
+Together, they give an eigenvalue of minus zero point eight.
+
+00:02:14.035 --> 00:02:17.169
+Such a table describes nothing in this world.
+
+00:02:18.069 --> 00:02:19.940
+Be careful with real data.
+
+00:02:19.940 --> 00:02:25.698
+The largest eigenvalues come out too large, and the smallest come out too small.
+
+00:02:25.698 --> 00:02:31.168
+An optimiser then puts its largest bets exactly where the estimate is worst.
+
+00:02:32.068 --> 00:02:35.383
+Look for the directions that the matrix does not turn.
+
+00:02:35.383 --> 00:02:37.409
+That is where the risk is hiding.
+
+00:02:38.009 --> 00:02:41.230
+Now open the chapter, and turn the arrow yourself.
+

@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.677
+A share may pay you money every year, for ever.
+
+00:00:03.677 --> 00:00:05.956
+That is an endless list of payments.
+
+00:00:05.956 --> 00:00:07.413
+What is it worth today?
+
+00:00:07.813 --> 00:00:10.769
+The obvious answer is, an infinite amount.
+
+00:00:10.769 --> 00:00:15.767
+You are adding infinitely many numbers, so surely the total has no end.
+
+00:00:16.567 --> 00:00:18.825
+But money later is worth less than
+
+00:00:18.825 --> 00:00:21.945
+money now, because money now can earn interest.
+
+00:00:21.945 --> 00:00:24.004
+So every payment has to shrink.
+
+00:00:24.004 --> 00:00:27.191
+And the further away it is, the smaller it gets.
+
+00:00:27.991 --> 00:00:29.147
+Let us draw that.
+
+00:00:29.147 --> 00:00:30.712
+The first block is one.
+
+00:00:30.712 --> 00:00:35.065
+Suppose that each block is only sixty percent of the one before.
+
+00:00:35.415 --> 00:00:36.927
+Now look at the corners.
+
+00:00:36.927 --> 00:00:41.021
+They all lie on one straight line, and that line hits the ground.
+
+00:00:41.021 --> 00:00:43.351
+The blocks can never pass that point.
+
+00:00:44.251 --> 00:00:46.845
+Here is a trick that finds the total.
+
+00:00:46.845 --> 00:00:48.177
+Write down the sum.
+
+00:00:48.177 --> 00:00:51.962
+Under it, write the same sum, multiplied by the ratio.
+
+00:00:51.962 --> 00:00:54.556
+Everything in the middle is the same.
+
+00:00:54.906 --> 00:00:57.313
+Subtract, and the middle cancels.
+
+00:00:57.313 --> 00:01:00.886
+So the total is one, minus the ratio to the power
+
+00:01:00.886 --> 00:01:05.189
+of the number of terms, all divided by one minus the ratio.
+
+00:01:06.089 --> 00:01:07.743
+Try it with our blocks.
+
+00:01:07.743 --> 00:01:11.410
+The first five add up to about two point three one.
+
+00:01:11.410 --> 00:01:14.143
+The endless sum is one divided by zero
+
+00:01:14.143 --> 00:01:16.947
+point four, and that is two point five.
+
+00:01:17.297 --> 00:01:19.892
+Nobody adds infinitely many numbers.
+
+00:01:19.892 --> 00:01:21.766
+Two point five is a limit.
+
+00:01:21.766 --> 00:01:24.216
+Name any tolerance, however small.
+
+00:01:24.216 --> 00:01:27.532
+From some point on, the total stays within it.
+
+00:01:28.432 --> 00:01:29.937
+Now take a real case.
+
+00:01:29.937 --> 00:01:31.872
+A bond pays five a year for
+
+00:01:31.872 --> 00:01:35.169
+thirty years, and then it returns one hundred.
+
+00:01:35.169 --> 00:01:37.606
+The interest rate is four percent.
+
+00:01:37.956 --> 00:01:41.777
+The coupons are worth about eighty-six and a half today.
+
+00:01:41.777 --> 00:01:44.779
+The final hundred is worth about thirty-one.
+
+00:01:44.779 --> 00:01:48.737
+Together, that is a little over one hundred and seventeen.
+
+00:01:48.737 --> 00:01:51.330
+Thirty additions have become one line.
+
+00:01:52.130 --> 00:01:55.025
+And a payment of one for ever, starting in a
+
+00:01:55.025 --> 00:01:58.644
+year, is simply worth one divided by the interest rate.
+
+00:01:59.544 --> 00:02:00.584
+But be careful.
+
+00:02:00.584 --> 00:02:04.950
+Take one, plus a half, plus a third, plus a quarter, and so on.
+
+00:02:04.950 --> 00:02:08.762
+The terms fade to zero, and yet the sum grows for ever.
+
+00:02:09.112 --> 00:02:10.235
+It is only slow.
+
+00:02:10.235 --> 00:02:13.534
+A million terms give about fourteen point four.
+
+00:02:13.534 --> 00:02:16.131
+A computer that waits until the total
+
+00:02:16.131 --> 00:02:19.149
+stops moving would give you a wrong answer.
+
+00:02:20.049 --> 00:02:22.726
+So an endless sum can have a finite price.
+
+00:02:22.726 --> 00:02:25.467
+But only when the terms shrink fast enough.
+
+00:02:26.067 --> 00:02:30.377
+Now open the chapter, and move the ratio towards one yourself.
+

@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:05.027
+Momentum pays when markets are calm, and fails when they are wild.
+
+00:00:05.027 --> 00:00:07.518
+How would you teach that to a machine?
+
+00:00:07.918 --> 00:00:10.574
+The obvious tool is a straight line.
+
+00:00:10.574 --> 00:00:16.846
+It has one weight for momentum, positive or negative, and that sign holds everywhere.
+
+00:00:16.846 --> 00:00:20.462
+But here, the right sign changes with volatility.
+
+00:00:21.262 --> 00:00:24.349
+A neural network starts from something small.
+
+00:00:24.349 --> 00:00:29.287
+One neuron takes the inputs, forms a weighted sum, and bends the result.
+
+00:00:29.637 --> 00:00:32.390
+Each neuron owns one line in the picture.
+
+00:00:32.390 --> 00:00:36.487
+At that line, its answer switches from one side to the other.
+
+00:00:37.287 --> 00:00:38.717
+The bend is essential.
+
+00:00:38.717 --> 00:00:41.123
+Without it, a stack of straight lines
+
+00:00:41.123 --> 00:00:43.919
+is still one straight line, with more work.
+
+00:00:44.719 --> 00:00:46.820
+Now add bent lines together.
+
+00:00:46.820 --> 00:00:49.446
+Each neuron changes the slope once.
+
+00:00:49.446 --> 00:00:53.723
+With enough neurons, you can follow any continuous curve,
+
+00:00:53.723 --> 00:00:57.324
+as closely as you like, inside a bounded region.
+
+00:00:58.224 --> 00:00:59.362
+How does it learn?
+
+00:00:59.362 --> 00:01:02.143
+It compares the forecast with what happened.
+
+00:01:02.143 --> 00:01:05.240
+Then it passes the blame backwards, from the last
+
+00:01:05.240 --> 00:01:08.464
+layer to the first, and each weight gets its share.
+
+00:01:08.864 --> 00:01:10.661
+Take one stock that rose.
+
+00:01:10.661 --> 00:01:14.327
+The network gave it a chance of sixty-nine percent.
+
+00:01:14.327 --> 00:01:17.561
+So the error is about minus zero point three.
+
+00:01:17.911 --> 00:01:20.658
+All nine weights take one small step, and
+
+00:01:20.658 --> 00:01:24.141
+the same stock now gets almost seventy-nine percent.
+
+00:01:24.941 --> 00:01:28.675
+Now watch eight neurons learn from one hundred stocks.
+
+00:01:28.675 --> 00:01:30.750
+At first, the map is nonsense.
+
+00:01:30.750 --> 00:01:33.516
+After fifty steps, the pattern is there.
+
+00:01:33.916 --> 00:01:38.956
+On fresh stocks, the network is right about eighty-one times in a hundred.
+
+00:01:38.956 --> 00:01:43.110
+Even with the true probabilities, nobody can beat eighty-two.
+
+00:01:43.910 --> 00:01:45.326
+So why not use more?
+
+00:01:45.326 --> 00:01:48.372
+Take sixteen neurons and six hundred steps.
+
+00:01:48.372 --> 00:01:51.417
+Every single training stock is now correct.
+
+00:01:51.767 --> 00:01:55.416
+But small islands have grown around single stocks.
+
+00:01:55.416 --> 00:01:59.210
+On fresh stocks, the score falls to seventy percent.
+
+00:01:59.210 --> 00:02:01.837
+The network has memorised the noise.
+
+00:02:02.737 --> 00:02:04.331
+The cure is restraint.
+
+00:02:04.331 --> 00:02:08.825
+You can stop early, or charge a small price for large weights.
+
+00:02:08.825 --> 00:02:14.043
+With that price, the same sixteen neurons get back to almost eighty-two.
+
+00:02:14.843 --> 00:02:17.472
+Even then, do not expect miracles.
+
+00:02:17.472 --> 00:02:21.028
+For monthly stock returns, the best network in
+
+00:02:21.028 --> 00:02:25.281
+one large study explained zero point four zero percent.
+
+00:02:25.281 --> 00:02:28.837
+Boosted trees explained zero point three four.
+
+00:02:29.637 --> 00:02:32.477
+And outside the data, a network extends
+
+00:02:32.477 --> 00:02:35.971
+its last colours for ever, with full confidence.
+
+00:02:35.971 --> 00:02:38.738
+In a crisis, markets go exactly there.
+
+00:02:39.638 --> 00:02:41.536
+A network can draw any shape.
+
+00:02:41.536 --> 00:02:43.892
+Ask whether it is drawing the noise.
+
+00:02:44.492 --> 00:02:47.867
+Now open the chapter, and train the network yourself.
+

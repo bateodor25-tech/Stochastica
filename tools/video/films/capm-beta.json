@@ -1,0 +1,73 @@
+{
+"title": "Beta and the CAPM",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"A share promises nine percent a year, and cash pays three. Is nine percent a lot?",
+0.8
+],
+[
+"It depends on the risk. The obvious idea is to look at how wildly the share swings, and to ask for more when it swings more.",
+0.8
+],
+[
+"But part of those swings belongs to that one company alone. In a large portfolio, that part disappears. Nobody has to bear it, so nobody should be paid for it.",
+0.8
+],
+[
+"What is left is the part that moves with the market. It has a measure, and its name is beta.",
+0.4
+],
+[
+"Plot each month as a dot. The market's return goes across, and the stock's return goes up. Then draw the best line through the dots. Its slope is beta.",
+0.8
+],
+[
+"A beta of one point two means that when the market moves by one percent, the stock moves by one point two percent, on average.",
+0.9
+],
+[
+"Now we can put a price on that risk. The capital asset pricing model says it in one sentence. The expected return above cash is beta, times the expected return of the market above cash.",
+0.4
+],
+[
+"Take a stock with a beta of one point two, and a market that earns six percent above cash. The stock should earn seven point two percent above cash.",
+0.9
+],
+[
+"Its total volatility is about twenty-eight percent. But the market explains only forty-eight percent of its variance. The rest is its own risk, and that part is unpaid.",
+0.9
+],
+[
+"Whatever a stock earns beyond what beta pays is called alpha. Everyone wants it, and it is very hard to see.",
+0.4
+],
+[
+"With five years of data, the error on alpha is almost nine percent a year. A true alpha of five percent, which would be superb, is hidden inside it.",
+0.4
+],
+[
+"To reach two standard errors, you would need sixty-four years.",
+0.9
+],
+[
+"There is also a trap. A stock can have a tiny beta and still swing more than almost any index. It is harmless in a big portfolio. Held alone, it can ruin you.",
+0.8
+],
+[
+"And the model is not the whole truth. Low-beta stocks have earned more than it predicts, and high-beta stocks have earned less. Still, its logic survives in all of its successors.",
+0.9
+],
+[
+"You are paid for the risk you share, never for the risk you could remove.",
+0.6
+],
+[
+"Now open the chapter, and draw a new random sample yourself.",
+2.2
+]
+]
+}

@@ -1,0 +1,73 @@
+{
+"title": "Confidence intervals and tests",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"A strategy has run for ten years, with a yearly Sharpe ratio of one half. Its owner says that this is skill. Is it?",
+0.4
+],
+[
+"A sceptic answers that if a thousand people traded at random, plenty of them would look this good.",
+0.8
+],
+[
+"A test cannot settle this for certain. It asks one thing. How surprising would this record be, if there were no skill at all?",
+0.8
+],
+[
+"Start with the error. An average is rarely equal to the truth. Take the average, add and subtract about two standard errors, and you have a ninety-five percent confidence interval.",
+0.8
+],
+[
+"Many people read it wrongly. They say that the truth is inside with a probability of ninety-five percent. But the truth does not move. The interval does.",
+0.8
+],
+[
+"Imagine one hundred researchers, each with their own ten years. About five of their intervals miss the truth. And nobody holding one of them can tell.",
+0.9
+],
+[
+"A test turns this round. Assume there is no skill, and count how many standard errors the record lies from zero. This number is the t statistic. Beyond one point nine six, we speak of skill.",
+0.8
+],
+[
+"For a track record, it is simply the Sharpe ratio times the square root of the years.",
+0.8
+],
+[
+"So take our strategy, and suppose that its skill is real. One half times the square root of ten is about one point six. Even the expected value stays below the threshold.",
+0.4
+],
+[
+"The chance that the test finds this skill is called the power. Here it is about thirty-five percent. Real skill passes about one time in three.",
+0.9
+],
+[
+"To find it four times out of five, you would need about thirty-one years. Daily data do not help. Only calendar time does.",
+0.8
+],
+[
+"And there is a side effect. Look only at the lucky third that passes. Their average Sharpe ratio is zero point eight three, although the truth is one half.",
+0.9
+],
+[
+"The opposite mistake is the false alarm. One useless strategy fools you one time in twenty. Test twenty useless ones, and the chance that at least one looks like skill is sixty-four percent.",
+0.9
+],
+[
+"So not significant does not mean that there is nothing there. And significant does not mean important. Look at the size of the estimate first.",
+0.8
+],
+[
+"A test never tells you the truth. It tells you how often you will be fooled.",
+0.6
+],
+[
+"Now open the chapter, and change the years of data yourself.",
+2.2
+]
+]
+}

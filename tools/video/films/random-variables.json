@@ -1,0 +1,19 @@
+{"title":"Random variables and expectation","poster":[9,0.95],"lines":[
+["Here is a bet. You lose twenty percent with a chance of thirty percent. You stay level with a chance of twenty. And you gain thirty percent with a chance of fifty. Is it a good bet?",0.4],
+["The result is a number that chance decides. We call it a random variable, and two summaries describe most of it.",0.8],
+["Put the results on a plank, and let each probability be a weight. The plank balances at one point only. That point is the mean.",0.4],
+["Here it balances at nine percent. But look closely. This bet never returns nine percent. The mean need not be a possible result.",0.85],
+["The second summary is the spread. Take each distance from the mean, square it, and average the squares. The square root brings you back to percent. Here it is about twenty-two.",0.85],
+["Means have one wonderful rule. The mean of a sum is the sum of the means, however the parts are related.",0.8],
+["Risk does not add like that. Two independent bets with a risk of ten each have a combined risk of about fourteen, and not twenty. Only the variances add.",0.9],
+["Now suppose that you are paid only the gains. What is that worth, on average?",0.35],
+["The obvious idea is to take the average result, nine percent, and pay that.",0.4],
+["But average the payments themselves. Half of the time you receive thirty percent, and otherwise nothing. That makes fifteen.",0.4],
+["The gap of six comes entirely from the losing case. It is the value of walking away from the losses.",0.9],
+["This is Jensen's inequality. When a curve bends upward, the average of the curve is never below the curve at the average. And the gap grows with the spread. This is why options have value.",0.85],
+["When the curve bends downward, the sign turns round. Imagine that you win or lose half, with equal chance. The mean is zero. Yet the average log wealth falls by about fourteen percent a round. Repeat it, and you go broke.",0.9],
+["One warning. A mean can describe nobody. Suppose you lose ten percent nine times in ten, and double your money once. The mean sits near the losses, and it is never the result.",0.4],
+["And for some distributions, the mean does not exist at all.",0.85],
+["So remember one line. The average of the curve is not the curve of the average.",0.6],
+["Now open the chapter, and stretch the bet yourself.",2.2]
+]}

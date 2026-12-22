@@ -1,0 +1,77 @@
+{
+"title": "Geometric Brownian motion",
+"poster": [
+8,
+0.95
+],
+"lines": [
+[
+"A share starts at one hundred. What is the simplest honest way to describe its next ten years?",
+0.4
+],
+[
+"The obvious idea is to add random moves, a few units up, a few units down. That fails twice. The price could become negative. And a move of one would be as likely for a share at five as for a share at five hundred.",
+0.8
+],
+[
+"Investors think in percentages. So let the percentage move be random, with the same distribution at every price. That model is geometric Brownian motion.",
+0.8
+],
+[
+"It has two numbers. The drift is the expected growth rate per year. The volatility is the size of the noise per year.",
+0.9
+],
+[
+"Now a surprise. One year the share gains ten percent, the next year it loses ten percent. The average return is zero. But the money is multiplied by zero point nine nine.",
+0.35
+],
+[
+"Gains and losses of equal size do not cancel. They lose the square. This is called volatility drag.",
+0.8
+],
+[
+"In words, the typical path grows at the drift, minus half of the squared volatility.",
+0.4
+],
+[
+"Take a drift of eight percent and a volatility of twenty-five percent. Half of the squared volatility is about three percent. So the typical path grows at about four point nine percent a year.",
+0.8
+],
+[
+"After ten years, the average price is about two hundred and twenty-three. The median, the typical outcome, is about one hundred and sixty-three.",
+0.8
+],
+[
+"Both are correct. The final price is lopsided. You can lose at most one hundred, but there is no ceiling. A few enormous winners pull up the average.",
+0.4
+],
+[
+"So only about one path in three beats the average. And more than one in four ends below the start.",
+0.9
+],
+[
+"Nobody collects this drag, and no money leaves. It is the distance between two summaries of one lopsided distribution.",
+0.8
+],
+[
+"Raise the volatility to seventy percent, with a drift of ten percent, for twenty years. The average climbs above seven hundred. The typical investor is left with less than six.",
+0.9
+],
+[
+"Can you measure the two numbers from past prices? The volatility, yes. One year of daily data is enough for a good answer. The drift is nearly hopeless. Even after fifty years, the margin is more than five points either way.",
+0.8
+],
+[
+"And the model has limits. It assumes constant volatility and no jumps. Real markets have crashes.",
+0.8
+],
+[
+"So never ask only for the average. Ask what the typical investor gets.",
+0.6
+],
+[
+"Now open the chapter, and raise the volatility yourself.",
+2.2
+]
+]
+}

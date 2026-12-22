@@ -1,0 +1,18 @@
+{"title":"Integrals","poster":[6,0.95],"lines":[
+["How likely is a loss between one and two percent tomorrow? The answer is an area under a curve.",0.8],
+["You might want to read it off from the height of the curve. Where the curve is tall, the result is likely. Where it is low, the result is rare.",0.8],
+["But take a quantity spread evenly between zero and zero point one. Its curve has a height of ten. No probability can be ten. The area is ten times zero point one, and that is one.",0.9],
+["So we need areas. For a rectangle, that is easy. You multiply width by height. But here, the height changes all the time.",0.4],
+["The trick is to cut the area into thin strips. In each strip, pretend that the curve is flat. Every strip becomes a rectangle, and you add them up.",0.8],
+["Let us try it with x squared, from zero to two, and eight strips. If you take the height at the left edge, the rectangles add up to about two point one nine.",0.4],
+["That is too little, because the curve is rising. The right edges give three point one nine, which is too much. The truth is squeezed in between.",0.8],
+["Now make the strips thinner. Each time you double their number, the error is about halved. Both sums meet at two point six seven. That limit is called the integral.",0.9],
+["There is a much better way. Push the right end a little further. The area grows by one thin strip, as tall as the curve.",0.4],
+["So the area grows as fast as the curve is high. Area and slope undo each other. This is the fundamental theorem of calculus.",0.8],
+["To find an area, look for a function whose slope is the curve, and subtract its two end values. Here, that function is x cubed over three. The answer is eight over three.",0.9],
+["Where does this break? The bell curve has no such function made of ordinary pieces. So a computer goes back to adding thin strips.",0.4],
+["Suppose daily returns follow a bell curve, with a standard deviation of one percent. The area between minus two and minus one percent is about zero point one three six. That is about one day in seven.",0.9],
+["An average is an area too. Multiply each payoff by how likely it is, and add the strips. Every option price in this manual has this form.",0.8],
+["So remember one thing. The height is not the probability. The area is.",0.6],
+["Now open the chapter, and make the rectangles thinner yourself.",2.2]
+]}

@@ -1,0 +1,77 @@
+{
+"title": "The law of large numbers",
+"poster": [
+8,
+0.95
+],
+"lines": [
+[
+"A casino does not know who will win tonight. Yet it knows almost exactly what it will earn this year. How can that be?",
+0.8
+],
+[
+"Many people believe that luck balances itself. After ten heads in a row, tails must catch up, or the average would never settle.",
+0.4
+],
+[
+"But nothing catches up. The ten extra heads stay exactly where they are. Ten thousand fair flips later, they are simply too few to see.",
+0.8
+],
+[
+"Randomness is not removed. It is outgrown.",
+0.8
+],
+[
+"Here is why. A sum of many draws has two parts. The predictable part grows in step with the number of draws. The random part grows only like the square root, because surprises point in different directions and partly cancel.",
+0.8
+],
+[
+"So the typical error of an average is the deviation of one draw, divided by the square root of the number of draws. This is called the standard error.",
+0.8
+],
+[
+"The square root sets the price. Half the error costs four times the draws. One more correct decimal costs a hundred times as many.",
+0.9
+],
+[
+"Let us roll a die one thousand times. The true mean is three point five, and one roll has a deviation of about one point seven.",
+0.4
+],
+[
+"The standard error is then about zero point zero five. This run ends at three point five one seven, a miss of about a third of a standard error. Nothing unusual.",
+0.9
+],
+[
+"Now take a bet that you win fifty-one percent of the time. You win one or you lose one, so each bet is worth zero point zero two on average.",
+0.8
+],
+[
+"After three hundred bets, the chance of being behind is still about thirty-four percent. The edge is real, and you cannot see it.",
+0.4
+],
+[
+"After ten thousand bets, that chance is about two percent. This is the business of a casino. It does not need luck, it needs volume.",
+0.9
+],
+[
+"But the law can fail. Some distributions have tails so heavy that the mean does not exist. This one is called Cauchy. The average seems to settle, and then one single draw throws it away. More data does not help.",
+0.9
+],
+[
+"There is a quieter trap. A thousand insurance policies in one flood zone are not independent. Their losses come together, and the average stops improving.",
+0.8
+],
+[
+"So the average settles, but slowly, and only when the draws are independent and a mean exists.",
+0.8
+],
+[
+"Do not wait for luck to turn. Give a real edge enough repetitions.",
+0.6
+],
+[
+"Now open the chapter, and raise the number of draws yourself.",
+2.2
+]
+]
+}

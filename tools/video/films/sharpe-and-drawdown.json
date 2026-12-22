@@ -1,0 +1,77 @@
+{
+"title": "Sharpe ratio and drawdowns",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"Two funds. One earned twelve percent a year, the other eight. Which one is better?",
+0.4
+],
+[
+"The first, you might say. But you could have doubled the second one with borrowed money. So we need a number that borrowing cannot change.",
+0.8
+],
+[
+"Take the average return above cash, and divide it by the volatility. That is the Sharpe ratio. Hold the strategy twice, and the top doubles, but so does the bottom. The two cancels.",
+0.4
+],
+[
+"So the ratio describes the strategy. How much of it you hold is a separate decision.",
+0.8
+],
+[
+"Now take a good one. A Sharpe ratio of zero point eight, with a volatility of fifteen percent. What does it feel like to own?",
+0.4
+],
+[
+"On a single day, the chance of a loss is forty-eight percent. That is almost a coin toss. Over a year, it is twenty-three percent. Over ten years, about one percent.",
+0.4
+],
+[
+"It is the same strategy every time. If you check it daily, you see almost only noise.",
+0.9
+],
+[
+"There is something else that the fact sheet leaves out. At any moment, look at the highest value so far, and measure how far below it you are. That distance is called the drawdown.",
+0.4
+],
+[
+"Even with a good strategy, you are below your last peak most of the time.",
+0.4
+],
+[
+"At a random moment, there is a chance of thirty-six percent that you are more than a tenth below the peak. And a chance of twelve percent that you are down by more than a fifth.",
+0.9
+],
+[
+"The worst fall also grows with time. So the worst drawdown is always still ahead of you, and it arrives without anything being broken.",
+0.8
+],
+[
+"How far can we trust the number itself? The error is about one, divided by the square root of the years.",
+0.4
+],
+[
+"Measure zero point eight over ten years, and the truth could be anything from about zero point two to one point four.",
+0.8
+],
+[
+"The ratio can also fool you. Selling insurance against rare disasters gives small, steady gains and a wonderful ratio, until the disaster comes.",
+0.9
+],
+[
+"So before you start, write down the drawdown that the model itself produces in one career out of twenty. Here it is about forty percent. Only something worse than that is news.",
+0.8
+],
+[
+"A good strategy still feels bad most of the time.",
+0.6
+],
+[
+"Now open the chapter, and change the Sharpe ratio yourself.",
+2.2
+]
+]
+}

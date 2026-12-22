@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.913
+You sell a call option, and you collect a premium of about four.
+
+00:00:04.913 --> 00:00:08.205
+From now on, if the share climbs, you have to pay.
+
+00:00:08.205 --> 00:00:10.377
+Can you make that risk disappear?
+
+00:00:10.777 --> 00:00:13.508
+The obvious idea is to guess the direction.
+
+00:00:13.508 --> 00:00:15.160
+But there is a better one.
+
+00:00:15.160 --> 00:00:19.161
+You can hold shares against the option, and let the two cancel.
+
+00:00:19.961 --> 00:00:21.065
+How many shares?
+
+00:00:21.065 --> 00:00:24.582
+The answer is delta, the slope of the option price.
+
+00:00:24.582 --> 00:00:28.238
+For this three-month call, it is zero point five two.
+
+00:00:29.038 --> 00:00:31.694
+But delta changes when the share moves.
+
+00:00:31.694 --> 00:00:33.806
+So you adjust, again and again.
+
+00:00:33.806 --> 00:00:35.849
+You buy a little after a rise,
+
+00:00:35.849 --> 00:00:38.233
+and you sell a little after a fall.
+
+00:00:39.033 --> 00:00:41.797
+If you could do this at every instant, and
+
+00:00:41.797 --> 00:00:45.482
+you sold at the right volatility, nothing would be left.
+
+00:00:45.482 --> 00:00:49.431
+The premium would pay for the option exactly, on every path.
+
+00:00:50.331 --> 00:00:52.798
+But nobody trades at every instant.
+
+00:00:52.798 --> 00:00:55.617
+So look at one single week, with a share
+
+00:00:55.617 --> 00:00:59.141
+at one hundred and a volatility of twenty percent.
+
+00:00:59.491 --> 00:01:03.322
+If the share stays still, you earn about sixteen cents.
+
+00:01:03.322 --> 00:01:07.502
+If it rises to one hundred and four, you lose about sixteen.
+
+00:01:07.852 --> 00:01:12.121
+The break-even is a move of about two point eight, up or down.
+
+00:01:12.121 --> 00:01:14.187
+The direction does not matter.
+
+00:01:14.187 --> 00:01:16.322
+Only the size of the move does.
+
+00:01:17.222 --> 00:01:19.938
+So your profit is half of gamma, times the
+
+00:01:19.938 --> 00:01:23.624
+share price squared, times the gap between two variances.
+
+00:01:23.624 --> 00:01:27.051
+The one you were paid for, and the one that happened.
+
+00:01:27.851 --> 00:01:30.558
+A hedged option is a bet on volatility.
+
+00:01:30.558 --> 00:01:33.196
+If you sell at thirty percent and only
+
+00:01:33.196 --> 00:01:36.598
+twenty happens, you can expect to earn about two.
+
+00:01:37.498 --> 00:01:39.998
+Now trade a limited number of times.
+
+00:01:39.998 --> 00:01:46.180
+Here are fifteen hundred simulated hedges, each one adjusted thirteen times, once a week.
+
+00:01:46.530 --> 00:01:48.490
+The average is close to zero.
+
+00:01:48.490 --> 00:01:51.126
+But the risk that is left is about one.
+
+00:01:51.126 --> 00:01:53.762
+That is a quarter of the whole premium.
+
+00:01:54.562 --> 00:01:58.711
+If you trade four times as often, the risk only falls by half.
+
+00:01:58.711 --> 00:02:02.458
+It shrinks with the square root of the number of trades.
+
+00:02:03.258 --> 00:02:05.453
+Then why not trade every minute?
+
+00:02:05.453 --> 00:02:07.648
+Because every trade costs money.
+
+00:02:07.648 --> 00:02:10.460
+The risk goes down, and the bill goes up.
+
+00:02:10.460 --> 00:02:13.684
+A sensible frequency lies somewhere in between.
+
+00:02:14.484 --> 00:02:16.884
+And a jump cannot be hedged at all.
+
+00:02:16.884 --> 00:02:20.106
+A gap of ten percent overnight costs about two.
+
+00:02:20.106 --> 00:02:23.329
+That is half of the premium, gone in one night.
+
+00:02:24.229 --> 00:02:26.547
+So a hedge does not make you safe.
+
+00:02:26.547 --> 00:02:30.160
+It turns a bet on direction into a bet on volatility.
+
+00:02:30.760 --> 00:02:34.749
+Now open the chapter, and change the number of trades yourself.
+

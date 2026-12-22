@@ -1,0 +1,158 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.269
+You own a twenty-year government bond.
+
+00:00:03.269 --> 00:00:05.161
+It will certainly be repaid.
+
+00:00:05.161 --> 00:00:08.879
+Overnight, market yields rise from four percent to six.
+
+00:00:08.879 --> 00:00:11.515
+What is your bond worth in the morning?
+
+00:00:11.915 --> 00:00:14.749
+It is tempting to say, the same as before.
+
+00:00:14.749 --> 00:00:16.773
+Every payment is still coming.
+
+00:00:16.773 --> 00:00:19.675
+But the bond has lost twenty-three percent.
+
+00:00:20.025 --> 00:00:20.857
+Here is why.
+
+00:00:20.857 --> 00:00:23.699
+Buyers can now get six percent elsewhere.
+
+00:00:23.699 --> 00:00:25.848
+So they pay less for your four.
+
+00:00:26.648 --> 00:00:30.446
+A payment that is far away is discounted many times.
+
+00:00:30.446 --> 00:00:34.098
+One due in ten years is discounted ten times, so a
+
+00:00:34.098 --> 00:00:37.677
+small rise in the rate hits it ten times as hard.
+
+00:00:38.077 --> 00:00:40.547
+Now lay all the payments on a plank.
+
+00:00:40.547 --> 00:00:44.732
+Each one sits at its date, and weighs what it is worth today.
+
+00:00:44.732 --> 00:00:47.682
+The plank balances at about fourteen years.
+
+00:00:47.682 --> 00:00:50.769
+This average waiting time is called duration.
+
+00:00:51.569 --> 00:00:56.146
+Divide it by one plus the yield, and you get thirteen point six.
+
+00:00:56.146 --> 00:00:59.007
+So if yields rise by one point, the rule
+
+00:00:59.007 --> 00:01:03.084
+says the price falls by about thirteen point six percent.
+
+00:01:03.884 --> 00:01:05.822
+That rule is a straight line.
+
+00:01:05.822 --> 00:01:09.766
+For two points, it predicts a loss of twenty-seven percent.
+
+00:01:09.766 --> 00:01:11.771
+The true loss is twenty-three.
+
+00:01:12.121 --> 00:01:17.292
+The real price follows a curve, and the curve always lies above the line.
+
+00:01:17.292 --> 00:01:19.417
+This bend is called convexity.
+
+00:01:20.217 --> 00:01:21.797
+So add one correction.
+
+00:01:21.797 --> 00:01:25.676
+The change in price is minus duration times the change
+
+00:01:25.676 --> 00:01:29.986
+in yield, plus half the convexity times that change squared.
+
+00:01:30.786 --> 00:01:35.318
+For our bond, the line takes away twenty-seven point two percent.
+
+00:01:35.318 --> 00:01:37.898
+The bend gives back four point eight.
+
+00:01:37.898 --> 00:01:42.221
+Together, a loss of twenty-two point four, close to the truth.
+
+00:01:43.121 --> 00:01:45.000
+The bend is good news twice.
+
+00:01:45.000 --> 00:01:49.161
+When yields rise by two points, you lose twenty-three percent.
+
+00:01:49.161 --> 00:01:53.121
+When they fall by two points, you gain almost thirty-three.
+
+00:01:53.921 --> 00:01:55.522
+Can you buy more of it?
+
+00:01:55.522 --> 00:01:58.933
+Take two portfolios, both with a duration of ten.
+
+00:01:58.933 --> 00:02:01.508
+The bullet is paid once, in year ten.
+
+00:02:01.508 --> 00:02:05.197
+The barbell is paid in year two and in year eighteen.
+
+00:02:05.547 --> 00:02:09.400
+If all yields move together, the barbell wins both ways.
+
+00:02:09.400 --> 00:02:13.047
+But in a real market it usually yields a little less.
+
+00:02:13.047 --> 00:02:15.317
+You pay for the bend with income.
+
+00:02:16.217 --> 00:02:17.756
+Where does this break?
+
+00:02:17.756 --> 00:02:21.743
+Duration assumes that all yields move by the same amount.
+
+00:02:21.743 --> 00:02:25.240
+Hedge a twenty-year bond with five-year bonds, and
+
+00:02:25.240 --> 00:02:28.667
+you still lose if only the five-year yield falls.
+
+00:02:29.467 --> 00:02:31.907
+And some borrowers may repay early.
+
+00:02:31.907 --> 00:02:35.810
+When yields fall, the price of their bonds stops rising.
+
+00:02:35.810 --> 00:02:37.901
+The curve bends the wrong way.
+
+00:02:38.801 --> 00:02:40.537
+So remember two things.
+
+00:02:40.537 --> 00:02:42.197
+Duration is the slope.
+
+00:02:42.197 --> 00:02:43.857
+Convexity is the bend.
+
+00:02:44.457 --> 00:02:47.764
+Now open the chapter, and drag the yield yourself.
+

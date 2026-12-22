@@ -1,0 +1,77 @@
+{
+ "title": "Duration and convexity",
+ "poster": [
+  7,
+  0.95
+ ],
+ "lines": [
+  [
+   "You own a twenty-year government bond. It will certainly be repaid. Overnight, market yields rise from four percent to six. What is your bond worth in the morning?",
+   0.4
+  ],
+  [
+   "It is tempting to say, the same as before. Every payment is still coming. But the bond has lost twenty-three percent.",
+   0.35
+  ],
+  [
+   "Here is why. Buyers can now get six percent elsewhere. So they pay less for your four.",
+   0.8
+  ],
+  [
+   "A payment that is far away is discounted many times. One due in ten years is discounted ten times, so a small rise in the rate hits it ten times as hard.",
+   0.4
+  ],
+  [
+   "Now lay all the payments on a plank. Each one sits at its date, and weighs what it is worth today. The plank balances at about fourteen years. This average waiting time is called duration.",
+   0.8
+  ],
+  [
+   "Divide it by one plus the yield, and you get thirteen point six. So if yields rise by one point, the rule says the price falls by about thirteen point six percent.",
+   0.8
+  ],
+  [
+   "That rule is a straight line. For two points, it predicts a loss of twenty-seven percent. The true loss is twenty-three.",
+   0.35
+  ],
+  [
+   "The real price follows a curve, and the curve always lies above the line. This bend is called convexity.",
+   0.8
+  ],
+  [
+   "So add one correction. The change in price is minus duration times the change in yield, plus half the convexity times that change squared.",
+   0.8
+  ],
+  [
+   "For our bond, the line takes away twenty-seven point two percent. The bend gives back four point eight. Together, a loss of twenty-two point four, close to the truth.",
+   0.9
+  ],
+  [
+   "The bend is good news twice. When yields rise by two points, you lose twenty-three percent. When they fall by two points, you gain almost thirty-three.",
+   0.8
+  ],
+  [
+   "Can you buy more of it? Take two portfolios, both with a duration of ten. The bullet is paid once, in year ten. The barbell is paid in year two and in year eighteen.",
+   0.35
+  ],
+  [
+   "If all yields move together, the barbell wins both ways. But in a real market it usually yields a little less. You pay for the bend with income.",
+   0.9
+  ],
+  [
+   "Where does this break? Duration assumes that all yields move by the same amount. Hedge a twenty-year bond with five-year bonds, and you still lose if only the five-year yield falls.",
+   0.8
+  ],
+  [
+   "And some borrowers may repay early. When yields fall, the price of their bonds stops rising. The curve bends the wrong way.",
+   0.9
+  ],
+  [
+   "So remember two things. Duration is the slope. Convexity is the bend.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and drag the yield yourself.",
+   2.2
+  ]
+ ]
+}

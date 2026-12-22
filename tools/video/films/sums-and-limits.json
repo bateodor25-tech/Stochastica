@@ -1,0 +1,73 @@
+{
+"title": "Sums and limits",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"A share may pay you money every year, for ever. That is an endless list of payments. What is it worth today?",
+0.4
+],
+[
+"The obvious answer is, an infinite amount. You are adding infinitely many numbers, so surely the total has no end.",
+0.8
+],
+[
+"But money later is worth less than money now, because money now can earn interest. So every payment has to shrink. And the further away it is, the smaller it gets.",
+0.8
+],
+[
+"Let us draw that. The first block is one. Suppose that each block is only sixty percent of the one before.",
+0.35
+],
+[
+"Now look at the corners. They all lie on one straight line, and that line hits the ground. The blocks can never pass that point.",
+0.9
+],
+[
+"Here is a trick that finds the total. Write down the sum. Under it, write the same sum, multiplied by the ratio. Everything in the middle is the same.",
+0.35
+],
+[
+"Subtract, and the middle cancels. So the total is one, minus the ratio to the power of the number of terms, all divided by one minus the ratio.",
+0.9
+],
+[
+"Try it with our blocks. The first five add up to about two point three one. The endless sum is one divided by zero point four, and that is two point five.",
+0.35
+],
+[
+"Nobody adds infinitely many numbers. Two point five is a limit. Name any tolerance, however small. From some point on, the total stays within it.",
+0.9
+],
+[
+"Now take a real case. A bond pays five a year for thirty years, and then it returns one hundred. The interest rate is four percent.",
+0.35
+],
+[
+"The coupons are worth about eighty-six and a half today. The final hundred is worth about thirty-one. Together, that is a little over one hundred and seventeen. Thirty additions have become one line.",
+0.8
+],
+[
+"And a payment of one for ever, starting in a year, is simply worth one divided by the interest rate.",
+0.9
+],
+[
+"But be careful. Take one, plus a half, plus a third, plus a quarter, and so on. The terms fade to zero, and yet the sum grows for ever.",
+0.35
+],
+[
+"It is only slow. A million terms give about fourteen point four. A computer that waits until the total stops moving would give you a wrong answer.",
+0.9
+],
+[
+"So an endless sum can have a finite price. But only when the terms shrink fast enough.",
+0.6
+],
+[
+"Now open the chapter, and move the ratio towards one yourself.",
+2.2
+]
+]
+}

@@ -1,0 +1,22 @@
+{
+"title": "Eigenvalues",
+"poster": [3, 0.95],
+"lines": [
+["Two stocks move together. Which mix of the two is the riskiest of all? And which mix is the safest?", 0.4],
+["The answer hides in the covariance matrix. Think of a matrix as a machine. You feed it an arrow, and it gives back another arrow.", 0.4],
+["You might expect it to turn every arrow. And almost always, it does. The image points somewhere else, and it has a different length.", 0.8],
+["But turn your arrow slowly. At about twenty-seven degrees, the arrow and its image lie on one line. The matrix does not turn it. It only makes it three times as long.", 0.4],
+["A quarter turn further, it happens again. This time, the arrow shrinks to half its length.", 0.8],
+["These special directions are called eigenvectors. The factor of stretching is the eigenvalue. The matrix times the arrow equals a number times the same arrow.", 0.8],
+["Check it with numbers. The two variances are two point five and one, and the covariance is one. Feed in the arrow two, one. Out comes six, three. That is three times the arrow.", 0.4],
+["There are two quick checks. The eigenvalues add up to the sum of the variances, three point five. And they multiply to the determinant, one point five.", 0.9],
+["What does this mean for risk? Each direction is a portfolio. Go through all of them, and draw the variance. The curve peaks at three, and it bottoms out at one half.", 0.4],
+["So among all mixes of length one, the first eigenvector is the riskiest, and the second is the safest. They stand at right angles, and their risks have nothing to do with each other.", 0.9],
+["Eigenvalues can also expose an impossible table. A variance can never be negative. So a true covariance matrix has no negative eigenvalue.", 0.4],
+["Suppose stock A moves with stock B, at zero point nine. It also moves with stock C, at zero point nine. But B and C move against each other, at minus zero point nine.", 0.35],
+["Each number looks possible. Together, they give an eigenvalue of minus zero point eight. Such a table describes nothing in this world.", 0.9],
+["Be careful with real data. The largest eigenvalues come out too large, and the smallest come out too small. An optimiser then puts its largest bets exactly where the estimate is worst.", 0.9],
+["Look for the directions that the matrix does not turn. That is where the risk is hiding.", 0.6],
+["Now open the chapter, and turn the arrow yourself.", 2.2]
+]
+}

@@ -1,0 +1,77 @@
+{
+"title": "Exponentials and logs",
+"poster": [
+4,
+0.95
+],
+"lines": [
+[
+"A bank pays one hundred percent interest a year. If it pays once, one becomes two. What happens if it pays more often?",
+0.4
+],
+[
+"Pay it in two halves, and one becomes two point two five. The second payment also earns interest on the first.",
+0.35
+],
+[
+"So pay every month, every day, every second. Surely the money then grows without limit.",
+0.8
+],
+[
+"It does not. Twelve payments give two point six one. Daily payments give two point seven one. Each step helps less than the one before.",
+0.35
+],
+[
+"There is a ceiling, and no schedule gets past it. It is the number called e, about two point seven one eight.",
+0.9
+],
+[
+"Here is the general rule in words. Multiply the rate by the number of years, and raise e to that power. This is growth without a pause.",
+0.35
+],
+[
+"At every moment, the account grows at a speed of the rate, times its current size. The higher the curve, the steeper it is.",
+0.9
+],
+[
+"Now a second puzzle. A stock rises fifty percent, and then it falls fifty percent. The two returns add up to zero. Yet you have lost a quarter of your money.",
+0.35
+],
+[
+"The reason is that returns multiply. Is there a way to measure them, so that they simply add?",
+0.8
+],
+[
+"There is. The logarithm undoes the exponential. It asks which power of e gives you this number. And it turns multiplication into addition.",
+0.8
+],
+[
+"In logs, the rise is plus forty point five percent. The fall is minus sixty-nine point three. Together, that is minus twenty-eight point eight. The loss is visible at once.",
+0.35
+],
+[
+"And what undoes a fall of fifty percent? A rise of one hundred percent. In logs, those two moves have the same size.",
+0.9
+],
+[
+"Logs also tell you how long money needs to double. Divide seventy-two by the rate in percent. At eight percent, that is nine years. The exact answer is nine point zero one.",
+0.9
+],
+[
+"But there is a trap. You hold two stocks, with half of your money in each. One doubles, and the other halves. You have made twenty-five percent.",
+0.35
+],
+[
+"The average of the log returns says zero, and that is wrong. Over time, use logs. Across assets, use simple returns.",
+0.9
+],
+[
+"So growth multiplies. Logs let you add.",
+0.6
+],
+[
+"Now open the chapter, and pay the interest more often yourself.",
+2.2
+]
+]
+}

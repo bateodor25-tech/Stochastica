@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.715
+A share has risen for a year.
+
+00:00:02.715 --> 00:00:04.591
+Is that a reason to buy it,
+
+00:00:04.591 --> 00:00:06.814
+to sell it, or no reason at all?
+
+00:00:07.214 --> 00:00:11.272
+If prices were a pure random walk, the past would be useless.
+
+00:00:11.272 --> 00:00:14.466
+Yet winners have tended to keep winning for some
+
+00:00:14.466 --> 00:00:17.859
+months, in many countries and many kinds of assets.
+
+00:00:18.659 --> 00:00:22.248
+You might think that such a trend is easy to see.
+
+00:00:22.248 --> 00:00:22.981
+It is not.
+
+00:00:22.981 --> 00:00:24.886
+Here is a simulated price.
+
+00:00:24.886 --> 00:00:29.500
+Only two percent of its daily variance comes from a slow trend.
+
+00:00:29.500 --> 00:00:30.819
+The rest is noise.
+
+00:00:31.219 --> 00:00:35.970
+The link between one day and the next is about zero point zero two.
+
+00:00:35.970 --> 00:00:40.082
+Even with a thousand days of data, nobody could detect it.
+
+00:00:40.982 --> 00:00:42.922
+So how can anyone collect it?
+
+00:00:42.922 --> 00:00:44.193
+With a clumsy tool.
+
+00:00:44.193 --> 00:00:46.937
+Take the average price of the last twenty
+
+00:00:46.937 --> 00:00:49.747
+days, and the average of the last hundred.
+
+00:00:49.747 --> 00:00:53.025
+When the fast one is above the slow one, you buy.
+
+00:00:53.025 --> 00:00:55.233
+When it is below, you sell short.
+
+00:00:55.633 --> 00:00:57.270
+It looks like geometry.
+
+00:00:57.270 --> 00:01:02.037
+But subtract one average from the other, and today's price cancels.
+
+00:01:02.037 --> 00:01:05.382
+What remains is a weighted sum of past returns.
+
+00:01:05.782 --> 00:01:07.671
+The weights form a triangle.
+
+00:01:07.671 --> 00:01:10.168
+They climb until the fast length, and
+
+00:01:10.168 --> 00:01:12.462
+then fall to zero at the slow one.
+
+00:01:13.262 --> 00:01:16.582
+By adding up many days, the rule turns that faint
+
+00:01:16.582 --> 00:01:20.310
+link into a correlation of about zero point zero eight.
+
+00:01:20.310 --> 00:01:24.782
+It is right on slightly more than fifty-two days out of a hundred.
+
+00:01:25.182 --> 00:01:26.907
+That sounds like nothing.
+
+00:01:26.907 --> 00:01:30.771
+Yet before costs, it gives a Sharpe ratio of almost one.
+
+00:01:31.671 --> 00:01:32.606
+Now the bill.
+
+00:01:32.606 --> 00:01:37.280
+Each time the signal changes sign, you trade twice your position.
+
+00:01:37.280 --> 00:01:42.530
+With averages of two and five days, that happens fifty-four times a year.
+
+00:01:42.930 --> 00:01:45.752
+The costs are then almost eleven percent
+
+00:01:45.752 --> 00:01:48.504
+a year, and the ratio falls below zero.
+
+00:01:48.504 --> 00:01:51.890
+With twenty and a hundred days, you turn between
+
+00:01:51.890 --> 00:01:55.559
+two and three times, and you keep almost everything.
+
+00:01:56.459 --> 00:01:58.445
+And momentum can end badly.
+
+00:01:58.445 --> 00:02:04.254
+After a long fall, the losers you have sold short are often indebted companies.
+
+00:02:04.254 --> 00:02:08.152
+If the market suddenly rebounds, they explode upward,
+
+00:02:08.152 --> 00:02:11.461
+and years of gains can be lost within months.
+
+00:02:11.861 --> 00:02:14.488
+The Sharpe ratio does not show you that shape.
+
+00:02:15.288 --> 00:02:17.615
+Even in the friendly case, the same
+
+00:02:17.615 --> 00:02:20.939
+true edge gives wonderful years and terrible ones.
+
+00:02:20.939 --> 00:02:23.266
+Four years of results prove little.
+
+00:02:24.166 --> 00:02:25.372
+The trend is faint.
+
+00:02:25.372 --> 00:02:27.847
+Patience collects it, and costs eat it.
+
+00:02:28.447 --> 00:02:32.394
+Now open the chapter, and change the two averages yourself.
+

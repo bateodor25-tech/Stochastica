@@ -1,0 +1,19 @@
+{"title":"Option payoffs and strategies","poster":[6,0.95],"lines":[
+["The share goes up by three percent. You own a call, which is a bet on a rise. And you have lost money. How can that be?",0.8],
+["An option is a right without an obligation. A call lets you buy the share at a fixed price, called the strike. If the share ends below the strike, you throw the call away.",0.4],
+["If it ends above, you keep the difference. A put is the mirror image. It pays when the share falls.",0.9],
+["But a right costs something. Take a share at one hundred. A call with the same strike, and ninety days to run, costs five point three one.",0.4],
+["So the whole line moves down. You gain only if the share ends above one hundred and five point three one.",0.8],
+["Before the last day, the call is worth more than the line says. The extra part is called time value, and it melts.",0.4],
+["The share rises to one hundred and three, but only five days are left. The call is now worth three point two eight. You were right, and you lost two point zero three.",0.9],
+["Payoffs add up. Buy a call, sell a put with the same strike, and two bent lines become one straight line. That is a forward.",0.4],
+["So the two prices are tied together. If the call costs five point three one, the put must cost four point five seven. You need no model for that.",0.9],
+["Now you can build sentences. A call plus a put is a straddle. It says, the share will move by more than nine point eight eight, in either direction.",0.5],
+["A butterfly says, the share will end near one hundred.",0.5],
+["An iron condor pays you two point three six today, and hopes for calm. It wins in most futures. But it can lose seven point six four, about three times what it earns.",0.9],
+["So a position is a view on direction, and also on movement. Beginners think about the first, and lose money on the second.",0.9],
+["Take a straddle before an announcement. The share will move, but the market knows that too, and has raised the price.",0.4],
+["The share moves by five percent, and the straddle still loses three point two four. Once the news is out, the implied volatility falls from twenty-five percent to twelve.",0.9],
+["So do not ask only where the share will go. Ask how far, and by when.",0.6],
+["Now open the chapter, and take the days away yourself.",2.2]
+]}

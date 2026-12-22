@@ -1,0 +1,69 @@
+{
+"title": "The time value of money",
+"poster": [
+5,
+0.95
+],
+"lines": [
+[
+"Someone offers you a deal. You pay one hundred today, and you receive twelve at the end of every year, for fifteen years. For the same price, another person offers two hundred, all at once, after fifteen years. Which deal is better?",
+0.4
+],
+[
+"The obvious way is to add. Fifteen payments of twelve make one hundred and eighty. The other offer pays two hundred, so it looks better.",
+0.8
+],
+[
+"But adding payments from different years is like adding prices in different currencies. Ten yen and ten pounds do not make twenty of anything.",
+0.8
+],
+[
+"So turn every payment into the same unit, which is money today. The exchange rate comes from the interest that you could earn while you wait.",
+0.4
+],
+[
+"At six percent, one hundred today becomes one hundred and six next year. So that later payment is worth one hundred today.",
+0.8
+],
+[
+"In words, divide the payment by one plus the interest rate, once for every year that you wait. The result is called the present value.",
+0.9
+],
+[
+"Now look at our deal. The grey bars are what you are promised. The amber bars are what it is worth now. The gap grows every year.",
+0.4
+],
+[
+"Together, the amber bars are worth about one hundred and sixteen and a half. You pay one hundred, so the deal adds about sixteen and a half. That is its net present value.",
+0.8
+],
+[
+"And the rival? Two hundred after fifteen years is worth only about eighty-three today. It promises more money, and it is worth less than its price.",
+0.9
+],
+[
+"A loan is the same thing, seen from the other side. Borrow one thousand over three years at six percent, and you pay about three hundred and seventy-four a year. The interest shrinks, and the repaid part grows.",
+0.8
+],
+[
+"Our deal also has a rate of its own, where the net present value is exactly zero. It is about eight point four percent, the internal rate of return.",
+0.8
+],
+[
+"But this rate can fool you. A mine costs one hundred, earns forty a year for ten years, and costs three hundred and twenty to clean up at the end. The value is zero at two rates, about two and a half percent and thirty percent. Neither is the return.",
+0.9
+],
+[
+"We also treated every payment as certain. If you discount a doubtful payment at a safe rate, you price it as if it were certain too.",
+0.8
+],
+[
+"So never add money from different years. First bring all of it to today.",
+0.6
+],
+[
+"Now open the chapter, and move the interest rate yourself.",
+2.2
+]
+]
+}

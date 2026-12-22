@@ -1,0 +1,18 @@
+{"title":"Joint distributions and correlation","poster":[8,0.6],"lines":[
+["You own two stocks. Each one has a volatility of twenty percent. How risky is the pair?",0.4],
+["The obvious answer is twenty percent. In truth it can be anything from zero to twenty, and the two stocks on their own cannot tell you which.",0.85],
+["What you need is how they behave together. Here, every point is one day. The first stock runs across, and the second runs up.",0.4],
+["Now ask one question about each day. Were both stocks on the same side of their average? Then the product of the two distances is positive. On opposite sides, it is negative.",0.85],
+["The average of those products is the covariance. Divide it by both standard deviations, and you have the correlation. It always lies between minus one and plus one.",0.85],
+["At plus one, holding half of each gains you nothing. At zero, the risk falls to about seventy-one percent. At minus one, it disappears.",0.9],
+["Now let one stock tell you about the other. The correlation is zero point six, and you learn that the first stock is one and a half standard deviations above its mean.",0.4],
+["Cut a slice through the cloud, and keep only those days. The best forecast for the second stock is zero point six times one point five. That is zero point nine.",0.4],
+["But look how wide the slice still is. It keeps eighty percent of the original spread. Correlation has to be very high before it predicts well.",0.85],
+["It does not protect you much either. At zero point six, diversification removes only a tenth of the risk.",0.85],
+["Here is the trap. Zero correlation does not mean that there is no link. In this picture, the second number depends almost entirely on the first. Yet the best straight line is flat, and the correlation is zero.",0.85],
+["Markets have their own version. Two assets share the same storms. The correlation is zero, because the directions are independent. But a wild day in one means a wild day in the other.",0.9],
+["Correlation is also not constant. In a crisis, many correlations rise together. So a portfolio is least diversified on the day it matters most.",0.85],
+["And always use returns. Two prices that both drift upward look strongly correlated, even if their daily moves have nothing to do with each other.",0.9],
+["So correlation only asks whether a straight line helps. Remember what it cannot see.",0.6],
+["Now open the chapter, and move the slice yourself.",2.2]
+]}

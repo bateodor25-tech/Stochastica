@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.673
+You hold an option on a stock.
+
+00:00:02.673 --> 00:00:06.027
+The stock is at one hundred, and it starts to move.
+
+00:00:06.027 --> 00:00:10.301
+If it goes up by a little, by how much does your position change?
+
+00:00:10.701 --> 00:00:13.731
+That is a question about the slope of a curve.
+
+00:00:13.731 --> 00:00:17.223
+On a straight line, the slope is the same everywhere.
+
+00:00:17.223 --> 00:00:20.056
+On a curve, it changes from point to point.
+
+00:00:20.856 --> 00:00:23.668
+The obvious idea is to take two points,
+
+00:00:23.668 --> 00:00:26.120
+and to divide the rise by the run.
+
+00:00:26.120 --> 00:00:29.581
+But between two points, you only get an average.
+
+00:00:29.981 --> 00:00:33.384
+So why not put both points in the same place?
+
+00:00:33.384 --> 00:00:36.635
+Then the rise is zero, and the run is zero.
+
+00:00:36.635 --> 00:00:39.282
+Zero divided by zero means nothing.
+
+00:00:40.082 --> 00:00:42.238
+The way out is to move the second
+
+00:00:42.238 --> 00:00:45.374
+point closer, and to watch where the slope goes.
+
+00:00:45.374 --> 00:00:47.530
+Take x squared, at the point one.
+
+00:00:47.530 --> 00:00:50.600
+With a step of one, the average slope is three.
+
+00:00:50.950 --> 00:00:54.150
+With a step of one half, it is two point five.
+
+00:00:54.150 --> 00:00:56.655
+With one tenth, it is two point one.
+
+00:00:56.655 --> 00:01:00.203
+With one thousandth, it is two point zero zero one.
+
+00:01:00.553 --> 00:01:02.196
+The numbers settle on two.
+
+00:01:02.196 --> 00:01:05.481
+That is the derivative, the slope at a single point.
+
+00:01:06.281 --> 00:01:09.194
+In words, it is the change in the function,
+
+00:01:09.194 --> 00:01:12.513
+divided by the step, as the step shrinks to zero.
+
+00:01:12.913 --> 00:01:14.843
+And it says something useful.
+
+00:01:14.843 --> 00:01:18.571
+Close to the point, the curve is almost a straight line.
+
+00:01:18.571 --> 00:01:22.299
+The mistake is small, even compared with the small step.
+
+00:01:23.199 --> 00:01:24.360
+Now take a bond.
+
+00:01:24.360 --> 00:01:26.755
+It pays one hundred in ten years.
+
+00:01:26.755 --> 00:01:31.690
+At a yield of four percent, the price is sixty-seven point five six.
+
+00:01:32.090 --> 00:01:36.089
+Divide the slope by the price, and turn the sign around.
+
+00:01:36.089 --> 00:01:38.731
+You get the duration, nine point six.
+
+00:01:38.731 --> 00:01:41.872
+So if the yield rises by one full point, the
+
+00:01:41.872 --> 00:01:45.871
+straight line predicts a fall of nine point six percent.
+
+00:01:46.221 --> 00:01:49.430
+The true fall is only nine point one percent.
+
+00:01:49.430 --> 00:01:52.567
+The curve bends upward, so the straight line
+
+00:01:52.567 --> 00:01:56.418
+is excellent nearby, and too pessimistic further away.
+
+00:01:57.318 --> 00:02:02.140
+Traders use the same idea for options, and they call the slope delta.
+
+00:02:02.140 --> 00:02:05.425
+Far below the strike, the option hardly reacts.
+
+00:02:05.425 --> 00:02:09.478
+Far above it, the option moves one for one with the stock.
+
+00:02:10.278 --> 00:02:12.021
+But a corner has no slope.
+
+00:02:12.021 --> 00:02:15.038
+On the last day of an option, the slope jumps
+
+00:02:15.038 --> 00:02:19.195
+from zero to one at the strike, and hedging becomes guesswork.
+
+00:02:20.095 --> 00:02:22.367
+The slope is right for a small step.
+
+00:02:22.367 --> 00:02:24.575
+For a large one, look at the curve.
+
+00:02:25.175 --> 00:02:28.343
+Now open the chapter, and shrink the step yourself.
+

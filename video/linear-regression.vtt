@@ -1,0 +1,161 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.841
+The market goes up by one percent.
+
+00:00:02.841 --> 00:00:06.997
+How much does your stock move, and how sure are you of the answer?
+
+00:00:07.397 --> 00:00:08.686
+Here are nine days.
+
+00:00:08.686 --> 00:00:10.044
+Each dot is one day.
+
+00:00:10.044 --> 00:00:12.148
+The dots lean to the right, but
+
+00:00:12.148 --> 00:00:14.998
+no straight line goes through all of them.
+
+00:00:15.798 --> 00:00:18.258
+The obvious idea is to add up the
+
+00:00:18.258 --> 00:00:21.687
+gaps, and pick the line with the smallest sum.
+
+00:00:21.687 --> 00:00:22.506
+That fails.
+
+00:00:22.506 --> 00:00:27.575
+Gaps above and gaps below cancel, so a terrible line can score zero.
+
+00:00:28.375 --> 00:00:30.854
+So square every gap before adding.
+
+00:00:30.854 --> 00:00:32.969
+Now the sign is gone, and one
+
+00:00:32.969 --> 00:00:36.323
+large miss costs more than several small ones.
+
+00:00:36.673 --> 00:00:40.316
+Tilt the line, and watch the total area of the squares.
+
+00:00:40.316 --> 00:00:43.032
+At one slope it is as small as it can be.
+
+00:00:43.032 --> 00:00:45.086
+That is the least squares line.
+
+00:00:45.986 --> 00:00:48.583
+In words, the slope is how much the two
+
+00:00:48.583 --> 00:00:52.046
+move together, divided by how much the market moves.
+
+00:00:52.046 --> 00:00:55.842
+And the line always passes through the point of averages.
+
+00:00:56.642 --> 00:00:58.097
+Let us do it by hand.
+
+00:00:58.097 --> 00:01:00.661
+For each day, multiply the two moves.
+
+00:01:00.661 --> 00:01:02.463
+They add up to eighty-one.
+
+00:01:02.463 --> 00:01:04.473
+Then square the market moves.
+
+00:01:04.473 --> 00:01:05.928
+They add up to sixty.
+
+00:01:06.278 --> 00:01:10.173
+Eighty-one divided by sixty is one point three five.
+
+00:01:10.173 --> 00:01:13.544
+When the market moves one percent, this stock
+
+00:01:13.544 --> 00:01:16.989
+moves one point three five percent on average.
+
+00:01:17.789 --> 00:01:19.907
+How much does the line explain?
+
+00:01:19.907 --> 00:01:24.348
+The total variation of the stock is one hundred and thirty-three.
+
+00:01:24.348 --> 00:01:27.422
+The line explains one hundred and nine of it.
+
+00:01:27.422 --> 00:01:29.267
+That is eighty-two percent.
+
+00:01:30.167 --> 00:01:33.855
+These nine days came from a true slope of one point two.
+
+00:01:33.855 --> 00:01:36.291
+The estimate is the truth plus noise.
+
+00:01:36.291 --> 00:01:38.991
+Other days would have given another line.
+
+00:01:39.391 --> 00:01:41.703
+So the slope needs an error bar.
+
+00:01:41.703 --> 00:01:45.966
+Here it runs from about zero point eight to one point nine.
+
+00:01:45.966 --> 00:01:47.411
+Zero is far outside.
+
+00:01:47.411 --> 00:01:51.313
+Whether the slope is one or one and a half stays open.
+
+00:01:52.113 --> 00:01:55.291
+Precision comes from little noise, from many days,
+
+00:01:55.291 --> 00:01:58.278
+and from days on which the market really moved.
+
+00:01:59.078 --> 00:02:01.685
+Now take the amber day and make it wild.
+
+00:02:01.685 --> 00:02:04.423
+In the middle, it lifts the line a little.
+
+00:02:04.423 --> 00:02:06.118
+The slope does not change.
+
+00:02:06.468 --> 00:02:09.896
+Put a wild day at the far edge, and it takes over.
+
+00:02:09.896 --> 00:02:14.215
+The slope falls from one point three five to about one quarter.
+
+00:02:14.215 --> 00:02:15.381
+One day did that.
+
+00:02:16.281 --> 00:02:18.037
+There is a quieter danger.
+
+00:02:18.037 --> 00:02:19.996
+If you leave out a cause that
+
+00:02:19.996 --> 00:02:22.900
+drives both, the slope takes credit for it.
+
+00:02:22.900 --> 00:02:26.344
+More data only makes the wrong answer more precise.
+
+00:02:27.144 --> 00:02:29.604
+So a line is never the whole answer.
+
+00:02:29.604 --> 00:02:31.859
+Always ask how sure its slope is.
+
+00:02:32.459 --> 00:02:36.107
+Now open the chapter, and drag the amber day yourself.
+

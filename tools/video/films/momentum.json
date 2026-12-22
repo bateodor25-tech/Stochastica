@@ -1,0 +1,73 @@
+{
+"title": "Momentum",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"A share has risen for a year. Is that a reason to buy it, to sell it, or no reason at all?",
+0.4
+],
+[
+"If prices were a pure random walk, the past would be useless. Yet winners have tended to keep winning for some months, in many countries and many kinds of assets.",
+0.8
+],
+[
+"You might think that such a trend is easy to see. It is not. Here is a simulated price. Only two percent of its daily variance comes from a slow trend. The rest is noise.",
+0.4
+],
+[
+"The link between one day and the next is about zero point zero two. Even with a thousand days of data, nobody could detect it.",
+0.9
+],
+[
+"So how can anyone collect it? With a clumsy tool. Take the average price of the last twenty days, and the average of the last hundred. When the fast one is above the slow one, you buy. When it is below, you sell short.",
+0.4
+],
+[
+"It looks like geometry. But subtract one average from the other, and today's price cancels. What remains is a weighted sum of past returns.",
+0.4
+],
+[
+"The weights form a triangle. They climb until the fast length, and then fall to zero at the slow one.",
+0.8
+],
+[
+"By adding up many days, the rule turns that faint link into a correlation of about zero point zero eight. It is right on slightly more than fifty-two days out of a hundred.",
+0.4
+],
+[
+"That sounds like nothing. Yet before costs, it gives a Sharpe ratio of almost one.",
+0.9
+],
+[
+"Now the bill. Each time the signal changes sign, you trade twice your position. With averages of two and five days, that happens fifty-four times a year.",
+0.4
+],
+[
+"The costs are then almost eleven percent a year, and the ratio falls below zero. With twenty and a hundred days, you turn between two and three times, and you keep almost everything.",
+0.9
+],
+[
+"And momentum can end badly. After a long fall, the losers you have sold short are often indebted companies. If the market suddenly rebounds, they explode upward, and years of gains can be lost within months.",
+0.4
+],
+[
+"The Sharpe ratio does not show you that shape.",
+0.8
+],
+[
+"Even in the friendly case, the same true edge gives wonderful years and terrible ones. Four years of results prove little.",
+0.9
+],
+[
+"The trend is faint. Patience collects it, and costs eat it.",
+0.6
+],
+[
+"Now open the chapter, and change the two averages yourself.",
+2.2
+]
+]
+}

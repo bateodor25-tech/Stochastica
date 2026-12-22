@@ -1,0 +1,18 @@
+{"title":"Optimisation","poster":[7,0.95],"lines":[
+["You have two assets. One has a volatility of twenty percent, the other thirty. Which mix has the lowest risk?",0.8],
+["The obvious answer is to put everything in the safer one. That gives twenty percent. But you can do better.",0.8],
+["Think of risk as a valley. If the ground slopes, a small step takes you lower. So at the lowest point, the ground must be flat.",0.8],
+["That is the test. The slope must be zero. But the top of a hill is flat too. You need a curve that bends upward, like a bowl. There, a flat point is the lowest of all. The variance of a portfolio is such a bowl.",0.9],
+["Now add a rule. The two weights must add up to one hundred percent. So you may only walk along a line.",0.4],
+["Draw rings around the centre. Every mix on one ring has the same risk, and risk grows outward.",0.4],
+["Pick a point on the line. If its ring crosses the line, part of the line lies inside the ring. So something better exists.",0.4],
+["Keep walking, and the ring shrinks. At the best point, it only touches the line. No step along the line can lower the risk any more.",0.9],
+["At that point, two arrows agree. One shows where risk rises fastest. The other points straight across the line. This is the idea of Lagrange.",0.8],
+["In words, one more euro in either asset adds the same risk. If not, you would shift money from one to the other.",0.8],
+["Now the numbers. With a correlation of zero point two, the best mix holds about seventy-four percent in the safer asset. The volatility falls to about eighteen percent. We added a riskier asset, and the risk went down.",0.9],
+["Does the exact weight matter? Hold sixty-four percent, and the volatility rises from eighteen point one to only eighteen point three. Near the best point, the curve is flat.",0.4],
+["Wrong inputs matter far more. Volatilities and correlations are estimates, and an optimiser leans hardest on the numbers that are most wrong.",0.8],
+["And watch the edge. If you must stay between zero and one hundred percent, the best point may be at an end, where the slope is not zero at all.",0.9],
+["So remember. At the best point, no small step helps. Close to it, a small mistake costs almost nothing.",0.6],
+["Now open the chapter, and drag the point along the line yourself.",2.2]
+]}

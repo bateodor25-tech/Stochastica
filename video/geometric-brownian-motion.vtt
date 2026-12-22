@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.760
+A share starts at one hundred.
+
+00:00:02.760 --> 00:00:07.087
+What is the simplest honest way to describe its next ten years?
+
+00:00:07.487 --> 00:00:10.392
+The obvious idea is to add random moves,
+
+00:00:10.392 --> 00:00:12.788
+a few units up, a few units down.
+
+00:00:12.788 --> 00:00:14.023
+That fails twice.
+
+00:00:14.023 --> 00:00:16.346
+The price could become negative.
+
+00:00:16.346 --> 00:00:19.251
+And a move of one would be as likely for
+
+00:00:19.251 --> 00:00:22.664
+a share at five as for a share at five hundred.
+
+00:00:23.464 --> 00:00:25.725
+Investors think in percentages.
+
+00:00:25.725 --> 00:00:31.560
+So let the percentage move be random, with the same distribution at every price.
+
+00:00:31.560 --> 00:00:34.477
+That model is geometric Brownian motion.
+
+00:00:35.277 --> 00:00:36.634
+It has two numbers.
+
+00:00:36.634 --> 00:00:39.991
+The drift is the expected growth rate per year.
+
+00:00:39.991 --> 00:00:43.491
+The volatility is the size of the noise per year.
+
+00:00:44.391 --> 00:00:45.531
+Now a surprise.
+
+00:00:45.531 --> 00:00:51.078
+One year the share gains ten percent, the next year it loses ten percent.
+
+00:00:51.078 --> 00:00:53.130
+The average return is zero.
+
+00:00:53.130 --> 00:00:57.082
+But the money is multiplied by zero point nine nine.
+
+00:00:57.432 --> 00:01:00.945
+Gains and losses of equal size do not cancel.
+
+00:01:00.945 --> 00:01:02.585
+They lose the square.
+
+00:01:02.585 --> 00:01:05.005
+This is called volatility drag.
+
+00:01:05.805 --> 00:01:08.225
+In words, the typical path grows at
+
+00:01:08.225 --> 00:01:11.544
+the drift, minus half of the squared volatility.
+
+00:01:11.944 --> 00:01:16.734
+Take a drift of eight percent and a volatility of twenty-five percent.
+
+00:01:16.734 --> 00:01:20.429
+Half of the squared volatility is about three percent.
+
+00:01:20.429 --> 00:01:24.945
+So the typical path grows at about four point nine percent a year.
+
+00:01:25.745 --> 00:01:30.692
+After ten years, the average price is about two hundred and twenty-three.
+
+00:01:30.692 --> 00:01:35.436
+The median, the typical outcome, is about one hundred and sixty-three.
+
+00:01:36.236 --> 00:01:37.426
+Both are correct.
+
+00:01:37.426 --> 00:01:39.386
+The final price is lopsided.
+
+00:01:39.386 --> 00:01:43.445
+You can lose at most one hundred, but there is no ceiling.
+
+00:01:43.445 --> 00:01:46.455
+A few enormous winners pull up the average.
+
+00:01:46.855 --> 00:01:50.242
+So only about one path in three beats the average.
+
+00:01:50.242 --> 00:01:53.426
+And more than one in four ends below the start.
+
+00:01:54.326 --> 00:01:57.633
+Nobody collects this drag, and no money leaves.
+
+00:01:57.633 --> 00:02:02.558
+It is the distance between two summaries of one lopsided distribution.
+
+00:02:03.358 --> 00:02:06.488
+Raise the volatility to seventy percent, with
+
+00:02:06.488 --> 00:02:09.339
+a drift of ten percent, for twenty years.
+
+00:02:09.339 --> 00:02:12.052
+The average climbs above seven hundred.
+
+00:02:12.052 --> 00:02:15.390
+The typical investor is left with less than six.
+
+00:02:16.290 --> 00:02:19.706
+Can you measure the two numbers from past prices?
+
+00:02:19.706 --> 00:02:21.101
+The volatility, yes.
+
+00:02:21.101 --> 00:02:24.657
+One year of daily data is enough for a good answer.
+
+00:02:24.657 --> 00:02:26.679
+The drift is nearly hopeless.
+
+00:02:26.679 --> 00:02:31.629
+Even after fifty years, the margin is more than five points either way.
+
+00:02:32.429 --> 00:02:34.276
+And the model has limits.
+
+00:02:34.276 --> 00:02:37.527
+It assumes constant volatility and no jumps.
+
+00:02:37.527 --> 00:02:39.448
+Real markets have crashes.
+
+00:02:40.248 --> 00:02:42.628
+So never ask only for the average.
+
+00:02:42.628 --> 00:02:45.078
+Ask what the typical investor gets.
+
+00:02:45.678 --> 00:02:49.582
+Now open the chapter, and raise the volatility yourself.
+

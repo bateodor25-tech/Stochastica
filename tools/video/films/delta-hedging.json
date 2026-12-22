@@ -1,0 +1,77 @@
+{
+ "title": "Delta hedging",
+ "poster": [
+  11,
+  0.95
+ ],
+ "lines": [
+  [
+   "You sell a call option, and you collect a premium of about four. From now on, if the share climbs, you have to pay. Can you make that risk disappear?",
+   0.4
+  ],
+  [
+   "The obvious idea is to guess the direction. But there is a better one. You can hold shares against the option, and let the two cancel.",
+   0.8
+  ],
+  [
+   "How many shares? The answer is delta, the slope of the option price. For this three-month call, it is zero point five two.",
+   0.8
+  ],
+  [
+   "But delta changes when the share moves. So you adjust, again and again. You buy a little after a rise, and you sell a little after a fall.",
+   0.8
+  ],
+  [
+   "If you could do this at every instant, and you sold at the right volatility, nothing would be left. The premium would pay for the option exactly, on every path.",
+   0.9
+  ],
+  [
+   "But nobody trades at every instant. So look at one single week, with a share at one hundred and a volatility of twenty percent.",
+   0.35
+  ],
+  [
+   "If the share stays still, you earn about sixteen cents. If it rises to one hundred and four, you lose about sixteen.",
+   0.35
+  ],
+  [
+   "The break-even is a move of about two point eight, up or down. The direction does not matter. Only the size of the move does.",
+   0.9
+  ],
+  [
+   "So your profit is half of gamma, times the share price squared, times the gap between two variances. The one you were paid for, and the one that happened.",
+   0.8
+  ],
+  [
+   "A hedged option is a bet on volatility. If you sell at thirty percent and only twenty happens, you can expect to earn about two.",
+   0.9
+  ],
+  [
+   "Now trade a limited number of times. Here are fifteen hundred simulated hedges, each one adjusted thirteen times, once a week.",
+   0.35
+  ],
+  [
+   "The average is close to zero. But the risk that is left is about one. That is a quarter of the whole premium.",
+   0.8
+  ],
+  [
+   "If you trade four times as often, the risk only falls by half. It shrinks with the square root of the number of trades.",
+   0.8
+  ],
+  [
+   "Then why not trade every minute? Because every trade costs money. The risk goes down, and the bill goes up. A sensible frequency lies somewhere in between.",
+   0.8
+  ],
+  [
+   "And a jump cannot be hedged at all. A gap of ten percent overnight costs about two. That is half of the premium, gone in one night.",
+   0.9
+  ],
+  [
+   "So a hedge does not make you safe. It turns a bet on direction into a bet on volatility.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and change the number of trades yourself.",
+   2.2
+  ]
+ ]
+}

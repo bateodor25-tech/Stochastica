@@ -1,0 +1,19 @@
+{"title":"Pairs trading and cointegration","poster":[7,0.95],"lines":[
+["Two oil companies sell the same product in the same markets. In one week, one rises eight percent against the other, without any news. Can you bet on that, with no opinion about oil?",0.4],
+["The obvious idea is to find two shares that move together every day. That is correlation, the wrong test.",0.35],
+["Two shares can have a correlation of zero point nine, and still drift apart for ever. Small daily differences add up.",0.8],
+["Think of a person walking a dog on a leash. Both wander unpredictably. But the distance between them always comes back.",0.4],
+["In markets, the leash is a shared cause. Both prices follow the same random walk. Subtract one from the other, and the wandering cancels. What is left is the gap. This is called cointegration.",0.9],
+["To trade the gap, measure it in a fair unit. Subtract its average, and divide by its usual deviation. The result is a score.",0.8],
+["Here is the rule. When the score passes one point eight, sell the expensive share and buy the cheap one. When the gap returns to zero, close both.",0.4],
+["In this sample of five hundred days, it happens three times. All three trades win, and together they earn about twelve.",0.8],
+["How wide should the gap be before you act? In our example, half of a gap closes in twelve days. Entering at one point eight deviations earns three point six, minus costs of zero point two.",0.35],
+["A full cycle, out and back, takes seventy-six days on average. Five hundred days hold between six and seven cycles, with an expected profit of about twenty-two.",0.8],
+["A narrower entry earns less each time, but far more often. With this small cost, the best entry is only about zero point seven. When the cost rises to one point two, the best entry moves out to about one point four.",0.9],
+["Now the danger. On day three hundred and fifty, one company changes, and the leash snaps.",0.35],
+["The gap widens, and the rule sees an even better opportunity. So it holds on. That single loss eats most of what the three winning trades had earned.",0.9],
+["There is a second trap. Among one thousand shares there are almost five hundred thousand pairs. Test them all at the five percent level, and about twenty-five thousand pass by pure luck.",0.5],
+["So start from an economic reason, test few pairs, and confirm on later data.",0.9],
+["Trade the leash, not the dogs. And keep asking whether it still holds.",0.6],
+["Now open the chapter, and break the leash yourself.",2.2]
+]}

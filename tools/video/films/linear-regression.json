@@ -1,0 +1,77 @@
+{
+"title": "Linear regression",
+"poster": [
+4,
+0.95
+],
+"lines": [
+[
+"The market goes up by one percent. How much does your stock move, and how sure are you of the answer?",
+0.4
+],
+[
+"Here are nine days. Each dot is one day. The dots lean to the right, but no straight line goes through all of them.",
+0.8
+],
+[
+"The obvious idea is to add up the gaps, and pick the line with the smallest sum. That fails. Gaps above and gaps below cancel, so a terrible line can score zero.",
+0.8
+],
+[
+"So square every gap before adding. Now the sign is gone, and one large miss costs more than several small ones.",
+0.35
+],
+[
+"Tilt the line, and watch the total area of the squares. At one slope it is as small as it can be. That is the least squares line.",
+0.9
+],
+[
+"In words, the slope is how much the two move together, divided by how much the market moves. And the line always passes through the point of averages.",
+0.8
+],
+[
+"Let us do it by hand. For each day, multiply the two moves. They add up to eighty-one. Then square the market moves. They add up to sixty.",
+0.35
+],
+[
+"Eighty-one divided by sixty is one point three five. When the market moves one percent, this stock moves one point three five percent on average.",
+0.8
+],
+[
+"How much does the line explain? The total variation of the stock is one hundred and thirty-three. The line explains one hundred and nine of it. That is eighty-two percent.",
+0.9
+],
+[
+"These nine days came from a true slope of one point two. The estimate is the truth plus noise. Other days would have given another line.",
+0.4
+],
+[
+"So the slope needs an error bar. Here it runs from about zero point eight to one point nine. Zero is far outside. Whether the slope is one or one and a half stays open.",
+0.8
+],
+[
+"Precision comes from little noise, from many days, and from days on which the market really moved.",
+0.8
+],
+[
+"Now take the amber day and make it wild. In the middle, it lifts the line a little. The slope does not change.",
+0.35
+],
+[
+"Put a wild day at the far edge, and it takes over. The slope falls from one point three five to about one quarter. One day did that.",
+0.9
+],
+[
+"There is a quieter danger. If you leave out a cause that drives both, the slope takes credit for it. More data only makes the wrong answer more precise.",
+0.8
+],
+[
+"So a line is never the whole answer. Always ask how sure its slope is.",
+0.6
+],
+[
+"Now open the chapter, and drag the amber day yourself.",
+2.2
+]
+]
+}

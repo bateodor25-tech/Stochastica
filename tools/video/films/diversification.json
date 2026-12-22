@@ -1,0 +1,81 @@
+{
+"title": "How far diversification goes",
+"poster": [
+10,
+0.95
+],
+"lines": [
+[
+"Every saver has heard that eggs belong in several baskets. So how can a portfolio of five hundred stocks still lose half its value?",
+0.8
+],
+[
+"The obvious idea sounds right. Each new stock removes a little more risk, so with enough names the risk should melt away to nothing.",
+0.4
+],
+[
+"That would be true if every company lived its own life. But they all share the same economy.",
+0.8
+],
+[
+"Look at what moves a stock. One part is its own story, a factory fire here, a lucky contract there. The other part is a shock that hits everybody, such as a recession.",
+0.8
+],
+[
+"Now average many stocks. The private stories cancel each other. The common shock stays, because everyone has the same one.",
+0.9
+],
+[
+"The formula says exactly this. Returns average, but risks do not. The variance of the portfolio has two pieces.",
+0.35
+],
+[
+"The first is the average variance of a stock, divided by the number of stocks. It dies away as you add names.",
+0.35
+],
+[
+"The second is, almost entirely, the average covariance, the part they share. It stays.",
+0.9
+],
+[
+"Take a simple case. Every stock has a volatility of thirty-five percent, and every pair has a correlation of zero point three.",
+0.4
+],
+[
+"With five stocks, the portfolio is already down to about twenty-three percent. With twenty, it is about twenty point three.",
+0.4
+],
+[
+"And then it almost stops. Even infinitely many stocks would only bring you to nineteen point two. That is the floor.",
+0.9
+],
+[
+"Here is another way to see it. Count the bets that are truly independent. Those twenty stocks behave like about three.",
+0.4
+],
+[
+"At this correlation, no number of stocks ever gets you past three point three.",
+0.9
+],
+[
+"And the floor can move. In falling markets, correlations tend to rise. Take fifty stocks, and let the correlation go from zero point three to zero point eight. The volatility jumps from about twenty percent to about thirty-one.",
+0.4
+],
+[
+"No single stock became riskier. The protection shrinks when it is needed.",
+0.8
+],
+[
+"So before you add another name, ask what it shares with the ones you already own. Look first for assets that respond to different forces. Ten technology funds are one bet with ten fees.",
+0.9
+],
+[
+"Count your independent bets, never your tickers.",
+0.6
+],
+[
+"Now open the chapter, and raise the correlation yourself.",
+2.2
+]
+]
+}

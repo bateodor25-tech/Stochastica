@@ -1,0 +1,22 @@
+{
+"title": "Derivatives",
+"poster": [5, 0.95],
+"lines": [
+["You hold an option on a stock. The stock is at one hundred, and it starts to move. If it goes up by a little, by how much does your position change?", 0.4],
+["That is a question about the slope of a curve. On a straight line, the slope is the same everywhere. On a curve, it changes from point to point.", 0.8],
+["The obvious idea is to take two points, and to divide the rise by the run. But between two points, you only get an average.", 0.4],
+["So why not put both points in the same place? Then the rise is zero, and the run is zero. Zero divided by zero means nothing.", 0.8],
+["The way out is to move the second point closer, and to watch where the slope goes. Take x squared, at the point one. With a step of one, the average slope is three.", 0.35],
+["With a step of one half, it is two point five. With one tenth, it is two point one. With one thousandth, it is two point zero zero one.", 0.35],
+["The numbers settle on two. That is the derivative, the slope at a single point.", 0.8],
+["In words, it is the change in the function, divided by the step, as the step shrinks to zero.", 0.4],
+["And it says something useful. Close to the point, the curve is almost a straight line. The mistake is small, even compared with the small step.", 0.9],
+["Now take a bond. It pays one hundred in ten years. At a yield of four percent, the price is sixty-seven point five six.", 0.4],
+["Divide the slope by the price, and turn the sign around. You get the duration, nine point six. So if the yield rises by one full point, the straight line predicts a fall of nine point six percent.", 0.35],
+["The true fall is only nine point one percent. The curve bends upward, so the straight line is excellent nearby, and too pessimistic further away.", 0.9],
+["Traders use the same idea for options, and they call the slope delta. Far below the strike, the option hardly reacts. Far above it, the option moves one for one with the stock.", 0.8],
+["But a corner has no slope. On the last day of an option, the slope jumps from zero to one at the strike, and hedging becomes guesswork.", 0.9],
+["The slope is right for a small step. For a large one, look at the curve.", 0.6],
+["Now open the chapter, and shrink the step yourself.", 2.2]
+]
+}
