@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.218
+A factory needs one tonne of copper in a
+
+00:00:03.218 --> 00:00:05.988
+year, and wants to agree on the price today.
+
+00:00:05.988 --> 00:00:08.443
+What number should the bank write down?
+
+00:00:09.243 --> 00:00:13.219
+The natural answer is to forecast the price of copper in a year.
+
+00:00:13.219 --> 00:00:14.523
+That answer is wrong.
+
+00:00:15.323 --> 00:00:18.964
+The bank does not need to know where the price will go.
+
+00:00:18.964 --> 00:00:21.744
+It can borrow money, buy the copper today,
+
+00:00:21.744 --> 00:00:24.193
+store it, and hand it over in a year.
+
+00:00:24.193 --> 00:00:26.709
+What that costs is the price to quote.
+
+00:00:27.609 --> 00:00:28.935
+So the rule is short.
+
+00:00:28.935 --> 00:00:32.662
+Take the price today, and let it grow at the interest rate,
+
+00:00:32.662 --> 00:00:36.389
+minus the income that the asset pays you while you hold it.
+
+00:00:37.289 --> 00:00:38.632
+Here is an example.
+
+00:00:38.632 --> 00:00:40.754
+A share trades at one hundred.
+
+00:00:40.754 --> 00:00:44.501
+The interest rate is five percent, the dividend yield
+
+00:00:44.501 --> 00:00:47.612
+is two percent, and delivery is in one year.
+
+00:00:48.012 --> 00:00:52.300
+The fair forward price is one hundred and three point zero five.
+
+00:00:52.700 --> 00:00:55.388
+Now somebody quotes one hundred and six.
+
+00:00:55.388 --> 00:00:58.076
+That is too high by two point nine five.
+
+00:00:58.876 --> 00:01:02.468
+So you borrow the money, buy the share, and sell the forward.
+
+00:01:02.468 --> 00:01:04.234
+Today, this costs you nothing.
+
+00:01:04.634 --> 00:01:08.170
+In a year, you deliver the share, receive one hundred
+
+00:01:08.170 --> 00:01:11.972
+and six, and repay one hundred and three point zero five.
+
+00:01:11.972 --> 00:01:13.573
+The difference is yours.
+
+00:01:14.373 --> 00:01:16.206
+And look at what is missing.
+
+00:01:16.206 --> 00:01:18.694
+The gain is the same whether the share
+
+00:01:18.694 --> 00:01:21.443
+ends at forty or at two hundred and sixty.
+
+00:01:21.443 --> 00:01:23.734
+What you win on the share, you lose
+
+00:01:23.734 --> 00:01:26.091
+on the forward, and the sum is flat.
+
+00:01:26.991 --> 00:01:30.407
+If the quote is too low, the trade runs backwards.
+
+00:01:30.407 --> 00:01:34.711
+You sell the share short, invest the cash, and buy the forward.
+
+00:01:34.711 --> 00:01:37.034
+Only one price gives nothing away.
+
+00:01:37.934 --> 00:01:40.705
+This is why the forward is not a forecast.
+
+00:01:40.705 --> 00:01:43.805
+Two people can disagree wildly about the share,
+
+00:01:43.805 --> 00:01:46.510
+and they must still agree on the forward.
+
+00:01:46.910 --> 00:01:50.145
+Raise the dividend yield above the interest rate,
+
+00:01:50.145 --> 00:01:53.050
+and the forward falls below the price today.
+
+00:01:53.050 --> 00:01:55.955
+Nobody changed their mind about the company.
+
+00:01:56.855 --> 00:02:01.576
+But the argument needs somebody who can borrow, store, and sell short.
+
+00:02:01.576 --> 00:02:03.532
+Electricity cannot be stored.
+
+00:02:03.532 --> 00:02:05.623
+Some shares cannot be borrowed.
+
+00:02:06.073 --> 00:02:07.705
+And trading has a cost.
+
+00:02:07.705 --> 00:02:11.820
+If the trade costs three point two per share, a quote that
+
+00:02:11.820 --> 00:02:16.928
+is wrong by almost three can survive, because nobody can profit from it.
+
+00:02:17.828 --> 00:02:20.287
+So do not ask where the price will go.
+
+00:02:20.287 --> 00:02:22.034
+Ask what it costs to carry.
+
+00:02:22.634 --> 00:02:26.197
+Now open the chapter, and quote a wrong price yourself.
+

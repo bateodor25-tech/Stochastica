@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.076
+You have two assets.
+
+00:00:02.076 --> 00:00:05.996
+One has a volatility of twenty percent, the other thirty.
+
+00:00:05.996 --> 00:00:08.060
+Which mix has the lowest risk?
+
+00:00:08.860 --> 00:00:12.543
+The obvious answer is to put everything in the safer one.
+
+00:00:12.543 --> 00:00:14.223
+That gives twenty percent.
+
+00:00:14.223 --> 00:00:15.644
+But you can do better.
+
+00:00:16.444 --> 00:00:18.141
+Think of risk as a valley.
+
+00:00:18.141 --> 00:00:21.470
+If the ground slopes, a small step takes you lower.
+
+00:00:21.470 --> 00:00:24.603
+So at the lowest point, the ground must be flat.
+
+00:00:25.403 --> 00:00:26.618
+That is the test.
+
+00:00:26.618 --> 00:00:28.261
+The slope must be zero.
+
+00:00:28.261 --> 00:00:30.691
+But the top of a hill is flat too.
+
+00:00:30.691 --> 00:00:34.121
+You need a curve that bends upward, like a bowl.
+
+00:00:34.121 --> 00:00:37.050
+There, a flat point is the lowest of all.
+
+00:00:37.050 --> 00:00:40.123
+The variance of a portfolio is such a bowl.
+
+00:00:41.023 --> 00:00:42.047
+Now add a rule.
+
+00:00:42.047 --> 00:00:45.529
+The two weights must add up to one hundred percent.
+
+00:00:45.529 --> 00:00:47.850
+So you may only walk along a line.
+
+00:00:48.250 --> 00:00:50.266
+Draw rings around the centre.
+
+00:00:50.266 --> 00:00:54.714
+Every mix on one ring has the same risk, and risk grows outward.
+
+00:00:55.114 --> 00:00:56.892
+Pick a point on the line.
+
+00:00:56.892 --> 00:01:01.727
+If its ring crosses the line, part of the line lies inside the ring.
+
+00:01:01.727 --> 00:01:03.647
+So something better exists.
+
+00:01:04.047 --> 00:01:06.362
+Keep walking, and the ring shrinks.
+
+00:01:06.362 --> 00:01:09.271
+At the best point, it only touches the line.
+
+00:01:09.271 --> 00:01:12.644
+No step along the line can lower the risk any more.
+
+00:01:13.544 --> 00:01:15.871
+At that point, two arrows agree.
+
+00:01:15.871 --> 00:01:18.416
+One shows where risk rises fastest.
+
+00:01:18.416 --> 00:01:21.469
+The other points straight across the line.
+
+00:01:21.469 --> 00:01:23.578
+This is the idea of Lagrange.
+
+00:01:24.378 --> 00:01:28.434
+In words, one more euro in either asset adds the same risk.
+
+00:01:28.434 --> 00:01:32.008
+If not, you would shift money from one to the other.
+
+00:01:32.808 --> 00:01:33.968
+Now the numbers.
+
+00:01:33.968 --> 00:01:37.303
+With a correlation of zero point two, the best
+
+00:01:37.303 --> 00:01:41.364
+mix holds about seventy-four percent in the safer asset.
+
+00:01:41.364 --> 00:01:44.771
+The volatility falls to about eighteen percent.
+
+00:01:44.771 --> 00:01:48.324
+We added a riskier asset, and the risk went down.
+
+00:01:49.224 --> 00:01:51.225
+Does the exact weight matter?
+
+00:01:51.225 --> 00:01:54.952
+Hold sixty-four percent, and the volatility rises from
+
+00:01:54.952 --> 00:01:58.265
+eighteen point one to only eighteen point three.
+
+00:01:58.265 --> 00:02:00.956
+Near the best point, the curve is flat.
+
+00:02:01.356 --> 00:02:03.349
+Wrong inputs matter far more.
+
+00:02:03.349 --> 00:02:07.541
+Volatilities and correlations are estimates, and an optimiser
+
+00:02:07.541 --> 00:02:10.909
+leans hardest on the numbers that are most wrong.
+
+00:02:11.709 --> 00:02:13.005
+And watch the edge.
+
+00:02:13.005 --> 00:02:17.712
+If you must stay between zero and one hundred percent, the best point
+
+00:02:17.712 --> 00:02:21.327
+may be at an end, where the slope is not zero at all.
+
+00:02:22.227 --> 00:02:23.061
+So remember.
+
+00:02:23.061 --> 00:02:25.773
+At the best point, no small step helps.
+
+00:02:25.773 --> 00:02:29.249
+Close to it, a small mistake costs almost nothing.
+
+00:02:29.849 --> 00:02:33.988
+Now open the chapter, and drag the point along the line yourself.
+

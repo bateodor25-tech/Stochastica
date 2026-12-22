@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.992
+You believe that a trading strategy wins about half of its trades.
+
+00:00:04.992 --> 00:00:08.699
+Then you watch forty trades, and twenty-four of them win.
+
+00:00:08.699 --> 00:00:10.129
+That is sixty percent.
+
+00:00:10.129 --> 00:00:11.950
+What should you believe now?
+
+00:00:12.750 --> 00:00:15.277
+The tempting answer is sixty percent.
+
+00:00:15.277 --> 00:00:17.463
+After all, that is what you saw.
+
+00:00:17.463 --> 00:00:22.176
+But forty trades are few, and you had reasons for your first opinion.
+
+00:00:22.576 --> 00:00:26.948
+Fifty percent is not right either, because you have learned something.
+
+00:00:26.948 --> 00:00:30.320
+The answer lies in between, and the question is where.
+
+00:00:31.120 --> 00:00:33.168
+So draw your belief as a curve.
+
+00:00:33.168 --> 00:00:36.274
+The height says how plausible each win rate is.
+
+00:00:36.274 --> 00:00:39.446
+Before the data, this curve is called the prior.
+
+00:00:39.846 --> 00:00:41.690
+How strong is your opinion?
+
+00:00:41.690 --> 00:00:43.124
+Measure it in trades.
+
+00:00:43.124 --> 00:00:46.061
+Say that your guess is worth twenty trades.
+
+00:00:46.061 --> 00:00:50.022
+That is like ten wins and ten losses you had already seen.
+
+00:00:50.922 --> 00:00:52.936
+Now comes the rule of Bayes.
+
+00:00:52.936 --> 00:00:54.590
+Take what you believed.
+
+00:00:54.590 --> 00:00:58.617
+Multiply it by how well each win rate explains the data.
+
+00:00:58.617 --> 00:01:02.357
+The result is your new belief, called the posterior.
+
+00:01:03.157 --> 00:01:06.035
+For win rates, this is simple counting.
+
+00:01:06.035 --> 00:01:10.093
+Ten old wins and twenty-four new ones make thirty-four.
+
+00:01:10.093 --> 00:01:13.930
+Ten old losses and sixteen new ones make twenty-six.
+
+00:01:14.280 --> 00:01:17.645
+So the best estimate is thirty-four out of sixty.
+
+00:01:17.645 --> 00:01:20.255
+That is fifty-six point seven percent.
+
+00:01:21.055 --> 00:01:22.802
+It is a weighted average.
+
+00:01:22.802 --> 00:01:27.065
+Your opinion carries twenty trades, and the data carry forty.
+
+00:01:27.065 --> 00:01:29.860
+With little data, the opinion dominates.
+
+00:01:29.860 --> 00:01:32.096
+With much data, it is forgotten.
+
+00:01:32.896 --> 00:01:35.284
+But look at the width of the curve.
+
+00:01:35.284 --> 00:01:39.857
+The central range still runs from forty-four to sixty-nine percent.
+
+00:01:39.857 --> 00:01:43.201
+The chance of a real edge is eighty-five percent.
+
+00:01:43.201 --> 00:01:46.408
+That points to an edge, and does not prove one.
+
+00:01:47.308 --> 00:01:49.724
+The same idea works for returns.
+
+00:01:49.724 --> 00:01:53.649
+A manager earns an excess return of twelve percent a
+
+00:01:53.649 --> 00:01:58.103
+year, over four years, with a volatility of twenty percent.
+
+00:01:58.503 --> 00:02:02.961
+Before the data, you expected zero, give or take five percent.
+
+00:02:02.961 --> 00:02:05.981
+Now you should expect only two point four.
+
+00:02:05.981 --> 00:02:10.727
+One fifth of the result is information, and four fifths are noise.
+
+00:02:11.127 --> 00:02:15.225
+After sixteen such years, the estimate would be six percent.
+
+00:02:15.225 --> 00:02:17.889
+After sixty-four years, nine point six.
+
+00:02:18.789 --> 00:02:20.773
+Two mistakes can ruin this.
+
+00:02:20.773 --> 00:02:25.330
+The first is a prior that gives zero probability to something.
+
+00:02:25.330 --> 00:02:30.181
+Zero times anything is zero, so no data can ever change your mind.
+
+00:02:30.581 --> 00:02:32.828
+The second is using the data twice.
+
+00:02:32.828 --> 00:02:35.011
+If you saw the track record before
+
+00:02:35.011 --> 00:02:37.707
+you chose your prior, you become too sure.
+
+00:02:38.607 --> 00:02:42.344
+So hold an opinion, and know how many trades it is worth.
+
+00:02:42.344 --> 00:02:44.311
+Then let the evidence move it.
+
+00:02:44.911 --> 00:02:49.135
+Now open the chapter, and change the strength of the prior yourself.
+

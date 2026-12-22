@@ -26,7 +26,7 @@ tools/video/kit.js            shared drawing tools
 5. Write `films/<id>.js`. Use the lesson's own functions, seed and settings, so the numbers on screen are computed and match the page. Every film needs its own pictures. White is theory, grey is chance, amber is what the reader controls, steel is the comparison.
 6. `python3 tools/video/gaps.py <id>` names moments when the screen is almost empty; fix them by showing something from the first word of the line.
 7. `python3 tools/video/shot.py <id> sheet.png 0:0.9 1:0.9 ...` draws the end of each line. Look for overlaps and check every number against the chapter.
-8. `sh tools/video/make.sh <id>` records and joins (about five minutes), then `node tools/build.mjs`.
+8. `sh tools/video/make.sh <id>` records and joins (about two to four minutes: repeated frames are photographed once, see same.js), then `node tools/build.mjs`.
 
 No web address, price or date appears in a film, so it never has to be made again when one of them changes.
 The voice model is not in this repository: put `kokoro-v1.0.onnx` and `voices-v1.0.bin` in a folder and set `KOKORO` to it.

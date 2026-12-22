@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.148
+A bank pays one hundred percent interest a year.
+
+00:00:04.148 --> 00:00:06.518
+If it pays once, one becomes two.
+
+00:00:06.518 --> 00:00:09.032
+What happens if it pays more often?
+
+00:00:09.432 --> 00:00:13.292
+Pay it in two halves, and one becomes two point two five.
+
+00:00:13.292 --> 00:00:16.813
+The second payment also earns interest on the first.
+
+00:00:17.163 --> 00:00:20.264
+So pay every month, every day, every second.
+
+00:00:20.264 --> 00:00:23.224
+Surely the money then grows without limit.
+
+00:00:24.024 --> 00:00:24.868
+It does not.
+
+00:00:24.868 --> 00:00:27.609
+Twelve payments give two point six one.
+
+00:00:27.609 --> 00:00:30.422
+Daily payments give two point seven one.
+
+00:00:30.422 --> 00:00:33.304
+Each step helps less than the one before.
+
+00:00:33.654 --> 00:00:36.899
+There is a ceiling, and no schedule gets past it.
+
+00:00:36.899 --> 00:00:40.806
+It is the number called e, about two point seven one eight.
+
+00:00:41.706 --> 00:00:44.062
+Here is the general rule in words.
+
+00:00:44.062 --> 00:00:48.774
+Multiply the rate by the number of years, and raise e to that power.
+
+00:00:48.774 --> 00:00:50.922
+This is growth without a pause.
+
+00:00:51.272 --> 00:00:53.844
+At every moment, the account grows at a
+
+00:00:53.844 --> 00:00:56.613
+speed of the rate, times its current size.
+
+00:00:56.613 --> 00:00:59.251
+The higher the curve, the steeper it is.
+
+00:01:00.151 --> 00:01:01.583
+Now a second puzzle.
+
+00:01:01.583 --> 00:01:05.952
+A stock rises fifty percent, and then it falls fifty percent.
+
+00:01:05.952 --> 00:01:08.173
+The two returns add up to zero.
+
+00:01:08.173 --> 00:01:11.181
+Yet you have lost a quarter of your money.
+
+00:01:11.531 --> 00:01:13.956
+The reason is that returns multiply.
+
+00:01:13.956 --> 00:01:17.729
+Is there a way to measure them, so that they simply add?
+
+00:01:18.529 --> 00:01:19.172
+There is.
+
+00:01:19.172 --> 00:01:21.814
+The logarithm undoes the exponential.
+
+00:01:21.814 --> 00:01:25.171
+It asks which power of e gives you this number.
+
+00:01:25.171 --> 00:01:28.170
+And it turns multiplication into addition.
+
+00:01:28.970 --> 00:01:32.723
+In logs, the rise is plus forty point five percent.
+
+00:01:32.723 --> 00:01:35.740
+The fall is minus sixty-nine point three.
+
+00:01:35.740 --> 00:01:39.346
+Together, that is minus twenty-eight point eight.
+
+00:01:39.346 --> 00:01:41.407
+The loss is visible at once.
+
+00:01:41.757 --> 00:01:44.691
+And what undoes a fall of fifty percent?
+
+00:01:44.691 --> 00:01:46.892
+A rise of one hundred percent.
+
+00:01:46.892 --> 00:01:50.120
+In logs, those two moves have the same size.
+
+00:01:51.020 --> 00:01:54.858
+Logs also tell you how long money needs to double.
+
+00:01:54.858 --> 00:01:58.081
+Divide seventy-two by the rate in percent.
+
+00:01:58.081 --> 00:02:00.921
+At eight percent, that is nine years.
+
+00:02:00.921 --> 00:02:03.991
+The exact answer is nine point zero one.
+
+00:02:04.891 --> 00:02:06.146
+But there is a trap.
+
+00:02:06.146 --> 00:02:09.473
+You hold two stocks, with half of your money in each.
+
+00:02:09.473 --> 00:02:11.607
+One doubles, and the other halves.
+
+00:02:11.607 --> 00:02:13.741
+You have made twenty-five percent.
+
+00:02:14.091 --> 00:02:18.481
+The average of the log returns says zero, and that is wrong.
+
+00:02:18.481 --> 00:02:19.944
+Over time, use logs.
+
+00:02:19.944 --> 00:02:22.432
+Across assets, use simple returns.
+
+00:02:23.332 --> 00:02:25.006
+So growth multiplies.
+
+00:02:25.006 --> 00:02:26.361
+Logs let you add.
+
+00:02:26.961 --> 00:02:31.036
+Now open the chapter, and pay the interest more often yourself.
+

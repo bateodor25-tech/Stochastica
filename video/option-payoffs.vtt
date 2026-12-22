@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.025
+The share goes up by three percent.
+
+00:00:03.025 --> 00:00:05.749
+You own a call, which is a bet on a rise.
+
+00:00:05.749 --> 00:00:07.343
+And you have lost money.
+
+00:00:07.343 --> 00:00:08.406
+How can that be?
+
+00:00:09.206 --> 00:00:12.034
+An option is a right without an obligation.
+
+00:00:12.034 --> 00:00:16.374
+A call lets you buy the share at a fixed price, called the strike.
+
+00:00:16.374 --> 00:00:20.320
+If the share ends below the strike, you throw the call away.
+
+00:00:20.721 --> 00:00:23.464
+If it ends above, you keep the difference.
+
+00:00:23.464 --> 00:00:25.162
+A put is the mirror image.
+
+00:00:25.162 --> 00:00:27.056
+It pays when the share falls.
+
+00:00:27.956 --> 00:00:29.792
+But a right costs something.
+
+00:00:29.792 --> 00:00:31.629
+Take a share at one hundred.
+
+00:00:31.629 --> 00:00:34.187
+A call with the same strike, and ninety
+
+00:00:34.187 --> 00:00:36.810
+days to run, costs five point three one.
+
+00:00:37.210 --> 00:00:39.116
+So the whole line moves down.
+
+00:00:39.116 --> 00:00:41.154
+You gain only if the share ends
+
+00:00:41.154 --> 00:00:43.981
+above one hundred and five point three one.
+
+00:00:44.781 --> 00:00:49.035
+Before the last day, the call is worth more than the line says.
+
+00:00:49.035 --> 00:00:52.411
+The extra part is called time value, and it melts.
+
+00:00:52.811 --> 00:00:57.537
+The share rises to one hundred and three, but only five days are left.
+
+00:00:57.537 --> 00:01:00.507
+The call is now worth three point two eight.
+
+00:01:00.507 --> 00:01:03.883
+You were right, and you lost two point zero three.
+
+00:01:04.783 --> 00:01:05.830
+Payoffs add up.
+
+00:01:05.830 --> 00:01:08.344
+Buy a call, sell a put with the same
+
+00:01:08.344 --> 00:01:11.974
+strike, and two bent lines become one straight line.
+
+00:01:11.974 --> 00:01:13.231
+That is a forward.
+
+00:01:13.631 --> 00:01:16.206
+So the two prices are tied together.
+
+00:01:16.206 --> 00:01:18.995
+If the call costs five point three one,
+
+00:01:18.995 --> 00:01:21.855
+the put must cost four point five seven.
+
+00:01:21.855 --> 00:01:23.786
+You need no model for that.
+
+00:01:24.686 --> 00:01:26.581
+Now you can build sentences.
+
+00:01:26.581 --> 00:01:28.746
+A call plus a put is a straddle.
+
+00:01:28.746 --> 00:01:31.182
+It says, the share will move by more
+
+00:01:31.182 --> 00:01:34.497
+than nine point eight eight, in either direction.
+
+00:01:34.997 --> 00:01:38.624
+A butterfly says, the share will end near one hundred.
+
+00:01:39.124 --> 00:01:44.287
+An iron condor pays you two point three six today, and hopes for calm.
+
+00:01:44.287 --> 00:01:46.057
+It wins in most futures.
+
+00:01:46.057 --> 00:01:51.220
+But it can lose seven point six four, about three times what it earns.
+
+00:01:52.120 --> 00:01:55.937
+So a position is a view on direction, and also on movement.
+
+00:01:55.937 --> 00:01:59.949
+Beginners think about the first, and lose money on the second.
+
+00:02:00.849 --> 00:02:03.300
+Take a straddle before an announcement.
+
+00:02:03.300 --> 00:02:05.500
+The share will move, but the market
+
+00:02:05.500 --> 00:02:08.077
+knows that too, and has raised the price.
+
+00:02:08.477 --> 00:02:10.982
+The share moves by five percent, and
+
+00:02:10.982 --> 00:02:14.183
+the straddle still loses three point two four.
+
+00:02:14.183 --> 00:02:20.167
+Once the news is out, the implied volatility falls from twenty-five percent to twelve.
+
+00:02:21.067 --> 00:02:24.006
+So do not ask only where the share will go.
+
+00:02:24.006 --> 00:02:25.714
+Ask how far, and by when.
+
+00:02:26.314 --> 00:02:29.962
+Now open the chapter, and take the days away yourself.
+

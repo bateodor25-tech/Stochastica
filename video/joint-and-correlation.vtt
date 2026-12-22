@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.057
+You own two stocks.
+
+00:00:02.057 --> 00:00:05.198
+Each one has a volatility of twenty percent.
+
+00:00:05.198 --> 00:00:06.769
+How risky is the pair?
+
+00:00:07.169 --> 00:00:09.622
+The obvious answer is twenty percent.
+
+00:00:09.622 --> 00:00:12.805
+In truth it can be anything from zero to twenty,
+
+00:00:12.805 --> 00:00:16.385
+and the two stocks on their own cannot tell you which.
+
+00:00:17.235 --> 00:00:20.173
+What you need is how they behave together.
+
+00:00:20.173 --> 00:00:22.202
+Here, every point is one day.
+
+00:00:22.202 --> 00:00:25.839
+The first stock runs across, and the second runs up.
+
+00:00:26.239 --> 00:00:28.812
+Now ask one question about each day.
+
+00:00:28.812 --> 00:00:32.458
+Were both stocks on the same side of their average?
+
+00:00:32.458 --> 00:00:36.032
+Then the product of the two distances is positive.
+
+00:00:36.032 --> 00:00:38.463
+On opposite sides, it is negative.
+
+00:00:39.313 --> 00:00:42.820
+The average of those products is the covariance.
+
+00:00:42.820 --> 00:00:47.788
+Divide it by both standard deviations, and you have the correlation.
+
+00:00:47.788 --> 00:00:51.149
+It always lies between minus one and plus one.
+
+00:00:51.999 --> 00:00:55.802
+At plus one, holding half of each gains you nothing.
+
+00:00:55.802 --> 00:00:59.679
+At zero, the risk falls to about seventy-one percent.
+
+00:00:59.679 --> 00:01:01.727
+At minus one, it disappears.
+
+00:01:02.627 --> 00:01:05.456
+Now let one stock tell you about the other.
+
+00:01:05.456 --> 00:01:09.205
+The correlation is zero point six, and you learn that the
+
+00:01:09.205 --> 00:01:13.481
+first stock is one and a half standard deviations above its mean.
+
+00:01:13.881 --> 00:01:17.973
+Cut a slice through the cloud, and keep only those days.
+
+00:01:17.973 --> 00:01:20.749
+The best forecast for the second stock
+
+00:01:20.749 --> 00:01:23.598
+is zero point six times one point five.
+
+00:01:23.598 --> 00:01:25.352
+That is zero point nine.
+
+00:01:25.752 --> 00:01:28.176
+But look how wide the slice still is.
+
+00:01:28.176 --> 00:01:31.256
+It keeps eighty percent of the original spread.
+
+00:01:31.256 --> 00:01:34.925
+Correlation has to be very high before it predicts well.
+
+00:01:35.775 --> 00:01:38.295
+It does not protect you much either.
+
+00:01:38.295 --> 00:01:43.056
+At zero point six, diversification removes only a tenth of the risk.
+
+00:01:43.906 --> 00:01:45.102
+Here is the trap.
+
+00:01:45.102 --> 00:01:48.830
+Zero correlation does not mean that there is no link.
+
+00:01:48.830 --> 00:01:53.894
+In this picture, the second number depends almost entirely on the first.
+
+00:01:53.894 --> 00:01:58.396
+Yet the best straight line is flat, and the correlation is zero.
+
+00:01:59.246 --> 00:02:01.495
+Markets have their own version.
+
+00:02:01.495 --> 00:02:03.888
+Two assets share the same storms.
+
+00:02:03.888 --> 00:02:08.530
+The correlation is zero, because the directions are independent.
+
+00:02:08.530 --> 00:02:12.302
+But a wild day in one means a wild day in the other.
+
+00:02:13.202 --> 00:02:15.743
+Correlation is also not constant.
+
+00:02:15.743 --> 00:02:19.209
+In a crisis, many correlations rise together.
+
+00:02:19.209 --> 00:02:24.060
+So a portfolio is least diversified on the day it matters most.
+
+00:02:24.910 --> 00:02:26.461
+And always use returns.
+
+00:02:26.461 --> 00:02:30.777
+Two prices that both drift upward look strongly correlated, even
+
+00:02:30.777 --> 00:02:34.553
+if their daily moves have nothing to do with each other.
+
+00:02:35.453 --> 00:02:39.107
+So correlation only asks whether a straight line helps.
+
+00:02:39.107 --> 00:02:40.967
+Remember what it cannot see.
+
+00:02:41.567 --> 00:02:44.874
+Now open the chapter, and move the slice yourself.
+

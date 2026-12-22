@@ -3,7 +3,7 @@
 const O=M.ols(X0,Y0),YM=Math.max(.2,Math.min(.45,Math.max(...Y0.map(Math.abs))*1.08)),HP=BT*MP,YRS=Math.pow(2*EV/.05,2);window.CHK={reward:HP,vol:VT,r2:R2,seAlpha:SE,years:YRS,estBeta:O.beta,estR2:O.r2};
 const path=(seed,sd,n)=>{const g=M.gauss(seed),q=[0];for(let i=0;i<n;i++)q.push(q[i]+sd*g());return q;},CALM=path(5,.012,110),WILD=path(6,.05,110),PX=[1],PS=[1];{const g=M.gauss(3);for(let i=0;i<120;i++){const m=.005+MV/Math.sqrt(12)*g();PX.push(PX[i]*(1+m));PS.push(PS[i]*Math.max(.05,1+.3*m+.5/Math.sqrt(12)*g()));}}
 const IX=n=>Array.from({length:n},(_,i)=>i),ill=(x=1840,y=1030)=>tx(x,y,'illustration',{f:body(28),col:G,al:'right'});
-tex('cp',String.raw`\underbrace{E[R_i]-r_f}_{\text{above cash}}\;=\;\a{\beta_i}\;\underbrace{\big(E[R_M]-r_f\big)}_{\text{market above cash}}`,960,150,66);
+tex('cp',String.raw`\underbrace{E[R_i]-r_f}_{\text{above cash}}\;=\;\a{\beta_i}\;\underbrace{\big(E[R_M]-r_f\big)}_{\text{market above cash}}`,960,150,53);
 start(t=>{
 /* 1. is nine percent a lot? */
 scene(0,1,()=>{const y0=880,H=v=>v*68,a=R(t,.05,1.2),b=R(t,at(0,.42),.9);ln([[300,y0],[1240,y0]],D,2);box(400,y0-H(9)*a,260,H(9)*a,'#d8d8d8',a);tx(530,y0-H(9)-28,'9%',{f:body(84,500),al:'center',a});tx(530,y0+60,'a share',{al:'center',a});box(860,y0-H(3)*b,260,H(3)*b,B,b);tx(990,y0-H(3)-28,'3%',{f:body(84,500),al:'center',a:b});tx(990,y0+60,'cash',{col:B,al:'center',a:b});tx(1330,560,'a lot?',{f:disp(100),col:A,a:R(t,at(0,.76))});});

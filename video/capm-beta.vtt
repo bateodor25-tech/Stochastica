@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.634
+A share promises nine percent a year, and cash pays three.
+
+00:00:04.634 --> 00:00:06.126
+Is nine percent a lot?
+
+00:00:06.926 --> 00:00:08.498
+It depends on the risk.
+
+00:00:08.498 --> 00:00:11.575
+The obvious idea is to look at how wildly the
+
+00:00:11.575 --> 00:00:15.267
+share swings, and to ask for more when it swings more.
+
+00:00:16.067 --> 00:00:20.180
+But part of those swings belongs to that one company alone.
+
+00:00:20.180 --> 00:00:23.177
+In a large portfolio, that part disappears.
+
+00:00:23.177 --> 00:00:27.011
+Nobody has to bear it, so nobody should be paid for it.
+
+00:00:27.811 --> 00:00:31.261
+What is left is the part that moves with the market.
+
+00:00:31.261 --> 00:00:33.848
+It has a measure, and its name is beta.
+
+00:00:34.248 --> 00:00:35.984
+Plot each month as a dot.
+
+00:00:35.984 --> 00:00:40.427
+The market's return goes across, and the stock's return goes up.
+
+00:00:40.427 --> 00:00:43.274
+Then draw the best line through the dots.
+
+00:00:43.274 --> 00:00:44.524
+Its slope is beta.
+
+00:00:45.324 --> 00:00:49.271
+A beta of one point two means that when the market moves
+
+00:00:49.271 --> 00:00:54.135
+by one percent, the stock moves by one point two percent, on average.
+
+00:00:55.035 --> 00:00:57.650
+Now we can put a price on that risk.
+
+00:00:57.650 --> 00:01:01.717
+The capital asset pricing model says it in one sentence.
+
+00:01:01.717 --> 00:01:04.985
+The expected return above cash is beta, times
+
+00:01:04.985 --> 00:01:08.253
+the expected return of the market above cash.
+
+00:01:08.653 --> 00:01:11.127
+Take a stock with a beta of one point
+
+00:01:11.127 --> 00:01:14.604
+two, and a market that earns six percent above cash.
+
+00:01:14.604 --> 00:01:18.416
+The stock should earn seven point two percent above cash.
+
+00:01:19.316 --> 00:01:22.934
+Its total volatility is about twenty-eight percent.
+
+00:01:22.934 --> 00:01:27.545
+But the market explains only forty-eight percent of its variance.
+
+00:01:27.545 --> 00:01:31.092
+The rest is its own risk, and that part is unpaid.
+
+00:01:31.992 --> 00:01:36.338
+Whatever a stock earns beyond what beta pays is called alpha.
+
+00:01:36.338 --> 00:01:39.615
+Everyone wants it, and it is very hard to see.
+
+00:01:40.015 --> 00:01:42.363
+With five years of data, the error
+
+00:01:42.363 --> 00:01:45.057
+on alpha is almost nine percent a year.
+
+00:01:45.057 --> 00:01:50.099
+A true alpha of five percent, which would be superb, is hidden inside it.
+
+00:01:50.499 --> 00:01:54.425
+To reach two standard errors, you would need sixty-four years.
+
+00:01:55.325 --> 00:01:56.864
+There is also a trap.
+
+00:01:56.864 --> 00:01:58.915
+A stock can have a tiny beta
+
+00:01:58.915 --> 00:02:02.065
+and still swing more than almost any index.
+
+00:02:02.065 --> 00:02:04.557
+It is harmless in a big portfolio.
+
+00:02:04.557 --> 00:02:06.608
+Held alone, it can ruin you.
+
+00:02:07.408 --> 00:02:09.968
+And the model is not the whole truth.
+
+00:02:09.968 --> 00:02:16.125
+Low-beta stocks have earned more than it predicts, and high-beta stocks have earned less.
+
+00:02:16.125 --> 00:02:19.654
+Still, its logic survives in all of its successors.
+
+00:02:20.554 --> 00:02:22.272
+You are paid for the risk you
+
+00:02:22.272 --> 00:02:24.820
+share, never for the risk you could remove.
+
+00:02:25.420 --> 00:02:29.580
+Now open the chapter, and draw a new random sample yourself.
+

@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.452
+Someone offers you a deal.
+
+00:00:02.452 --> 00:00:05.754
+You pay one hundred today, and you receive twelve
+
+00:00:05.754 --> 00:00:08.720
+at the end of every year, for fifteen years.
+
+00:00:08.720 --> 00:00:11.483
+For the same price, another person offers
+
+00:00:11.483 --> 00:00:14.583
+two hundred, all at once, after fifteen years.
+
+00:00:14.583 --> 00:00:15.998
+Which deal is better?
+
+00:00:16.398 --> 00:00:18.074
+The obvious way is to add.
+
+00:00:18.074 --> 00:00:21.621
+Fifteen payments of twelve make one hundred and eighty.
+
+00:00:21.621 --> 00:00:25.038
+The other offer pays two hundred, so it looks better.
+
+00:00:25.838 --> 00:00:31.654
+But adding payments from different years is like adding prices in different currencies.
+
+00:00:31.654 --> 00:00:35.264
+Ten yen and ten pounds do not make twenty of anything.
+
+00:00:36.064 --> 00:00:40.096
+So turn every payment into the same unit, which is money today.
+
+00:00:40.096 --> 00:00:45.024
+The exchange rate comes from the interest that you could earn while you wait.
+
+00:00:45.424 --> 00:00:50.331
+At six percent, one hundred today becomes one hundred and six next year.
+
+00:00:50.331 --> 00:00:53.671
+So that later payment is worth one hundred today.
+
+00:00:54.471 --> 00:00:57.507
+In words, divide the payment by one plus the
+
+00:00:57.507 --> 00:01:00.889
+interest rate, once for every year that you wait.
+
+00:01:00.889 --> 00:01:03.580
+The result is called the present value.
+
+00:01:04.480 --> 00:01:05.908
+Now look at our deal.
+
+00:01:05.908 --> 00:01:08.628
+The grey bars are what you are promised.
+
+00:01:08.628 --> 00:01:11.348
+The amber bars are what it is worth now.
+
+00:01:11.348 --> 00:01:13.048
+The gap grows every year.
+
+00:01:13.448 --> 00:01:18.466
+Together, the amber bars are worth about one hundred and sixteen and a half.
+
+00:01:18.466 --> 00:01:22.625
+You pay one hundred, so the deal adds about sixteen and a half.
+
+00:01:22.625 --> 00:01:24.606
+That is its net present value.
+
+00:01:25.406 --> 00:01:26.345
+And the rival?
+
+00:01:26.345 --> 00:01:31.105
+Two hundred after fifteen years is worth only about eighty-three today.
+
+00:01:31.105 --> 00:01:35.127
+It promises more money, and it is worth less than its price.
+
+00:01:36.027 --> 00:01:39.522
+A loan is the same thing, seen from the other side.
+
+00:01:39.522 --> 00:01:43.086
+Borrow one thousand over three years at six percent,
+
+00:01:43.086 --> 00:01:46.923
+and you pay about three hundred and seventy-four a year.
+
+00:01:46.923 --> 00:01:50.213
+The interest shrinks, and the repaid part grows.
+
+00:01:51.013 --> 00:01:53.259
+Our deal also has a rate of its
+
+00:01:53.259 --> 00:01:56.810
+own, where the net present value is exactly zero.
+
+00:01:56.810 --> 00:02:01.593
+It is about eight point four percent, the internal rate of return.
+
+00:02:02.393 --> 00:02:04.232
+But this rate can fool you.
+
+00:02:04.232 --> 00:02:08.252
+A mine costs one hundred, earns forty a year for ten years,
+
+00:02:08.252 --> 00:02:12.203
+and costs three hundred and twenty to clean up at the end.
+
+00:02:12.203 --> 00:02:14.724
+The value is zero at two rates, about
+
+00:02:14.724 --> 00:02:17.585
+two and a half percent and thirty percent.
+
+00:02:17.585 --> 00:02:19.084
+Neither is the return.
+
+00:02:19.984 --> 00:02:22.606
+We also treated every payment as certain.
+
+00:02:22.606 --> 00:02:25.421
+If you discount a doubtful payment at a safe
+
+00:02:25.421 --> 00:02:28.299
+rate, you price it as if it were certain too.
+
+00:02:29.099 --> 00:02:31.694
+So never add money from different years.
+
+00:02:31.694 --> 00:02:33.705
+First bring all of it to today.
+
+00:02:34.305 --> 00:02:37.996
+Now open the chapter, and move the interest rate yourself.
+

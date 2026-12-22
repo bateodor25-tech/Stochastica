@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.662
+How likely is a loss between one and two percent tomorrow?
+
+00:00:04.662 --> 00:00:07.121
+The answer is an area under a curve.
+
+00:00:07.921 --> 00:00:11.540
+You might want to read it off from the height of the curve.
+
+00:00:11.540 --> 00:00:14.362
+Where the curve is tall, the result is likely.
+
+00:00:14.362 --> 00:00:16.570
+Where it is low, the result is rare.
+
+00:00:17.370 --> 00:00:22.362
+But take a quantity spread evenly between zero and zero point one.
+
+00:00:22.362 --> 00:00:24.631
+Its curve has a height of ten.
+
+00:00:24.631 --> 00:00:26.598
+No probability can be ten.
+
+00:00:26.598 --> 00:00:30.682
+The area is ten times zero point one, and that is one.
+
+00:00:31.582 --> 00:00:32.798
+So we need areas.
+
+00:00:32.798 --> 00:00:34.945
+For a rectangle, that is easy.
+
+00:00:34.945 --> 00:00:37.020
+You multiply width by height.
+
+00:00:37.020 --> 00:00:40.025
+But here, the height changes all the time.
+
+00:00:40.425 --> 00:00:43.455
+The trick is to cut the area into thin strips.
+
+00:00:43.455 --> 00:00:46.484
+In each strip, pretend that the curve is flat.
+
+00:00:46.484 --> 00:00:49.975
+Every strip becomes a rectangle, and you add them up.
+
+00:00:50.775 --> 00:00:55.159
+Let us try it with x squared, from zero to two, and eight strips.
+
+00:00:55.159 --> 00:00:57.857
+If you take the height at the left edge,
+
+00:00:57.857 --> 00:01:01.230
+the rectangles add up to about two point one nine.
+
+00:01:01.630 --> 00:01:04.709
+That is too little, because the curve is rising.
+
+00:01:04.709 --> 00:01:08.623
+The right edges give three point one nine, which is too much.
+
+00:01:08.623 --> 00:01:10.740
+The truth is squeezed in between.
+
+00:01:11.540 --> 00:01:13.336
+Now make the strips thinner.
+
+00:01:13.336 --> 00:01:17.248
+Each time you double their number, the error is about halved.
+
+00:01:17.248 --> 00:01:19.685
+Both sums meet at two point six seven.
+
+00:01:19.685 --> 00:01:21.865
+That limit is called the integral.
+
+00:01:22.765 --> 00:01:24.574
+There is a much better way.
+
+00:01:24.574 --> 00:01:26.985
+Push the right end a little further.
+
+00:01:26.985 --> 00:01:30.670
+The area grows by one thin strip, as tall as the curve.
+
+00:01:31.070 --> 00:01:34.497
+So the area grows as fast as the curve is high.
+
+00:01:34.497 --> 00:01:36.758
+Area and slope undo each other.
+
+00:01:36.758 --> 00:01:39.966
+This is the fundamental theorem of calculus.
+
+00:01:40.766 --> 00:01:43.719
+To find an area, look for a function whose
+
+00:01:43.719 --> 00:01:47.375
+slope is the curve, and subtract its two end values.
+
+00:01:47.375 --> 00:01:50.328
+Here, that function is x cubed over three.
+
+00:01:50.328 --> 00:01:52.507
+The answer is eight over three.
+
+00:01:53.407 --> 00:01:54.866
+Where does this break?
+
+00:01:54.866 --> 00:01:58.847
+The bell curve has no such function made of ordinary pieces.
+
+00:01:58.847 --> 00:02:01.898
+So a computer goes back to adding thin strips.
+
+00:02:02.298 --> 00:02:08.618
+Suppose daily returns follow a bell curve, with a standard deviation of one percent.
+
+00:02:08.618 --> 00:02:11.628
+The area between minus two and minus one
+
+00:02:11.628 --> 00:02:14.788
+percent is about zero point one three six.
+
+00:02:14.788 --> 00:02:17.120
+That is about one day in seven.
+
+00:02:18.020 --> 00:02:20.017
+An average is an area too.
+
+00:02:20.017 --> 00:02:24.702
+Multiply each payoff by how likely it is, and add the strips.
+
+00:02:24.702 --> 00:02:28.388
+Every option price in this manual has this form.
+
+00:02:29.188 --> 00:02:30.727
+So remember one thing.
+
+00:02:30.727 --> 00:02:33.106
+The height is not the probability.
+
+00:02:33.106 --> 00:02:33.946
+The area is.
+
+00:02:34.546 --> 00:02:38.514
+Now open the chapter, and make the rectangles thinner yourself.
+
