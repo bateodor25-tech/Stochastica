@@ -1,4 +1,4 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Film</title><link rel="stylesheet" href="../../assets/vendor/vendor.css"><style>
 *{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;background:#000;color:#f2f2f2;overflow:hidden;position:relative}canvas{position:absolute;inset:0}.k{position:absolute;white-space:nowrap;opacity:0;transform-origin:0 50%}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
 <script src="../../assets/vendor/katex.min.js"></script><script src="../../assets/js/math.js"></script><script src="../../assets/js/markowitz-math.js"></script>
-<script>const P=new URLSearchParams(location.search);for(const f of[P.get('work')+'/'+P.get('id')+'/timing.js','kit.js','films/'+P.get('id')+'.js'])document.write('<script src="'+f+'"><\/script>');</script></body></html>
+<script>const P=new URLSearchParams(location.search);for(const f of[P.get('work')+'/'+P.get('id')+'/timing.js','kit.js',...(P.get('id')==='random-forests'?['films/random-forests.data.js']:[]),'films/'+P.get('id')+'.js'])document.write('<script src="'+f+'"><\/script>');</script></body></html>

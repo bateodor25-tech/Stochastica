@@ -1,0 +1,73 @@
+{
+"title": "The binomial tree",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"What is an option worth, if you do not know where the share is going? Take the simplest world that still has some uncertainty.",
+0.35
+],
+[
+"The share costs one hundred. In a year, it can only be at one of two prices. One hundred and thirty-five, or seventy-four.",
+0.35
+],
+[
+"You want a put, the right to sell at one hundred and five. If the share goes up, it pays nothing. If the share falls, it pays thirty-one.",
+0.8
+],
+[
+"Here is the surprise. You can build this put yourself, with nothing but shares and cash.",
+0.35
+],
+[
+"Sell about half a share, and put sixty-five in the bank. If the share rises, you have just enough to buy it back. If the share falls, exactly thirty-one is left.",
+0.4
+],
+[
+"Both packages pay the same, whatever happens. So they must cost the same. Fourteen forty-two.",
+0.9
+],
+[
+"Now look at what never appeared. The chance that the share goes up. It could be fifty percent or ninety, and the recipe works either way.",
+0.4
+],
+[
+"There is a number that behaves like a chance. It is called the risk-neutral probability. With it, the share earns exactly the interest rate, and the option is worth its average payoff, discounted.",
+0.9
+],
+[
+"Of course, two prices are not enough for a whole year. So cut the year into smaller steps, and let the share move up or down at each one. You get a tree.",
+0.35
+],
+[
+"Start at the end, where you know the payoff. Go back one step, and every fork is the problem you have just solved. Repeat, until you reach today.",
+0.9
+],
+[
+"The tree can answer one more question. An American option may be exercised early. So at each node, you compare. Is it better to stop now, or to wait?",
+0.35
+],
+[
+"For a put, there is a region where you should stop. The share is so low that taking the strike today, and earning interest on it, is worth more than waiting.",
+0.9
+],
+[
+"Now take more and more steps. The price jumps up and down, and then it settles. The limit is the Black-Scholes price.",
+0.8
+],
+[
+"The weak point is volatility. It is the same at every node, so one tree cannot fit the market prices of several strikes at once. And it assumes that trading is free.",
+0.9
+],
+[
+"So do not ask where the share will go. Ask what it costs to copy the option.",
+0.6
+],
+[
+"Now open the chapter, and add the steps yourself.",
+2.2
+]
+]
+}

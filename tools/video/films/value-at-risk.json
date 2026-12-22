@@ -1,0 +1,77 @@
+{
+"title": "Value at Risk",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"A bank holds thousands of positions. Every evening, somebody senior asks the same question. How much can we lose tomorrow?",
+0.4
+],
+[
+"The honest answer is, everything. But that is useless. So the question gets a probability. Which loss will we stay below, on ninety-nine days out of a hundred?",
+0.35
+],
+[
+"The answer is called Value at Risk.",
+0.8
+],
+[
+"Take a portfolio of one million, with a daily volatility of one point two percent. Assume a bell curve, and the answer is about twenty-eight thousand.",
+0.4
+],
+[
+"But suppose the real returns have fatter tails. With the same volatility, the true number is about thirty-two thousand. The model got the volatility right, and the answer wrong.",
+0.8
+],
+[
+"You can also use history. Take the last five hundred days, sort them, and read off the fifth-worst. You need no model. But the answer rests on a handful of days, and it says that nothing worse than the past can happen.",
+0.9
+],
+[
+"Now the bigger problem. Value at Risk tells you where the bad days begin. It does not tell you how bad they are.",
+0.35
+],
+[
+"Two portfolios can have the same Value at Risk. On a bad day, one loses a little more. The other loses everything.",
+0.8
+],
+[
+"So ask a better question. When a bad day comes, what is the average loss? That is called expected shortfall.",
+0.35
+],
+[
+"For our portfolio, it is about forty-six thousand. The bell curve would have promised thirty-two.",
+0.9
+],
+[
+"There is a stranger problem. Take two bonds. Each one fails with a probability of four percent, and then you lose a hundred.",
+0.35
+],
+[
+"At a confidence of ninety-five percent, each bond alone has a Value at Risk of zero. The failure is too rare to count.",
+0.35
+],
+[
+"Now hold both. The chance that at least one of them fails is almost eight percent. Suddenly, the Value at Risk is one hundred. You spread your money, and the measure says that your risk went up.",
+0.5
+],
+[
+"Expected shortfall cannot make this mistake. The banking rules have since moved to it.",
+0.8
+],
+[
+"And always state three things together. The amount, the horizon, and the confidence. One without the others means nothing.",
+0.9
+],
+[
+"So do not stop at the edge of the tail. Ask what is inside.",
+0.6
+],
+[
+"Now open the chapter, and move the confidence level yourself.",
+2.2
+]
+]
+}

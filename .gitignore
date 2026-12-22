@@ -2,3 +2,4 @@
 *.jks
 mobile-app/android/signing/
 _archive/
+mobile-app/www/

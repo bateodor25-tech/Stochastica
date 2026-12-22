@@ -1,0 +1,77 @@
+{
+"title": "Fat tails",
+"poster": [
+4,
+0.95
+],
+"lines": [
+[
+"If daily returns followed a bell curve, a fall of four standard deviations would come once in a hundred and twenty-five years. A fall of seven, about once in three billion years.",
+0.4
+],
+[
+"Anyone who has watched markets for a decade or two has seen falls that should almost never happen.",
+0.4
+],
+[
+"The bell curve is wrong in one specific way. It makes large moves far too rare.",
+0.8
+],
+[
+"Here are two models with the same volatility. One is the bell curve. The other is called a Student t. In the middle, they look much alike.",
+0.35
+],
+[
+"Now draw the same picture on a logarithmic scale. The bell curve falls faster and faster. The other one falls gently.",
+0.4
+],
+[
+"For a fall of seven standard deviations, the bell curve says once in three billion years. The fat-tailed model can say once in seven years.",
+0.9
+],
+[
+"The difference is the kind of tail. In a power law, a move twice as large can be just eight times rarer. Double it again, and it is another eight times rarer.",
+0.4
+],
+[
+"For the bell curve, going from four deviations to eight makes the event about fifty billion times rarer.",
+0.4
+],
+[
+"With logarithms on both axes, a power law is a straight line. There is no size at which extremes stop.",
+0.9
+],
+[
+"Where do fat tails come from? You do not need panic or bad news. It is enough that volatility changes.",
+0.35
+],
+[
+"Say that four days in five are calm, and one is wild. Each kind of day follows a perfect bell curve. Mix them together, and you get a fat tail.",
+0.8
+],
+[
+"Look closely, and there is a trade. More quiet days, more disasters, and fewer days in between.",
+0.4
+],
+[
+"That is why calm markets cannot tell you which model is right. At one and a half deviations, the two almost agree.",
+0.8
+],
+[
+"The tail also decides which statistics you can trust. If it is fat enough, the kurtosis is infinite. A computer still prints a number, but it jumps with every new record.",
+0.8
+],
+[
+"Two warnings. Real big days arrive in clusters, and this model treats each day as independent. And the thickness of the tail is estimated from very few extreme days.",
+0.9
+],
+[
+"The money is lost in the tail. And volatility alone cannot see it.",
+0.6
+],
+[
+"Now open the chapter, and choose the size of the move yourself.",
+2.2
+]
+]
+}

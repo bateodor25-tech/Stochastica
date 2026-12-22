@@ -21,11 +21,12 @@ tools/video/kit.js            shared drawing tools
 
 1. Read the page and the chapter. The film may only say what they say, with their numbers. Anything invented to make a picture is labelled "illustration".
 2. Write `films/<id>.json`: 18 to 20 groups, 400 to 430 words, plain sentences. Order: a question, the obvious wrong answer or the surprise, why it happens, the formula, one worked example, where it breaks, one line to remember, "Now open the chapter, and ...".
-3. `python3 tools/video/voice.py <id>` reads it aloud (Kokoro, voice am_michael) and writes the timing.
-4. Write `films/<id>.js`. Use the lesson's own functions, seed and settings, so the numbers on screen are computed and match the page. Every film needs its own pictures. White is theory, grey is chance, amber is what the reader controls, steel is the comparison.
-5. `python3 tools/video/gaps.py <id>` names moments when the screen is almost empty; fix them by showing something from the first word of the line.
-6. `python3 tools/video/shot.py <id> sheet.png 0:0.9 1:0.9 ...` draws the end of each line. Look for overlaps and check every number against the chapter.
-7. `sh tools/video/make.sh <id>` records and joins (about five minutes), then `node tools/build.mjs`.
+3. Check every name and technical term with `python3 tools/video/voice.py --phones "..."`. If the sounds are wrong, add the word to `tools/video/lexicon.json` first (stochastic, vega, Itô and about fifty others are there). A wrong word in a finished film is corrected with `voice.py --patch <id> <line>` and `join.py <id>`, without recording again.
+4. `python3 tools/video/voice.py <id>` reads it aloud (Kokoro, voice am_michael) and writes the timing.
+5. Write `films/<id>.js`. Use the lesson's own functions, seed and settings, so the numbers on screen are computed and match the page. Every film needs its own pictures. White is theory, grey is chance, amber is what the reader controls, steel is the comparison.
+6. `python3 tools/video/gaps.py <id>` names moments when the screen is almost empty; fix them by showing something from the first word of the line.
+7. `python3 tools/video/shot.py <id> sheet.png 0:0.9 1:0.9 ...` draws the end of each line. Look for overlaps and check every number against the chapter.
+8. `sh tools/video/make.sh <id>` records and joins (about five minutes), then `node tools/build.mjs`.
 
 No web address, price or date appears in a film, so it never has to be made again when one of them changes.
 The voice model is not in this repository: put `kokoro-v1.0.onnx` and `voices-v1.0.bin` in a folder and set `KOKORO` to it.

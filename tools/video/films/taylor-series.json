@@ -1,0 +1,77 @@
+{
+"title": "Taylor series",
+"poster": [
+5,
+0.95
+],
+"lines": [
+[
+"A bank holds a hundred thousand options. Pricing all of them exactly takes an hour, and the market moves every second.",
+0.35
+],
+[
+"What it can do is compute the prices once, together with a few extra numbers. Then it predicts what happens after any small move.",
+0.4
+],
+[
+"That works because of one idea. Near a single point, any smooth curve can be copied by a simple polynomial.",
+0.8
+],
+[
+"Choose a point, and call it the centre. The first copy has only the same height. It is a flat line, and it is soon wrong.",
+0.35
+],
+[
+"Add the slope. Now the copy is a straight line that touches the curve. It is good nearby, and hopeless further away.",
+0.35
+],
+[
+"Add the curvature, and the copy bends with the curve. Every new power makes it agree a little further from the centre.",
+0.8
+],
+[
+"This is the formula. The height, plus the slope times the distance, plus one half of the curvature, times the distance squared.",
+0.4
+],
+[
+"Where does the one half come from? Differentiate h squared twice, and a two is left over. It has to be divided out.",
+0.8
+],
+[
+"Test it on the number e. The slope alone gives two. With the curvature, you get two and a half. The next two terms give two point six seven, and two point seven one. The truth is two point seven one eight.",
+0.5
+],
+[
+"And the closer you stay, the better it gets. Halve the distance, and the error of the straight line falls by four. With the curvature, it falls by eight.",
+0.9
+],
+[
+"In finance, two terms are almost always enough. For an option, they are called delta and gamma. For a bond, duration and convexity.",
+0.4
+],
+[
+"Take a call worth about four, and let the share jump by five. Delta alone predicts a gain of two sixty. Gamma adds fifty cents. The exact gain is three zero eight, and the prediction missed it by two cents.",
+0.8
+],
+[
+"But more terms do not always help. For the logarithm, the copy works only up to a distance of one. Beyond that, every extra power makes it worse.",
+0.35
+],
+[
+"The reason is a cliff. On one side, the logarithm falls to minus infinity. The series does not know in which direction the cliff lies, so it stops at the same distance on both sides.",
+0.9
+],
+[
+"And a Taylor series knows one point, and nothing else. After a crash, you are far from the centre. The risk numbers from this morning describe a price that no longer exists.",
+0.9
+],
+[
+"So use the slope and the bend for small moves. After a big one, start again.",
+0.6
+],
+[
+"Now open the chapter, and move the centre yourself.",
+2.2
+]
+]
+}

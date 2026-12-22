@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.494
+A bank holds a hundred thousand options.
+
+00:00:03.494 --> 00:00:08.871
+Pricing all of them exactly takes an hour, and the market moves every second.
+
+00:00:09.221 --> 00:00:11.198
+What it can do is compute the
+
+00:00:11.198 --> 00:00:14.403
+prices once, together with a few extra numbers.
+
+00:00:14.403 --> 00:00:17.881
+Then it predicts what happens after any small move.
+
+00:00:18.281 --> 00:00:20.459
+That works because of one idea.
+
+00:00:20.459 --> 00:00:25.727
+Near a single point, any smooth curve can be copied by a simple polynomial.
+
+00:00:26.527 --> 00:00:29.081
+Choose a point, and call it the centre.
+
+00:00:29.081 --> 00:00:31.701
+The first copy has only the same height.
+
+00:00:31.701 --> 00:00:34.320
+It is a flat line, and it is soon wrong.
+
+00:00:34.670 --> 00:00:35.652
+Add the slope.
+
+00:00:35.652 --> 00:00:39.512
+Now the copy is a straight line that touches the curve.
+
+00:00:39.512 --> 00:00:42.670
+It is good nearby, and hopeless further away.
+
+00:00:43.020 --> 00:00:46.287
+Add the curvature, and the copy bends with the curve.
+
+00:00:46.287 --> 00:00:50.231
+Every new power makes it agree a little further from the centre.
+
+00:00:51.031 --> 00:00:52.311
+This is the formula.
+
+00:00:52.311 --> 00:00:55.575
+The height, plus the slope times the distance, plus
+
+00:00:55.575 --> 00:00:59.031
+one half of the curvature, times the distance squared.
+
+00:00:59.431 --> 00:01:01.652
+Where does the one half come from?
+
+00:01:01.652 --> 00:01:05.178
+Differentiate h squared twice, and a two is left over.
+
+00:01:05.178 --> 00:01:06.811
+It has to be divided out.
+
+00:01:07.611 --> 00:01:09.254
+Test it on the number e.
+
+00:01:09.254 --> 00:01:11.034
+The slope alone gives two.
+
+00:01:11.034 --> 00:01:13.978
+With the curvature, you get two and a half.
+
+00:01:13.978 --> 00:01:18.701
+The next two terms give two point six seven, and two point seven one.
+
+00:01:18.701 --> 00:01:21.371
+The truth is two point seven one eight.
+
+00:01:21.871 --> 00:01:24.693
+And the closer you stay, the better it gets.
+
+00:01:24.693 --> 00:01:29.119
+Halve the distance, and the error of the straight line falls by four.
+
+00:01:29.119 --> 00:01:31.556
+With the curvature, it falls by eight.
+
+00:01:32.456 --> 00:01:35.748
+In finance, two terms are almost always enough.
+
+00:01:35.748 --> 00:01:39.040
+For an option, they are called delta and gamma.
+
+00:01:39.040 --> 00:01:41.491
+For a bond, duration and convexity.
+
+00:01:41.891 --> 00:01:46.362
+Take a call worth about four, and let the share jump by five.
+
+00:01:46.362 --> 00:01:49.367
+Delta alone predicts a gain of two sixty.
+
+00:01:49.367 --> 00:01:51.053
+Gamma adds fifty cents.
+
+00:01:51.053 --> 00:01:53.618
+The exact gain is three zero eight,
+
+00:01:53.618 --> 00:01:56.696
+and the prediction missed it by two cents.
+
+00:01:57.496 --> 00:01:59.973
+But more terms do not always help.
+
+00:01:59.973 --> 00:02:04.564
+For the logarithm, the copy works only up to a distance of one.
+
+00:02:04.564 --> 00:02:07.916
+Beyond that, every extra power makes it worse.
+
+00:02:08.266 --> 00:02:09.852
+The reason is a cliff.
+
+00:02:09.852 --> 00:02:13.530
+On one side, the logarithm falls to minus infinity.
+
+00:02:13.530 --> 00:02:17.351
+The series does not know in which direction the cliff
+
+00:02:17.351 --> 00:02:21.173
+lies, so it stops at the same distance on both sides.
+
+00:02:22.073 --> 00:02:25.718
+And a Taylor series knows one point, and nothing else.
+
+00:02:25.718 --> 00:02:28.620
+After a crash, you are far from the centre.
+
+00:02:28.620 --> 00:02:33.614
+The risk numbers from this morning describe a price that no longer exists.
+
+00:02:34.514 --> 00:02:37.528
+So use the slope and the bend for small moves.
+
+00:02:37.528 --> 00:02:39.428
+After a big one, start again.
+
+00:02:40.028 --> 00:02:43.292
+Now open the chapter, and move the centre yourself.
+
