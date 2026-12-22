@@ -1,0 +1,24 @@
+# Write lesson films for Stochastica (script + drawing). Be fast: about 7 minutes for both lessons. Save every file the moment it is written, the session may stop.
+
+Work in /home/claude/stochastica. For each lesson <id>, in this order: read, write tools/video/films/<id>.json, write tools/video/films/<id>.js, then `node --check` it. Then the second lesson.
+
+READ (once): tools/video/kit.js (drawing tools), tools/video/films/value-at-risk.js and .json (the model to follow, style and density), top part of tools/video/films/efficient-frontier.js. Per lesson: `python3 tools/video/chapter.py 15000 <id>` (chapter text), `node tools/video/lesson.mjs <id> | cut -c1-600` (page text), and the page's own code (grep "id:'<id>'" in assets/js/concepts/*.js: controls, defaults, seed, compute). DO NOT run voice.py, shot.py, gaps.py, rec.py, make.sh, git, build or tests, and touch no other file (the machine has two cores and is busy).
+
+SCRIPT, <id>.json = {"title":"...","poster":[lineIndex,0.95],"lines":[["text",pauseSeconds],...]}
+- 15 to 18 entries, 370 to 420 words in all. English, plain, complete short sentences, warm teacher. Order: a question or surprise, the obvious wrong idea, why it happens, the formula in words, one worked example with the chapter's numbers, where it breaks, one line to remember, and last "Now open the chapter, and <verb> ... yourself."
+- It is read aloud: write numbers as words ("two point six percent"), no symbols, no abbreviations except P and L, no brackets, no dashes used as punctuation, no "not just X but Y". Avoid sentences that start with a bare command such as "Bet everything".
+- Only say what the chapter or page says, with its numbers. No web address, no dates that can change.
+- Pauses: 0.35 to 0.5 inside a scene, 0.8 to 0.9 at a scene end, 0.6 before the last line, 2.2 after the last line.
+
+FILM, <id>.js: comment line, then one block { ...helpers...; tex(...) definitions; start(t=>{ scene(i,j,o=>{...}); ... },'Title','chapter number'); } The kit draws the last line's title card itself, so scenes cover lines 0 to last-1.
+- scene(i,j,f) is visible from line i until line j starts. at(i,f) = moment inside line i at fraction f (0..1). R(t,start,duration) eases 0 to 1. Formulas: tex(id, String.raw`...`, x, y, size, align default 'center'); show(id, alpha) inside `const o=win(t,s(i)-.2,s(j)-.12)`. \a{} amber, \b{} steel.
+- White = theory or truth, grey = chance, amber = what the reader controls or the key point, steel (B) = the comparison. Black background, few words on screen, no decoration. Every film needs its own pictures: 8 to 11 scenes, things must move and build while the voice speaks. Final scene before the title card: two short lines in disp(88 to 96), second one amber.
+- Compute what is drawn with the lesson's own functions, defaults and seed (M from math.js is loaded: M.gauss(seed) returns a generator, M.rng, M.cdf, M.inv, M.bs(S,K,T,r,v,'call')...; copy small helpers from the page code if needed). Set window.CHK={...} with the key numbers so they can be compared with the chapter. Pictures that are invented carry the small grey label 'illustration'.
+- LAYOUT, 1920x1080, most common mistakes: keep everything inside x 80..1850 and y 80..1040. A chart uses AX(x0,x1,y0,y1,left 220,top 170..200,right 1500,bottom 880) and its labels start at x 1530 with at most 320 px. Width of text: body(38) 19 px a letter, body(48,500) 25, body(60,500) 32, disp(76) 36, disp(92) 44. Text may never lie on a curve, bar, formula or other text; think of where the curve runs. Minimum size 28. Axis title 90 px under the axis, right aligned; y title above the chart, left aligned.
+- Something visible must appear at the first word of every line that opens a scene (never a dark screen for more than one second).
+- Guard every index and time: draw(t) is also called slightly before a scene's first line, so use Math.max(0,...) and cl(). No random numbers inside draw except from a fixed seed. Keep per-frame work small (precompute outside start).
+- In the block do not redefine s, e, at, R, L, c, tx, ln, T. Names W, A, B, G, D are colours.
+
+REPORT in at most 6 lines: files written, and any sentence or number that is not literally in the chapter.
+
+LESSONS FROM THE LAST SERIES (read): dashed lines must not cross a number or a tick label; axis titles 90 px under the axis so they do not touch the last tick label; a formula with labels under it needs 60 px of free space below; never clamp a path flat at the edge of a chart (choose the range from the data); something bright (white, amber) must be on screen within one second of each scene's first word, thin dark axis lines do not count; at most 11 scenes; every invented picture has 'illustration' (28 px, grey, x 1800, y 1015, right aligned). The theory text of the chapter may be edited by someone else while you work: that is normal, its numbers stay.

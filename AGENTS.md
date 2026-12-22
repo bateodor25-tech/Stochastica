@@ -2,7 +2,7 @@
 
 A quant manual in English: 9 parts, one live chart per page, full theory, solved exercises, simulators, puzzles. The goal is that a motivated student can start at 1.1 and reach the end without needing another source to understand it.
 
-**Read `docs/AUTHORING.md` before writing any content.** It holds the page format, the drawing API, the writing standard and the source policy.
+**Start with `docs/HANDOFF.md`** for the current state. **Read `docs/AUTHORING.md` before writing any content.** It holds the page format, the drawing API, the writing standard and the source policy.
 
 ```
 assets/js/manual.js              the table of contents: parts, page order
