@@ -165,7 +165,7 @@ Q.levelTest=function(){const{T}=Q.ui,m=document.getElementById('app');m.innerHTM
       box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;R0.ans.push({i:q.i,k,ok:k===0});keep();step();});};
     step();}
   document.addEventListener('keydown',ev=>{if(/^[1-5]$/.test(ev.key)&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){const b=box.querySelectorAll('.opt')[+ev.key-1];if(b)b.click();}});
-  function result(r0){const ans=r0.ans.filter(a=>B[a.i]),r={...Q.testPlan(ans),ans},lv=Q.testLevel(r.sum),s=r.start,link=id=>`<a class="ref" href="concepts/${id}.html">${Q.where(id).n}</a>`;
+  function result(r0){const ans=r0.ans.filter(a=>B[a.i]),r={...Q.testPlan(ans),ans},lv=Q.testLevel(r.sum),s=Q.advise?Q.advise({test:r,path:'',goal:''}).id:r.start,link=id=>`<a class="ref" href="concepts/${id}.html">${Q.where(id).n}</a>`;
     const need=P.map(p=>({p,yes:r.read[p.id],no:p.pages.filter(id=>!r.read[p.id].includes(id))})),want=new Set(need.flatMap(x=>x.yes)),count=want.size,weak=P.filter(p=>r.ab[p.id]<2);
     const say=!s?'You answered everything that was asked. Use the manual as a reference and go straight to the simulators and the harder puzzles.':weak.length===P.length&&r.sum<8.5?'Start with the first pages and go in order. Every later part is built on them, and the early ones are quick.':weak.length?`Your first weak spot is in ${Q.where(s).part.name}. Later parts lean on it, so close that gap before moving on, even if you scored well further down.`:'You have a working base everywhere. Fill the individual gaps below, in order.';
     const word=p=>{const a=r.ab[p.id],e=r.se[p.id]*.8,x=Q.testWord(Math.max(0,a-e)),y=Q.testWord(Math.min(3,a+e));return x===y?x:`${x} to ${y.toLowerCase()}`;},pc=v=>Math.max(0,Math.min(100,v/3*100)).toFixed(1);

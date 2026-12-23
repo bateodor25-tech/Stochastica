@@ -52,7 +52,7 @@ const CSS=`.pd-say{font-size:17px;line-height:1.5;margin:0 0 12px;max-width:66ch
 .pd-key{display:flex;gap:18px;color:var(--mut);font-size:13px;margin:0 0 2px} .pd-key i{display:inline-block;width:14px;height:8px;background:var(--amber);margin-right:7px} .pd-key i+i,.pd-key .s i{height:3px;background:var(--steel);vertical-align:3px}
 .pd-tabs{margin:0 0 10px} .pd-tabs button{min-height:44px} .pd-more{margin-top:20px}.pd-more .seg button{min-height:44px} .pd-more summary{min-height:32px}
 .pd-deb{border-top:1px solid var(--line);margin-top:36px;padding-top:28px;scroll-margin-top:80px} .pd-deb .prose{max-width:84ch} .pd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 44px;margin:18px 0 20px} .pd-scroll{overflow-x:auto} .pd-deb h3.pd-h{font:200 24px/1.25 var(--disp);margin:0 0 6px} .pd-two .chart p{margin:0}
-@media (max-width:980px){.pd-go{position:sticky;bottom:10px;z-index:3;box-shadow:0 0 0 7px #000}.pd-main{display:contents}.pd-say{order:1}.pd-rail{order:2;margin-bottom:22px}.pd-a{order:3}.pd-b{order:4}.pd-main .stats{order:5}.pd-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:980px){.pd-go{position:sticky;bottom:calc(var(--tab,0px) + 10px);z-index:3;box-shadow:0 0 0 7px #000}.pd-main{display:contents}.pd-say{order:1}.pd-rail{order:2;margin-bottom:22px}.pd-a{order:3}.pd-b{order:4}.pd-main .stats{order:5}.pd-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.pd-deb table{font-size:14px} .pd-deb td,.pd-deb th{padding-left:0!important;padding-right:10px!important}}`;
 const pc=(v,d=0)=>(Math.round(v*100*10**d)<0?'−':'')+Math.abs(v*100).toFixed(d)+'%',num=(v,d=2)=>(Math.round(v*10**d)<0?'−':'')+Math.abs(v).toFixed(d),usd=v=>'$'+Math.round(v).toLocaleString('en-US');
 const MANY=1000,pool={};

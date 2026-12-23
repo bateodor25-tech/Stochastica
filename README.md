@@ -1,6 +1,6 @@
 # Stochastica
 
-A quant manual you can move: 103 chapters in 9 parts, nine learning paths, from sums and limits to machine learning. Every chapter has a live chart, the full theory with derivations, solved exercises and sources. Around it: a level test, 8 simulators, 100 puzzles, a formula sheet, a library, and saved progress.
+A quant manual you can move: 103 chapters in 9 parts, nine learning paths, a knowledge map, a laboratory with 20 experiments (six in 3D), from sums and limits to machine learning. Every chapter has a live chart, the full theory with derivations, solved exercises and sources. Around it: a level test, 8 simulators, 100 puzzles, a formula sheet, a library, and saved progress.
 
 **Open it:** https://learnstochastica.com/
 
