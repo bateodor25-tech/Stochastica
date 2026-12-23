@@ -4,7 +4,7 @@ Object.assign(Q.lib,{
  williams:{a:'Williams',y:1991,t:'Probability with Martingales',p:'Cambridge University Press',k:'book'},
  donsker:{a:'Donsker',y:1951,t:'An invariance principle for certain probability limit theorems',p:'Memoirs of the American Mathematical Society 6',k:'paper'},
  li80:{a:'Li',y:1980,t:'A Martingale Approach to the Study of Occurrence of Sequence Patterns in Repeated Experiments',p:'Annals of Probability 8(6), 1171–1176',k:'paper'},
- merton80:{a:'Merton',y:1980,t:'On estimating the expected return on the market: An exploratory investigation',p:'Journal of Financial Economics 8(4), 323–361',k:'paper'},
+ 
  kendall:{a:'Kendall',y:1954,t:'Note on bias in the estimation of autocorrelation',p:'Biometrika 41(3–4), 403–404',k:'paper'},
  phillipsyu:{a:'Phillips and Yu',y:2005,t:'Jackknifing Bond Option Prices',p:'Review of Financial Studies 18(2), 707–742',k:'paper'},
  gjr:{a:'Glosten, Jagannathan and Runkle',y:1993,t:'On the Relation between the Expected Value and the Volatility of the Nominal Excess Return on Stocks',p:'Journal of Finance 48(5), 1779–1801',k:'paper'},

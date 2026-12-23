@@ -1,9 +1,9 @@
 /* Theory for part 9, second half (pages 10 to 17). Format explained in docs/AUTHORING.md. Inside String.raw a backslash is a backslash: write \frac, not \\frac. */
 /* Sources used only in this part. Papers confirmed in OpenAlex, volumes and pages in Crossref. */
 Object.assign(Q.lib,{
- esl:{a:'Hastie, Tibshirani and Friedman',y:2009,t:'The Elements of Statistical Learning, 2nd ed.',p:'Springer',k:'book',url:'https://hastie.su.domains/ElemStatLearn/',free:1},
+ 
  goodfellow:{a:'Goodfellow, Bengio and Courville',y:2016,t:'Deep Learning',p:'MIT Press',k:'book',url:'https://www.deeplearningbook.org',free:1},
- gkx:{a:'Gu, Kelly and Xiu',y:2020,t:'Empirical Asset Pricing via Machine Learning',p:'Review of Financial Studies 33(5), 2223–2273',k:'paper',url:'https://doi.org/10.1093/rfs/hhaa009'},
+ 
  friedman01:{a:'Friedman',y:2001,t:'Greedy function approximation: A gradient boosting machine',p:'Annals of Statistics 29(5), 1189–1232',k:'paper',url:'https://doi.org/10.1214/aos/1013203451'},
  xgboost:{a:'Chen and Guestrin',y:2016,t:'XGBoost: A Scalable Tree Boosting System',p:'Proceedings of the 22nd ACM SIGKDD Conference',k:'paper',url:'https://doi.org/10.1145/2939672.2939785'},
  lundberg:{a:'Lundberg and Lee',y:2017,t:'A Unified Approach to Interpreting Model Predictions',p:'Advances in Neural Information Processing Systems 30',k:'paper',url:'https://arxiv.org/abs/1705.07874',free:1},
@@ -26,7 +26,7 @@ Object.assign(Q.lib,{
  watkins:{a:'Watkins and Dayan',y:1992,t:'Q-learning',p:'Machine Learning 8(3–4), 279–292',k:'paper',url:'https://doi.org/10.1007/BF00992698'},
  nevmyvaka:{a:'Nevmyvaka, Feng and Kearns',y:2006,t:'Reinforcement learning for optimized trade execution',p:'Proceedings of the 23rd International Conference on Machine Learning, 673–680',k:'paper',url:'https://doi.org/10.1145/1143844.1143929'},
  deephedging:{a:'Buehler, Gonon, Teichmann and Wood',y:2019,t:'Deep hedging',p:'Quantitative Finance 19(8), 1271–1291',k:'paper',url:'https://arxiv.org/abs/1802.03042',free:1},
- demiguel:{a:'DeMiguel, Garlappi and Uppal',y:2009,t:'Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?',p:'Review of Financial Studies 22(5), 1915–1953',k:'paper',url:'https://doi.org/10.1093/rfs/hhm075'},
+ 
  avramov:{a:'Avramov, Cheng and Metzker',y:2023,t:'Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability',p:'Management Science 69(5), 2587–2619',k:'paper',url:'https://doi.org/10.1287/mnsc.2022.4449'},
  novymarx:{a:'Novy-Marx and Velikov',y:2016,t:'A Taxonomy of Anomalies and Their Trading Costs',p:'Review of Financial Studies 29(1), 104–147',k:'paper',url:'https://doi.org/10.1093/rfs/hhv063'}
 });

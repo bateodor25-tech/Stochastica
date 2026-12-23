@@ -95,3 +95,14 @@ Object.assign(Q.lib.haghani,{url:'https://arxiv.org/abs/1701.01427',free:1});
 Object.assign(Q.lib,{cst:{a:'Cont, Stoikov and Talreja',y:2010,t:'A Stochastic Model for Order Book Dynamics',p:'Operations Research 58(3), 549–563',k:'paper'}});
 Object.assign(Q.lib,{perold:{a:'Perold',y:1988,t:'The implementation shortfall: Paper versus reality',p:'Journal of Portfolio Management 14(3), 4–9',k:'paper'},kyle85:{a:'Kyle',y:1985,t:'Continuous Auctions and Insider Trading',p:'Econometrica 53(6), 1315–1335',k:'paper'}});
 Object.assign(Q.lib,{white00:{a:'White',y:2000,t:'A Reality Check for Data Snooping',p:'Econometrica 68(5), 1097–1126',k:'paper'}});
+/* used by the laboratory as well as by the chapters, so they stand here and not with one part */
+Object.assign(Q.lib,{
+ demiguel:{a:'DeMiguel, Garlappi and Uppal',y:2009,t:'Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?',p:'Review of Financial Studies 22(5), 1915–1953',k:'paper',url:'https://doi.org/10.1093/rfs/hhm075'},
+ esl:{a:'Hastie, Tibshirani and Friedman',y:2009,t:'The Elements of Statistical Learning, 2nd ed.',p:'Springer',k:'book',url:'https://hastie.su.domains/ElemStatLearn/',free:1},
+ gkx:{a:'Gu, Kelly and Xiu',y:2020,t:'Empirical Asset Pricing via Machine Learning',p:'Review of Financial Studies 33(5), 2223–2273',k:'paper',url:'https://doi.org/10.1093/rfs/hhaa009'},
+ bergmeir:{a:'Bergmeir and Benítez',y:2012,t:'On the use of cross-validation for time series predictor evaluation',p:'Information Sciences 191, 192–213',k:'paper'},
+ polyak:{a:'Polyak',y:1964,t:'Some methods of speeding up the convergence of iteration methods',p:'USSR Computational Mathematics and Mathematical Physics 4(5), 1–17',k:'paper'},
+ robbins:{a:'Robbins and Monro',y:1951,t:'A Stochastic Approximation Method',p:'Annals of Mathematical Statistics 22(3), 400–407',k:'paper'},
+ merton80:{a:'Merton',y:1980,t:'On estimating the expected return on the market: An exploratory investigation',p:'Journal of Financial Economics 8(4), 323–361',k:'paper'},
+ fisherweil:{a:'Fisher and Weil',y:1971,t:'Coping with the Risk of Interest-Rate Fluctuations: Returns to Bondholders from Naive and Optimal Strategies',p:'Journal of Business 44(4), 408–431',k:'paper'},
+ macaulay:{a:'Macaulay',y:1938,t:'Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856',p:'National Bureau of Economic Research',k:'book'}});

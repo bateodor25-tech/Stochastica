@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const N=100,YEARS=5,SIZE=1000,CASH=50,STEP=5,LIMIT=10,SL=[{k:'eq',n:'Equity',a:0,b:.03,t:'first losses'},{k:'me',n:'Mezzanine',a:.03,b:.08,t:'next losses'},{k:'se',n:'Senior',a:.08,b:1,t:'all the rest'}];
-Q.lib.vasicek02=Q.lib.vasicek02||{a:'Vasicek',y:2002,t:'Loan portfolio value',p:'Risk, December 2002',k:'paper'};
+Q.lib.vasicek02=Q.lib.vasicek02||{own:1,a:'Vasicek',y:2002,t:'Loan portfolio value',p:'Risk, December 2002',k:'paper'};
 const NODES=M.lin(-8,8,160).map(m=>[m,M.pdf(m)*.1]),lf=[0];for(let i=1;i<=2000;i++)lf.push(lf[i-1]+Math.log(i));
 /* chance that one loan has defaulted after t years, when the chance over all years is p */
 const pdAt=(p,t)=>1-Math.pow(1-p,t/YEARS),given=(p,rho,m)=>M.cdf((M.inv(p)-Math.sqrt(rho)*m)/Math.sqrt(1-rho));

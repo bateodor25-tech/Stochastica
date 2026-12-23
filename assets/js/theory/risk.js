@@ -12,8 +12,8 @@ Object.assign(Q.lib,{
  hlz:{a:'Harvey, Liu and Zhu',y:2016,t:'… and the Cross-Section of Expected Returns',p:'Review of Financial Studies 29(1), 5–68',k:'paper'},
  helitterman:{a:'He and Litterman',y:1999,t:'The Intuition Behind Black-Litterman Model Portfolios',p:'Goldman Sachs, SSRN 334304',k:'paper'},
  michaud:{a:'Michaud',y:1989,t:'The Markowitz Optimization Enigma: Is ‘Optimized’ Optimal?',p:'Financial Analysts Journal 45(1), 31–42',k:'paper'},
- demiguel:{a:'DeMiguel, Garlappi and Uppal',y:2009,t:'Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?',p:'Review of Financial Studies 22(5), 1915–1953',k:'paper'},
- merton80:{a:'Merton',y:1980,t:'On estimating the expected return on the market: An exploratory investigation',p:'Journal of Financial Economics 8(4), 323–361',k:'paper'},
+ 
+ 
  choueifaty:{a:'Choueifaty and Coignard',y:2008,t:'Toward Maximum Diversification',p:'Journal of Portfolio Management 35(1), 40–51',k:'paper'},
  longin:{a:'Longin and Solnik',y:2001,t:'Extreme Correlation of International Equity Markets',p:'Journal of Finance 56(2), 649–676',k:'paper'},
  asness:{a:'Asness, Frazzini and Pedersen',y:2012,t:'Leverage Aversion and Risk Parity',p:'Financial Analysts Journal 68(1), 47–59',k:'paper'},

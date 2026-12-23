@@ -1,8 +1,8 @@
 /* Theory for part 5, Money and rates. Format explained in docs/AUTHORING.md. Inside String.raw a backslash is a backslash. */
 Object.assign(Q.lib,{
- macaulay:{a:'Macaulay',y:1938,t:'Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856',p:'National Bureau of Economic Research',k:'book'},
+ 
  redington:{a:'Redington',y:1952,t:'Review of the Principles of Life-office Valuations',p:'Journal of the Institute of Actuaries 78(3), 286–340',k:'paper'},
- fisherweil:{a:'Fisher and Weil',y:1971,t:'Coping with the Risk of Interest-Rate Fluctuations: Returns to Bondholders from Naive and Optimal Strategies',p:'Journal of Business 44(4), 408–431',k:'paper'},
+ 
  gsw:{a:'Gürkaynak, Sack and Wright',y:2007,t:'The U.S. Treasury yield curve: 1961 to the present',p:'Journal of Monetary Economics 54(8), 2291–2304',k:'paper'},
  estrella:{a:'Estrella and Hardouvelis',y:1991,t:'The Term Structure as a Predictor of Real Economic Activity',p:'Journal of Finance 46(2), 555–576',k:'paper'},
  hullwhite:{a:'Hull and White',y:1990,t:'Pricing Interest-Rate-Derivative Securities',p:'Review of Financial Studies 3(4), 573–592',k:'paper'}

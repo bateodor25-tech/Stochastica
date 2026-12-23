@@ -6,6 +6,15 @@ Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, 
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## One document for the whole site, and the launch on the first page (24 December, after midnight)
+- **He still saw a dark moment between pages**, although films of it here showed none: with ordinary visits the browser decides what stands on the screen in between. So the site now does what large sites do: `assets/js/router.js` fetches the next page while the old one stays, and puts its content in place in one step. The line at the top (`#pass`) runs from the click to the change, the curve joins it after 0.7 s. A direct visit, a reload, the app, a folder and search engines do not use it, and any failure ends in an ordinary visit.
+- **What this asks of new code:** a page may listen to window and document, use timers and observers freely after `Q.begin()`; router.js takes them back when the page leaves. Code at the top of a file runs once and stays. A file must not count on being loaded again, nor on being the only one: `Q.sims` and `Q.puzzles` may already hold more (use `Q.simIds` for the order; `Q.stub` marks the list of names on the first page). A timer that must survive a change keeps the browser's own `setTimeout`, as cloud.js does. No element may have the id `pass`.
+- **How it was checked:** 75 pages reached by clicking and opened directly show the same words, title and pictures, without errors; back, forward, reload and scroll places work; no dark frame in films of the change, with a fast and a slow server.
+- The prepared pages of the browser (speculation rules) are gone; router.js fetches when the pointer rests on a link.
+- **First page, flat experiment:** `launch` in home.js. 100, 250 or 500 futures walk through the year and fall into the bars, then the exact curve is drawn. No slider: he wanted small buttons and a new launch at each click.
+- Nine sources that the laboratory cites were known only to the theory files and showed as bare keys on simulator pages. They stand in library.js now.
+- He asked for the site only: `app/` and the APK are still version 7 and contain none of this.
+
 ## Smooth pages, short addresses, app version 7 (late night of 23 December)
 - **Between two pages** the old page stays whole and the new one fades in over it (`::view-transition-*` in noir.css, "flow"). Before, both were half faded at the same moment and the black ground showed. Everything that must be right before a page is first seen registers with `Q.before(f)` (flow.js); the last line of every page calls `Q.shown()`. Class `in` on `<html>` means "came from another page of the site": no arrival effects for what is in view, the pictures do not grow, `#boot` is off.
 - **Pages are prepared in advance** (speculation rules, `prerender`, when the pointer rests on a link). A page must therefore not write to `Q.mem` or start anything timed just because it is loaded. What changed in the meantime is picked up through `Q.onsync`.

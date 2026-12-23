@@ -3,18 +3,18 @@
 Object.assign(Q.lib,{
  murphy:{a:'Murphy',y:2022,t:'Probabilistic Machine Learning: An Introduction',p:'MIT Press',k:'book',url:'https://probml.github.io/pml-book/book1.html',free:1},
  goodfellow:{a:'Goodfellow, Bengio and Courville',y:2016,t:'Deep Learning',p:'MIT Press',k:'book',url:'https://www.deeplearningbook.org',free:1},
- gkx:{a:'Gu, Kelly and Xiu',y:2020,t:'Empirical Asset Pricing via Machine Learning',p:'Review of Financial Studies 33(5), 2223–2273',k:'paper'},
+ 
  campbell08:{a:'Campbell and Thompson',y:2008,t:'Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?',p:'Review of Financial Studies 21(4), 1509–1531',k:'paper'},
  welch08:{a:'Welch and Goyal',y:2008,t:'A Comprehensive Look at The Empirical Performance of Equity Premium Prediction',p:'Review of Financial Studies 21(4), 1455–1508',k:'paper'},
- robbins:{a:'Robbins and Monro',y:1951,t:'A Stochastic Approximation Method',p:'Annals of Mathematical Statistics 22(3), 400–407',k:'paper'},
- polyak:{a:'Polyak',y:1964,t:'Some methods of speeding up the convergence of iteration methods',p:'USSR Computational Mathematics and Mathematical Physics 4(5), 1–17',k:'paper'},
+ 
+ 
  adam:{a:'Kingma and Ba',y:2014,t:'Adam: A Method for Stochastic Optimization',p:'arXiv 1412.6980',k:'paper',url:'https://arxiv.org/abs/1412.6980',free:1},
  tibshirani:{a:'Tibshirani',y:1996,t:'Regression Shrinkage and Selection via the Lasso',p:'Journal of the Royal Statistical Society B 58(1), 267–288',k:'paper'},
  zou:{a:'Zou and Hastie',y:2005,t:'Regularization and variable selection via the elastic net',p:'Journal of the Royal Statistical Society B 67(2), 301–320',k:'paper'},
  fawcett:{a:'Fawcett',y:2006,t:'An introduction to ROC analysis',p:'Pattern Recognition Letters 27(8), 861–874',k:'paper'},
  hanley:{a:'Hanley and McNeil',y:1982,t:'The meaning and use of the area under a receiver operating characteristic (ROC) curve',p:'Radiology 143(1)',k:'paper'},
  brier:{a:'Brier',y:1950,t:'Verification of forecasts expressed in terms of probability',p:'Monthly Weather Review 78(1), 1–3',k:'paper'},
- bergmeir:{a:'Bergmeir and Benítez',y:2012,t:'On the use of cross-validation for time series predictor evaluation',p:'Information Sciences 191, 192–213',k:'paper'},
+ 
  cortes:{a:'Cortes and Vapnik',y:1995,t:'Support-vector networks',p:'Machine Learning 20(3), 273–297',k:'paper'},
  boser:{a:'Boser, Guyon and Vapnik',y:1992,t:'A training algorithm for optimal margin classifiers',p:'Proceedings of the 5th Annual Workshop on Computational Learning Theory, 144–152',k:'paper'},
  cart:{a:'Breiman, Friedman, Olshen and Stone',y:1984,t:'Classification and Regression Trees',p:'Wadsworth',k:'book'},

@@ -14,7 +14,6 @@ Object.assign(Q.lib,{
  pearson01:{a:'Pearson',y:1901,t:'On lines and planes of closest fit to systems of points in space',p:'Philosophical Magazine 2(11), 559–572',k:'paper'},
  jolliffe:{a:'Jolliffe',y:2002,t:'Principal Component Analysis, 2nd ed.',p:'Springer',k:'book'},
  hoerl:{a:'Hoerl and Kennard',y:1970,t:'Ridge Regression: Biased Estimation for Nonorthogonal Problems',p:'Technometrics 12(1), 55–67',k:'paper'},
- esl:{a:'Hastie, Tibshirani and Friedman',y:2009,t:'The Elements of Statistical Learning, 2nd ed.',p:'Springer',k:'book'}
 });
 
 Q.theory('estimation',{needs:['random-variables','distributions','law-of-large-numbers','derivatives'],

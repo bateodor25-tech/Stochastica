@@ -4,7 +4,7 @@
 'use strict';
 const{exp:EXP,sqrt:SQRT}=Math;/* local names: these two run millions of times */
 const STEPS=252,DT=1/STEPS,S0=100,BGK=.5825971579390106;/* one year, 252 closes. BGK = -zeta(1/2)/sqrt(2 pi) */
-Q.lib.bgk=Q.lib.bgk||{a:'Broadie, Glasserman and Kou',y:1997,t:'A Continuity Correction for Discrete Barrier Options',p:'Mathematical Finance 7(4), 325–349',k:'paper',url:'https://doi.org/10.1111/1467-9965.00035'};
+Q.lib.bgk=Q.lib.bgk||{own:1,a:'Broadie, Glasserman and Kou',y:1997,t:'A Continuity Correction for Discrete Barrier Options',p:'Mathematical Finance 7(4), 325–349',k:'paper',url:'https://doi.org/10.1111/1467-9965.00035'};
 /* p: {model:'gbm'|'jump'|'ou'|'heston', mu, sig, lam, jm, jd, kap, th, vv, rho} */
 const BASE={model:'gbm',mu:.06,sig:.2,lam:1,jm:-.15,jd:.05,kap:2,th:80,vv:.4,rho:-.7};
 const jumpK=p=>Math.exp(p.jm+p.jd*p.jd/2)-1;
