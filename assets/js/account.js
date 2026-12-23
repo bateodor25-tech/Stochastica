@@ -3,8 +3,8 @@
 'use strict';
 const A=Q.account,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ago=t=>{if(!t)return'not yet';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});};
-Q.accountPage=function(){const m=document.getElementById('app'),$=x=>document.getElementById(x);let mode='new',msg='',good=false;
-  const shell=(h,p,right)=>{m.innerHTML=Q.nav('a')+`<main class="wrap acc"><div><h1>${h}</h1>${p}</div><div>${right}</div></main>`+Q.foot();};
+Q.accountPage=function(){const m=document.getElementById('app'),$=x=>document.getElementById(x);let mode=location.hash==='#in'?'in':'new',msg='',good=false;
+  const shell=(h,p,right)=>{m.innerHTML=Q.nav('a')+`<main class="wrap acc"><div><h1>${h}</h1>${p}</div><div class="pane up">${right}</div></main>`+Q.foot();};
   const progress=()=>{const read=Q.read.all().filter(id=>Q.where(id)),t=Q.mem.get('test',null),n=Q.pages().length,solved=Q.store.get().length;return`<dl class="stats" style="margin-top:36px"><div><dt>Chapters understood</dt><dd>${read.length} of ${n}</dd></div><div><dt>Puzzles solved</dt><dd>${solved}</dd></div><div><dt>Level test</dt><dd>${t&&t.on?esc(new Date(t.on).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Not taken'}</dd></div></dl>`;};
   const files=`<div class="util"><button class="link" type="button" id="save">Download a backup</button><button class="link" type="button" id="load">Restore from a backup</button><input type="file" id="file" accept=".json,application/json" hidden></div>`;
   const wire=()=>{$('save').onclick=()=>A.save();$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=A.load(await f.text());tell(`Backup restored. It holds ${n} understood chapters.`,true);}catch(x){tell(x.message);}};};

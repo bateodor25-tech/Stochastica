@@ -21,6 +21,8 @@ assets/js/math.js, markowitz-math.js   shared maths, no DOM
 assets/js/plot.js                canvas plotter
 assets/js/lab.js, pages.js       page builders: chapters and puzzles; welcome, manual, formulas, library, simulators
 assets/js/hero.js                the 3D surface (index.html) and the live share with its possible futures (manual.html)
+assets/js/widgets.js            our own list to choose from, film player, progress ring, arriving elements and counting numbers
+assets/js/relief.js              small landscapes of lines to turn (first page, level test, 404)
 assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js holds the two public keys (docs/ACCOUNTS.md)
 assets/css/noir.css              the whole design
 tools/build.mjs                  writes the HTML shells and assets/js/index.js

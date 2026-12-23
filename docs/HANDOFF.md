@@ -6,6 +6,16 @@ Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, 
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## The look (late evening of 23 December)
+He found the pages a little blank and wanted nothing left in the browser's own style, a ground that is not plain black, and movement where it fits. The version before is the branch `inainte-de-fundal`. What to know:
+- **Ground**: black with a little light in two corners and a fine grain (`body::before`, `body::after`). Pictures are drawn on black and laid on with `mix-blend-mode:screen`, so their black disappears. Strips that stick (header, contents, clock) use `--veil`, never `#000`.
+- **Panes** (`.pane`): for things that stand on their own (study page, exams, forms, the invitation). Not for the text of chapters.
+- **Own controls** (`widgets.js`): every `<select>` is turned into our list by itself, with search when it is long; `Q.player` for films; ticks, folding arrows, writing fields in CSS. Use the plain elements, the look follows.
+- **Movement**: class `up` (arrives once, `--i` for the order), `data-n` (counts), `Q.ring`. All of it stops with "prefers reduced motion".
+- **First page**: hero with the invitation to register, what it is, film with a picture (`tools/thumb.py`), level test, paths, two landscapes with one slider each, map, the invitation, app. On the right the names of the sections; on a phone one button to the next section. He does not want explanations or tasks in the laboratory section.
+- **Contact form** (`about.html#contact`): Supabase function `send_message`, table `messages`, only readable in the dashboard (`docs/messages.sql`). At most 30 messages an hour. Nobody is notified yet when one arrives. "Ask us about it" in the notes leads there with the section filled in.
+- A class named `open` on its own made the menu jump: `.drop.open` uses it. Do not style `.open` alone.
+
 ## Studying (night of 23 December)
 The version before this is kept as the branch `inainte-de-studiu`.
 He said it plainly: this is long-form study, not five minutes a day. So no streaks, no points, no leagues. What was built, and its rules: `docs/STUDY.md`. Exercises have a hint, an opening and the full solution, and the reader says how it went; what did not work comes back after 7 days, what needed help after 21. Derivations can be covered and done step by step (code only, no extra text). Notes stand at every section heading. `study.html` shows what to do now, the week, what to repeat, the notebook and the exams. The plan follows the path or the goal the reader already has, so `Q.advise` and the plan never disagree. Section addresses are now made of the words of the heading (`#s-…`). The merge of two devices keeps the better result of the three questions.
