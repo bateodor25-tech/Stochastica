@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Find the signal</h1><p>You have twelve years of an invented market and twenty features. A few of them say a little about the next ten days. Train as many models as you like, then open twelve sealed years. Once.</p><h2>How to play</h2><ul><li>Choose the features, the model and how much freedom it gets. Press the amber button. The score is the correlation between the forecast and what happened: 0 is a coin, 1 is perfect.</li><li>Choose how the model is checked. The strip shows which days teach and which days check. This choice matters more than the model.</li><li>Every try adds a dot. Amber is the score in your check, blue the score on days the model has already seen. The dashed line shows what the best of so many blind guesses would reach.</li><li>Open the sealed years with one model, or walk away if you think there is nothing. Then see what was real, what leaked and what was luck.</li></ul><h2>How it works</h2>
 <h3>The market we made</h3>
 <p>Each feature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow></semantics></math></span> is a slow wave: tomorrow’s value is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>j</mi></msub></mrow></semantics></math></span> times today’s plus fresh noise. Some forget in three days and some remember for months. The daily return is a small mix of a few features plus noise of 1%. The model must forecast the sum of the next <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>10</mn></mrow></semantics></math></span> returns, written <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></semantics></math></span>.</span> Because we wrote the recipe, we know the best forecast. A feature with weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub></mrow></semantics></math></span> today has expected value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>j</mi><mi>h</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub></mrow></semantics></math></span> after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow></semantics></math></span> days, so</p>
@@ -77,6 +78,7 @@
 <script src="../assets/js/sims/0-kit.js"></script>
 <script src="../assets/js/sims/n-train.js"></script>
 <script>Q.sim('train-a-model')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

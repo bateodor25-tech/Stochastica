@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Run the bank</h1><p>You run a small invented bank for three years. Depositors can leave at any time, while your bonds pay back years from now. When rates move, that difference can feed you or kill you.</p><h2>How to play</h2><ul><li>Choose a situation at the top. You inherit a bank with 90 million dollars of capital, 900 of deposits and 415 of nine-year bonds.</li><li>Every slider shows what the bank has now. Move one to change it: the <b>maturity</b> of the bonds, how much of their risk a <b>swap</b> cancels, the <b>rate</b> you pay depositors, and how much <b>cash</b> you hold. The columns and the numbers show the effect before you commit.</li><li>Live the quarter. Interest comes in, the curve moves, bonds get new prices, and depositors come or go. They leave when you pay less than the market minus 1.25 points, and when your loss on paper is more than half of your capital on the books.</li><li>After 12 quarters, or when the bank is closed, compare yourself with three other managers on the same rates.</li></ul><h2>How it works</h2>
 <h3>Why a bank is a bet on rates</h3>
 <p>A bank borrows for a short time and lends for a long time. When long rates are above short ones it earns the difference. In the opening of “Rates near zero” nine-year bonds pay about 1.5% and deposits cost nothing. The danger is in the dates. If rates rise next year, depositors will want more, while the bonds go on paying 1.5% for eight more years.</p>
@@ -79,6 +80,7 @@
 <script src="../assets/js/sims/0-kit.js"></script>
 <script src="../assets/js/sims/m-bank.js"></script>
 <script>Q.sim('the-bank')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

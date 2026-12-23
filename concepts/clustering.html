@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#ml">9.12 Machine learning</a></p><h1>Clustering</h1><p>Which stocks behave alike? Nobody hands you the answer, so there is no error to minimise in the usual sense. You choose what “alike” means, and the algorithm finds the groups that follow from it. Move through the steps below and watch the groups form.</p><p><a href="../video/clustering.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>The cost never rises from one step to the next, in either kind of step.</li><li>Adding groups always lowers the cost. The bend at three groups and the peak of the silhouette agree here, because the data really has three clouds. With a wide spread both become vague.</li><li>In the tree, stocks of one sector join first, at small distances. The weights below follow the tree: stocks with close relatives share one budget.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><msub><mi>c</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>c</mi><mi>k</mi></msub></mrow></munder><mtext> </mtext><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mtext> </mtext><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>j</mi></munder><mtext> </mtext><mo stretchy="false">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>j</mi></msub><msup><mo stretchy="false">∥</mo><mn>2</mn></msup></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></semantics></math></span> is the description of stock <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow></semantics></math></span>,</span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub></mrow></semantics></math></span> the centre of group <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow></semantics></math></span>,</span> and the inner minimum picks the nearest centre.</p><h2>Where it breaks</h2><p>The algorithm always returns <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> groups, also when there are none. Rescale one axis and the groups change. In markets the correlations that define the groups move with time, and they move most in a crisis.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>So far every method had a teacher: a return to forecast, a default that happened or did not. Often there is no such column. You have two thousand stocks and suspect that they form families, or five hundred trading days and suspect that they come in a few types. Which belongs with which?</p>
@@ -127,6 +128,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/ml.js"></script>
 <script>Q.concept('clustering')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#math">1.5 Mathematics</a></p><h1>Integrals</h1><p>How likely is a loss between 1% and 2%? What is an option worth on average? Both answers are areas under a curve. Cut the area into thin rectangles, add them up, and let them get thinner.</p><p><a href="../video/integrals.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>On a rising curve the left edges always give too little and the right edges too much. The truth is squeezed in between.</li><li>Doubling the number of rectangles halves the error of an edge rule and quarters that of the middle rule.</li><li>The second chart climbs fastest where the first curve is tallest. Area and slope undo each other.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow></semantics></math></span> is any function whose slope is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow></semantics></math></span>.</span> The left side is an area, the right side needs only two values.</p><h2>Where it breaks</h2><p>Many useful areas, including the one under the bell curve, have no formula made of ordinary functions. Then we are back to adding rectangles, which is how computers do it.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>An interest rate changes from day to day: 2.0% this month, 2.3% the next. How much does an account earn over ten years? A risk manager knows how likely each size of loss is, as a curve. How likely is a loss <em>between</em> 1% and 2%? An option pays more the higher the stock ends. What does it pay on average?</p>
@@ -130,6 +131,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/math.js"></script>
 <script>Q.concept('integrals')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

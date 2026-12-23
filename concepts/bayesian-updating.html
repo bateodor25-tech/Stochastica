@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#probability">2.9 Probability</a></p><h1>Bayesian updating</h1><p>You think a strategy wins about half the time. Then you see results. Bayes’ rule tells you exactly how far to move your belief.</p><p><a href="../video/bayesian-updating.mp4">Watch the lesson</a>, 2.9 minutes.</p><h2>What to notice</h2><ul><li>The new belief always sits between the prior guess and the observed rate.</li><li>The curve gets narrower with every trade. That width is your remaining ignorance.</li><li>Forty trades with a 60% win rate still leave real doubt about whether there is any edge at all.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Beta</mtext><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mtext>  </mtext><mover><mo stretchy="true" minsize="3.0em">→</mo><mpadded width="+0.6em" lspace="0.3em"><mrow><mtext>  </mtext><mi>w</mi><mtext> wins</mtext><mo separator="true">,</mo><mtext>  </mtext><mi>l</mi><mtext> losses</mtext><mtext>  </mtext></mrow></mpadded></mover><mtext>  </mtext><mtext>Beta</mtext><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>w</mi><mo separator="true">,</mo><mtext>  </mtext><mi>b</mi><mo>+</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow></semantics></math></span> act like wins and losses you had already seen. Their sum is the prior strength.</p><h2>Where it breaks</h2><p>A prior that gives zero probability to the truth can never recover. The rule also assumes each trade is independent with a fixed win rate, and real strategies decay.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>You believe that a strategy wins about half of its trades. Then you watch 40 trades and 24 of them win. That is 60%. Do you now believe 60%? Surely not completely, because 40 trades are few and you had reasons for your first opinion. Do you still believe 50%? Not that either. The right answer lies in between, and the question is where.</p>
@@ -112,6 +113,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/probability.js"></script>
 <script>Q.concept('bayesian-updating')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

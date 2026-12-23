@@ -60,3 +60,5 @@ details.grp summary,.skit details summary,#sim summary{min-height:44px;padding:8
 /* the new ground, panes and lists */
 .sthead{padding:18px 0 22px} .sthead h1,.sthead .kick{display:none} .wheel{justify-content:center} .stg{gap:14px} .pane{border-radius:14px;padding:18px} .choice-b{min-height:48px} .choice-o{padding:12px} .res3{padding-top:14px} .cards{gap:14px} .contact{padding:34px 0 40px} .down1,.join1{display:none} .plr-r button{height:44px} main>.nums{gap:16px 28px} .two3{padding-bottom:30px}
 .sthead .nums{justify-content:space-between;gap:12px} .sthead .nums dd{font-size:32px} .sthead .nums dt{font-size:13px}
+.jump.stuck,.lanes.stuck,.exam .clock.stuck{background-color:#09090a;backdrop-filter:none}
+.exam .clock{flex-wrap:nowrap;gap:12px;font-size:14px;white-space:nowrap} .reelcard .reelbox{border-radius:12px;margin-top:12px}

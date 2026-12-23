@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#statistics">3.5 Statistics</a></p><h1>Time series and autocorrelation</h1><p>Data that arrive in order have a memory. One number, the pull <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow></semantics></math></span> from yesterday to today, decides whether a series snaps back, drifts for weeks, or wanders off and never returns.</p><p><a href="../video/time-series.mp4">Watch the lesson</a>, 2.5 minutes.</p><h2>What to notice</h2><ul><li>The white dots fall by the same factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow></semantics></math></span> at every lag.</li><li>A small step from 0.90 to 0.99 multiplies the half-life by ten.</li><li>With a negative <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow></semantics></math></span> the series zigzags, and so do the bars.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><mi>ϕ</mi><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>ρ</mi><mi>k</mi></msub><mo>=</mo><msup><mi>ϕ</mi><mi>k</mi></msup></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>t</mi></msub></mrow></semantics></math></span> is <span class="term" tabindex="0" data-tip="@whitenoise">white noise</span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>k</mi></msub></mrow></semantics></math></span> the <span class="term" tabindex="0" data-tip="@autocorr">autocorrelation</span> at lag <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span>.</span> It needs <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>ϕ</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>1</mn></mrow></semantics></math></span>.</span></p><h2>Where it breaks</h2><p>The coefficient is assumed to stay the same forever. In markets it changes with the regime, and a spread that returned to its mean for years can stop doing so without notice.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>So far the order of the data did not matter. Shuffle ten independent returns and nothing is lost. Now look at a price, an interest rate or the gap between two related stocks. Today’s value is close to yesterday’s, and the order is the whole story. Three questions follow. Does the series have a home it returns to? How fast? And can we trust the statistics of the earlier pages when each observation partly repeats the one before?</p>
@@ -129,6 +130,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/statistics.js"></script>
 <script>Q.concept('time-series')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

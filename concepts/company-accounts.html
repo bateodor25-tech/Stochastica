@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#rates">5.8 Money and rates</a></p><h1>Reading a company’s accounts</h1><p>A company earns 60 million, sells a quarter more than last year, and cannot pay its bills. Nothing here is a fraud. Profit is an opinion about one year, cash is what lies in the bank, and between the two stand unpaid bills, full warehouses and new machines. Learn to read the way from one to the other.</p><p><a href="../video/company-accounts.mp4">Watch the lesson</a>, 2.8 minutes.</p><h2>What to notice</h2><ul><li>The profit of 60 is a real profit. The cash went into machines, stock and bills that customers have not paid yet.</li><li>Move only the growth slider. Profit hardly moves, and the free cash flow runs from far below zero to far above the profit.</li><li>Move only the debt slider. The return on equity changes a lot, the return on invested capital does not move.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>FCF</mtext><mo>=</mo><mrow></mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mtext>profit</mtext><mo>+</mo><mtext>depreciation</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><mtext>receivables</mtext><mo>−</mo><mi mathvariant="normal">Δ</mi><mtext>stock</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>−</mo><mtext>investment</mtext></mrow></mstyle></mtd></mtr></mtable></semantics></math></span></p><p>FCF is the free cash flow. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow></semantics></math></span> is the increase during the year. Investment is the money spent on machines, buildings and other things that last.</p><h2>Where it breaks</h2><p>Real companies also owe money to their suppliers, which helps their cash, and they have taxes to pay later, leases and pensions. Accounting rules decide what counts as a cost of this year, and they differ between countries. Banks and insurers need other tools altogether.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>Birch and Alder both make garden tools. Both sold for 1,000 this year, and both report a profit of 60. Birch grew by 25%, Alder stood still. The newspapers love Birch. At this pace Birch will have run out of money by the end of next year, while Alder can repay its debt out of its earnings. All of this can be read in their annual reports today. Where?</p>
@@ -117,6 +118,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/rates.js"></script>
 <script>Q.concept('company-accounts')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

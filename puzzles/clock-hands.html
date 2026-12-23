@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>When the hands meet</h1><p>At midnight the hour hand and the minute hand of a clock lie on top of each other. Watch the clock until just before the next midnight, 24 hours later.</p><p>How often do the two hands lie exactly on top of each other, the first midnight included?</p><h2>Hints</h2><ul><li>In one hour the minute hand makes a full turn and the hour hand one twelfth of a turn. How much does the minute hand gain?</li><li>The hands meet each time the minute hand has gained a full turn on the hour hand.</li><li>In 12 hours the minute hand makes 12 turns and the hour hand 1. How many turns has it gained?</li></ul><h2>Solution</h2><p>22</p><p>Do not chase the single meetings. Look at how fast one hand runs away from the other.</p>
 <ol class="steps">
 <li><p><b>Speeds.</b> In 12 hours the minute hand makes 12 full turns and the hour hand makes 1. So the minute hand gains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>11</mn></mrow></semantics></math></span> turns.</p></li>
@@ -58,6 +59,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('clock-hands')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

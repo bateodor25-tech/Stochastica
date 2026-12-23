@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The last drawer</h1><p>You are 80% sure that a letter is in your desk. The desk has eight drawers, and if the letter is there, each drawer is equally likely. You open seven drawers, one after the other. All seven are empty.</p><p>What is the probability that the letter is in the last drawer?</p><h2>Hints</h2><ul><li>80% spread evenly over eight drawers. How much is that for one drawer?</li><li>The other 20% can be spread too. Into how many places of the same size?</li><li>There are ten equally likely places, and seven of them have been ruled out.</li></ul><h2>Solution</h2><p>1/3</p><ol class="steps">
 <li><p><b>Give every drawer its share.</b> The desk holds 80% of the probability and has eight equal drawers, so each drawer holds <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi mathvariant="normal">%</mi><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>10</mn><mi mathvariant="normal">%</mi></mrow></semantics></math></span>.</span></p></li>
 <li><p><b>Invent two more drawers.</b> The remaining 20% stand for “not in the desk”. Cut them into two pieces of 10%. Now there are ten places with the same probability: eight real drawers and two imaginary ones that you cannot open. This changes nothing in the problem, it only makes it easy to count.</p></li>
@@ -60,6 +61,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('last-drawer')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

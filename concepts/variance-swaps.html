@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#options">6.9 Options</a></p><h1>Variance swaps and the VIX</h1><p>An option gains from movement only while the share stays near its strike. Buy a whole row of options instead, with the right amount of each, and the package gains from movement wherever the share goes. Its price is the market’s forecast of variance, and the best known one is called the VIX.</p><p><a href="../video/variance-swaps.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>The amount of each option is one over the strike squared. Low strikes need more contracts.</li><li>Most of what you pay for lies just below today’s price, and the left side reaches further than the right.</li><li>The variance swap gains more from a rise in volatility than it loses from an equal fall. That bend has a price.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>K</mi><mtext>var</mtext></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>e</mi><mrow><mi>r</mi><mi>T</mi></mrow></msup></mrow><mi>T</mi></mfrac><mrow><mo fence="true">[</mo><msubsup><mo>∫</mo><mn>0</mn><mi>F</mi></msubsup><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><msup><mi>K</mi><mn>2</mn></msup></mfrac><mi>d</mi><mi>K</mi><mo>+</mo><msubsup><mo>∫</mo><mi>F</mi><mi mathvariant="normal">∞</mi></msubsup><mfrac><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><msup><mi>K</mi><mn>2</mn></msup></mfrac><mi>d</mi><mi>K</mi><mo fence="true">]</mo></mrow></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow></semantics></math></span> are put and call prices, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow></semantics></math></span> the forward price, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow></semantics></math></span> the time to expiry. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mtext>var</mtext></msub></mrow></semantics></math></span> is the fair yearly variance.</p><h2>Where it breaks</h2><p>The replication assumes that the share moves without jumps and that every strike can be traded. In a crash both fail at the same moment, and it is the seller of variance who finds out.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>You are convinced that markets will move more in the next three months than others expect. You have no idea in which direction. What do you buy?</p>
@@ -126,6 +127,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/options.js"></script>
 <script>Q.concept('variance-swaps')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The strategy that passed the test</h1><p>One trading idea in 100 has a real edge. A backtest catches a real edge 90% of the time. It also passes 5% of the ideas that have no edge at all.</p><p>An idea has just passed. What is the probability that its edge is real?</p><h2>Hints</h2><ul><li>Do not think about one idea. Think about 1,000 of them.</li><li>Of 1,000 ideas, 10 are real and 990 are not. How many of each group pass the test?</li><li>About 9 real ones pass and about 49.5 useless ones pass. You are holding one of those 58.5.</li></ul><h2>Solution</h2><p>2/13</p><p>Percentages of different groups are hard to compare in your head. Counts are easy. So send a whole crowd of ideas through the test and look at who comes out.</p>
 <ol class="steps">
 <li><p><b>Split the crowd.</b> Take 1,000 ideas. One in 100 is real, so 10 are real and 990 are useless. This split exists before anyone runs a test.</p></li>
@@ -59,6 +60,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('false-alarm')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

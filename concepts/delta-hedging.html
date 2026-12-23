@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#options">6.6 Options</a></p><h1>Delta hedging</h1><p>Sell a call, then hold <span class="term" tabindex="0" data-tip="@delta">delta</span> shares and keep adjusting. In theory the risk disappears. In practice you trade a limited number of times, and what is left is this histogram.</p><p><a href="../video/delta-hedging.mp4">Watch the lesson</a>, 2.6 minutes.</p><h2>What to notice</h2><ul><li>Four times the trades, half the risk. The same square root as everywhere else.</li><li>With free trading, hedging does not change the average profit here, only the width.</li><li>A hedged option is no longer a bet on direction. It is a bet on volatility.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>P&amp;L</mtext><mo>≈</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><mi mathvariant="normal">Γ</mi><msup><mi>S</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>σ</mi><mrow><mi>i</mi><mi>m</mi><mi>p</mi></mrow><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>σ</mi><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>l</mi></mrow><mn>2</mn></msubsup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mi>d</mi><mi>t</mi></mrow></semantics></math></span></p><p>What a hedged seller earns: implied minus realised variance, weighted by <span class="term" tabindex="0" data-tip="@gamma">gamma</span>.</p><h2>Where it breaks</h2><p>Trading costs. Daily hedging looks perfect here because it is free. With costs there is a best frequency, and it is not “as often as possible”. Jumps cannot be hedged this way at all.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>The whole theory of option pricing rests on one claim: the seller of an option can remove the risk by trading the share. If the claim is true, the price is the cost of that trading. If it is only partly true, somebody carries the rest.</p>
@@ -118,6 +119,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/options.js"></script>
 <script>Q.concept('delta-hedging')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

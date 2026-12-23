@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#probability">2.8 Probability</a></p><h1>Fat tails</h1><p>Two return distributions with the same <span class="term" tabindex="0" data-tip="@vol">volatility</span>. One is normal, one has heavier tails. They look alike in the middle and disagree wildly where it matters.</p><p><a href="../video/fat-tails.mp4">Watch the lesson</a>, 2.5 minutes.</p><h2>What to notice</h2><ul><li>On a log scale the normal falls like a parabola. The fat-tailed curve falls much more gently.</li><li>Same volatility on both. Volatility alone cannot see the difference.</li><li>Between about 0.7 and 2.7 deviations the fat-tailed curve is actually lower: more quiet days, more disasters, fewer medium days.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&lt;</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>∼</mo><mtext>  </mtext><mi>C</mi><mtext> </mtext><msup><mi>x</mi><mrow><mo>−</mo><mi>ν</mi></mrow></msup></mrow></semantics></math></span></p><p>Student t tails fall as a power of <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow></semantics></math></span>.</span> Normal tails fall like <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></span>,</span> which is incomparably faster.</p><h2>Where it breaks</h2><p>The Student t treats each day as independent. Real big days arrive in clusters, which the GARCH page shows. And the tail thickness is itself estimated from very few extreme days.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>Suppose daily returns were normal. Then a fall of four standard deviations would come once in 125 years, and one of seven about once in three billion years. Anyone who has watched markets for a decade or two has seen falls that the model says should almost never happen.</p>
@@ -116,6 +117,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/probability.js"></script>
 <script>Q.concept('fat-tails')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

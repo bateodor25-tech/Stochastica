@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#risk">7.6 Portfolios and risk</a></p><h1>Black-Litterman</h1><p>Feed your own forecasts straight into a Markowitz optimiser and it returns absurd portfolios. Black and Litterman turned the problem round: begin with the returns the market already implies, and move away from them only as far as your view and your confidence justify.</p><p><a href="../video/black-litterman.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>The plain optimiser sells Emerging, although you never expressed a view on it.</li><li>Black-Litterman changes only the assets named in the view.</li><li>Raise the correlation. The blue bars explode long before the amber ones become unreasonable.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mrow><mi>B</mi><mi>L</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">Π</mi><mo>+</mo><mi mathvariant="normal">Σ</mi><msup><mi>P</mi><mi mathvariant="normal">⊤</mi></msup><mtext> </mtext><mfrac><mrow><mi>c</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mi>P</mi><mi mathvariant="normal">Π</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mi mathvariant="normal">Σ</mi><msup><mi>P</mi><mi mathvariant="normal">⊤</mi></msup></mrow></mfrac></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Π</mi></mrow></semantics></math></span> are the implied returns, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow></semantics></math></span> picks the assets in the view, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow></semantics></math></span> is the size of the view, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow></semantics></math></span> your confidence.</p><h2>Where it breaks</h2><p>The market portfolio has to be known and roughly efficient, and nobody can say what a confidence of 50% really is. The method makes a bad view smaller. It does not make it good.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>You run a portfolio of three share markets and hold an opinion: Europe will do better than people think. You raise its expected return by two points, run a Markowitz optimiser, and are told to put 81% in Europe and to sell Emerging markets short, about which you said nothing. Fischer Black and Robert Litterman met this problem at Goldman Sachs around 1990. Their clients had opinions on a few markets, optimisers demanded forecasts for all of them, and the results were unusable. Their answer was to change the starting point.</p>
@@ -111,6 +112,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/risk.js"></script>
 <script>Q.concept('black-litterman')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

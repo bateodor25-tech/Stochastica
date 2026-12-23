@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#ml">9.6 Machine learning</a></p><h1>Validation in time</h1><p>The model on this page is asked to predict pure noise. Shuffle the days before you test it, and it looks like a genius, because neighbouring days share almost the same answer. Every honest method of testing is a way to keep the answers out of the training data.</p><p><a href="../video/time-series-validation.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>Shuffled cross-validation reports a strong score on data in which nothing can be predicted. Nobody cheated. The model only found the neighbour of each hidden day.</li><li>Blocks help a lot. Only the examples at the edges still leak.</li><li>The honest scores scatter widely around the truth, even with 300 days. A single test is one dot.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Corr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>h</mi><mo>−</mo><mi>k</mi></mrow><mi>h</mi></mfrac><mspace width="1em"/><mo stretchy="false">(</mo><mi>k</mi><mo>&lt;</mo><mi>h</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></semantics></math></span> is the return over the days <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></semantics></math></span> to <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></semantics></math></span>,</span> for returns that are independent from day to day.</p><h2>Where it breaks</h2><p>Purging removes overlap that you know about. It does not remove what you know yourself: the ideas, features and dates you chose were shaped by the same history. No split of old data can undo that.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>You follow the textbook. You cut the data into five random parts, train on four, test on the fifth, and rotate. The model predicts the next month with a correlation of 0.70. You trade it and it knows nothing. What went wrong is not the model and not the software. The test broke its only promise: that the hidden data are new. In a time series almost nothing is new to somebody who has seen the days on both sides.</p>
@@ -125,6 +126,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/ml.js"></script>
 <script>Q.concept('time-series-validation')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

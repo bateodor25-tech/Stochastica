@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#trading">8.3 Trading</a></p><h1>Alpha, skill and breadth</h1><p>A forecast that explains a fifth of one percent of what happens next sounds worthless. On one trade it is. Spread over hundreds of separate bets it becomes a business. This page shows the exchange rate between being right and being active, and what it means for two bets to be separate.</p><p><a href="../video/alpha-and-breadth.mp4">Watch the lesson</a>, 2.9 minutes.</p><h2>What to notice</h2><ul><li>Skill enters directly, breadth only through its square root. Double the skill or find four times as many bets.</li><li>The amber curve bends away from the white one after about twenty bets. More positions in the same idea add cost and no information.</li><li>The best trading speed is far below 100%. Slow trading loses a little of the signal and most of the cost.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>IR</mtext><mo>=</mo><mtext>TC</mtext><mo>⋅</mo><mtext>IC</mtext><mo>⋅</mo><msqrt><mtext>breadth</mtext></msqrt></mrow></semantics></math></span></p><p>IR is the information ratio, IC the correlation between forecasts and results, TC the share of the forecasts that reaches the portfolio, and breadth the number of <em>independent</em> bets per year.</p><h2>Where it breaks</h2><p>Nobody knows their true information coefficient. An IC of 0.04 measured on one round of 100 bets has an error bar of 0.10. It takes years of rounds to tell skill from luck, and signals fade while you wait.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>Two managers want your money. The first makes four big calls a year and is right in 60% of them. The second holds 100 small positions, renews them every month, and is right 51 times in 100. Who is better?</p>
@@ -137,6 +138,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/trading.js"></script>
 <script>Q.concept('alpha-and-breadth')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

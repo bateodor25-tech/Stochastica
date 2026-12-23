@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#processes">4.8 Random processes</a></p><h1>Jump diffusion</h1><p>Most days are small moves. Then an earnings miss or a war arrives and the price gaps. Merton’s model adds rare jumps to the smooth noise.</p><p><a href="../video/jump-diffusion.mp4">Watch the lesson</a>, 2.5 minutes.</p><h2>What to notice</h2><ul><li>Press “New random sample” with the rare disaster on. Years without a jump teach you nothing about the risk.</li><li>Negative jumps give the left tail its own shoulder.</li><li>You cannot hedge a jump by trading often. The price skips the levels in between.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>ln</mi><mo>⁡</mo><mi>S</mi><mo>=</mo><mi>α</mi><mtext> </mtext><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mtext> </mtext><mi>d</mi><mi>W</mi><mo>+</mo><mi>J</mi><mtext> </mtext><mi>d</mi><mi>N</mi><mo separator="true">,</mo><mspace width="1em"/><mi>J</mi><mo>∼</mo><mi>N</mi><mo stretchy="false">(</mo><mi>m</mi><mo separator="true">,</mo><msup><mi>δ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow></semantics></math></span> counts jumps arriving at rate <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow></semantics></math></span>.</span> We set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo>−</mo><mi>λ</mi><mi>m</mi></mrow></semantics></math></span> so the average log return is zero and only the shape differs.</p><h2>Where it breaks</h2><p>Jumps arrive independently here. Real shocks cluster and change what volatility does afterwards. The jump size is also nearly impossible to estimate from a few events.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>In the model of <a class="ref" href="../concepts/geometric-brownian-motion.html">Geometric Brownian motion</a> a fall of five daily standard deviations has probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow></semantics></math></span>,</span> once in about 14,000 years. Real shares do it regularly, usually overnight, when a company reports or a government falls. The model has a second defect that matters even more. Its paths are continuous, so a stop-loss order is always filled at its limit and an option can always be hedged by trading a little more often. Real prices skip the levels in between.</p>
@@ -121,6 +122,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/processes.js"></script>
 <script>Q.concept('jump-diffusion')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

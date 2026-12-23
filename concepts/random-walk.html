@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#processes">4.1 Random processes</a></p><h1>From coin flips to Brownian motion</h1><p>Win or lose one step per flip. Now flip more often and shrink each step by <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt></mrow></semantics></math></span>.</span> In the limit you get <span class="term" tabindex="0" data-tip="@brownian">Brownian motion</span>, the raw material of every model in this part.</p><p><a href="../video/random-walk.mp4">Watch the lesson</a>, 2.6 minutes.</p><h2>What to notice</h2><ul><li>The spread grows with the square root of time. Four times the horizon, twice the uncertainty.</li><li>The path gets longer and longer as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span> grows, yet the end point does not get any wilder.</li><li>About twice as many walks touch a level as finish above it. The lower chart shows why: every path has a mirror image.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>t</mi></msub><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mi>t</mi></mrow></munderover><msub><mi>ε</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="1em"/><msub><mi>ε</mi><mi>i</mi></msub><mo>=</mo><mo>±</mo><mn>1</mn></mrow></semantics></math></span></p><p>Each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>i</mi></msub></mrow></semantics></math></span> is a fair coin flip. The limit has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>t</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></semantics></math></span> and independent increments.</p><h2>Where it breaks</h2><p>Real prices jump, pause at night and have changing volatility. Brownian motion does none of that. It is the simplest honest starting point, not a description.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>A share price moves all day long, by amounts nobody can predict. To price an option, size a position or set a stop-loss we need a precise model of random movement in continuous time. How far will the price be in a month if we know how much it moves in a day? How likely is it to touch a certain level on the way? And what kind of object is a path that is random at every instant?</p>
@@ -125,6 +126,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/processes.js"></script>
 <script>Q.concept('random-walk')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

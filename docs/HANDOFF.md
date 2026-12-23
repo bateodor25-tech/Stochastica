@@ -2,9 +2,17 @@
 
 Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, DNS points to GitHub Pages, file `CNAME`; the old address bateodor25-tech.github.io/Stochastica redirects) · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 5), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
+**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 6), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
+
+## Second round of the look, and app version 6 (night of 23 December)
+- Strips that stick (`.jump`, `.lanes`, `.exam .clock`) are as wide as the window and get their veil from `flow.js` (class `stuck`) only while they stick. A new strip of this kind goes into the same three places.
+- The first page has no question any more; the laboratory section shows one flat picture (`Q.ui.Chart`: futures of a share) and one in space (`Q.terrain` in `relief.js`: gradient descent, with named axes). He wants pictures whose axes can be read at once.
+- Between two pages: `#boot` in every page. A line at the top from the click on, the bell curve when it takes longer than half a second or on a first visit. `rel=expect` is only written when the visitor comes from the site itself.
+- Notes: a visible button at each heading and "Write a note here" beside the contents. He had not found them when they only appeared under the pointer.
+- Pictures: `tools/thumb.py` (film), `tools/phones.py` (phones on get-app.html: real screens in a drawn phone, with room for the round corners).
+- **App version 6 is published.** Built in the cloud with build-tools 35 and platform 35 (steps of `make-apk.sh` without the signature), then signed on his computer in `_archive/sign` with `apksigner.jar` and his key. The next number is 7. The certificate must stay f954cf51.
 
 ## The look (late evening of 23 December)
 He found the pages a little blank and wanted nothing left in the browser's own style, a ground that is not plain black, and movement where it fits. The version before is the branch `inainte-de-fundal`. What to know:
@@ -20,7 +28,7 @@ He found the pages a little blank and wanted nothing left in the browser's own s
 The version before this is kept as the branch `inainte-de-studiu`.
 He said it plainly: this is long-form study, not five minutes a day. So no streaks, no points, no leagues. What was built, and its rules: `docs/STUDY.md`. Exercises have a hint, an opening and the full solution, and the reader says how it went; what did not work comes back after 7 days, what needed help after 21. Derivations can be covered and done step by step (code only, no extra text). Notes stand at every section heading. `study.html` shows what to do now, the week, what to repeat, the notebook and the exams. The plan follows the path or the goal the reader already has, so `Q.advise` and the plan never disagree. Section addresses are now made of the words of the heading (`#s-…`). The merge of two devices keeps the better result of the three questions.
 On the way all 468 exercises were recomputed by a second pair of eyes: 21 corrections, among them seven questions that needed numbers standing only in the chart. The nine exams were solved again from the questions alone by examiners who had not seen the solutions. Also repaired: the right column of the laboratory faded out (class `wide` had two meanings).
-App: the bar at the bottom now has Study instead of Formulas; the formulas stand under Learn, the exams under Practice. The iPhone and browser version (`app/`) has all this; the APK is still version 5 and needs a new build, number 6, signed on his computer.
+App: the bar at the bottom now has Study instead of Formulas; the formulas stand under Learn, the exams under Practice. The iPhone and browser version (`app/`) has all this; so has the APK since version 6.
 Not started: the puzzle of the day for TikTok; statistics of visits and a feedback button (a note marked "not clear yet" offers "Ask us about it" by mail).
 
 ## The interface (23 December)
@@ -56,4 +64,4 @@ Every chapter ends with three questions (`assets/js/quiz/<part>.js`, rules in `d
 Voice stays Kokoro am_michael. About five at a time unless he says otherwise. English. Correct pronunciation of every term (vega = "veiga"). No link at the end. The films live on the site; he may upload them to YouTube himself. Be careful with usage.
 
 ## Open points for him
-He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: version 5 is published (built here, signed on his computer with his key, which never leaves it; next number is 6). Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
+He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: version 6 is published (built here, signed on his computer with his key, which never leaves it; next number is 7). Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).

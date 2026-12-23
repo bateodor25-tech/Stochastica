@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#ml">9.5 Machine learning</a></p><h1>Judging a classifier</h1><p>A model gives every case a score, and you raise the alarm above a threshold. How good is it? “90% correct” can be worse than useless, and “53% correct” can be a living. It depends on how rare the event is, on the threshold, and on what each outcome pays.</p><p><a href="../video/judging-a-classifier.mp4">Watch the lesson</a>, 2.6 minutes.</p><h2>What to notice</h2><ul><li>Move the threshold. Events caught and false alarms always rise together. The model decides the curve, you only choose a point on it.</li><li>Change the share of events. The curve in the middle does not move at all, yet the share of right alarms changes completely.</li><li>The grey staircase differs from the white curve by luck alone. With few events the measured area is a rough guess.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>AUC</mtext><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mtext>precision</mtext><mo>=</mo><mfrac><mrow><mi>π</mi><mtext> </mtext><mtext>TPR</mtext></mrow><mrow><mi>π</mi><mtext> </mtext><mtext>TPR</mtext><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>π</mi><mo stretchy="false">)</mo><mtext> </mtext><mtext>FPR</mtext></mrow></mfrac></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow></semantics></math></span> is the score of a random event, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></semantics></math></span> of a random non-event, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow></semantics></math></span> the base rate, TPR the share of events caught and FPR the share of non-events that trigger an alarm.</p><h2>Where it breaks</h2><p>All of this assumes that tomorrow’s cases look like the test sample. In a crisis the base rate jumps, the scores shift together, and the threshold that was right last year raises alarms everywhere or nowhere.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>Two reports lie on your desk. The first says: “Our default model is 87% accurate.” The second says: “Our trading model is right 53% of the time.” The first may be worthless, since a model that never predicts a default would be 90% accurate on the same firms. The second may be worth a fortune, or nothing, depending on costs. A single percentage cannot tell. We need measures that separate three things: how well the model <b>orders</b> the cases, where we put the <b>threshold</b>, and whether its <b>probabilities</b> can be believed.</p>
@@ -127,6 +128,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/ml.js"></script>
 <script>Q.concept('judging-a-classifier')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

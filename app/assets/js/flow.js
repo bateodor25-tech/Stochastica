@@ -6,6 +6,10 @@ const Q=window.Q,html=document.documentElement;
 Q.calm=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* header: leaves while you read on, returns when you turn back */
 let y0=0;addEventListener('scroll',()=>{const y=scrollY,d=y-y0;if(Math.abs(d)<6)return;html.classList.toggle('down',d>0&&y>260);html.classList.toggle('off',y>8);y0=y;},{passive:true});
+/* strips that stick below the header get their veil only while they stick */
+const strips=()=>document.querySelectorAll('.jump,.lanes,.exam .clock').forEach(e=>e.classList.toggle('stuck',e.getBoundingClientRect().top<=parseFloat(getComputedStyle(e).top)+1&&scrollY>8));addEventListener('scroll',strips,{passive:true});addEventListener('resize',strips);
+/* from the click until the next page is there: a line at the top at once, the curve when it takes longer (noir.css, "between two pages") */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin||/\.(apk|mp4|txt|csv|json)$/.test(a.pathname)||a.pathname===location.pathname&&a.search===location.search)return;html.classList.add('leave');setTimeout(()=>html.classList.remove('leave'),12000);});addEventListener('pageshow',()=>html.classList.remove('leave'));
 document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.hdr'))html.classList.remove('down');});
 /* a headline that answers: the letters near the pointer take the colour of what you control, and let go slowly */
 Q.glow=h=>{if(!h||!window.matchMedia||!matchMedia('(hover:hover)').matches)return;const say=h.textContent.trim(),words=h.querySelector('span')?[...h.children]:null,cut=w=>[...w].map(x=>`<span class="l">${x}</span>`).join('');h.setAttribute('aria-label',say);if(words)words.forEach(w=>{w.setAttribute('aria-hidden','true');w.innerHTML=cut(w.textContent);});else h.innerHTML=say.split(/\s+/).map(w=>`<span class="w" aria-hidden="true">${cut(w)}</span>`).join(' ');

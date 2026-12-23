@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#trading">8.7 Trading</a></p><h1>Backtest overfitting</h1><p>Every strategy on this page is pure noise, with no skill at all. Test enough of them, keep the best, and you get a beautiful backtest. Then watch what happens after you put money in.</p><p><a href="../video/backtest-overfitting.mp4">Watch the lesson</a>, 2.4 minutes.</p><h2>What to notice</h2><ul><li>The amber line climbs, then turns ordinary at the moment you invest. Take new samples: now and then it keeps rising, by luck. On average it earns nothing.</li><li>Doubling the number of tries barely raises the bar. Doubling the years lowers it a lot.</li><li>A backtest Sharpe is meaningless until you know how many others were thrown away.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">]</mo><mo>≈</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy="false">)</mo><mtext> </mtext><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> ⁣</mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>+</mo><mi>γ</mi><mtext> </mtext><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> ⁣</mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mrow><mi>n</mi><mi>e</mi></mrow></mfrac></mstyle><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><msqrt><mtext>years</mtext></msqrt></mfrac></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span> is the number of strategies, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>≈</mo><mn>0.577</mn></mrow></semantics></math></span> is Euler’s constant, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></semantics></math></span> the inverse normal.</p><h2>Where it breaks</h2><p>The formula assumes independent tries. Variations of one idea are correlated, so the real count is smaller than the number of runs, and nobody records it honestly. Write down every test before you see its result.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>A colleague shows you a strategy with a Sharpe ratio of 1.4 over four years of data. The curve is smooth and the story is convincing. One question decides whether it is worth anything, and it is never on the slide: how many other versions were tried before this one?</p>
@@ -113,6 +114,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/trading.js"></script>
 <script>Q.concept('backtest-overfitting')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

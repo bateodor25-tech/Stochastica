@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#trading">8.1 Trading</a></p><h1>The limit order book</h1><p>There is no single market price. There is a queue of people willing to buy and a queue of people willing to sell, with a gap between them. Send an order into that queue and watch what you really pay.</p><p><a href="../video/order-book.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>Your order eats the queue at the best price first, then the next one. You pay a different price for every slice.</li><li>The average cost rises with size, and the last share always costs more than the average.</li><li>The first slice already costs half the spread. That is the price of not waiting.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>slippage</mtext><mo>=</mo><mfrac><mn>1</mn><mi>Q</mi></mfrac><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>q</mi><mi>k</mi></msub><mtext> </mtext><msub><mi>p</mi><mi>k</mi></msub><mo>−</mo><mi>m</mi></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>k</mi></msub></mrow></semantics></math></span> shares are filled at price <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>k</mi></msub></mrow></semantics></math></span>,</span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>q</mi><mi>k</mi></msub></mrow></semantics></math></span> is the order and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow></semantics></math></span> is the mid price. For a sale the sign is reversed.</p><h2>Where it breaks</h2><p>This is a photograph. Real books refill within moments, hide part of their size, and pull their orders when they see you coming. Measured over a whole large order, cost grows roughly like the square root of size, which this picture alone does not explain.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>A news site says that a share “trades at 100.01”. You press the button to buy 3,000 of them and pay 100.036 on average. You sell them back a second later and receive less than 100. Where did the money go, and who has it?</p>
@@ -117,6 +118,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/trading.js"></script>
 <script>Q.concept('order-book')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

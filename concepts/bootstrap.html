@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#statistics">3.3 Statistics</a></p><h1>The bootstrap</h1><p>For an average there is a neat formula for the error. For a median, a Sharpe ratio or a drawdown the formula is hard or does not exist. The bootstrap replaces it with one trick: treat your sample as if it were the world, and draw from it again and again.</p><p><a href="../video/bootstrap.mp4">Watch the lesson</a>, 2.7 minutes.</p><h2>What to notice</h2><ul><li>The resamples are centred on your estimate, never on the truth. The bootstrap measures the spread and cannot remove your bad luck.</li><li>Five years of data leave a Sharpe ratio uncertain by about half a point.</li><li>The width is learned from the sample, so it shares the sample’s blind spots.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mover accent="true"><mi>θ</mi><mo>^</mo></mover><mo>∗</mo></msup><mo>−</mo><mover accent="true"><mi>θ</mi><mo>^</mo></mover><mtext>  </mtext><mo>≈</mo><mtext>  </mtext><mover accent="true"><mi>θ</mi><mo>^</mo></mover><mo>−</mo><mi>θ</mi></mrow></semantics></math></span></p><p>Left: resampled value minus your estimate, which you can simulate. Right: your estimate minus the truth, which you cannot see. The two have nearly the same distribution.</p><h2>Where it breaks</h2><p>It fails for extremes such as the worst day, for very small samples, and for dependent data unless you resample whole blocks. It never creates information that the sample does not contain.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>A strategy has 60 months of history and a yearly Sharpe ratio of 0.78. How uncertain is that number? For an average the answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></semantics></math></span>,</span> derived in <a class="ref" href="../concepts/estimation.html">Estimation and likelihood</a>. For a Sharpe ratio somebody had to work out a separate formula. For the median, the ratio of two medians, or the maximum drawdown the formula is messy, needs assumptions you cannot check, or was never found.</p>
@@ -124,6 +125,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/statistics.js"></script>
 <script>Q.concept('bootstrap')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Better at both, worse in total</h1><p>Two traders were measured over 100 days each. Anna traded 10 calm days and won on 9, and 90 stormy days and won on 45. Boris traded 90 calm days and won on 72, and 10 stormy days and won on 3.</p><p>Next year half of all days will be calm and both will trade every day. If their skill stays the same, by how many percentage points will Anna’s win rate be above that of Boris? (Use a minus sign if it will be below.)</p><h2>Hints</h2><ul><li>Work out four win rates: each trader in each kind of weather.</li><li>Anna: 90% on calm days and 50% on stormy days. Boris: 80% and 30%.</li><li>Next year both face the same mix, half and half. Average each pair.</li></ul><h2>Solution</h2><p>15</p><p>First look at the totals. Anna won on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>45</mn><mo>=</mo><mn>54</mn></mrow></semantics></math></span> days of 100, Boris on <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>75</mn></mrow></semantics></math></span>.</span> Boris seems 21 points better. Now separate the weather.</p>
 <ol class="steps">
 <li><p><b>Win rate in each kind of weather.</b></p>
@@ -60,6 +61,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('better-at-both')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Did it ever touch the line?</h1><p>A price moves up or down by 1 dollar every day, with equal chances. You receive a prize if the price stands 4 dollars above its start on at least one of the next 10 days, wherever it goes afterwards.</p><p>What is the probability that you get the prize?</p><h2>Hints</h2><ul><li>Paths that end at 4 or above have touched the line for sure. The difficult ones touched it and came back.</li><li>Take a path that touched the line and ended below it. From the first touch on, swap every up with every down. Where does it end now?</li><li>For every path that touched and ended below 4 there is exactly one that ended above 4. So the answer is <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mn>10</mn></msub><mo>≥</mo><mn>4</mn><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mn>10</mn></msub><mo>&gt;</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></semantics></math></span>.</span></li></ul><h2>Solution</h2><p>29/128</p><p>It is easy to say where a walk ends and hard to say where it has been. A mirror turns the hard question into the easy one.</p>
 <ol class="steps">
 <li><p><b>Sort the paths that touch.</b> After ten days such a path is above the line, on the line, or below it. The first two kinds are easy: a price that moves in steps of 1 cannot end at 4 or higher without having stood on 4. So for them “touched” follows from the end point alone.</p></li>
@@ -60,6 +61,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('touching-the-line')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

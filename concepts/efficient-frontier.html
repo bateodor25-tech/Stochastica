@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#risk">7.3 Portfolios and risk</a></p><h1>The efficient frontier</h1><p>Mixing assets that do not move together lowers risk without lowering return. Markowitz’s frontier is the edge of what is possible. Nothing lives to the left of it.</p><p><a href="../video/efficient-frontier.mp4">Watch the lesson</a>, 2.8 minutes.</p><h2>What to notice</h2><ul><li>Change one correlation and leave the rest. The assets stay where they are, only the space between them bends.</li><li>The least-risk mix does not care about expected returns at all.</li><li>A tiny change in one expected return can swing the best-Sharpe weights a lot. That instability is real.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>w</mi></munder><mtext>  </mtext><msup><mi>w</mi><mi mathvariant="normal">⊤</mi></msup><mi mathvariant="normal">Σ</mi><mi>w</mi><mspace width="1em"/><mtext>s.t.</mtext><mspace width="1em"/><msup><mi>w</mi><mi mathvariant="normal">⊤</mi></msup><mi>μ</mi><mo>=</mo><mi>m</mi><mo separator="true">,</mo><mtext>  </mtext><msup><mn mathvariant="bold">1</mn><mi mathvariant="normal">⊤</mi></msup><mi>w</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow></semantics></math></span> are the weights, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi></mrow></semantics></math></span> the <span class="term" tabindex="0" data-tip="@cov">covariance matrix</span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow></semantics></math></span> the expected returns, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow></semantics></math></span> the return you ask for.</p><h2>Where it breaks</h2><p>You feed it guesses. Expected returns are estimated with huge error, and the optimiser puts the most money exactly where the error is most flattering. In practice people limit weights, shrink estimates or ignore returns altogether.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p><a class="ref" href="../concepts/diversification.html">How far diversification goes</a> showed that mixing lowers risk. It did not say <em>which</em> mix to hold. With three assets there are infinitely many, and most of them are wasteful: some other mix earns the same with less risk. In 1952 Harry Markowitz turned the vague wish for “good return and low risk” into a problem with an answer. For every return you might ask for, find the mix with the smallest variance. The curve of answers is the frontier on the chart.</p>
@@ -125,6 +126,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/risk.js"></script>
 <script>Q.concept('efficient-frontier')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

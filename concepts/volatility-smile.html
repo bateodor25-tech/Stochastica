@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#options">6.8 Options</a></p><h1>Implied volatility and the smile</h1><p>If Black-Scholes were right, every strike would show the same <span class="term" tabindex="0" data-tip="@iv">implied volatility</span>. It does not. Here option prices come from a world with jumps, and we ask Black-Scholes which volatility would explain them.</p><p><a href="../video/volatility-smile.mp4">Watch the lesson</a>, 3 minutes.</p><h2>What to notice</h2><ul><li>Shorten the expiry. A jump matters more when there is little time for ordinary moves.</li><li>At one year the smile flattens: many small shocks average out.</li><li>The smile is not an error in option prices. It is an error in the model that reads them.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>B</mi><mi>S</mi></mrow></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>S</mi><mo separator="true">,</mo><mi>K</mi><mo separator="true">,</mo><mi>T</mi><mo separator="true">,</mo><msub><mi>σ</mi><mrow><mi>i</mi><mi>m</mi><mi>p</mi></mrow></msub><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><msub><mi>C</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>k</mi><mi>e</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></p><p>Implied volatility is the number that makes the formula match the price. Here “market” prices are exact Merton jump-diffusion prices.</p><h2>Where it breaks</h2><p>Jumps alone fade too fast with maturity. Real smiles at long expiries need volatility that is itself random and that moves against the stock.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>The Black-Scholes formula needs one volatility. Take the options on one share with one expiry and ask, for each strike, which volatility explains the market price. If the model were right, every strike would give the same answer. In the market it does not. For stock indices, low strikes give much higher numbers than high ones. On the chart it is 23.4% at strike 90, 18.4% at 100 and 16.9% at 110. Drawn against the strike this is the <b>smile</b>, or the <b>skew</b> when it mainly slopes.</p>
@@ -114,6 +115,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/options.js"></script>
 <script>Q.concept('volatility-smile')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

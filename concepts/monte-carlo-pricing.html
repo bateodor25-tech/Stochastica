@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#options">6.7 Options</a></p><h1>Monte Carlo pricing</h1><p>Simulate many futures, average the payoff, discount. It works for options no formula can touch. The catch is speed: ten times the accuracy costs a hundred times the paths.</p><p><a href="../video/monte-carlo-pricing.mp4">Watch the lesson</a>, 2.5 minutes.</p><h2>What to notice</h2><ul><li>Ignore the wiggles, watch the band. It is the only honest description of what you know.</li><li>Mirrored paths help for free, most when the option is deep in the money.</li><li>Nothing here depends on the payoff being simple. That is the whole point of the method.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>V</mi><mo>^</mo></mover><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>r</mi><mi>T</mi></mrow></msup><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mtext>payoff</mtext><mo stretchy="false">(</mo><msup><mi>S</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mtext>  </mtext><mo>±</mo><mtext>  </mtext><mn>1.96</mn><mtext> </mtext><mfrac><mi>s</mi><msqrt><mi>N</mi></msqrt></mfrac></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow></semantics></math></span> is the standard deviation of the discounted payoffs, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow></semantics></math></span> the number of paths.</p><h2>Where it breaks</h2><p>The error bar covers random noise only. If the model is wrong, a million paths give you a very precise wrong answer.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>The Black-Scholes formula exists because the payoff of a call depends on one number, the final price, and because its integral can be done by hand. Now take an option on the average price over 250 days, or on the worst of ten shares. The price is still <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>r</mi><mi>T</mi></mrow></msup><msup><mi>E</mi><mi>Q</mi></msup><mo stretchy="false">[</mo><mtext>payoff</mtext><mo stretchy="false">]</mo></mrow></semantics></math></span>,</span> but the integral has 250 or 10 dimensions and no formula.</p>
@@ -129,6 +130,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/options.js"></script>
 <script>Q.concept('monte-carlo-pricing')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="expect" href="#ready" blocking="render">
+<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
@@ -25,6 +25,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
+<div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="../manual.html#rates">5.4 Money and rates</a></p><h1>Duration and convexity</h1><p>When yields rise, bond prices fall. Duration says how fast, with a straight line. Convexity is the curve that the straight line misses, and it works in your favour.</p><p><a href="../video/duration-convexity.mp4">Watch the lesson</a>, 2.8 minutes.</p><h2>What to notice</h2><ul><li>The curve is always above the straight line. You lose less than duration says and gain more.</li><li>Longer maturity and lower coupon both raise duration.</li><li>For small moves the straight line is enough. Drag far away and it fails.</li></ul><h2>The formula</h2><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><mi>P</mi></mfrac><mo>≈</mo><mo>−</mo><mi>D</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>y</mi><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><mi>C</mi><mtext> </mtext><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></semantics></math></span></p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow></semantics></math></span> is modified duration, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow></semantics></math></span> is convexity, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow></semantics></math></span> the change in yield.</p><h2>Where it breaks</h2><p>It assumes the whole curve shifts by the same amount and the issuer always pays. Callable bonds and mortgages can bend the other way, with negative convexity.</p><h2>The theory</h2>
 <h3>The question</h3>
 <p>You own a 20-year government bond. It will certainly be repaid. Overnight, market yields rise from 4% to 6%, and your bond loses 23% of its value although nothing about its payments has changed. Buyers can now get 6% elsewhere, so they pay less for your 4%.</p>
@@ -112,6 +113,7 @@
 <script src="../assets/js/check.js"></script>
 <script src="../assets/js/quiz/rates.js"></script>
 <script>Q.concept('duration-convexity')</script>
+<script>document.documentElement.classList.add('here')</script>
 <i id="ready" hidden></i>
 </body>
 </html>
