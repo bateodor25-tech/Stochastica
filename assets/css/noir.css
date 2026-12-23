@@ -187,6 +187,10 @@ ol.steps{counter-reset:s;list-style:none;padding:0} ol.steps>li{counter-incremen
 /* phones: a long formula or table scrolls inside its own box, the page never does */
 @media(max-width:760px){.nw.w{white-space:normal}.prose table,.tbl{display:block;max-width:100%;overflow-x:auto}.prose td,.prose th,.tbl td,.tbl th{padding-right:14px}.prose p,.prose li{max-width:100%;overflow-x:auto;overflow-y:hidden}.prose li{overflow:visible}main p{overflow-wrap:anywhere}}
 
+/* level test: an estimate with its uncertainty */
+.pb.rng{position:relative;height:8px;overflow:visible;background:linear-gradient(90deg,#1c1c1c 33.1%,#000 33.1% 33.6%,#1c1c1c 33.6% 66.4%,#000 66.4% 66.9%,#1c1c1c 66.9%)} .pb.rng b{position:absolute;top:0;bottom:0;height:auto;width:auto;opacity:.38;border-radius:2px} .pb.rng u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--amber);border-radius:2px} .pf .dim{text-align:right} .fpart .pf{grid-template-columns:190px minmax(0,1fr) 190px} .pf.key{padding:0} .scale{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;color:var(--dim)} .scale s{text-decoration:none} .tqn{font-size:15px!important;margin-top:clamp(18px,4vh,40px)} .tqn+.tqh{margin-top:8px}
+@media (max-width:640px){.fpart .pf{grid-template-columns:minmax(0,1fr) auto} .fpart .pf.key{display:none}}
+
 /* account */
 .acc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,120px);padding-top:clamp(28px,5vw,64px);padding-bottom:88px;align-items:start} .acc h1{font-size:clamp(38px,5vw,72px);line-height:1.04;margin-bottom:22px} .acc p{max-width:52ch} .acc p+p{margin-top:10px} .acc>div>p:first-of-type{font-size:18px;color:#d0d0d0}
 .acc form h2{font-size:30px;margin:22px 0 18px} .acc fieldset{border:0;padding:0;margin:0;min-width:0} .acc fieldset[disabled]{opacity:.45} .acc .seg button{font-size:16px} .acc .row{align-items:center;gap:10px 22px;margin-top:22px}

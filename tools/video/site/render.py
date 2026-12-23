@@ -45,8 +45,8 @@ def join(song=None,at=0.,o=None,rate='1650k'):
     """no song: the music of score.py. With a song file: that song from second `at`, for private use unless its owners allow more"""
     open(W+'/l.txt','w').write("file 'h0.mp4'\nfile 'h1.mp4'\n");o=o or root+'/video/stochastica';ff=lambda *x:subprocess.run(['ffmpeg','-v','error','-y',*x],check=True,cwd=W);V=['-c:v','libx264','-b:v',rate,'-maxrate','12M','-bufsize','16M','-preset','slow','-g','120','-pix_fmt','yuv420p']
     if song:snd=['-ss',str(at),'-t',str(LEN),'-i',song];af=f'afade=t=in:d=0.25,afade=t=out:st={LEN-2.4}:d=2.4,alimiter=limit=0.9:level=false'
-    else:subprocess.run([sys.executable,here+'/score.py',W+'/music.wav'],check=True);snd=['-i','music.wav'];af='loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false'
+    else:subprocess.run([sys.executable,here+'/score.py',W+'/music.wav'],check=True);snd=['-i','music.wav'];af='volume=-2dB,lowpass=f=15000,alimiter=limit=0.7:level=false:attack=8:release=80'
     ff('-f','concat','-safe','0','-i','l.txt',*V,'-pass','1','-an','-f','null','-')
-    ff('-f','concat','-safe','0','-i','l.txt',*snd,'-map','0:v','-map','1:a',*V,'-pass','2','-af',af+',aresample=44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',o+'.mp4')
+    ff('-f','concat','-safe','0','-i','l.txt',*snd,'-map','0:v','-map','1:a',*V,'-pass','2','-af',af+',aresample=44100','-c:a','aac','-b:a','224k','-shortest','-movflags','+faststart',o+'.mp4')
     ff('-ss','7.6','-i',o+'.mp4','-frames:v','1','-vf','scale=1280:-1','-q:v','4',o+'.jpg');print(round(os.path.getsize(o+'.mp4')/1e6,1),'MB')
 a=sys.argv;{'collect':collect,'sheet':lambda:sheet(a[2],[float(x) for x in a[3:]]),'half':lambda:half(int(a[2]),int(a[3]) if len(a)>3 else 2),'film':film,'join':join,'song':lambda:join(a[2],float(a[3]),a[4],'6M')}[a[1]]()

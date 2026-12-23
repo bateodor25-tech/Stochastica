@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 const LS=(()=>{try{const s=window.localStorage;s.setItem('ql-probe','1');s.removeItem('ql-probe');return s;}catch(e){return null;}})();
-const LISTS=['read','solved'],LOCAL=['session','stamp','dirty','owner','synced','open','shelf'],cfg=()=>Q.cloud||{},on=()=>!!(cfg().url&&cfg().key);
+const LISTS=['read','solved'],LOCAL=['session','stamp','dirty','owner','synced','open','shelf','testrun','seenq'],cfg=()=>Q.cloud||{},on=()=>!!(cfg().url&&cfg().key);
 const raw={get(k,d){try{const v=JSON.parse(LS.getItem('ql-'+k));return v==null?d:v;}catch(e){return d;}},set(k,v){try{v===null?LS.removeItem('ql-'+k):LS.setItem('ql-'+k,JSON.stringify(v));}catch(e){}}};
 const keys=()=>{const a=[];try{for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith('ql-')&&!LOCAL.includes(k.slice(3)))a.push(k.slice(3));}}catch(e){}return a;};
 const stamps=()=>{const s=raw.get('stamp',{});return{lists:s.lists||{},vals:s.vals||{}};};
