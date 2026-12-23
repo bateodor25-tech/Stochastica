@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.327
+You roll a die, and you may take the number in euros.
+
+00:00:04.327 --> 00:00:08.296
+Or you refuse it and roll again, with three rolls at most.
+
+00:00:08.296 --> 00:00:10.212
+The first roll shows a four.
+
+00:00:10.212 --> 00:00:11.238
+Do you take it?
+
+00:00:11.688 --> 00:00:13.247
+The quick answer is yes.
+
+00:00:13.247 --> 00:00:17.015
+An average roll brings three point five, and four is more.
+
+00:00:17.415 --> 00:00:19.316
+But the quick answer is wrong.
+
+00:00:19.316 --> 00:00:23.814
+Refusing buys you two more rolls, and the right to choose between them.
+
+00:00:24.614 --> 00:00:26.268
+So what is waiting worth?
+
+00:00:26.268 --> 00:00:27.393
+Start at the end.
+
+00:00:27.393 --> 00:00:30.371
+With one roll left, you must take what comes.
+
+00:00:30.371 --> 00:00:32.422
+That is worth three point five.
+
+00:00:32.822 --> 00:00:35.490
+With two rolls left, you keep a four,
+
+00:00:35.490 --> 00:00:38.158
+a five or a six, and refuse the rest.
+
+00:00:38.158 --> 00:00:40.609
+That is worth four point two five.
+
+00:00:41.009 --> 00:00:43.987
+So on the first roll, a four falls short.
+
+00:00:43.987 --> 00:00:45.585
+Waiting is worth more.
+
+00:00:45.585 --> 00:00:47.692
+Only a five or a six will do.
+
+00:00:48.492 --> 00:00:51.286
+This is the rule for every stopping problem.
+
+00:00:51.286 --> 00:00:53.700
+Compare what you can take now with the
+
+00:00:53.700 --> 00:00:56.748
+average value of waiting, and choose the larger.
+
+00:00:57.548 --> 00:01:01.629
+Often there is no last round, but every look costs something.
+
+00:01:01.629 --> 00:01:04.908
+Suppose the offers are spread evenly between zero
+
+00:01:04.908 --> 00:01:07.852
+and one, and each look costs two hundredths.
+
+00:01:08.652 --> 00:01:14.177
+At the right threshold, one more look costs exactly what it improves on average.
+
+00:01:14.177 --> 00:01:17.009
+Here, that threshold is zero point eight.
+
+00:01:17.809 --> 00:01:21.191
+If you are too easily satisfied, you lose a little.
+
+00:01:21.191 --> 00:01:24.574
+If you wait for something splendid, you need twenty
+
+00:01:24.574 --> 00:01:27.558
+looks on average, and the cost eats the gain.
+
+00:01:28.358 --> 00:01:30.150
+And the past does not count.
+
+00:01:30.150 --> 00:01:32.454
+The offers you refused and the money
+
+00:01:32.454 --> 00:01:35.334
+you spent change nothing about the next look.
+
+00:01:36.134 --> 00:01:37.449
+Now a harder game.
+
+00:01:37.449 --> 00:01:40.664
+A hundred candidates arrive in random order.
+
+00:01:40.664 --> 00:01:43.586
+You can only compare each one with those
+
+00:01:43.586 --> 00:01:46.801
+before, and you win only with the very best.
+
+00:01:47.201 --> 00:01:49.891
+So you watch the first few, and take nobody.
+
+00:01:49.891 --> 00:01:52.704
+Then you take the next one who beats them all.
+
+00:01:52.704 --> 00:01:54.538
+But how many should you watch?
+
+00:01:55.338 --> 00:01:58.423
+Watch too few, and you take somebody too soon.
+
+00:01:58.423 --> 00:02:01.709
+Watch too many, and the best one is already gone.
+
+00:02:01.709 --> 00:02:03.520
+The answer is thirty-seven.
+
+00:02:03.920 --> 00:02:06.064
+You then find the very best of
+
+00:02:06.064 --> 00:02:09.567
+a hundred about thirty-seven percent of the time.
+
+00:02:09.567 --> 00:02:12.069
+A blind choice manages one percent.
+
+00:02:12.869 --> 00:02:16.173
+All this assumes that you know the rules of the game.
+
+00:02:16.173 --> 00:02:18.480
+In real life you learn them while you
+
+00:02:18.480 --> 00:02:20.912
+search, and an old offer may come back.
+
+00:02:21.812 --> 00:02:24.895
+So the question is never whether an offer is good.
+
+00:02:24.895 --> 00:02:27.423
+The question is whether it beats waiting.
+
+00:02:28.023 --> 00:02:31.479
+Now open the chapter, and move the threshold yourself.
+

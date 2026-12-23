@@ -1,0 +1,81 @@
+{
+"title": "Reading a company’s accounts",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"Two companies make garden tools. Both sold a thousand this year, and both report a profit of sixty. One of them will run out of money by the end of next year.",
+0.4
+],
+[
+"Birch grew by a quarter. Alder stood still. So the obvious guess is that Alder is the one in trouble.",
+0.8
+],
+[
+"It is Birch. Its profit of sixty is honest. But in the same year, its bank account fell by one hundred.",
+0.8
+],
+[
+"How can that be? Profit is not a list of payments. A sale counts on the day of delivery, even if the customer pays three months later.",
+0.35
+],
+[
+"And a machine that lasts ten years is not a cost of the year in which it was bought. Its price is spread over its life.",
+0.8
+],
+[
+"So follow the money. Start with the profit of sixty. Add back forty for the wear of old machines, because no money left the company for that this year.",
+0.35
+],
+[
+"Customers owe fifty more than before. The warehouse holds thirty more. New machines cost one hundred and twenty.",
+0.35
+],
+[
+"What remains is called free cash flow. For Birch, it is minus one hundred.",
+0.9
+],
+[
+"Every extra euro of sales needs eighty cents of machines, stock and unpaid bills. The need comes first, and the profit comes later.",
+0.8
+],
+[
+"Alder has the same margin, and its customers are just as slow. But nothing grows. Its whole profit of sixty arrives as cash.",
+0.8
+],
+[
+"Let Birch grow like this for ten years. On paper, it earns more every year. In the bank, the hole gets deeper, and lenders or new owners must fill it.",
+0.9
+],
+[
+"Is Birch a bad company, then? Its return on equity is fifteen percent. That number has three parts. Margin, turnover, and leverage.",
+0.5
+],
+[
+"Here is Cedar, also at fifteen percent. Its margin is half as large, and the rest is debt. If operating profit halves, Birch still earns more than five percent. Cedar earns nothing.",
+0.9
+],
+[
+"So leave the debt out, and ask what the invested capital earns. For Birch, it is nine point four percent. For Cedar, it is seven and a half.",
+0.35
+],
+[
+"If capital costs eight percent, each euro that Birch puts into growth is worth one euro seventeen. Birch creates value, and it is running out of money. Both are true.",
+0.9
+],
+[
+"One good year proves little, either. A company that stops replacing its machines shows a splendid cash flow while it dies.",
+0.9
+],
+[
+"So read the profit first. Then ask where the cash went.",
+0.6
+],
+[
+"Now open the chapter, and change the growth yourself.",
+2.2
+]
+]
+}

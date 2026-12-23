@@ -6,12 +6,32 @@
 <title>When the hands meet, a quant puzzle | Stochastica</title>
 <meta name="description" content="A clock runs for a whole day. How often does one hand cover the other?">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/clock-hands.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When the hands meet, a quant puzzle">
+<meta property="og:description" content="A clock runs for a whole day. How often does one hand cover the other?">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/clock-hands.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><noscript>This page draws live charts and needs JavaScript.</noscript></div>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>When the hands meet</h1><p>At midnight the hour hand and the minute hand of a clock lie on top of each other. Watch the clock until just before the next midnight, 24 hours later.</p><p>How often do the two hands lie exactly on top of each other, the first midnight included?</p><h2>Hints</h2><ul><li>In one hour the minute hand makes a full turn and the hour hand one twelfth of a turn. How much does the minute hand gain?</li><li>The hands meet each time the minute hand has gained a full turn on the hour hand.</li><li>In 12 hours the minute hand makes 12 turns and the hour hand 1. How many turns has it gained?</li></ul><h2>Solution</h2><p>22</p><p>Do not chase the single meetings. Look at how fast one hand runs away from the other.</p>
+<ol class="steps">
+<li><p><b>Speeds.</b> In 12 hours the minute hand makes 12 full turns and the hour hand makes 1. So the minute hand gains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>11</mn></mrow></semantics></math></span> turns.</p></li>
+<li><p><b>When do they meet?</b> They start together at midnight. They lie on top of each other again exactly when the minute hand has gained one full turn, then two, then three. In 12 hours it gains 11 turns, so after the start there are 11 meetings. The last of them is at noon.</p></li>
+<li><p><b>Count the whole day.</b> The second half of the day repeats the first: another 11 meetings, the last at the next midnight. So there are 22 meetings after the first midnight, up to and including the next one. We are asked to include the first midnight and to leave out the last. One comes in and one goes out: <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>11</mn><mo>+</mo><mn>11</mn><mo>=</mo><mn>22</mn></mrow></semantics></math></span></div></p></li>
+</ol>
+<p><b>A second way, with the times.</b> Eleven equal gaps fill 12 hours, so a gap lasts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>12</mn><mn>11</mn></mfrac></mrow></semantics></math></span> hours, or 1 hour, 5 minutes and 27 seconds. The meetings are at 0:00, 1:05, 2:11, 3:16, 4:22, 5:27, 6:33, 7:38, 8:44, 9:49 and 10:55. The next would be 12:00, which starts the second round. That is 11 per round.</p>
+<p><b>Check with the picture.</b> Between midnight and 3 o’clock you find meetings at 0:00, near 1:05 and near 2:11. There is none between 11 and 12. At 10:55 the hands have just met, and the next meeting falls exactly on 12.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is 24, one meeting per hour. That would be right if the hour hand stood still. But it runs away from the minute hand, so each meeting takes a little more than an hour: 65.45 minutes instead of 60. Over 12 hours the small delays add up to one full hour, and one meeting is lost. The other typical answer is 23, from people who notice that there is no meeting between 11 and 12 but take it off only once.</p><h3>The bigger picture</h3><p><b>Relative speed.</b> Two things move and you care about their difference. Then sit down on one of them and let only the other one move. On the hour hand you see the minute hand come by 11 times in 12 hours. The same step gives other answers at once. The hands are exactly opposite 22 times a day, and they form a right angle 44 times, because each of the 22 gained turns contains two right angles.</p>
+<p><b>Two rhythms in data.</b> Two cycles with frequencies 12 and 1 meet with frequency 11, the difference. A daily and a nearly daily rhythm produce a slow third one in this way. If a pattern has a period of 5.25 days and you look every 5 days, you will see a slow wave of 105 days that nobody put there. <a class="ref" href="../concepts/complex-numbers-and-fourier.html">Complex numbers and Fourier</a> treats such cycles properly.</p>
+<p><b>Fence posts.</b> The other half of the puzzle is about the ends: is the first moment counted, is the last? The same doubt decides whether a year of daily prices gives 252 returns or 251. Write down the smallest case and count it with your fingers.</p><p>In the manual: <a href="../concepts/complex-numbers-and-fourier.html">Complex numbers and Fourier</a>, <a href="../concepts/sums-and-limits.html">Sums and limits</a>, <a href="../concepts/time-series.html">Time series and autocorrelation</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -23,6 +43,7 @@
 <script src="../assets/js/manual.js"></script>
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>
 <script src="../assets/js/puzzles/puzzles.js"></script>

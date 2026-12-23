@@ -6,12 +6,35 @@
 <title>The pattern that comes first, a quant puzzle | Stochastica</title>
 <meta name="description" content="Every pattern of three has the same chance. One of them nearly always wins.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/first-pattern.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The pattern that comes first, a quant puzzle">
+<meta property="og:description" content="Every pattern of three has the same chance. One of them nearly always wins.">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/first-pattern.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><noscript>This page draws live charts and needs JavaScript.</noscript></div>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The pattern that comes first</h1><p>A fair coin is flipped again and again. Your opponent bets on the pattern HHH (three heads in a row). You bet on THH. The first pattern to appear wins.</p><p>What is the probability that you win?</p><h2>Hints</h2><ul><li>Suppose HHH appears for the first time somewhere in the middle of the sequence. Which flip came just before it?</li><li>If that flip had been H, then HHH would have appeared one flip earlier. So it was T.</li><li>Then THH was complete before HHH was. The opponent can win only at the very start.</li></ul><h2>Solution</h2><p>7/8</p><p>Any three given flips show HHH with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></semantics></math></span> and THH with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></semantics></math></span>.</span> The race is still very uneven, because the two patterns get in each other’s way.</p>
+<ol class="steps">
+<li><p><b>Look at the first HHH.</b> Suppose it does not sit at the very beginning. Then there is a flip just before it.</p></li>
+<li><p><b>That flip is a tail.</b> If it were a head, it would form HHH together with the next two, one flip earlier. That contradicts “first”.</p></li>
+<li><p><b>So THH came sooner.</b> The tail and the first two heads of the run are THH, complete one flip before HHH. You have already won.</p></li>
+<li><p><b>The only way to lose.</b> The opponent wins exactly when the first three flips are HHH: <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mn>3</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></semantics></math></span>.</span> The game ends with probability 1, so you win with probability <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>8</mn></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>7</mn><mn>8</mn></mfrac></mstyle></mrow></semantics></math></span></div></p></li>
+</ol>
+<p><b>A second way, step by step.</b> Ask what happens after a tail has fallen. From that moment every run of heads starts right after a tail, so its second head completes THH before a third head can come. You win with certainty. So the opponent needs three heads before the first tail, which has probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></semantics></math></span>.</span></p>
+<p><b>Check with the experiment.</b> Run a few games and look for white endings, the opponent’s wins. They all have a length of exactly three flips.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>:</span> “all patterns of three have probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></semantics></math></span>,</span> so the race is fair”. The equal chances are true for one fixed set of three flips. A race runs over overlapping sets, and these are tied together. The last two flips of yours can be the first two of the opponent’s. What decides the race is who has already prepared the ground for whom, and THH always stands in the path that leads to HHH.</p><h3>The bigger picture</h3><p><b>There is an answer to every pattern.</b> The game is named after Walter Penney, who published it in 1969. Whoever chooses second has the advantage. The recipe: take the opponent’s first two letters and put the opposite of the <em>second</em> letter in front.</p>
+<table><tr><th>Opponent</th><th>Your reply</th><th>You win</th></tr><tr><td>HHH</td><td>THH</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>7</mn><mn>8</mn></mfrac></mrow></semantics></math></span></td></tr><tr><td>HHT</td><td>THH</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></semantics></math></span></td></tr><tr><td>HTH</td><td>HHT</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span></td></tr><tr><td>HTT</td><td>HHT</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span></td></tr></table>
+<p>Swap H and T for the other four. There is no best pattern, only a best reply, just as with the dice in <a class="ref" href="circle-of-dice.html">You may choose first</a>.</p>
+<p><b>Speed is not the same as winning.</b> HHH takes 14 flips on average and THH only 8, so here the faster pattern wins. That is no law. With four letters, THTH needs 20 flips on average and HTHH only 18, yet THTH comes first in 9 races out of 14.</p>
+<p><b>In markets.</b> A take-profit and a stop-loss are two patterns in a race. What counts is which is reached <em>first</em>, and that depends on the path. Two rules with the same average holding time can have very different hit rates. <a class="ref" href="../concepts/markov-chains.html">Markov chains and regimes</a> gives the general method.</p><p>In the manual: <a href="../concepts/markov-chains.html">Markov chains and regimes</a>, <a href="../concepts/conditional-probability.html">Conditional probability</a>, <a href="../concepts/counting-and-probability.html">Counting and probability</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -23,6 +46,7 @@
 <script src="../assets/js/manual.js"></script>
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>
 <script src="../assets/js/puzzles/puzzles.js"></script>

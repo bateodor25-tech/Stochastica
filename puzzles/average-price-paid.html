@@ -4,14 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The average price you paid, a quant puzzle | Stochastica</title>
-<meta name="description" content="You buy at 10 and at 40. Your average price is not 25.">
+<meta name="description" content="In January you buy shares of a company for 100 dollars, at a price of 10 dollars per share. In July you buy again for 100 dollars, and now a share costs 40 dollars. What average price have you paid per share?">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/average-price-paid.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The average price you paid, a quant puzzle">
+<meta property="og:description" content="In January you buy shares of a company for 100 dollars, at a price of 10 dollars per share. In July you buy again for 100 dollars, and now a share costs 40 dollars. What average price have you paid per share?">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/average-price-paid.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><noscript>This page draws live charts and needs JavaScript.</noscript></div>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The average price you paid</h1><p>In January you buy shares of a company for 100 dollars, at a price of 10 dollars per share. In July you buy again for 100 dollars, and now a share costs 40 dollars.</p><p>What average price have you paid per share?</p><h2>Hints</h2><ul><li>How many shares did you get each time?</li><li>In January 10 shares, in July <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn></mrow></semantics></math></span> shares.</li><li>Divide all the money by all the shares.</li></ul><h2>Solution</h2><p>16</p><ol class="steps">
+<li><p><b>Count the shares.</b> In January <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>100</mn><mn>10</mn></mfrac><mo>=</mo><mn>10</mn></mrow></semantics></math></span> shares, in July <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>100</mn><mn>40</mn></mfrac><mo>=</mo><mn>2.5</mn></mrow></semantics></math></span> shares. Together <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.5</mn></mrow></semantics></math></span>.</span></p></li>
+<li><p><b>Count the money.</b> 200 dollars.</p></li>
+<li><p><b>Divide.</b> <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>200</mn><mn>12.5</mn></mfrac><mo>=</mo><mn>16</mn></mrow></semantics></math></span></div></p></li>
+</ol>
+<p>The average price per share is 16 dollars. That is much closer to 10, because most of your shares were bought at 10.</p>
+<p><b>A second way, with weights.</b> An average price per share must weight each price with the number of shares bought at it. January has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>10</mn><mn>12.5</mn></mfrac><mo>=</mo><mn>80</mn><mi mathvariant="normal">%</mi></mrow></semantics></math></span> of the shares and July 20%. So <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo>⋅</mo><mn>10</mn><mo>+</mo><mn>0.2</mn><mo>⋅</mo><mn>40</mn><mo>=</mo><mn>16</mn></mrow></semantics></math></span>.</span></p>
+<p><b>A third way, with a formula.</b> For equal amounts of money at prices <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow></semantics></math></span> <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>2</mn><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>b</mi></mfrac></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></mrow></semantics></math></span></div> which is called the harmonic mean. With 10 and 40 it is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>800</mn><mn>50</mn></mfrac><mo>=</mo><mn>16</mn></mrow></semantics></math></span>.</span></p>
+<p><b>Check with the value.</b> Suppose the price is 16 after the second purchase. Your <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.5</mn></mrow></semantics></math></span> shares are worth exactly the 200 dollars that you paid, so you have neither won nor lost. That is what an average price should mean. At a price of 25 you would already be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>112.50</mn></mrow></semantics></math></span> ahead.</p>
+<p><b>What the picture shows.</b> Each block is one purchase: its height is the price, its width the number of shares. Both have the same area, because you spent the same money. After you open the solution, the line shows the height of a single block with the same total width and area.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>10</mn><mo>+</mo><mn>40</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>25</mn></mrow></semantics></math></span>.</span> It would be right if you had bought the same <em>number of shares</em> each time. You spent the same <em>money</em>, and money buys many cheap shares and few expensive ones. Before you take an average, ask what each number should be weighted with. For a price per share it is shares.</p><h3>The bigger picture</h3><p><b>The same trap with speed.</b> You drive to a town at 10 km an hour and back at 40. The average speed is 16, since you spend most of the time at the slow speed. Equal distances call for the harmonic mean, and equal times would give 25.</p>
+<p><b>The same trap with valuations.</b> A portfolio holds two shares for equal amounts of money, one at 10 times its earnings and one at 40 times. The portfolio does not trade at 25 times its earnings. It trades at 16 times. Data providers differ in how they do this, and with a loss-making company in the list the simple average becomes meaningless.</p>
+<p><b>Does buying for equal amounts beat the market?</b> The average price paid is always below the average of the prices: 16 against 25. This is often sold as a free gain. It is only arithmetic. To collect it you would have to sell at the average price, and nobody offers that. What the plan really does is spread your purchases over time, which lowers the risk of a single unlucky moment and also keeps part of your money out of the market. <a class="ref" href="../concepts/time-value.html">The time value of money</a> and <a class="ref" href="../concepts/random-variables.html">Random variables and expectation</a> help to weigh the two.</p><p>In the manual: <a href="../concepts/random-variables.html">Random variables and expectation</a>, <a href="../concepts/sums-and-limits.html">Sums and limits</a>, <a href="../concepts/time-value.html">The time value of money</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -23,6 +45,7 @@
 <script src="../assets/js/manual.js"></script>
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>
 <script src="../assets/js/puzzles/puzzles.js"></script>

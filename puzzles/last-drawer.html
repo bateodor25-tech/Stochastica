@@ -4,14 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The last drawer, a quant puzzle | Stochastica</title>
-<meta name="description" content="Seven drawers are empty. Is the letter in the eighth?">
+<meta name="description" content="You are 80% sure that a letter is in your desk. The desk has eight drawers, and if the letter is there, each drawer is equally likely. You open seven drawers, one after the other. All seven are empty. What is the probability that the letter is in the last drawer?">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/last-drawer.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The last drawer, a quant puzzle">
+<meta property="og:description" content="You are 80% sure that a letter is in your desk. The desk has eight drawers, and if the letter is there, each drawer is equally likely. You open seven drawers, one after the other. All seven are empty. What is the probability that the letter is in the last drawer?">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/last-drawer.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><noscript>This page draws live charts and needs JavaScript.</noscript></div>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The last drawer</h1><p>You are 80% sure that a letter is in your desk. The desk has eight drawers, and if the letter is there, each drawer is equally likely. You open seven drawers, one after the other. All seven are empty.</p><p>What is the probability that the letter is in the last drawer?</p><h2>Hints</h2><ul><li>80% spread evenly over eight drawers. How much is that for one drawer?</li><li>The other 20% can be spread too. Into how many places of the same size?</li><li>There are ten equally likely places, and seven of them have been ruled out.</li></ul><h2>Solution</h2><p>1/3</p><ol class="steps">
+<li><p><b>Give every drawer its share.</b> The desk holds 80% of the probability and has eight equal drawers, so each drawer holds <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi mathvariant="normal">%</mi><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>10</mn><mi mathvariant="normal">%</mi></mrow></semantics></math></span>.</span></p></li>
+<li><p><b>Invent two more drawers.</b> The remaining 20% stand for “not in the desk”. Cut them into two pieces of 10%. Now there are ten places with the same probability: eight real drawers and two imaginary ones that you cannot open. This changes nothing in the problem, it only makes it easy to count.</p></li>
+<li><p><b>Open seven.</b> Seven of the ten places are ruled out. An empty drawer says nothing that would favour one of the three other places over another. So the three stay equally likely, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></semantics></math></span> each.</p></li>
+<li><p><b>Read off.</b> One of the three places is the last drawer: <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>last drawer</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>10</mn><mi mathvariant="normal">%</mi></mrow><mrow><mn>10</mn><mi mathvariant="normal">%</mi><mo>+</mo><mn>20</mn><mi mathvariant="normal">%</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></semantics></math></span></div> With probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span> the letter is not in the desk at all.</p></li>
+</ol>
+<p><b>Along the way.</b> After <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> empty drawers there are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>−</mo><mi>k</mi></mrow></semantics></math></span> places left. The next drawer has probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>10</mn><mo>−</mo><mi>k</mi></mrow></mfrac></mrow></semantics></math></span> and the desk as a whole has <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>8</mn><mo>−</mo><mi>k</mi></mrow><mrow><mn>10</mn><mo>−</mo><mi>k</mi></mrow></mfrac></mrow></semantics></math></span>.</span></p>
+<table><tr><th>Opened</th><th>Next drawer</th><th>Somewhere in the desk</th></tr><tr><td>0</td><td>10%</td><td>80%</td></tr><tr><td>2</td><td>12.5%</td><td>75%</td></tr><tr><td>4</td><td>16.7%</td><td>66.7%</td></tr><tr><td>6</td><td>25%</td><td>50%</td></tr><tr><td>7</td><td>33.3%</td><td>33.3%</td></tr></table>
+<p>Two things happen at once. Every failure makes the next drawer <em>more</em> promising and the whole search <em>less</em> promising. This is no contradiction, because fewer drawers share a shrinking total.</p>
+<p><b>Check the limit.</b> If you had been 100% sure, there would be no imaginary drawers, and after seven empty ones the last would be certain.</p><h3>Why the tempting answer is wrong</h3><p>Many people say 80%: “it is in the desk with 80%, and only one drawer is left, so that drawer takes it all”. This keeps the old belief and forgets that seven failures are evidence. If the letter were in the desk, you would probably have found it by now. That you did not speaks against the desk. The other quick answer, 10%, makes the opposite mistake: it keeps the share of the drawer from the start and ignores that most of the competitors are gone.</p><h3>The bigger picture</h3><p><b>Searching at sea.</b> Search teams for lost ships and aircraft work this way. They draw a map of probabilities, search the best square, and when nothing is found they lower that square and raise all the others, including “outside the map”.</p>
+<p><b>Searching for a trading idea.</b> You believe with 80% that a data set hides a usable signal and you plan eight tests. Seven fail. The belief that belongs to this moment is one third, and the tempting thought “now the last one must work” is the 80% that you have not updated. Decide before you start how much belief each failed test costs. It is a natural stopping rule.</p>
+<p><b>The same arithmetic in credit.</b> A borrower who has survived seven years is more likely to be of the good kind, because the bad kind would probably have failed already. In <a class="ref" href="../concepts/credit-risk.html">Credit risk</a> the chance of default in the next year, given survival so far, is called the hazard rate, and it is this division.</p><p>In the manual: <a href="../concepts/conditional-probability.html">Conditional probability</a>, <a href="../concepts/bayesian-updating.html">Bayesian updating</a>, <a href="../concepts/credit-risk.html">Credit risk</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -23,6 +45,7 @@
 <script src="../assets/js/manual.js"></script>
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>
 <script src="../assets/js/puzzles/puzzles.js"></script>

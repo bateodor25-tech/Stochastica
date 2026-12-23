@@ -1,0 +1,77 @@
+{
+"title": "Thirty years: inflation, costs and chance",
+"poster": [
+8,
+0.95
+],
+"lines": [
+[
+"For thirty years you save three hundred a month, and a little more whenever prices rise. A calculator says that you will have four hundred and sixty-one thousand. What will really be left?",
+0.4
+],
+[
+"The calculator assumes an average return of seven percent. Let us accept that assumption. Three things are still missing. Inflation, costs, and chance.",
+0.8
+],
+[
+"Start with inflation. At two and a half percent a year, prices more than double in thirty years. So your four hundred and sixty-one thousand will buy what two hundred and twenty thousand buys today.",
+0.4
+],
+[
+"The real return is one plus the return, divided by one plus inflation, minus one. Here, that is about four point four percent.",
+0.8
+],
+[
+"Now add a cost of one percent a year. That sounds small. But it is taken from the whole pot, every year, out of a real return of four point four.",
+0.35
+],
+[
+"After thirty years, it has taken about a third of your gain. A cost of two percent takes more than half.",
+0.8
+],
+[
+"After the one percent, one hundred and eighty-four thousand is left, on average. But averages mislead.",
+0.35
+],
+[
+"Here are two thousand simulated savers. A few are very lucky, and they pull the average up. The saver in the middle ends with about one hundred and fifty-seven thousand.",
+0.5
+],
+[
+"The fan is wide. Ninety in a hundred end between seventy-two thousand and three hundred and eighty-six thousand.",
+0.8
+],
+[
+"Does time remove the risk? The yearly average does settle down. But you do not live on an average. You live on the final amount, and that spreads out with every year.",
+0.5
+],
+[
+"Invest ten thousand once. The chance of a loss falls, from forty-four percent after one year to twenty-one percent after thirty. But the worst case in twenty falls too, from eight thousand to five.",
+0.8
+],
+[
+"The order of the years matters too. Save a hundred a year for three years, and let one year be bad. If it comes first, you end with three hundred and seventy-six. If it comes last, with two hundred and seventy-three.",
+0.35
+],
+[
+"The returns are the same. But a late crash hits all of your money, and an early one hits very little.",
+0.8
+],
+[
+"So what decides the result? Nobody controls return and inflation. But you choose how much you save, what you pay, how widely you spread it, and when you start.",
+0.35
+],
+[
+"Start ten years later, and the middle result falls from one hundred and fifty-seven thousand to ninety-two.",
+0.8
+],
+[
+"Plan with the middle, and forget the promise. Then look after the part that is yours.",
+0.6
+],
+[
+"Now open the chapter, and change the yearly cost yourself.",
+2.2
+]
+]
+}

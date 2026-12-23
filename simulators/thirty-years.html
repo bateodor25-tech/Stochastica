@@ -6,12 +6,62 @@
 <title>Thirty years, a simulator | Stochastica</title>
 <meta name="description" content="You save the same amount every year for thirty years. The only thing you decide is how to split it between stocks, bonds and cash. Now and then a crisis comes, always without warning, and your reaction will matter more than your forecast.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/simulators/thirty-years.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thirty years, a simulator">
+<meta property="og:description" content="You save the same amount every year for thirty years. The only thing you decide is how to split it between stocks, bonds and cash. Now and then a crisis comes, always without warning, and your reaction will matter more than your forecast.">
+<meta property="og:url" content="https://learnstochastica.com/simulators/thirty-years.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><noscript>This page draws live charts and needs JavaScript.</noscript></div>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Thirty years</h1><p>You save the same amount every year for thirty years. The only thing you decide is how to split it between stocks, bonds and cash. Now and then a crisis comes, always without warning, and your reaction will matter more than your forecast.</p><h2>How to play</h2><ul><li>Choose the share of stocks and bonds. What is left is cash. If the two add up to more than 100%, the difference is borrowed, up to twice your own money.</li><li>Live one year and read what happened. Then keep your mix or change it. The faster button lives up to five years but stops when a crisis begins.</li><li>After thirty years, compare yourself with fixed mixes on the same history, see what your reactions cost, and look at 1,000 other lives with the same decisions.</li></ul><h2>How it works</h2>
+<h3>The model, stated openly</h3>
+<p>The parameters below are <b>illustrative</b>. They were chosen to be plausible and to teach, and they are not estimates of any real market. All returns are after inflation, so a dollar at the end buys what it buys today.</p>
+<div class="thirty-years-scroll"><table><tr><th></th><th>Ordinary months</th><th>Crisis months</th></tr>
+<tr><td>Stocks</td><td>8% a year, volatility 13%</td><td>a fall of about 18% in the first month, then 8% a year with volatility 28%</td></tr>
+<tr><td>Bonds</td><td>2% a year, volatility 5.5%</td><td>a fall of about 2% at first, then 2% a year with volatility 9%</td></tr>
+<tr><td>Correlation</td><td>0.10</td><td>0.55</td></tr></table></div>
+<p>Cash earns 0.5% and borrowing costs 2.5%. In an ordinary month a crisis begins with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>84</mn></mfrac></mrow></semantics></math></span>,</span> and in a crisis month it ends with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></semantics></math></span>.</span> So a crisis comes about every eight years and lasts eight months on average. Such a switch between two states is a <a class="ref" href="../concepts/markov-chains.html">Markov chain</a>. The monthly shocks have <a class="ref" href="../concepts/fat-tails.html">fat tails</a>: a Student distribution with 5 degrees of freedom. Taking crises into account, stocks earn 5.6% a year on average with a volatility of 16%.</p>
+<p>Two features matter most. In a crisis stocks and bonds fall together, so <a class="ref" href="../concepts/diversification.html">diversification</a> is weakest when you want it most. And nothing visible announces a crisis, so there is no signal to be clever about.</p>
+
+<h3>Why the mix matters so much</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>s</mi></msub></mrow></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>b</mi></msub></mrow></semantics></math></span> be the shares of stocks and bonds, brought back to their targets every month. The return of a month is</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>w</mi><mi>s</mi></msub><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><msub><mi>w</mi><mi>b</mi></msub><msub><mi>R</mi><mi>b</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>w</mi><mi>s</mi></msub><mo>−</mo><msub><mi>w</mi><mi>b</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>R</mi><mtext>cash</mtext></msub></mrow></semantics></math></span></div>
+<p>where the last term is a cost if it is negative. Wealth multiplies by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>R</mi></mrow></semantics></math></span> each month. The long-run growth of a constant mix with average return <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow></semantics></math></span> and volatility <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow></semantics></math></span> is roughly</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>≈</mo><mi>m</mi><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>v</mi><mn>2</mn></msup></mrow></semantics></math></span></div>
+<p>The second term is the volatility drag of <a class="ref" href="../concepts/kelly-criterion.html">The Kelly criterion</a>. Doubling the stocks doubles <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow></semantics></math></span> but multiplies the drag by four.</p>
+<div class="eg"><p><b>Fixed mixes in 1,000 simulated lives.</b> You start with 10,000 and add 5,000 in each of the next 29 years, 155,000 in total.</p>
+<div class="thirty-years-scroll"><table><tr><th>Mix</th><th>One in ten below</th><th>Middle result</th><th>One in ten above</th><th>Middle worst fall</th></tr>
+<tr><td>100% cash</td><td>168,000</td><td>168,000</td><td>168,000</td><td>0%</td></tr>
+<tr><td>60% stocks, 40% bonds</td><td>176,000</td><td>293,000</td><td>508,000</td><td>33%</td></tr>
+<tr><td>100% stocks</td><td>154,000</td><td>349,000</td><td>799,000</td><td>49%</td></tr>
+<tr><td>150% stocks</td><td>103,000</td><td>357,000</td><td>1,309,000</td><td>69%</td></tr>
+<tr><td>200% stocks</td><td>61,000</td><td>327,000</td><td>1,949,000</td><td>84%</td></tr></table></div>
+<p>From 100% to 200% stocks the middle result falls a little, although the average rises from 431,000 to 830,000. The extra average belongs to a few very lucky lives. More risk stopped paying the typical saver somewhere near 150%.</p></div>
+
+<h3>Living below the peak</h3>
+<p>With 100% stocks, savers in this model spend 84% of all months below an earlier best level, and in the middle life the longest wait for a new one lasts more than nine years. This is not a sign of a bad market. A path that rises slowly and swings widely sets a new record only rarely. If you do not expect this, you will mistake a normal decade for a failed plan. See <a class="ref" href="../concepts/sharpe-and-drawdown.html">Sharpe ratio and drawdowns</a>.</p>
+
+<h3>What panic costs, and why</h3>
+<p>Suppose stocks have just fallen by 25% and you sell half of them. The loss has already happened to your whole holding. The recovery will happen only to what you kept. In this model the twelve months after the first month of a crisis earn 7.0% on average, against 5.7% in an average year, because the crash is over and a new one cannot begin before this one ends. Selling at that point gives up an average year and avoids nothing that is known to be coming.</p>
+<p>The debrief measures this exactly. It replays your own history, removes every sharp cut that followed a bad year, and keeps the old mix until you had come back to it yourself. The difference is the price of the reaction. Sometimes it is a gain, and then the page says so.</p>
+<div class="trap"><p><b>Common mistake.</b> Choosing the mix in a good year and discovering your limits in a bad one. A saver who holds 60% stocks for thirty years can easily end ahead of one who begins with 100% and sells at the bottom. The best mix is one you can keep.</p></div>
+
+<h3>How to play well</h3>
+<ul><li><b>Decide on the worst fall you can bear before the first year</b>, and derive the share of stocks from it. A rough rule in this model: the worst fall in thirty years is about half of your share of stocks.</li>
+<li><b>Use bonds as a brake.</b> They earn little, but they lower the swings, and they do so well in ordinary years and poorly in a crisis.</li>
+<li><b>Be careful with borrowed money.</b> At 200% the middle life loses 84% at some point. Real lenders would have closed the account long before. The simulator does not, which flatters leverage.</li>
+<li><b>Do nothing more often than feels natural.</b></li></ul>
+<h3>What is simplified</h3>
+<p>There are no taxes, fees or limits on borrowing. The average return after a crisis is as good as before by assumption. That is a strong assumption, and it favours patience: real markets have sometimes stayed down for decades. Your savings never stop, although a crisis is exactly when people lose their jobs.</p><p>In the manual: <a href="../concepts/efficient-frontier.html">The efficient frontier</a>, <a href="../concepts/kelly-criterion.html">The Kelly criterion</a>, <a href="../concepts/sharpe-and-drawdown.html">Sharpe ratio and drawdowns</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -23,6 +73,7 @@
 <script src="../assets/js/manual.js"></script>
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/pages.js"></script>
 <script src="../assets/js/sims/a-options-desk.js"></script>

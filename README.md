@@ -1,10 +1,10 @@
 # Stochastica
 
-A quant manual you can move: 100 chapters in 9 parts, from sums and limits to machine learning. Every chapter has a live chart, the full theory with derivations, solved exercises and sources. Around it: a level test, 8 simulators, 100 puzzles, a formula sheet, a library, and saved progress.
+A quant manual you can move: 103 chapters in 9 parts, nine learning paths, from sums and limits to machine learning. Every chapter has a live chart, the full theory with derivations, solved exercises and sources. Around it: a level test, 8 simulators, 100 puzzles, a formula sheet, a library, and saved progress.
 
-**Open it:** https://bateodor25-tech.github.io/Stochastica/
+**Open it:** https://learnstochastica.com/
 
-**On your phone:** https://bateodor25-tech.github.io/Stochastica/get-app.html
+**On your phone:** https://learnstochastica.com/get-app.html
 
 **On your computer:** download the folder and double-click `index.html`. No install, no server, works offline.
 

@@ -238,3 +238,15 @@ ol.steps{counter-reset:s;list-style:none;padding:0} ol.steps>li{counter-incremen
 .vid{color:var(--amber)}
 @media (max-width:560px){.film .screen .cap{min-height:3em}.filmgo .shot{width:132px}.filmgo{gap:16px}}
 @media print{.film{display:none}}
+
+/* the plain text of a page, seen only without JavaScript */
+.js .still{visibility:hidden} .still{max-width:70ch;margin:0 auto;padding:24px 18px 80px;line-height:1.6} .still nav a{margin-right:14px} .still h1{font-size:38px;margin:26px 0 14px} .still h2,.still h3{margin:28px 0 8px} .still a{color:var(--amber)} .still ul{padding-left:20px}
+
+/* learning paths */
+.crumb.way{color:var(--amber);margin-top:-6px} .legs{padding-bottom:40px} .after{color:var(--mut);padding-bottom:80px} .before{color:var(--mut);max-width:74ch;padding:18px 0;font-size:15px;line-height:1.6}
+.pathbar{padding:8px 0 22px} .pathbar .row{align-items:center;gap:12px 24px} .pathbar .prog{display:block;color:var(--mut);font-size:14px;margin-top:22px} .pathbar .prog i{display:block;height:2px;margin-bottom:10px;background:linear-gradient(90deg,var(--amber) var(--p),var(--line) var(--p))}
+.pstage{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px clamp(24px,4vw,64px);padding:34px 0;border-top:1px solid var(--line)} .pstage h2{font-size:26px;line-height:1.2} .pstage ol,.pstage ul{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr) 120px;gap:0 16px;align-items:baseline;padding:13px 0;border-bottom:1px solid #1a1a1a} .pstage li:last-child .step{border-bottom:0} .pstage li:first-child .step{padding-top:4px} .step .num{color:var(--dim)} .step b{display:block;font-weight:500;font-size:17px} .step small{color:var(--mut);font-size:15px;line-height:1.5} .step .cnt{color:var(--dim);font-size:14px;text-align:right} .step .done,.pathbar .done{color:var(--amber)} .step:hover b{color:var(--amber)}
+.waygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px} .waygrid a{border-top:1px solid var(--line);padding:16px 0 24px} .waygrid b{display:block;font:200 22px/1.25 var(--disp);margin-bottom:4px} .waygrid small{color:var(--mut);font-size:14px;line-height:1.5} .waygrid a:hover b{color:var(--amber)} .ways .btn{margin-top:20px}
+@media (max-width:980px){.pstage{grid-template-columns:minmax(0,1fr)} .waygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.waygrid{grid-template-columns:minmax(0,1fr)} .waygrid a{padding:13px 0 15px} .step{grid-template-columns:28px minmax(0,1fr)} .step .cnt{grid-column:2;text-align:left}}

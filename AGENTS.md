@@ -8,6 +8,7 @@ A quant manual in English: 9 parts, one live chart per page, full theory, solved
 assets/js/manual.js              the table of contents: parts, page order
 assets/js/concepts/<part>.js     the interactive pages of a part (a big part may continue in <part>-2.js)
 assets/js/theory/<part>.js       the written chapters of a part (same)
+assets/js/paths.js               the learning paths: ordered walks through the chapters
 assets/js/library.js             every source, once
 assets/js/glossary.js            hover terms
 assets/js/puzzles, sims          puzzles and simulators
@@ -19,6 +20,7 @@ assets/js/hero.js                the 3D surface (index.html) and the fan of path
 assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js holds the two public keys (docs/ACCOUNTS.md)
 assets/css/noir.css              the whole design
 tools/build.mjs                  writes the HTML shells and assets/js/index.js
+tools/covers.py                  pictures for link previews (assets/cover)
 tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, length
 video/, tools/video/             the lesson films and how they are made (docs/VIDEOS.md)
 mobile-app/                      the phone app: a layer over the same pages (see its README)

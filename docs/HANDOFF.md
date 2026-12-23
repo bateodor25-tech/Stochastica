@@ -1,10 +1,16 @@
 # Where the project stands (23 December 2026)
 
-Live: https://bateodor25-tech.github.io/Stochastica/ · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
+Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, DNS points to GitHub Pages, file `CNAME`; the old address bateodor25-tech.github.io/Stochastica redirects) · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 100 lesson films (every lesson has one).
+**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 103 lesson films (every lesson has one), nine learning paths.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
+
+## Being found (23 December)
+`tools/build.mjs` writes into every page: the full text in plain HTML with MathML (block `<!--text-->`, hidden as soon as JavaScript runs, left out of the phone app), canonical address, link preview, structured data, and it writes `sitemap.xml`, `robots.txt` and `404.html`. The public address stands once, in `assets/js/config.js` (`Q.site`). Preview pictures: `python3 tools/covers.py` makes the missing ones in `assets/cover`. The owner still has to register the site in Google Search Console and send the sitemap; the verification file goes next to index.html.
+
+## Learning paths (23 December)
+`assets/js/paths.js` holds nine paths, each step with a reason. `node tools/check.mjs paths` proves that no step stands before a chapter it needs. Three chapters were added because paths needed them: 2.11 optimal-stopping, 5.8 company-accounts, 7.15 long-run-investing. New chapters go to the end of a part, because the films show the chapter number.
 
 ## How a series is made
 1. Clone the repository, then `sh tools/video/setup.sh` (about 350 MB of voice model). The scripts expect the clone at `/home/claude/stochastica`.
@@ -18,4 +24,4 @@ Live: https://bateodor25-tech.github.io/Stochastica/ · repository bateodor25-te
 Voice stays Kokoro am_michael. About five at a time unless he says otherwise. English. Correct pronunciation of every term (vega = "veiga"). No link at the end. The films live on the site; he may upload them to YouTube himself. Be careful with usage.
 
 ## Open points for him
-He asked to leave the older films as they are, without adding "illustration" labels afterwards. An idea he has not decided on: let `build.mjs` write the theory into the HTML itself, so that search engines read it without JavaScript. Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
+He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: the APK is still version 3; version 4 needs the paths, the three new lessons and the new address (`mobile-app/tools/make-apk.sh 4`, with his signing folder). Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
