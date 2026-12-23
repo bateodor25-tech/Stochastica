@@ -1,0 +1,18 @@
+{"title":"The distributions you will meet","poster":[3,0.95],"lines":[
+["A bank has fifty loans, and each one defaults with a chance of four percent. How likely is it that five or more of them fail?",0.4],
+["You could collect data and draw a histogram. But data are short, and the rare cases that you fear most are missing from it.",0.9],
+["A distribution fills the gap with a story. If you know how a number comes about, the mathematics gives you its shape, even the parts that nobody has seen.",0.35],
+["Four stories lead to most of these shapes. They are count, wait, add up, and multiply.",0.9],
+["First, count. If the loans are independent, the number of defaults is binomial, and the average is two. No default at all has a chance of thirteen percent. Five or more has about five percent.",0.4],
+["When there are many tries and tiny chances, the average alone is enough. That is the Poisson shape, and for our loans it lies almost on top.",0.8],
+["Second, wait. If orders arrive at three per minute, the average wait is twenty seconds. The chance of waiting longer than a minute is five percent.",0.4],
+["This shape has no memory. If you have already waited for a while, nothing has changed. The time ahead of you looks exactly the same.",0.9],
+["Third, add up. A sum of many small effects takes the normal shape. About sixty-eight percent of it lies within one standard deviation, and about ninety-five percent within two.",0.8],
+["Fourth, multiply. Prices move by percentages, so a price is a product. It can never be negative, and its long tail is on the right.",0.4],
+["That tail pulls the average above the middle. More than half of all outcomes lie below it, so the average is not the typical result.",0.9],
+["And when the spread itself is uncertain, large values come more often. This is the Student t. It looks like the normal in the middle, but its tails are far heavier.",0.9],
+["The formula is never the weak part. The story is. Our binomial assumed that the loans fail independently.",0.4],
+["In a recession, all default chances rise together. The average may still be two, but ten or more defaults become far more likely than the binomial says.",0.9],
+["So ask for the story first. Does the number count, wait, add up, or multiply?",0.6],
+["Now open the chapter, and try all eight shapes yourself.",2.2]
+]}

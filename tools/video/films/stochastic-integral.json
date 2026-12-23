@@ -1,0 +1,18 @@
+{"title":"The stochastic integral","poster":[3,0.95],"lines":[
+["You hold a position that changes all day long, on a price that never moves smoothly. What is your profit?",0.4],
+["It sounds easy. Multiply the position by each price change, and add up the pieces. That looks like an integral, and ordinary calculus knows integrals.",0.8],
+["Take a simple rule. Hold as many units as the price stands above its start. On this path, ordinary calculus promises a profit of zero point nine zero six.",0.4],
+["But a trader who follows the rule with sixteen trades earns only zero point four two three.",0.9],
+["Where did the rest go? Look inside one step. You can use the price at its start, or the price at its end.",0.8],
+["On a smooth path, the choice does not matter. The steps shrink, and the gap vanishes. On a random path, the gap is the sum of the squared moves. That sum does not vanish. It tends to the time that has passed.",0.9],
+["So somebody must say where to look, and trading does. First you choose the position, with what you know now. Then the price moves.",0.8],
+["That rule gives the Itô integral. The profit is one half of the final price squared, minus one half of the time.",0.4],
+["On our path, that is zero point nine zero six, minus one half. With more and more trades, the profit settles at zero point four zero six.",0.9],
+["The missing half is the price of fairness. This path is a fair game, so the honest profit has an average of zero.",0.4],
+["The ordinary answer would earn one half on average, out of nothing. No strategy can do that in a fair game, so it cannot be a trading profit.",0.4],
+["And if you look at the end of each step, the average climbs even faster. That is the profit of somebody who has seen the future.",0.9],
+["Backtests make this mistake all the time. The signal uses today's close, and the strategy also earns today's move. On pure noise, it reports a profit.",0.8],
+["One more warning. Every trade costs something. Finer trading brings the profit closer to the integral, and the account closer to zero.",0.9],
+["First choose the position. Then let the price move.",0.6],
+["Now open the chapter, and look at the price too late yourself.",2.2]
+]}

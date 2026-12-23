@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.067
+Here are two hundred and forty months.
+
+00:00:03.067 --> 00:00:06.804
+For each one you see a signal, and the return that followed.
+
+00:00:06.804 --> 00:00:09.857
+Somewhere in this cloud, there is a real pattern.
+
+00:00:09.857 --> 00:00:10.791
+Can you see it?
+
+00:00:11.191 --> 00:00:11.964
+Nobody can.
+
+00:00:11.964 --> 00:00:14.777
+It explains one percent of what happens.
+
+00:00:14.777 --> 00:00:18.081
+And yet, used well, it is worth a lot of money.
+
+00:00:18.881 --> 00:00:21.501
+For returns, we have no law of nature.
+
+00:00:21.501 --> 00:00:23.363
+We have a list of examples.
+
+00:00:23.363 --> 00:00:26.051
+What was known, and what happened next.
+
+00:00:26.051 --> 00:00:29.292
+Supervised learning turns the list into a rule.
+
+00:00:29.692 --> 00:00:34.036
+It needs a family of rules, a price for mistakes, and a search.
+
+00:00:34.036 --> 00:00:39.414
+The computer picks the rule whose average mistake on the examples is smallest.
+
+00:00:40.214 --> 00:00:42.450
+That price decides what you learn.
+
+00:00:42.450 --> 00:00:43.568
+Take five months.
+
+00:00:43.568 --> 00:00:45.146
+One lost twenty percent.
+
+00:00:45.146 --> 00:00:47.974
+The others gained one, two, three and four.
+
+00:00:48.374 --> 00:00:53.677
+If mistakes are squared, the best single guess is the mean, minus two percent.
+
+00:00:53.677 --> 00:00:57.348
+If only their size counts, it is the median, plus two.
+
+00:00:57.348 --> 00:01:02.039
+That sounds cheerful, although anyone who held this asset lost money.
+
+00:01:02.939 --> 00:01:04.502
+Now the obvious idea.
+
+00:01:04.502 --> 00:01:08.893
+A rule with small mistakes on old data must be a good rule.
+
+00:01:09.293 --> 00:01:11.705
+But you chose it because its mistakes
+
+00:01:11.705 --> 00:01:14.183
+were small, and part of that was luck.
+
+00:01:14.183 --> 00:01:16.400
+Another sample gives another rule.
+
+00:01:16.400 --> 00:01:20.899
+Every number you fit costs about one over the number of observations.
+
+00:01:21.299 --> 00:01:24.749
+In our example, a perfect rule explains one percent.
+
+00:01:24.749 --> 00:01:28.530
+The rule learned from two hundred and forty months should
+
+00:01:28.530 --> 00:01:32.113
+explain only zero point one eight percent of new data.
+
+00:01:33.013 --> 00:01:34.447
+So make three piles.
+
+00:01:34.447 --> 00:01:36.312
+Fit the rule on the first.
+
+00:01:36.312 --> 00:01:38.679
+Compare your ideas on the second.
+
+00:01:38.679 --> 00:01:41.333
+Open the third only once, at the end.
+
+00:01:42.133 --> 00:01:43.864
+Why bother with one percent?
+
+00:01:43.864 --> 00:01:47.017
+Because it should not be compared with one hundred.
+
+00:01:47.017 --> 00:01:48.192
+It can be repeated.
+
+00:01:48.592 --> 00:01:54.375
+Use the true rule on twenty-five independent bets a month, three hundred a year.
+
+00:01:54.375 --> 00:01:58.061
+The expected Sharpe ratio is about one point seven.
+
+00:01:58.061 --> 00:02:02.326
+The pattern that no eye could see has become a rising line.
+
+00:02:03.226 --> 00:02:05.373
+Be suspicious of the opposite.
+
+00:02:05.373 --> 00:02:11.243
+In monthly forecasts, a rule that explains thirty percent is nearly always a leak.
+
+00:02:11.243 --> 00:02:14.106
+Some input already contained the answer.
+
+00:02:14.906 --> 00:02:17.469
+And all this assumes that the new data
+
+00:02:17.469 --> 00:02:20.031
+come from the same machine as the old.
+
+00:02:20.031 --> 00:02:22.122
+Markets change while you learn.
+
+00:02:22.122 --> 00:02:24.954
+A pattern that others find is traded away.
+
+00:02:25.854 --> 00:02:27.828
+Old data can choose a rule.
+
+00:02:27.828 --> 00:02:29.802
+Only new data can judge it.
+
+00:02:30.402 --> 00:02:35.053
+Now open the chapter, and change the number of observations yourself.
+

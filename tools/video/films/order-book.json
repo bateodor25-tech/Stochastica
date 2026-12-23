@@ -1,0 +1,77 @@
+{
+"title": "The limit order book",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"A news site says that a share trades at one hundred point zero one. You buy three thousand of them, and sell them back a second later. One hundred and sixty-nine dollars are missing. Where did they go?",
+0.4
+],
+[
+"You might suspect a fee. But nobody charged one. The mistake is to think that a share has one price.",
+0.4
+],
+[
+"In truth there are two queues. On one side, people wait to buy. On the other side, people wait to sell. Together, they are the limit order book.",
+0.8
+],
+[
+"The highest buying price is the best bid. The lowest selling price is the best ask. The gap between them is the spread, and the middle is the mid price.",
+0.4
+],
+[
+"A limit order joins a queue and waits. A market order does not wait. It takes what is already there, the best price first.",
+0.9
+],
+[
+"So follow your order for three thousand shares. At the best price, only seven hundred are waiting. You take them all.",
+0.4
+],
+[
+"Then six hundred, one cent higher. Then a thousand, another cent higher. The last seven hundred cost four cents more than the mid price.",
+0.4
+],
+[
+"Together, you paid seventy-seven dollars too much. This is slippage. It is the average price you pay, minus the mid price when you decided.",
+0.8
+],
+[
+"And the queues you emptied are gone. Your own order has pushed the price up. That is price impact. Selling back costs another ninety-two dollars.",
+0.9
+],
+[
+"The money went to the people whose offers were waiting. That looks easy. So why does nobody offer a better price, and take the business?",
+0.4
+],
+[
+"Because some traders know more than they do. Suppose a share will be worth ninety-nine or one hundred and one, and one trader in five knows which.",
+0.4
+],
+[
+"If somebody buys, good news becomes more likely. So a dealer must ask one hundred point two, and bid ninety-nine point eight. The spread is the toll that everybody pays for the few who know.",
+0.9
+],
+[
+"What about very large orders, spread over hours? There the cost bends. Four times the size has roughly twice the impact.",
+0.8
+],
+[
+"But this book is a photograph. Real books refill within moments, hide part of their size, and pull their orders when they see you coming.",
+0.8
+],
+[
+"And never test a strategy at the mid price. A signal that earns three basis points per round trip loses money if the spread is four.",
+0.9
+],
+[
+"There is no single price. There is a queue, and you pay to skip it.",
+0.6
+],
+[
+"Now open the chapter, and send an order into the book yourself.",
+2.2
+]
+]
+}

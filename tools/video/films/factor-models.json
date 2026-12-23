@@ -1,0 +1,81 @@
+{
+"title": "Factor models",
+"poster": [
+9,
+0.95
+],
+"lines": [
+[
+"You want to build a portfolio from five hundred stocks. To know its risk, you must know how every pair of them moves together. How many pairs is that?",
+0.4
+],
+[
+"Almost one hundred and twenty-five thousand. The obvious idea is to estimate them all from past returns.",
+0.4
+],
+[
+"But ten years of monthly data give you only sixty thousand numbers. There are twice as many unknowns as observations. What comes out is mostly noise.",
+0.9
+],
+[
+"The way out is an idea about the world. Stocks move together for reasons. If there are only a few reasons, there are only a few things to estimate.",
+0.8
+],
+[
+"So write every return as a sum. A few common factors, each multiplied by how strongly the stock responds to it, plus a private part for this stock alone.",
+0.5
+],
+[
+"That response is called an exposure. And the private parts are assumed to have nothing to do with each other.",
+0.4
+],
+[
+"Count again. With three factors, five hundred stocks need about two thousand numbers, in place of one hundred and twenty-five thousand.",
+0.9
+],
+[
+"Take a portfolio of twenty stocks. Its market exposure is one. It leans a little towards small companies, and a little towards cheap ones, which is called value.",
+0.4
+],
+[
+"Where does its risk come from? The market gives seventy-six percent. Size gives nine, value gives two, and the twenty companies themselves give thirteen.",
+0.4
+],
+[
+"Look at value. Its exposure is larger than the one to size, and it adds much less risk, because value tends to do well when the market does badly.",
+0.8
+],
+[
+"Now hold more stocks. The private part averages out. The factor part stays where it was. You cannot diversify away what all stocks share.",
+0.9
+],
+[
+"Such a risk should be paid. In our example, the market pays six percent a year above cash, and the two tilts add two point three.",
+0.4
+],
+[
+"So a manager who holds small, cheap companies can beat the market without choosing a single stock well. Only what is left after the factors can be skill.",
+0.8
+],
+[
+"But the model is only as good as its list. If a common force is missing, it hides in the private parts of many stocks, and the model calls it harmless.",
+0.35
+],
+[
+"In August two thousand seven, many quantitative funds learned that their crowded positions were themselves a factor.",
+0.8
+],
+[
+"And a longer list is not safer. If you test three hundred useless ideas, about fifteen will look significant.",
+0.9
+],
+[
+"Do not count your stocks. Count the reasons they have to fall together.",
+0.6
+],
+[
+"Now open the chapter, and change the exposures yourself.",
+2.2
+]
+]
+}

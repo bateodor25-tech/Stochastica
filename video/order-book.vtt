@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:05.060
+A news site says that a share trades at one hundred point zero one.
+
+00:00:05.060 --> 00:00:09.355
+You buy three thousand of them, and sell them back a second later.
+
+00:00:09.355 --> 00:00:12.414
+One hundred and sixty-nine dollars are missing.
+
+00:00:12.414 --> 00:00:13.585
+Where did they go?
+
+00:00:13.985 --> 00:00:15.683
+You might suspect a fee.
+
+00:00:15.683 --> 00:00:17.310
+But nobody charged one.
+
+00:00:17.310 --> 00:00:20.919
+The mistake is to think that a share has one price.
+
+00:00:21.319 --> 00:00:23.339
+In truth there are two queues.
+
+00:00:23.339 --> 00:00:25.493
+On one side, people wait to buy.
+
+00:00:25.493 --> 00:00:28.119
+On the other side, people wait to sell.
+
+00:00:28.119 --> 00:00:30.812
+Together, they are the limit order book.
+
+00:00:31.612 --> 00:00:34.358
+The highest buying price is the best bid.
+
+00:00:34.358 --> 00:00:37.105
+The lowest selling price is the best ask.
+
+00:00:37.105 --> 00:00:41.660
+The gap between them is the spread, and the middle is the mid price.
+
+00:00:42.060 --> 00:00:44.654
+A limit order joins a queue and waits.
+
+00:00:44.654 --> 00:00:46.634
+A market order does not wait.
+
+00:00:46.634 --> 00:00:50.252
+It takes what is already there, the best price first.
+
+00:00:51.152 --> 00:00:54.336
+So follow your order for three thousand shares.
+
+00:00:54.336 --> 00:00:57.723
+At the best price, only seven hundred are waiting.
+
+00:00:57.723 --> 00:00:58.942
+You take them all.
+
+00:00:59.342 --> 00:01:01.652
+Then six hundred, one cent higher.
+
+00:01:01.652 --> 00:01:04.165
+Then a thousand, another cent higher.
+
+00:01:04.165 --> 00:01:08.445
+The last seven hundred cost four cents more than the mid price.
+
+00:01:08.845 --> 00:01:12.271
+Together, you paid seventy-seven dollars too much.
+
+00:01:12.271 --> 00:01:13.435
+This is slippage.
+
+00:01:13.435 --> 00:01:18.231
+It is the average price you pay, minus the mid price when you decided.
+
+00:01:19.031 --> 00:01:21.513
+And the queues you emptied are gone.
+
+00:01:21.513 --> 00:01:24.203
+Your own order has pushed the price up.
+
+00:01:24.203 --> 00:01:25.651
+That is price impact.
+
+00:01:25.651 --> 00:01:28.823
+Selling back costs another ninety-two dollars.
+
+00:01:29.724 --> 00:01:33.071
+The money went to the people whose offers were waiting.
+
+00:01:33.071 --> 00:01:34.044
+That looks easy.
+
+00:01:34.044 --> 00:01:37.878
+So why does nobody offer a better price, and take the business?
+
+00:01:38.278 --> 00:01:41.198
+Because some traders know more than they do.
+
+00:01:41.198 --> 00:01:44.384
+Suppose a share will be worth ninety-nine or one
+
+00:01:44.384 --> 00:01:47.835
+hundred and one, and one trader in five knows which.
+
+00:01:48.235 --> 00:01:51.612
+If somebody buys, good news becomes more likely.
+
+00:01:51.612 --> 00:01:56.959
+So a dealer must ask one hundred point two, and bid ninety-nine point eight.
+
+00:01:56.959 --> 00:02:01.462
+The spread is the toll that everybody pays for the few who know.
+
+00:02:02.362 --> 00:02:05.753
+What about very large orders, spread over hours?
+
+00:02:05.753 --> 00:02:07.237
+There the cost bends.
+
+00:02:07.237 --> 00:02:10.699
+Four times the size has roughly twice the impact.
+
+00:02:11.499 --> 00:02:13.432
+But this book is a photograph.
+
+00:02:13.432 --> 00:02:16.782
+Real books refill within moments, hide part of their
+
+00:02:16.782 --> 00:02:20.196
+size, and pull their orders when they see you coming.
+
+00:02:20.996 --> 00:02:23.932
+And never test a strategy at the mid price.
+
+00:02:23.932 --> 00:02:26.799
+A signal that earns three basis points per
+
+00:02:26.799 --> 00:02:29.871
+round trip loses money if the spread is four.
+
+00:02:30.771 --> 00:02:32.266
+There is no single price.
+
+00:02:32.266 --> 00:02:34.718
+There is a queue, and you pay to skip it.
+
+00:02:35.318 --> 00:02:39.358
+Now open the chapter, and send an order into the book yourself.
+

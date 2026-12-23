@@ -1,0 +1,73 @@
+{
+"title": "Estimating a covariance matrix",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"You want the safest mix of fifty shares. You take eighty days of returns, and let the computer find it. It promises a risk of six point six percent a year.",
+0.4
+],
+[
+"You buy it, and it moves by nearly twenty percent a year. No crash happened, and nothing in the formula was wrong. So what was?",
+0.8
+],
+[
+"To find the mix, you need every variance and every covariance. With fifty shares, that is one thousand two hundred and seventy-five numbers, estimated from only four thousand.",
+0.4
+],
+[
+"Each single number is a decent estimate. The trouble starts when a computer uses all of them together.",
+0.8
+],
+[
+"Imagine a world of pure noise. Every share has a true variance of one, and no share is linked to another. Now measure it with eighty days. The eigenvalues, which are the risks of special mixes, should all be one. They spread from almost zero to about three.",
+0.4
+],
+[
+"Noise alone draws this shape, with sharp edges. It depends only on the number of shares for each day of data.",
+0.9
+],
+[
+"Then the optimiser arrives. It puts most of its money on the smallest risks. And those are precisely the ones that came out too small by luck.",
+0.8
+],
+[
+"So the promise is too low, and the reality is too high. The best possible risk was eleven point one percent. The computer promised six point six, and delivered nineteen point eight.",
+0.9
+],
+[
+"The cure sounds strange. Mix the matrix with a very plain one, in which all shares are equal and nothing is linked. This is called shrinkage.",
+0.4
+],
+[
+"Every eigenvalue is pulled towards the average. The matrix becomes a little wrong everywhere, and far less dangerous where it matters.",
+0.8
+],
+[
+"How hard should you pull? Compare the noise of the sample with the error of the plain matrix. Both can be read from the data.",
+0.4
+],
+[
+"Here the answer is twenty percent. The true risk falls from nineteen point eight to thirteen point six.",
+0.9
+],
+[
+"Will more data fix it? Only if it means more days for each share. Eighty weekly returns are no better than eighty daily ones.",
+0.8
+],
+[
+"And shrinkage cures noise. It does not cure change. If correlations jump in a crisis, a good estimate of the calm past is precisely wrong.",
+0.8
+],
+[
+"Never judge a risk model by the risk it promises.",
+0.6
+],
+[
+"Now open the chapter, and move the shrinkage yourself.",
+2.2
+]
+]
+}

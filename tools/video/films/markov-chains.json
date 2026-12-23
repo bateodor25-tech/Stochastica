@@ -1,0 +1,18 @@
+{"title":"Markov chains","poster":[8,0.95],"lines":[
+["Today, the market is in a storm. What is the chance that it will be calm in ten days?",0.4],
+["The tempting answer comes from history. About seventy-seven percent of all days are calm. So you say, seventy-seven percent.",0.8],
+["But that forgets something. Moods are sticky. Calm days follow calm days for months, and then a storm breaks out and lasts for weeks.",0.8],
+["A Markov chain turns this into one simple rule. Tomorrow depends on today, and on nothing before it.",0.8],
+["So we need only two numbers. After a calm day, the next day is calm with a probability of ninety-eight point five percent. After a stormy day, the storm goes on with a probability of ninety-five percent.",0.9],
+["Now start in the storm, and follow the chance of calm. Tomorrow, it is only five percent. Then it climbs, a little every day.",0.4],
+["After ten days, it is about thirty-eight percent. The storm is still the better guess.",0.9],
+["There is a pattern here. The gap to the long-run share shrinks by the same factor every day. Here the factor is zero point nine three five, so half of the gap is gone after about ten days.",0.4],
+["Start on a calm day instead. The forecast comes down, and it meets the same line. In the long run, the chain forgets where it began.",0.9],
+["The same two numbers tell you how long a mood lasts. An average calm spell is sixty-seven days. An average storm is twenty.",0.8],
+["And here is a surprise. A storm that has raged for a month is no closer to its end than a new one. In this model, moods do not grow old.",0.9],
+["Storms are the smaller part of the calendar, but they matter. They fill twenty-three percent of the days, and they cause seventy-one percent of the variance.",0.9],
+["Now be careful with the long-run number. The probability settles, but the market keeps jumping. Seventy-seven percent describes many days. It does not describe tomorrow.",0.8],
+["And in real life, nobody tells you which mood you are in. You see only prices. You have to infer the mood, and by the time you are almost sure, part of the move is over.",0.9],
+["So first ask where you are today. Then let the memory fade.",0.6],
+["Now open the chapter, and stretch the storms yourself.",2.2]
+]}

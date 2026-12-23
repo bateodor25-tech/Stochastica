@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.835
+The gap between two related stocks has jumped.
+
+00:00:03.835 --> 00:00:05.062
+Will it come back?
+
+00:00:05.062 --> 00:00:05.948
+And how fast?
+
+00:00:06.748 --> 00:00:10.174
+Until now, the order of the data did not matter.
+
+00:00:10.174 --> 00:00:13.958
+Shuffle ten independent returns, and nothing is lost.
+
+00:00:13.958 --> 00:00:19.097
+But here, today is close to yesterday, and the order is the whole story.
+
+00:00:19.997 --> 00:00:22.321
+The simplest memory works like this.
+
+00:00:22.321 --> 00:00:26.389
+Each day keeps a fraction of yesterday, and adds a fresh shock.
+
+00:00:26.389 --> 00:00:28.972
+Let us say that it keeps ninety percent.
+
+00:00:29.772 --> 00:00:31.003
+Follow one shock.
+
+00:00:31.003 --> 00:00:33.756
+It fades by the same factor every day.
+
+00:00:33.756 --> 00:00:37.015
+After six point six days, half of it is gone.
+
+00:00:37.015 --> 00:00:39.116
+That is called the half-life.
+
+00:00:39.566 --> 00:00:43.363
+The correlation with the past fades in the same way.
+
+00:00:43.363 --> 00:00:46.796
+It is zero point nine after one day, zero point
+
+00:00:46.796 --> 00:00:50.958
+eight one after two, and zero point three five after ten.
+
+00:00:51.858 --> 00:00:53.002
+Back to our gap.
+
+00:00:53.002 --> 00:00:55.289
+Suppose it stands at four today.
+
+00:00:55.289 --> 00:00:58.506
+In five days, we expect about two point four.
+
+00:00:58.906 --> 00:01:03.275
+But the likely range runs from minus one point three to six.
+
+00:01:03.275 --> 00:01:06.334
+Mean reversion is a tilt, never a promise.
+
+00:01:07.134 --> 00:01:08.398
+Memory has a cost.
+
+00:01:08.398 --> 00:01:11.137
+Each day partly repeats the one before.
+
+00:01:11.137 --> 00:01:14.297
+So a year of two hundred and fifty days tells
+
+00:01:14.297 --> 00:01:18.440
+you as much about the average as thirteen independent days.
+
+00:01:19.240 --> 00:01:20.827
+Now turn the memory up.
+
+00:01:20.827 --> 00:01:24.899
+At ninety-eight percent, the half-life is thirty-four days.
+
+00:01:24.899 --> 00:01:27.729
+At ninety-nine percent, it is sixty-nine.
+
+00:01:28.129 --> 00:01:31.422
+And at one hundred percent, the pull disappears.
+
+00:01:31.422 --> 00:01:33.205
+Every shock stays forever.
+
+00:01:33.205 --> 00:01:36.978
+This is a random walk, and it has no home to return to.
+
+00:01:37.878 --> 00:01:39.029
+Here is the trap.
+
+00:01:39.029 --> 00:01:41.671
+Take two random walks that have nothing
+
+00:01:41.671 --> 00:01:44.380
+to do with each other, and compare them.
+
+00:01:44.380 --> 00:01:47.901
+In eighty-five percent of our simulations, the usual
+
+00:01:47.901 --> 00:01:50.678
+test sees a relation that does not exist.
+
+00:01:51.478 --> 00:01:54.383
+The cure is to look at the daily changes.
+
+00:01:54.383 --> 00:01:57.785
+The change of a random walk is pure noise again.
+
+00:01:57.785 --> 00:02:01.824
+This is the deeper reason why finance works with returns.
+
+00:02:02.624 --> 00:02:04.855
+So test for a random walk first.
+
+00:02:04.855 --> 00:02:06.319
+But the test is weak.
+
+00:02:06.319 --> 00:02:10.502
+With one year of data, and a memory of ninety-eight percent,
+
+00:02:10.502 --> 00:02:14.267
+it recognises the pull in about one case out of eight.
+
+00:02:14.267 --> 00:02:19.008
+And a gap that came back for years can stop doing so without notice.
+
+00:02:19.908 --> 00:02:22.234
+Ask whether the series has a home.
+
+00:02:22.234 --> 00:02:24.218
+Then ask how fast it returns.
+
+00:02:24.818 --> 00:02:28.295
+Now open the chapter, and turn the memory up yourself.
+

@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.821
+Today, the market is in a storm.
+
+00:00:02.821 --> 00:00:06.268
+What is the chance that it will be calm in ten days?
+
+00:00:06.668 --> 00:00:09.378
+The tempting answer comes from history.
+
+00:00:09.378 --> 00:00:12.783
+About seventy-seven percent of all days are calm.
+
+00:00:12.783 --> 00:00:15.146
+So you say, seventy-seven percent.
+
+00:00:15.947 --> 00:00:17.772
+But that forgets something.
+
+00:00:17.772 --> 00:00:18.922
+Moods are sticky.
+
+00:00:18.922 --> 00:00:21.761
+Calm days follow calm days for months, and
+
+00:00:21.761 --> 00:00:24.736
+then a storm breaks out and lasts for weeks.
+
+00:00:25.536 --> 00:00:28.963
+A Markov chain turns this into one simple rule.
+
+00:00:28.963 --> 00:00:32.755
+Tomorrow depends on today, and on nothing before it.
+
+00:00:33.555 --> 00:00:35.511
+So we need only two numbers.
+
+00:00:35.511 --> 00:00:37.816
+After a calm day, the next day is
+
+00:00:37.816 --> 00:00:41.938
+calm with a probability of ninety-eight point five percent.
+
+00:00:41.938 --> 00:00:47.527
+After a stormy day, the storm goes on with a probability of ninety-five percent.
+
+00:00:48.427 --> 00:00:52.068
+Now start in the storm, and follow the chance of calm.
+
+00:00:52.068 --> 00:00:54.360
+Tomorrow, it is only five percent.
+
+00:00:54.360 --> 00:00:56.720
+Then it climbs, a little every day.
+
+00:00:57.120 --> 00:01:00.268
+After ten days, it is about thirty-eight percent.
+
+00:01:00.268 --> 00:01:02.581
+The storm is still the better guess.
+
+00:01:03.481 --> 00:01:05.155
+There is a pattern here.
+
+00:01:05.155 --> 00:01:09.830
+The gap to the long-run share shrinks by the same factor every day.
+
+00:01:09.830 --> 00:01:13.248
+Here the factor is zero point nine three five, so
+
+00:01:13.248 --> 00:01:16.388
+half of the gap is gone after about ten days.
+
+00:01:16.788 --> 00:01:18.709
+Start on a calm day instead.
+
+00:01:18.709 --> 00:01:22.275
+The forecast comes down, and it meets the same line.
+
+00:01:22.275 --> 00:01:25.705
+In the long run, the chain forgets where it began.
+
+00:01:26.605 --> 00:01:30.281
+The same two numbers tell you how long a mood lasts.
+
+00:01:30.281 --> 00:01:33.249
+An average calm spell is sixty-seven days.
+
+00:01:33.249 --> 00:01:35.158
+An average storm is twenty.
+
+00:01:35.958 --> 00:01:37.640
+And here is a surprise.
+
+00:01:37.640 --> 00:01:40.347
+A storm that has raged for a month is
+
+00:01:40.347 --> 00:01:42.980
+no closer to its end than a new one.
+
+00:01:42.980 --> 00:01:45.686
+In this model, moods do not grow old.
+
+00:01:46.586 --> 00:01:50.364
+Storms are the smaller part of the calendar, but they matter.
+
+00:01:50.364 --> 00:01:53.027
+They fill twenty-three percent of the days,
+
+00:01:53.027 --> 00:01:56.186
+and they cause seventy-one percent of the variance.
+
+00:01:57.086 --> 00:01:59.857
+Now be careful with the long-run number.
+
+00:01:59.857 --> 00:02:03.597
+The probability settles, but the market keeps jumping.
+
+00:02:03.597 --> 00:02:06.507
+Seventy-seven percent describes many days.
+
+00:02:06.507 --> 00:02:08.585
+It does not describe tomorrow.
+
+00:02:09.385 --> 00:02:13.333
+And in real life, nobody tells you which mood you are in.
+
+00:02:13.333 --> 00:02:14.718
+You see only prices.
+
+00:02:14.718 --> 00:02:17.697
+You have to infer the mood, and by the time
+
+00:02:17.697 --> 00:02:20.883
+you are almost sure, part of the move is over.
+
+00:02:21.783 --> 00:02:24.053
+So first ask where you are today.
+
+00:02:24.053 --> 00:02:25.772
+Then let the memory fade.
+
+00:02:26.372 --> 00:02:29.862
+Now open the chapter, and stretch the storms yourself.
+

@@ -1,0 +1,69 @@
+{
+"title": "Time series and autocorrelation",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"The gap between two related stocks has jumped. Will it come back? And how fast?",
+0.8
+],
+[
+"Until now, the order of the data did not matter. Shuffle ten independent returns, and nothing is lost. But here, today is close to yesterday, and the order is the whole story.",
+0.9
+],
+[
+"The simplest memory works like this. Each day keeps a fraction of yesterday, and adds a fresh shock. Let us say that it keeps ninety percent.",
+0.8
+],
+[
+"Follow one shock. It fades by the same factor every day. After six point six days, half of it is gone. That is called the half-life.",
+0.45
+],
+[
+"The correlation with the past fades in the same way. It is zero point nine after one day, zero point eight one after two, and zero point three five after ten.",
+0.9
+],
+[
+"Back to our gap. Suppose it stands at four today. In five days, we expect about two point four.",
+0.4
+],
+[
+"But the likely range runs from minus one point three to six. Mean reversion is a tilt, never a promise.",
+0.8
+],
+[
+"Memory has a cost. Each day partly repeats the one before. So a year of two hundred and fifty days tells you as much about the average as thirteen independent days.",
+0.8
+],
+[
+"Now turn the memory up. At ninety-eight percent, the half-life is thirty-four days. At ninety-nine percent, it is sixty-nine.",
+0.4
+],
+[
+"And at one hundred percent, the pull disappears. Every shock stays forever. This is a random walk, and it has no home to return to.",
+0.9
+],
+[
+"Here is the trap. Take two random walks that have nothing to do with each other, and compare them. In eighty-five percent of our simulations, the usual test sees a relation that does not exist.",
+0.8
+],
+[
+"The cure is to look at the daily changes. The change of a random walk is pure noise again. This is the deeper reason why finance works with returns.",
+0.8
+],
+[
+"So test for a random walk first. But the test is weak. With one year of data, and a memory of ninety-eight percent, it recognises the pull in about one case out of eight. And a gap that came back for years can stop doing so without notice.",
+0.9
+],
+[
+"Ask whether the series has a home. Then ask how fast it returns.",
+0.6
+],
+[
+"Now open the chapter, and turn the memory up yourself.",
+2.2
+]
+]
+}

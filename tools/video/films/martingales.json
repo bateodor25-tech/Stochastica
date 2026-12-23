@@ -1,0 +1,19 @@
+{"title":"Martingales","poster":[4,0.95],"lines":[
+["A friend has a system for a fair coin. Stake one. If you lose, stake two, then four, and keep doubling until you win.",0.4],
+["The first win repays every loss, and leaves a profit of exactly one. A win must come sooner or later. So this looks like free money.",0.8],
+["Now four thousand players try it for an evening. Each one brings sixty-three, and plays fifty rounds.",0.4],
+["About sixty-seven percent of them go home ahead. So the system works on most evenings.",0.4],
+["But look at the average of all the players. One bad run takes back all the small wins, and the average stays close to zero.",0.9],
+["Here is why. With sixty-three in your pocket, you can lose six bets in a row. Then the money is gone.",0.4],
+["So each time, you win one with a probability of ninety-eight point four percent. Otherwise, you lose all sixty-three. The two sides balance exactly.",0.8],
+["More money does not help. The disaster becomes rarer, and larger, in the same proportion.",0.9],
+["A fair game has a name. It is called a martingale. The best forecast of your fortune is the fortune you have now.",0.8],
+["Now choose any system you like, but fix each stake before the round is played. Each round is fair, whatever you stake. And a sum of fair rounds is fair.",0.4],
+["So a system can change the shape of the results. It can never move the average.",0.9],
+["What about stopping at a clever moment? You bring thirty-one, and you go home when you are five ahead. Eighty-six percent of the players leave happy. The others lose everything, and the average is zero again.",0.9],
+["At a roulette table, the game is against you. Every hundred that you stake costs two point seven on average. The system only changes how much you stake.",0.9],
+["So where does the free money fail? It fails at the words, for certain. They need infinite wealth and infinite time.",0.5],
+["And doubling is not the only strategy that wins most of the time. A win rate says nothing, until you know the size of the losses.",0.9],
+["Do not ask how often it wins. Ask what the losses cost.",0.6],
+["Now open the chapter, and try to beat the fair coin yourself.",2.2]
+]}

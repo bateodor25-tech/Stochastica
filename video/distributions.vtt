@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.895
+A bank has fifty loans, and each
+
+00:00:02.895 --> 00:00:05.844
+one defaults with a chance of four percent.
+
+00:00:05.844 --> 00:00:09.136
+How likely is it that five or more of them fail?
+
+00:00:09.536 --> 00:00:12.369
+You could collect data and draw a histogram.
+
+00:00:12.369 --> 00:00:14.817
+But data are short, and the rare cases
+
+00:00:14.817 --> 00:00:17.328
+that you fear most are missing from it.
+
+00:00:18.228 --> 00:00:20.989
+A distribution fills the gap with a story.
+
+00:00:20.989 --> 00:00:24.474
+If you know how a number comes about, the mathematics
+
+00:00:24.474 --> 00:00:28.221
+gives you its shape, even the parts that nobody has seen.
+
+00:00:28.571 --> 00:00:31.510
+Four stories lead to most of these shapes.
+
+00:00:31.510 --> 00:00:34.519
+They are count, wait, add up, and multiply.
+
+00:00:35.419 --> 00:00:36.365
+First, count.
+
+00:00:36.365 --> 00:00:39.492
+If the loans are independent, the number of
+
+00:00:39.492 --> 00:00:42.765
+defaults is binomial, and the average is two.
+
+00:00:42.765 --> 00:00:46.475
+No default at all has a chance of thirteen percent.
+
+00:00:46.475 --> 00:00:49.093
+Five or more has about five percent.
+
+00:00:49.493 --> 00:00:54.648
+When there are many tries and tiny chances, the average alone is enough.
+
+00:00:54.648 --> 00:00:59.445
+That is the Poisson shape, and for our loans it lies almost on top.
+
+00:01:00.245 --> 00:01:01.115
+Second, wait.
+
+00:01:01.115 --> 00:01:06.002
+If orders arrive at three per minute, the average wait is twenty seconds.
+
+00:01:06.002 --> 00:01:09.952
+The chance of waiting longer than a minute is five percent.
+
+00:01:10.352 --> 00:01:11.964
+This shape has no memory.
+
+00:01:11.964 --> 00:01:15.831
+If you have already waited for a while, nothing has changed.
+
+00:01:15.831 --> 00:01:18.732
+The time ahead of you looks exactly the same.
+
+00:01:19.632 --> 00:01:20.640
+Third, add up.
+
+00:01:20.640 --> 00:01:24.313
+A sum of many small effects takes the normal shape.
+
+00:01:24.313 --> 00:01:27.697
+About sixty-eight percent of it lies within one
+
+00:01:27.697 --> 00:01:32.090
+standard deviation, and about ninety-five percent within two.
+
+00:01:32.890 --> 00:01:34.099
+Fourth, multiply.
+
+00:01:34.099 --> 00:01:37.797
+Prices move by percentages, so a price is a product.
+
+00:01:37.797 --> 00:01:42.064
+It can never be negative, and its long tail is on the right.
+
+00:01:42.464 --> 00:01:45.455
+That tail pulls the average above the middle.
+
+00:01:45.455 --> 00:01:48.113
+More than half of all outcomes lie below
+
+00:01:48.113 --> 00:01:51.104
+it, so the average is not the typical result.
+
+00:01:52.004 --> 00:01:56.779
+And when the spread itself is uncertain, large values come more often.
+
+00:01:56.779 --> 00:01:58.279
+This is the Student t.
+
+00:01:58.279 --> 00:02:03.054
+It looks like the normal in the middle, but its tails are far heavier.
+
+00:02:03.954 --> 00:02:06.535
+The formula is never the weak part.
+
+00:02:06.535 --> 00:02:07.493
+The story is.
+
+00:02:07.493 --> 00:02:11.549
+Our binomial assumed that the loans fail independently.
+
+00:02:11.949 --> 00:02:15.512
+In a recession, all default chances rise together.
+
+00:02:15.512 --> 00:02:18.362
+The average may still be two, but ten or
+
+00:02:18.362 --> 00:02:22.637
+more defaults become far more likely than the binomial says.
+
+00:02:23.537 --> 00:02:25.409
+So ask for the story first.
+
+00:02:25.409 --> 00:02:28.807
+Does the number count, wait, add up, or multiply?
+
+00:02:29.407 --> 00:02:33.132
+Now open the chapter, and try all eight shapes yourself.
+

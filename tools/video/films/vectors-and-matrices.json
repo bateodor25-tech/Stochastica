@@ -1,0 +1,19 @@
+{"title":"Vectors and matrices","poster":[6, 0.33],"lines":[
+["An option pays zero point two if a stock goes up, and nothing if it falls. What should it cost today?", 0.4],
+["The obvious answer is that it depends on the chance that the stock goes up. It does not. A small table of numbers shows why.", 0.9],
+["A vector is an ordered list of numbers, such as weights or returns. Multiply two of them entry by entry, add up, and you have the return of a portfolio. This is the dot product.", 0.4],
+["With weights of about seventy-four and twenty-six percent, and returns of four and ten percent, it is about five point six percent.", 0.8],
+["A matrix is a table of numbers, and it moves the whole plane at once. Straight lines stay straight, and parallel lines stay parallel.", 0.4],
+["The first column shows where one side of the unit square lands, and the second column shows the other side.", 0.4],
+["The area of the new shape is the determinant, here two point five. But if both columns point the same way, the plane collapses onto a line. The area is zero. Nothing can undo that.", 0.9],
+["Now each column is an asset, and each row a possible future. The matrix times your holdings gives your payoff in every future.", 0.4],
+["That payoff is a mix of the columns. To hit a target, you stretch the two arrows and join them, until they end there.", 0.9],
+["Our stock costs one today, and tomorrow it is worth one point two or zero point eight. A bond costs zero point nine seven, and pays one in both cases.", 0.4],
+["That gives two equations. The solution is half a share, with zero point four of face value borrowed.", 0.4],
+["In both futures, this pays exactly what the option pays. It costs zero point one one two, so the option must cost the same. Nobody asked for the chance that the stock goes up.", 0.9],
+["The same language writes the risk of five hundred stocks in one line. Weights, times covariances, times weights again.", 0.8],
+["But be careful when two columns are almost equal. For a target of one and one, you need about half a unit of each. Move the target by two percent, and you need two and a half of one, and minus one and a half of the other.", 0.4],
+["The determinant is close to zero, and dividing by it multiplies every small error by fifty.", 0.9],
+["So read a matrix by its columns, and beware when two of them look alike.", 0.6],
+["Now open the chapter, and move the four numbers of the matrix yourself.", 2.2]
+]}

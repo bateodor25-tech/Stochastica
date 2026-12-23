@@ -1,0 +1,73 @@
+{
+"title": "Learning from data",
+"poster": [
+10,
+0.95
+],
+"lines": [
+[
+"Here are two hundred and forty months. For each one you see a signal, and the return that followed. Somewhere in this cloud, there is a real pattern. Can you see it?",
+0.4
+],
+[
+"Nobody can. It explains one percent of what happens. And yet, used well, it is worth a lot of money.",
+0.8
+],
+[
+"For returns, we have no law of nature. We have a list of examples. What was known, and what happened next. Supervised learning turns the list into a rule.",
+0.4
+],
+[
+"It needs a family of rules, a price for mistakes, and a search. The computer picks the rule whose average mistake on the examples is smallest.",
+0.8
+],
+[
+"That price decides what you learn. Take five months. One lost twenty percent. The others gained one, two, three and four.",
+0.4
+],
+[
+"If mistakes are squared, the best single guess is the mean, minus two percent. If only their size counts, it is the median, plus two. That sounds cheerful, although anyone who held this asset lost money.",
+0.9
+],
+[
+"Now the obvious idea. A rule with small mistakes on old data must be a good rule.",
+0.4
+],
+[
+"But you chose it because its mistakes were small, and part of that was luck. Another sample gives another rule. Every number you fit costs about one over the number of observations.",
+0.4
+],
+[
+"In our example, a perfect rule explains one percent. The rule learned from two hundred and forty months should explain only zero point one eight percent of new data.",
+0.9
+],
+[
+"So make three piles. Fit the rule on the first. Compare your ideas on the second. Open the third only once, at the end.",
+0.8
+],
+[
+"Why bother with one percent? Because it should not be compared with one hundred. It can be repeated.",
+0.4
+],
+[
+"Use the true rule on twenty-five independent bets a month, three hundred a year. The expected Sharpe ratio is about one point seven. The pattern that no eye could see has become a rising line.",
+0.9
+],
+[
+"Be suspicious of the opposite. In monthly forecasts, a rule that explains thirty percent is nearly always a leak. Some input already contained the answer.",
+0.8
+],
+[
+"And all this assumes that the new data come from the same machine as the old. Markets change while you learn. A pattern that others find is traded away.",
+0.9
+],
+[
+"Old data can choose a rule. Only new data can judge it.",
+0.6
+],
+[
+"Now open the chapter, and change the number of observations yourself.",
+2.2
+]
+]
+}

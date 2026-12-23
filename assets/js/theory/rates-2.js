@@ -192,7 +192,7 @@ $$TV_n=\frac{c_{n+1}}{r-h}=\frac{E_{n+1}(1-h/z)}{r-h}$$
 <table><tr><th>Value of the share</th><th>$h=2\%$</th><th>$h=3\%$</th><th>$h=4\%$</th></tr>
 <tr><td>$r=8\%$</td><td>93.3</td><td>99.9</td><td>109.9</td></tr>
 <tr><td>$r=9\%$</td><td>77.9</td><td>81.3</td><td>86.1</td></tr>
-<tr><td>$r=10\%$</td><td>66.4</td><td>68.1</td><td>70.2</td></tr></table>
+<tr><td>$r=10\%$</td><td>66.4</td><td>68.0</td><td>70.2</td></tr></table>
 <p>All nine cells use the same five-year forecast. They range from 66 to 110, and an honest person could defend any of them. Always publish the table together with the number. Notice that $h$ matters less than Gordon’s formula alone suggests, because faster growth now has to be paid for with reinvestment. A model that raises $h$ and leaves the reinvestment unchanged gives growth away for free.</p>
 
 <h3>Reverse DCF: what does the price assume?</h3>

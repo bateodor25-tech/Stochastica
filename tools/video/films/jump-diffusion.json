@@ -1,0 +1,18 @@
+{"title":"Jump diffusion","poster":[11,0.95],"lines":[
+["Think of a fall of five daily standard deviations. The smooth model says that it comes once in about fourteen thousand years.",0.4],
+["Real shares do it regularly. It usually happens overnight, when a company reports or a government falls.",0.8],
+["You could make the volatility larger. But then every ordinary day becomes larger as well, so that does not help.",0.8],
+["We need a second kind of randomness, which is rare, sudden and big. Merton's model adds such jumps to the smooth noise.",0.8],
+["First we need a clock that rings at random. Say that it rings three times a year on average. Then the chance of at least one jump in a month is about twenty-two percent.",0.4],
+["This clock has no memory. After ten quiet years, a jump is exactly as likely next week as it was on the first day. Nothing is ever due.",0.8],
+["When the clock rings, the price jumps, here by minus eight percent on average. Between the jumps, you see only the usual noise.",0.9],
+["Now compare it with a bell curve of the same total volatility. With jumps, the peak is sharper, and the left tail is much fatter.",0.4],
+["Take a monthly fall of about twenty-two percent. The bell curve says once in three hundred and fifty-eight years. With jumps, it is once in fourteen.",0.9],
+["There is a second problem, and it matters even more. You hedge an option by trading a little as the price moves. But a jump skips the prices in between.",0.8],
+["Suppose you sell a call option for two point nine nine, and you hedge it with shares. If the share moves from one hundred to one hundred and one, you lose almost nothing.",0.4],
+["But one night the share gaps down by twenty. You keep the premium, and your shares lose ten point three. You are down seven point three one, more than twice the premium.",0.4],
+["If it gaps up by twenty, you lose as well, about six point seven. Hedging every second would not save you, because there is no moment to trade.",0.9],
+["And rare jumps can hide. If they come once in two years, then five years of data contain none at all with a probability of eight percent.",0.9],
+["A quiet year is not a safe year. The clock has just not rung.",0.6],
+["Now open the chapter, and make the jumps rarer and larger yourself.",2.2]
+]}

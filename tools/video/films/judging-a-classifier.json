@@ -1,0 +1,73 @@
+{
+"title": "Judging a classifier",
+"poster": [
+4,
+0.95
+],
+"lines": [
+[
+"Two reports lie on your desk. One model predicts defaults, and is eighty-seven percent accurate. The other one trades, and is right fifty-three percent of the time. Which one is better?",
+0.4
+],
+[
+"The obvious choice is the first. But only one firm in ten defaults. A model that never raises an alarm would be right ninety percent of the time.",
+0.8
+],
+[
+"So take the eighty-seven percent apart. Every firm gets a score. Above a threshold, the model raises an alarm.",
+0.4
+],
+[
+"Imagine ten thousand firms. One thousand of them default. The model catches two hundred and ninety-two, and misses the rest.",
+0.4
+],
+[
+"It also raises six hundred and one false alarms. So when the alarm sounds, it is right about one time in three. This is the precision.",
+0.8
+],
+[
+"Precision depends on the world you are in. Where only one firm in a hundred defaults, the same model, with the same threshold, is right four times in a hundred.",
+0.9
+],
+[
+"To judge the model, and not our choice of threshold, try them all. A lower threshold catches more defaults, and raises more false alarms. Together, they draw a curve.",
+0.4
+],
+[
+"The area under this curve has a simple meaning. Pick a firm that defaults, and a firm that does not. How often does the first one get the higher score?",
+0.4
+],
+[
+"Here, in seventy-five percent of all pairs. Guessing would give fifty.",
+0.9
+],
+[
+"But the right order is not enough. If you price loans, the probabilities must be honest too. Of all the cases where the model says seventy percent, about seventy percent should happen.",
+0.9
+],
+[
+"Now the second report. It trades once a day, and a win is as large as a loss. Before costs, fifty-three percent gives a Sharpe ratio of zero point nine five.",
+0.4
+],
+[
+"With costs of three percent of the average loss, half of that is gone. At six percent, nothing is left.",
+0.8
+],
+[
+"And a higher hit rate can be worse. Win sixty percent of the time, but only sixty cents for every dollar you lose, and you lose money.",
+0.9
+],
+[
+"All of this assumes that tomorrow looks like the test sample. In a crisis, the scores shift together, and the old threshold raises alarms everywhere or nowhere.",
+0.9
+],
+[
+"Do not ask how often a model is right. Ask what its mistakes cost.",
+0.6
+],
+[
+"Now open the chapter, and move the threshold yourself.",
+2.2
+]
+]
+}

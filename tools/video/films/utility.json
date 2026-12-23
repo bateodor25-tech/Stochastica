@@ -1,0 +1,17 @@
+{"title":"Utility and risk aversion","poster":[5,0.95],"lines":[
+["Somebody offers you a coin flip. Heads, your wealth grows by fifty percent. Tails, it shrinks by thirty percent. Would you accept?",0.4],
+["The average result is a gain of ten percent, so it looks like an easy yes. Yet most people refuse. Are they wrong?",0.85],
+["They are right. The average counts money. A person counts what the money does. And an extra thousand does more for a poor person than for a rich one.",0.8],
+["So draw a curve of satisfaction against wealth. It always rises, but each further euro helps a little less. The curve is called utility, and it bends downwards.",0.4],
+["Now put the bet on this curve. If you win, you climb a little. If you lose, you fall much further.",0.8],
+["The average satisfaction lies halfway between the two. Go across to the curve, and then down. There you find a sure amount that is exactly as good as the bet. It is called the certainty equivalent.",0.4],
+["With a risk aversion of three, it is about zero point nine. But you already have one. So the bet is worth less to you than doing nothing, and you refuse.",0.85],
+["The distance from the average down to this amount is what the risk costs you. In words, the cost is about half your risk aversion, times the variance of the bet.",0.85],
+["Here is the useful part. The gain grows with the size of the bet, but the cost grows with the square of its size. So stake only a tenth. You win five percent, or you lose three. Now the same person accepts.",0.4],
+["The bet was never bad. It was only too big.",0.85],
+["The same idea tells you how much to put into the stock market. Take the expected return above cash, and divide it by your risk aversion times the variance.",0.8],
+["Say the market returns five percent above cash, with a volatility of eighteen percent. With a risk aversion of three, your best share is about fifty-one percent. At twice that share, all the reward is gone.",0.85],
+["Two warnings. Nobody knows the expected return to within two points, and your best share moves with it. And real people do not follow this curve. They fear losses from where they stand now.",0.9],
+["So do not only ask whether a bet is good. Ask what size is good for you.",0.6],
+["Now open the chapter, and change the risk aversion yourself.",2.2]
+]}

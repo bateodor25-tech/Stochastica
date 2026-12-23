@@ -1,0 +1,19 @@
+{"title":"Markets and instruments","poster":[12,0.95],"lines":[
+["A share falls by a third. Then it recovers, and it ends the year forty-one percent higher. You bought it on the first day, and you lost about two thirds of your money. How is that possible?",0.4],
+["The obvious idea is that an investor only has to be right, and patient. With your own money, that is fair. It changes the moment you borrow.",0.8],
+["Start with the share itself. It is a small piece of a company. A dividend is never promised. And you can never lose more than the price you paid.",0.8],
+["On the screen you see one price. In the market there are two. The bid is what a buyer is waiting to pay. The ask is what a seller is waiting to receive.",0.35],
+["Buy a thousand shares at the ask, and sell them a second later at the bid. You have lost forty, although the price never moved.",0.85],
+["Now add a loan. You have ten thousand, and the broker lends you another ten thousand. You buy two hundred shares at one hundred each. Your leverage is two.",0.8],
+["Every move of the share now counts twice for you. If it falls by fifteen percent, you lose thirty percent of your own money.",0.8],
+["In words, you earn the return of the share, plus the borrowed part times the gap between that return and the interest rate.",0.4],
+["So a loan helps only when the share earns more than the loan costs. It adds no skill. It only changes the size of the bet.",0.85],
+["The broker wants to be safe, so there is a rule. Your own money must stay above a quarter of the position. Below that, you pay in, or you are sold out.",0.4],
+["When does that happen? The loan stays at ten thousand. At a price of about sixty-seven, only three thousand three hundred and thirty-three is yours. That is exactly a quarter.",0.4],
+["The share has lost a third. You have lost two thirds.",0.85],
+["Here is that year again. The price touches the line, and the broker sells near the low. The share recovers, without you.",0.85],
+["Was that bad luck? With a volatility of forty percent, the chance of such a call within one year is thirty-one percent.",0.8],
+["And the line is no safety net. The price can jump straight through it overnight. Then you can lose more than all your own money.",0.9],
+["With borrowed money, it is not enough to be right. You must survive until you are.",0.6],
+["Now open the chapter, and move the leverage yourself.",2.2]
+]}

@@ -1,0 +1,81 @@
+{
+"title": "Estimation and likelihood",
+"poster": [
+11,
+0.95
+],
+"lines": [
+[
+"A fund shows you ten monthly returns. The average is zero point seven percent a month. Is that what you should expect next year?",
+0.4
+],
+[
+"Imagine the same fund, with the same skill, living through ten other months. The average would have been a different number.",
+0.8
+],
+[
+"Think of a machine with two hidden settings, a true average and a true volatility. You never see them. You only see what comes out.",
+0.8
+],
+[
+"So your estimate is partly the fund, and partly luck. Repeat the ten months three thousand times, and you get three thousand answers. You own one of them, and do not know which.",
+0.9
+],
+[
+"How far off can it be? The typical error of an average is the volatility, divided by the square root of the number of months. To halve the error, you need four times the data.",
+0.8
+],
+[
+"For our fund, the measured volatility is three point nine four percent. Divide by the square root of ten, and the error is one point two five. The error is larger than the estimate.",
+0.45
+],
+[
+"The true average was one percent. But this sample could well have come from a machine with an average of zero, or of two.",
+0.9
+],
+[
+"The volatility must be estimated too. The natural rule is to average the squared distances from the sample average. That comes out too small.",
+0.8
+],
+[
+"The sample average was computed from these same points. So it sits in their middle, closer to them than the truth does.",
+0.4
+],
+[
+"The cure is to divide by nine instead of ten. Once you know nine of the distances, the tenth is fixed.",
+0.8
+],
+[
+"There is another way to find an estimate. For every candidate value, ask how well it explains the data, and choose the best one. This is called maximum likelihood.",
+0.4
+],
+[
+"Here, the best candidate is a volatility of three point seven four percent. The truth was four. A sharp peak rules out most candidates. A flat one barely prefers any of them.",
+0.9
+],
+[
+"Now a surprise. Take ten years of a stock index, with a volatility of sixteen percent a year.",
+0.4
+],
+[
+"From daily returns, you know the volatility to within zero point two three points. You know the yearly average only to within about five.",
+0.4
+],
+[
+"The average depends only on the first and the last price. Hourly data would not help. Only more years do.",
+0.9
+],
+[
+"The likelihood is only as good as the model behind it. With fat tails, the curve is too narrow, and you feel too certain.",
+0.8
+],
+[
+"An estimate is a guess. Always put its error beside it.",
+0.6
+],
+[
+"Now open the chapter, and change the number of months yourself.",
+2.2
+]
+]
+}

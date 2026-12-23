@@ -1,0 +1,18 @@
+{"title":"Counting and probability","poster":[8,0.95],"lines":[
+["A price moves up or down once a day. After eight days, how likely is it that exactly five of them were up days?",0.4],
+["Nobody can say which days will be up. Yet the answer is exact, and the way to get it is to count.",0.8],
+["First, a trap. Take two coins. You can list no heads, one head, or two heads. So does each have a chance of one third?",0.4],
+["No. One head can happen in two ways, so its chance is one half. Always count the ordered sequences, because those are equally likely.",0.9],
+["Now the eight days. Each day has two possible moves, so the number of sequences doubles every day. After eight days there are two hundred and fifty-six.",0.4],
+["How many of them have exactly five ups? You only choose which five of the eight days are up, and the order does not matter. The answer is fifty-six.",0.8],
+["You can also find it without a formula. Every point shows how many routes lead to it. Each number is the sum of the two before it, because the last day was either up or down.",0.4],
+["Thirty-five plus twenty-one makes fifty-six.",0.4],
+["So the probability is fifty-six divided by two hundred and fifty-six. That is about twenty-two percent.",0.4],
+["At least five ups means five, six, seven or eight. These cases exclude each other, so you may add them, and you get about thirty-six percent.",0.9],
+["But sometimes the cases overlap. Two bonds each default with a probability of sixty percent. The chance that at least one of them defaults is certainly not one hundred and twenty percent.",0.4],
+["The overlap was counted twice, so we subtract it once. If the two defaults have nothing to do with each other, the answer is eighty-four percent.",0.9],
+["And what if an up day has a chance of fifty-five percent? The fifty-six sequences stay, but the weight of each one changes. The answer moves to about twenty-six percent.",0.8],
+["One more surprise. Ten wins in a row is one sequence in one thousand and twenty-four. If you give that many people a coin, you should expect one genius among them.",0.9],
+["Counting tells you in how many ways something can happen. The model tells you what each way is worth.",0.6],
+["Now open the chapter, and choose the number of up days yourself.",2.2]
+]}

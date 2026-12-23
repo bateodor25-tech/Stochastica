@@ -1,0 +1,18 @@
+{"title":"The yield curve","poster":[10,0.95],"lines":[
+["Lend money for two years, and you earn one rate. Lend it for ten years, and you earn another. So which rate belongs to a payment in year seven?",0.4],
+["The obvious answer is the yield of a bond. But a yield is one blended rate for all the payments of that bond. It hides the price of each single date.",0.85],
+["So start with something cleaner. What is the price today of one euro, paid for certain in seven years? That price is called a discount factor.",0.8],
+["Nobody quotes it for every year, so we pull it out of bond prices. A bond for one year pays one hundred and three, and costs one hundred. That gives the first discount factor.",0.35],
+["The bond for two years pays twice. Its first payment already has a price, so only one unknown is left. Solve for it, and climb to the third year.",0.85],
+["Now quote these prices as rates, and draw one rate for every date. This is the yield curve.",0.8],
+["The curve also contains rates for later dates, called forward rates. The yield is the average of all the forwards before it. So where the curve rises, the forward must lie above it.",0.85],
+["A payment can fall between two points, so we need a smooth curve. Nelson and Siegel built it from three shapes.",0.35],
+["The level lifts the whole curve. The slope moves the short end, and leaves the long end alone. The hump bends the middle.",0.8],
+["In words, the rate for any date is the level, plus the slope times its shape, plus the hump times its shape.",0.8],
+["Take a level of four and a half percent, a slope of minus two percent, and a hump of minus one percent. The rate for two years is about three percent. For seven years, it is almost three point eight.",0.4],
+["So one hundred, paid in year seven, is worth about seventy-seven today.",0.85],
+["Sometimes the curve turns over, and short rates stand above long ones. The usual reading is that investors expect cuts. In America, this has come before most recessions since the nineteen sixties.",0.4],
+["Handle that with care. There have been few recessions, and the delay has varied from months to well over a year. The curve gives no date, and no guarantee.",0.9],
+["The curve tells you exactly what money costs on each date. It tells you only roughly what people think will happen.",0.6],
+["Now open the chapter, and move the level, the slope and the hump yourself.",2.2]
+]}

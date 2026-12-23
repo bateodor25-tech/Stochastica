@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.217
+You want to build a portfolio from five hundred stocks.
+
+00:00:04.217 --> 00:00:08.693
+To know its risk, you must know how every pair of them moves together.
+
+00:00:08.693 --> 00:00:10.164
+How many pairs is that?
+
+00:00:10.564 --> 00:00:13.817
+Almost one hundred and twenty-five thousand.
+
+00:00:13.817 --> 00:00:18.180
+The obvious idea is to estimate them all from past returns.
+
+00:00:18.580 --> 00:00:23.354
+But ten years of monthly data give you only sixty thousand numbers.
+
+00:00:23.354 --> 00:00:26.845
+There are twice as many unknowns as observations.
+
+00:00:26.845 --> 00:00:29.054
+What comes out is mostly noise.
+
+00:00:29.954 --> 00:00:32.635
+The way out is an idea about the world.
+
+00:00:32.635 --> 00:00:34.904
+Stocks move together for reasons.
+
+00:00:34.904 --> 00:00:37.104
+If there are only a few reasons,
+
+00:00:37.104 --> 00:00:39.854
+there are only a few things to estimate.
+
+00:00:40.654 --> 00:00:42.895
+So write every return as a sum.
+
+00:00:42.895 --> 00:00:47.451
+A few common factors, each multiplied by how strongly the stock
+
+00:00:47.451 --> 00:00:51.572
+responds to it, plus a private part for this stock alone.
+
+00:00:52.072 --> 00:00:54.179
+That response is called an exposure.
+
+00:00:54.179 --> 00:00:58.394
+And the private parts are assumed to have nothing to do with each other.
+
+00:00:58.794 --> 00:00:59.599
+Count again.
+
+00:00:59.599 --> 00:01:03.223
+With three factors, five hundred stocks need about two
+
+00:01:03.223 --> 00:01:07.719
+thousand numbers, in place of one hundred and twenty-five thousand.
+
+00:01:08.619 --> 00:01:10.946
+Take a portfolio of twenty stocks.
+
+00:01:10.946 --> 00:01:12.795
+Its market exposure is one.
+
+00:01:12.795 --> 00:01:15.944
+It leans a little towards small companies, and
+
+00:01:15.944 --> 00:01:19.435
+a little towards cheap ones, which is called value.
+
+00:01:19.835 --> 00:01:21.814
+Where does its risk come from?
+
+00:01:21.814 --> 00:01:24.255
+The market gives seventy-six percent.
+
+00:01:24.255 --> 00:01:29.797
+Size gives nine, value gives two, and the twenty companies themselves give thirteen.
+
+00:01:30.198 --> 00:01:31.158
+Look at value.
+
+00:01:31.158 --> 00:01:35.339
+Its exposure is larger than the one to size, and it adds much
+
+00:01:35.339 --> 00:01:40.068
+less risk, because value tends to do well when the market does badly.
+
+00:01:40.868 --> 00:01:42.414
+Now hold more stocks.
+
+00:01:42.414 --> 00:01:44.623
+The private part averages out.
+
+00:01:44.623 --> 00:01:47.199
+The factor part stays where it was.
+
+00:01:47.199 --> 00:01:50.733
+You cannot diversify away what all stocks share.
+
+00:01:51.633 --> 00:01:53.403
+Such a risk should be paid.
+
+00:01:53.403 --> 00:01:56.682
+In our example, the market pays six percent a year
+
+00:01:56.682 --> 00:01:59.960
+above cash, and the two tilts add two point three.
+
+00:02:00.360 --> 00:02:03.669
+So a manager who holds small, cheap companies can
+
+00:02:03.669 --> 00:02:07.249
+beat the market without choosing a single stock well.
+
+00:02:07.249 --> 00:02:10.558
+Only what is left after the factors can be skill.
+
+00:02:11.358 --> 00:02:14.184
+But the model is only as good as its list.
+
+00:02:14.184 --> 00:02:17.212
+If a common force is missing, it hides in the
+
+00:02:17.212 --> 00:02:21.384
+private parts of many stocks, and the model calls it harmless.
+
+00:02:21.734 --> 00:02:25.057
+In August two thousand seven, many quantitative funds
+
+00:02:25.057 --> 00:02:28.945
+learned that their crowded positions were themselves a factor.
+
+00:02:29.745 --> 00:02:31.900
+And a longer list is not safer.
+
+00:02:31.900 --> 00:02:37.254
+If you test three hundred useless ideas, about fifteen will look significant.
+
+00:02:38.154 --> 00:02:39.695
+Do not count your stocks.
+
+00:02:39.695 --> 00:02:42.470
+Count the reasons they have to fall together.
+
+00:02:43.070 --> 00:02:46.846
+Now open the chapter, and change the exposures yourself.
+

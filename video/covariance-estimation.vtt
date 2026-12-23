@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.516
+You want the safest mix of fifty shares.
+
+00:00:03.516 --> 00:00:07.882
+You take eighty days of returns, and let the computer find it.
+
+00:00:07.882 --> 00:00:11.473
+It promises a risk of six point six percent a year.
+
+00:00:11.873 --> 00:00:15.716
+You buy it, and it moves by nearly twenty percent a year.
+
+00:00:15.716 --> 00:00:19.491
+No crash happened, and nothing in the formula was wrong.
+
+00:00:19.491 --> 00:00:20.300
+So what was?
+
+00:00:21.100 --> 00:00:25.443
+To find the mix, you need every variance and every covariance.
+
+00:00:25.443 --> 00:00:28.454
+With fifty shares, that is one thousand two
+
+00:00:28.454 --> 00:00:33.217
+hundred and seventy-five numbers, estimated from only four thousand.
+
+00:00:33.617 --> 00:00:36.186
+Each single number is a decent estimate.
+
+00:00:36.186 --> 00:00:40.103
+The trouble starts when a computer uses all of them together.
+
+00:00:40.903 --> 00:00:43.001
+Imagine a world of pure noise.
+
+00:00:43.001 --> 00:00:45.378
+Every share has a true variance of
+
+00:00:45.378 --> 00:00:48.105
+one, and no share is linked to another.
+
+00:00:48.105 --> 00:00:50.343
+Now measure it with eighty days.
+
+00:00:50.343 --> 00:00:55.447
+The eigenvalues, which are the risks of special mixes, should all be one.
+
+00:00:55.447 --> 00:00:58.524
+They spread from almost zero to about three.
+
+00:00:58.924 --> 00:01:02.062
+Noise alone draws this shape, with sharp edges.
+
+00:01:02.062 --> 00:01:06.135
+It depends only on the number of shares for each day of data.
+
+00:01:07.035 --> 00:01:08.849
+Then the optimiser arrives.
+
+00:01:08.849 --> 00:01:12.075
+It puts most of its money on the smallest risks.
+
+00:01:12.075 --> 00:01:16.443
+And those are precisely the ones that came out too small by luck.
+
+00:01:17.243 --> 00:01:21.115
+So the promise is too low, and the reality is too high.
+
+00:01:21.115 --> 00:01:24.776
+The best possible risk was eleven point one percent.
+
+00:01:24.776 --> 00:01:29.845
+The computer promised six point six, and delivered nineteen point eight.
+
+00:01:30.745 --> 00:01:32.426
+The cure sounds strange.
+
+00:01:32.426 --> 00:01:35.227
+Mix the matrix with a very plain one, in
+
+00:01:35.227 --> 00:01:38.658
+which all shares are equal and nothing is linked.
+
+00:01:38.658 --> 00:01:40.409
+This is called shrinkage.
+
+00:01:40.809 --> 00:01:43.916
+Every eigenvalue is pulled towards the average.
+
+00:01:43.916 --> 00:01:49.602
+The matrix becomes a little wrong everywhere, and far less dangerous where it matters.
+
+00:01:50.402 --> 00:01:52.002
+How hard should you pull?
+
+00:01:52.002 --> 00:01:56.290
+Compare the noise of the sample with the error of the plain matrix.
+
+00:01:56.290 --> 00:01:58.274
+Both can be read from the data.
+
+00:01:58.674 --> 00:02:00.893
+Here the answer is twenty percent.
+
+00:02:00.893 --> 00:02:05.330
+The true risk falls from nineteen point eight to thirteen point six.
+
+00:02:06.230 --> 00:02:07.728
+Will more data fix it?
+
+00:02:07.728 --> 00:02:10.587
+Only if it means more days for each share.
+
+00:02:10.587 --> 00:02:14.603
+Eighty weekly returns are no better than eighty daily ones.
+
+00:02:15.403 --> 00:02:17.326
+And shrinkage cures noise.
+
+00:02:17.326 --> 00:02:19.101
+It does not cure change.
+
+00:02:19.101 --> 00:02:22.059
+If correlations jump in a crisis, a good
+
+00:02:22.059 --> 00:02:25.387
+estimate of the calm past is precisely wrong.
+
+00:02:26.187 --> 00:02:29.685
+Never judge a risk model by the risk it promises.
+
+00:02:30.285 --> 00:02:33.699
+Now open the chapter, and move the shrinkage yourself.
+

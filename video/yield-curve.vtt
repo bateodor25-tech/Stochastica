@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.830
+Lend money for two years, and you earn one rate.
+
+00:00:03.830 --> 00:00:06.699
+Lend it for ten years, and you earn another.
+
+00:00:06.699 --> 00:00:09.894
+So which rate belongs to a payment in year seven?
+
+00:00:10.294 --> 00:00:13.249
+The obvious answer is the yield of a bond.
+
+00:00:13.249 --> 00:00:17.894
+But a yield is one blended rate for all the payments of that bond.
+
+00:00:17.894 --> 00:00:20.638
+It hides the price of each single date.
+
+00:00:21.488 --> 00:00:23.687
+So start with something cleaner.
+
+00:00:23.687 --> 00:00:28.429
+What is the price today of one euro, paid for certain in seven years?
+
+00:00:28.429 --> 00:00:31.109
+That price is called a discount factor.
+
+00:00:31.909 --> 00:00:36.345
+Nobody quotes it for every year, so we pull it out of bond prices.
+
+00:00:36.345 --> 00:00:41.049
+A bond for one year pays one hundred and three, and costs one hundred.
+
+00:00:41.049 --> 00:00:43.536
+That gives the first discount factor.
+
+00:00:43.886 --> 00:00:46.344
+The bond for two years pays twice.
+
+00:00:46.344 --> 00:00:51.187
+Its first payment already has a price, so only one unknown is left.
+
+00:00:51.187 --> 00:00:54.223
+Solve for it, and climb to the third year.
+
+00:00:55.073 --> 00:00:59.547
+Now quote these prices as rates, and draw one rate for every date.
+
+00:00:59.547 --> 00:01:01.174
+This is the yield curve.
+
+00:01:01.974 --> 00:01:06.735
+The curve also contains rates for later dates, called forward rates.
+
+00:01:06.735 --> 00:01:10.586
+The yield is the average of all the forwards before it.
+
+00:01:10.586 --> 00:01:14.507
+So where the curve rises, the forward must lie above it.
+
+00:01:15.357 --> 00:01:19.694
+A payment can fall between two points, so we need a smooth curve.
+
+00:01:19.694 --> 00:01:22.696
+Nelson and Siegel built it from three shapes.
+
+00:01:23.046 --> 00:01:25.065
+The level lifts the whole curve.
+
+00:01:25.065 --> 00:01:28.914
+The slope moves the short end, and leaves the long end alone.
+
+00:01:28.914 --> 00:01:30.555
+The hump bends the middle.
+
+00:01:31.355 --> 00:01:34.524
+In words, the rate for any date is the level, plus
+
+00:01:34.524 --> 00:01:38.137
+the slope times its shape, plus the hump times its shape.
+
+00:01:38.937 --> 00:01:42.128
+Take a level of four and a half percent, a slope
+
+00:01:42.128 --> 00:01:45.717
+of minus two percent, and a hump of minus one percent.
+
+00:01:45.717 --> 00:01:48.774
+The rate for two years is about three percent.
+
+00:01:48.774 --> 00:01:51.965
+For seven years, it is almost three point eight.
+
+00:01:52.365 --> 00:01:57.214
+So one hundred, paid in year seven, is worth about seventy-seven today.
+
+00:01:58.064 --> 00:02:02.898
+Sometimes the curve turns over, and short rates stand above long ones.
+
+00:02:02.898 --> 00:02:06.213
+The usual reading is that investors expect cuts.
+
+00:02:06.213 --> 00:02:11.461
+In America, this has come before most recessions since the nineteen sixties.
+
+00:02:11.861 --> 00:02:13.318
+Handle that with care.
+
+00:02:13.318 --> 00:02:16.297
+There have been few recessions, and the delay
+
+00:02:16.297 --> 00:02:19.144
+has varied from months to well over a year.
+
+00:02:19.144 --> 00:02:21.925
+The curve gives no date, and no guarantee.
+
+00:02:22.825 --> 00:02:26.552
+The curve tells you exactly what money costs on each date.
+
+00:02:26.552 --> 00:02:30.151
+It tells you only roughly what people think will happen.
+
+00:02:30.751 --> 00:02:35.188
+Now open the chapter, and move the level, the slope and the hump yourself.
+

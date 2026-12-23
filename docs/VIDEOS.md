@@ -24,7 +24,7 @@ tools/video/kit.js            shared drawing tools
 3. Check every name and technical term with `python3 tools/video/voice.py --phones "..."`. If the sounds are wrong, add the word to `tools/video/lexicon.json` first (stochastic, vega, Itô and about fifty others are there). A wrong word in a finished film is corrected with `voice.py --patch <id> <line>` and `join.py <id>`, without recording again.
 4. `python3 tools/video/voice.py <id>` reads it aloud (Kokoro, voice am_michael) and writes the timing.
 5. Write `films/<id>.js`. Use the lesson's own functions, seed and settings, so the numbers on screen are computed and match the page. Every film needs its own pictures. White is theory, grey is chance, amber is what the reader controls, steel is the comparison.
-6. `python3 tools/video/gaps.py <id>` names moments when the screen is almost empty; fix them by showing something from the first word of the line.
+6. `python3 tools/video/look.py <id>` names text over text, text over a curve, text outside the frame and dark starts of lines; it works before the voice exists. `python3 tools/video/gaps.py <id>` names moments when the screen is almost empty; fix them by showing something from the first word of the line.
 7. `python3 tools/video/shot.py <id> sheet.png 0:0.9 1:0.9 ...` draws the end of each line. Look for overlaps and check every number against the chapter.
 8. `sh tools/video/make.sh <id>` records and joins (about two to four minutes: repeated frames are photographed once, see same.js), then `node tools/build.mjs`.
 

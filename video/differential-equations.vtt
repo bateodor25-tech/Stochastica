@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.755
+Here is the gap between two similar stocks.
+
+00:00:03.755 --> 00:00:04.892
+It should close.
+
+00:00:04.892 --> 00:00:09.724
+But in this simulation it swings wider and wider, until it explodes.
+
+00:00:10.124 --> 00:00:13.189
+The obvious guess is that the model is wrong.
+
+00:00:13.189 --> 00:00:15.096
+The model is perfectly fine.
+
+00:00:15.096 --> 00:00:19.182
+To see what broke, we have to start with the rule behind it.
+
+00:00:20.082 --> 00:00:23.055
+We rarely know the future path of anything.
+
+00:00:23.055 --> 00:00:27.618
+Much more often, we know how fast it changes from where it is now.
+
+00:00:27.618 --> 00:00:30.314
+Such a rule is a differential equation.
+
+00:00:31.114 --> 00:00:33.978
+At every point, the rule demands a slope.
+
+00:00:33.978 --> 00:00:35.864
+We can draw each slope as a
+
+00:00:35.864 --> 00:00:38.798
+small dash, and the dashes fill the plane.
+
+00:00:38.798 --> 00:00:42.361
+A solution is a curve that follows them everywhere.
+
+00:00:42.761 --> 00:00:45.596
+There are many such curves, and they never cross.
+
+00:00:45.596 --> 00:00:47.736
+The starting point picks one of them.
+
+00:00:48.536 --> 00:00:52.584
+The most important rule is growth in proportion to size.
+
+00:00:52.584 --> 00:00:55.403
+A debt of one hundred, at five percent,
+
+00:00:55.403 --> 00:00:59.523
+becomes about one hundred and sixty-five after ten years.
+
+00:01:00.323 --> 00:01:02.207
+Our gap follows another rule.
+
+00:01:02.207 --> 00:01:04.352
+It is pulled back to a level, and
+
+00:01:04.352 --> 00:01:07.341
+the further away it is, the stronger the pull.
+
+00:01:07.741 --> 00:01:12.563
+So the gap is halved, and then halved again, always in the same time.
+
+00:01:12.563 --> 00:01:14.659
+With a speed of one half, that
+
+00:01:14.659 --> 00:01:17.524
+takes about one point four units of time.
+
+00:01:17.524 --> 00:01:19.411
+It never closes completely.
+
+00:01:20.311 --> 00:01:22.877
+Most equations have no neat solution.
+
+00:01:22.877 --> 00:01:23.779
+Then we walk.
+
+00:01:23.779 --> 00:01:26.276
+We read the slope where we stand, go
+
+00:01:26.276 --> 00:01:29.190
+straight for a short time, and look again.
+
+00:01:29.190 --> 00:01:30.785
+This is Euler's method.
+
+00:01:31.185 --> 00:01:34.687
+With steps of one, we arrive at two point one six.
+
+00:01:34.687 --> 00:01:37.489
+The exact value is two point three four.
+
+00:01:37.489 --> 00:01:39.940
+Half the step gives half the error.
+
+00:01:40.840 --> 00:01:43.018
+But look at what one step does.
+
+00:01:43.018 --> 00:01:47.304
+It multiplies the gap by one, minus the speed times the step.
+
+00:01:47.704 --> 00:01:52.254
+When speed times step is above one, the path jumps past the level.
+
+00:01:52.254 --> 00:01:57.632
+When it is above two, every correction is larger than the mistake it corrects.
+
+00:01:57.632 --> 00:01:59.218
+That was our explosion.
+
+00:02:00.118 --> 00:02:03.748
+The value of an option follows a rule of change too.
+
+00:02:03.748 --> 00:02:07.168
+Each value becomes the average of its neighbours,
+
+00:02:07.168 --> 00:02:10.728
+so the sharp corner melts first, exactly like heat.
+
+00:02:11.128 --> 00:02:14.524
+The payoff at expiry is the starting temperature.
+
+00:02:14.524 --> 00:02:17.712
+The time left is the time the heat has flowed.
+
+00:02:17.712 --> 00:02:21.731
+And the smooth curve above the corner is the option price.
+
+00:02:22.631 --> 00:02:25.541
+So before you blame the model, halve the step.
+
+00:02:25.541 --> 00:02:28.071
+If the picture changes, it was the step.
+
+00:02:28.671 --> 00:02:32.360
+Now open the chapter, and make the steps too long yourself.
+
