@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The lost card</h1><p>A card is lost from an ordinary deck of 52. Nobody knows which one. You shuffle the other 51 and turn over the top two. Both are spades.</p><p>What is the probability that the lost card is a spade?</p><h2>Hints</h2><ul><li>Before you turned over any card, the chance was one in four. The two spades change it. In which direction?</li><li>Does it matter whether the card was lost before or after you looked at the other two?</li><li>The lost card is one of the 50 cards you have not seen.</li></ul><h2>Solution</h2><p>11/50</p><p>The story has an order: first a card is lost, then two are turned over. Information has no such order. That is the key.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The lost card</h1><p>A card is lost from an ordinary deck of 52. Nobody knows which one. You shuffle the other 51 and turn over the top two. Both are spades.</p><p>What is the probability that the lost card is a spade?</p><h2>Hints</h2><ul><li>Before you turned over any card, the chance was one in four. The two spades change it. In which direction?</li><li>Does it matter whether the card was lost before or after you looked at the other two?</li><li>The lost card is one of the 50 cards you have not seen.</li></ul><h2>Solution</h2><p>11/50</p><p>The story has an order: first a card is lost, then two are turned over. Information has no such order. That is the key.</p>
 <ol class="steps">
 <li><p><b>Replace the story.</b> Shuffle all 52 cards and lay them in a row. Call the first card “lost” and turn over the second and the third. This is the same experiment, because a random card is lost and the two cards you see are random cards from the rest.</p></li>
 <li><p><b>Ask what you know.</b> You know two cards. The other 50 are unknown to you, and the lost card is one of them. A shuffle treats all positions alike, so each of the 50 unseen cards is equally likely to lie in the first place.</p></li>
@@ -48,6 +48,7 @@
 <script src="../assets/js/paths.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/guide.js"></script>
+<script src="../assets/js/study.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

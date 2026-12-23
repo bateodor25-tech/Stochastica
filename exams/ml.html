@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: Machine learning | Stochastica</title>
+<meta name="description" content="An exam on machine learning in quant finance: 5 problems, 120 minutes, on paper, with full solutions and a marking scheme.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/exams/ml.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exam: Machine learning">
+<meta property="og:description" content="An exam on machine learning in quant finance: 5 problems, 120 minutes, on paper, with full solutions and a marking scheme.">
+<meta property="og:url" content="https://learnstochastica.com/exams/ml.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="expect" href="#ready" blocking="render">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
+<link rel="stylesheet" href="../assets/vendor/vendor.css">
+<link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
+</head>
+<body data-root="../">
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Exams</a></p><h1>Exam: Machine learning</h1><h2>1. A lender that said yes to everybody</h2><p>For one year an online lender gave a loan to every applicant, to learn who pays. Its model says that a borrower with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> late payments in the past defaults with log-odds <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>40</mn><mo>+</mo><mi>k</mi><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow></semantics></math></span>.</span> A repaid loan earns 5, a default loses 45. The year brought:</p>
+<table><tr><th>Late payments <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Loans</td><td>410</td><td>210</td><td>110</td><td>60</td><td>35</td></tr><tr><td>Defaults</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr></table>
+<p>(a) Say in words what one more late payment does. Give the five default probabilities of the model and check them against the table.</p>
+<p>(b) Above which default probability should the lender refuse? Which applicants are refused?</p>
+<p>(c) Treat a refusal as an alarm. What would precision, recall and false positive rate have been in this year?</p>
+<p>(d) The sales director says: “With the rule we would have been right about fewer applicants than without it. Drop it.” Compare accuracy and total profit with and without the rule, and answer.</p>
+<p>(e) In a recession the odds of default double for everybody. Which number in the model changes, does the order of the applicants change, and who is refused now?</p><h2>2. Six houses and a stress test</h2><p>A bank wants to forecast the loss on a mortgage after default, in percent of the loan, from the loan-to-value ratio (LTV: loan divided by the price of the house). It has six defaulted loans:</p>
+<table><tr><th>LTV</th><td>45%</td><td>60%</td><td>70%</td><td>85%</td><td>95%</td><td>100%</td></tr><tr><th>Loss</th><td>6</td><td>4</td><td>8</td><td>28</td><td>44</td><td>54</td></tr></table>
+<p>Cuts lie half way between two neighbouring LTVs. Always take the cut with the largest gain, the fall in the sum of squared errors.</p>
+<p>(a) Find the best first cut and its gain. What does the tree with two leaves predict?</p>
+<p>(b) A third leaf is added where it gains most. Find it. For which prices <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow></semantics></math></span> per leaf does pruning keep three leaves, two leaves, one leaf?</p>
+<p>(c) Boosting starts from the average loss and adds stumps with learning rate <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span>,</span> squared loss and no leaf penalty. Carry out two rounds and give the six forecasts. Why does the second stump cut at a different place from the first?</p>
+<p>(d) The supervisor asks what a loan with an LTV of 96% would lose if house prices fell by a quarter. What does each of the two models answer (the tree with three leaves and the boosted model)? What is the most a random forest grown on these six loans could answer? Would you use any of the three for this question, and why?</p><h2>3. Twelve good signals, twenty years, and a model worse than none</h2><p>A pension fund forecasts the monthly return of its equity portfolio with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>12</mn></mrow></semantics></math></span> signals and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>240</mn></mrow></semantics></math></span> months. Signals and return are standardised (mean 0, variance 1) and the signals are uncorrelated, in the sample too. All twelve together truly explain <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi mathvariant="normal">%</mi></mrow></semantics></math></span>.</span> Least squares finds each coefficient with an independent error of mean 0 and variance <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow><mi>n</mi></mfrac></mrow></semantics></math></span>.</span> All errors are independent of new data. “<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></semantics></math></span> on new data” means 1 minus the expected squared forecast error.</p>
+<p>(a) What <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></semantics></math></span> on new data do you expect from least squares? What do you tell the fund?</p>
+<p>(b) Multiply all coefficients by one number <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span>.</span> Show that the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></semantics></math></span> on new data becomes <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>k</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mfrac><mi>p</mi><mi>n</mi></mfrac><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></semantics></math></span>.</span> Find the best <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span>,</span> the value it reaches, and the ridge penalty <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow></semantics></math></span> that produces this <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> (ridge minimises <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>β</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>β</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow></semantics></math></span>).</p>
+<p>(c) An intern uses gradient descent on <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>β</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow></semantics></math></span>,</span> from zero with step <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow></semantics></math></span>.</span> After how many whole steps is the model closest to the best <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span>?</span> From which step on is it worse than forecasting zero?</p>
+<p>(d) A data vendor offers twelve more signals of the same kind. All 24 together truly explain 5%. The fund would again use one common <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span>,</span> chosen as well as possible. Should it buy?</p><h2>4. Due diligence on a neural network</h2><p>A fund picks stocks with a neural network. Row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow></semantics></math></span> holds the signals at the end of month <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow></semantics></math></span> and, as answer, the return over months <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></semantics></math></span> to <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>3</mn></mrow></semantics></math></span>.</span> Of 400 settings the team kept the best in a 4-year validation, yearly Sharpe ratio 1.5. It refitted on rows 1 to 180 and tested once on rows 181 to 228: 8% a year over the benchmark before costs, deviation 8%. Yearly turnover is 10 times the portfolio, costing 40 basis points per unit traded.</p>
+<p>A ratio measured over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow></semantics></math></span> years has standard error <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><msqrt><mi>T</mi></msqrt></mfrac></mrow></semantics></math></span>.</span> The largest of 400 standard normal draws averages 2.97.</p>
+<p>(a) What would the best of 400 independent, worthless settings show in validation? What does the 1.5 prove?</p>
+<p>(b) Which training rows must go, and why? How correlated are the answers of rows 180 and 181 for one stock, with independent monthly returns?</p>
+<p>(c) Shuffling columns raises the squared error on new data: value by 0.18, each of five identical momentum columns by 0.02, all five with one permutation by 0.50. The forecast is linear, columns have variance 1, value and momentum are uncorrelated. The team says: “Momentum hardly matters.” Reconcile 0.02 with 0.50. Which share of the forecast’s variance is momentum?</p>
+<p>(d) Find the test ratio before and after costs, also in standard errors, and the break-even cost.</p>
+<p>(e) Would you invest? Two reasons, one request.</p><h2>5. The hedge that must be ordered tonight</h2><p>In a market, a calm day is followed by a stormy one with probability 5%, a stormy day by another with 80%. Nobody sees the state, only the move: large on 60% of the stormy and 10% of the calm days.</p>
+<p>Each evening you may order a hedge for tomorrow. It costs 0.3% of the portfolio and saves 1% on a stormy day, nothing otherwise.</p>
+<p>(a) Show that in the long run 20% of days are stormy. Take this as the probability for day 1. Its move is large, that of day 2 small. On each evening, how likely is it that the day just ended was stormy?</p>
+<p>(b) Above which storm probability is the hedge worth its price? Do you order on the first evening? On the second?</p>
+<p>(c) On the second evening, how likely is it that day 1 was stormy? Why less than on the first?</p>
+<p>(d) Simple rule: order after every large move. In the long run, which share of hedged days is stormy, which share of stormy days is hedged, what does it gain in 250 days? Compare with hedging every day.</p>
+<p>(e) A colleague estimates the model on ten years, computes each day’s storm probability from <em>all ten years</em>, and hedges the days above your limit. This earns 21% a year. Would you show this to clients? Name two ways the future entered.</p></main></div><!--/text--></div>
+<script src="../assets/vendor/katex.min.js"></script>
+<script src="../assets/js/math.js"></script>
+<script src="../assets/js/markowitz-math.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/lab.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/bridges.js"></script>
+<script src="../assets/js/manual.js"></script>
+<script src="../assets/js/library.js"></script>
+<script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
+<script src="../assets/js/study.js"></script>
+<script src="../assets/js/flow.js"></script>
+<script src="../assets/js/index.js"></script>
+<script src="../assets/js/exam.js"></script>
+<script src="../assets/js/exams/ml.js"></script>
+<script>Q.examPage('ml')</script>
+<i id="ready" hidden></i>
+</body>
+</html>

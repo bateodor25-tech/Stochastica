@@ -71,7 +71,7 @@ Markup: `$…$` inline, `$$…$$` displayed (a displayed formula may stand insid
 4. **Why it is true, in plain words.** The picture or argument a teacher would give at the board.
 5. **A worked example with numbers**, all arithmetic shown, using the default settings of the chart above whenever possible so the reader can see the same number on the page. Block class `eg`.
 6. **How it is used in practice**, with the traps. At least one block of class `trap`.
-7. **Exercises** with complete solutions: every step, why it is taken, and what the answer means. At least one exercise should surprise. The last one is harder and stretches the idea.
+7. **Exercises** with complete solutions: every step, why it is taken, and what the answer means. At least one exercise should surprise. The last one is harder and stretches the idea. A question names every number it needs, also those that stand in the chart, because the reader may have moved the sliders. Each exercise has a hint in `assets/js/study/<part>.js` (`docs/STUDY.md`). The steps of a derivation begin with their goal in bold, so that the reader can cover the rest and try.
 8. **Reading.**
 
 Length: usually 1,100 to 1,900 words of prose for an ordinary page, plus formulas and exercises. More when the subject needs it (Itô's lemma, Black-Scholes, linear regression). Never pad.

@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The last seat on the plane</h1><p>A plane has 100 seats and 100 passengers. The first one lost their ticket and sits at random. Everyone after takes their own seat if it is free, otherwise a random free one.</p><p>What is the probability that the last passenger gets their own seat?</p><h2>Hints</h2><ul><li>Try it with 2 passengers, then 3.</li><li>When the last passenger boards, which seats can possibly be free? Only two candidates.</li></ul><h2>Solution</h2><p>1/2</p><p>Simulating 100 passengers in your head is impossible. Look for what must be true at the end instead.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The last seat on the plane</h1><p>A plane has 100 seats and 100 passengers. The first one lost their ticket and sits at random. Everyone after takes their own seat if it is free, otherwise a random free one.</p><p>What is the probability that the last passenger gets their own seat?</p><h2>Hints</h2><ul><li>Try it with 2 passengers, then 3.</li><li>When the last passenger boards, which seats can possibly be free? Only two candidates.</li></ul><h2>Solution</h2><p>1/2</p><p>Simulating 100 passengers in your head is impossible. Look for what must be true at the end instead.</p>
 <ol class="steps">
 <li><p><b>Try the smallest plane.</b> With 2 seats, the first passenger picks one of two seats at random. The last one gets their own seat half the time.</p></li>
 <li><p><b>Which seat can be left at the end?</b> When passenger 100 boards, one seat is free. Could it be the seat of passenger 50? No. If seat 50 had been free when passenger 50 boarded, they would have sat in it, and if it was not free then, it was already taken. The same holds for passengers 2 to 99. So the last free seat is either seat 1 (the first passenger’s own) or seat 100.</p></li>
@@ -50,6 +50,7 @@
 <script src="../assets/js/paths.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/guide.js"></script>
+<script src="../assets/js/study.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

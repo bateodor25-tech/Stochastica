@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 const LS=(()=>{try{const s=window.localStorage;s.setItem('ql-probe','1');s.removeItem('ql-probe');return s;}catch(e){return null;}})();
-const LISTS=['read','solved'],LOCAL=['session','stamp','dirty','owner','synced','open','shelf','testrun','seenq'],cfg=()=>Q.cloud||{},on=()=>!!(cfg().url&&cfg().key);
+const LISTS=['read','solved'],LOCAL=['session','stamp','dirty','owner','synced','open','shelf','testrun','seenq','examrun'],cfg=()=>Q.cloud||{},on=()=>!!(cfg().url&&cfg().key);
 const raw={get(k,d){try{const v=JSON.parse(LS.getItem('ql-'+k));return v==null?d:v;}catch(e){return d;}},set(k,v){try{v===null?LS.removeItem('ql-'+k):LS.setItem('ql-'+k,JSON.stringify(v));}catch(e){}}};
 const keys=()=>{const a=[];try{for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith('ql-')&&!LOCAL.includes(k.slice(3)))a.push(k.slice(3));}}catch(e){}return a;};
 const stamps=()=>{const s=raw.get('stamp',{});return{lists:s.lists||{},vals:s.vals||{}};};
@@ -16,8 +16,9 @@ const bundle=()=>{const s=stamps(),b={v:1,lists:{},vals:{}};LISTS.forEach(k=>{co
 const okId=x=>/^[a-z0-9-]{1,60}$/.test(x),pair=(p,f)=>Array.isArray(p)&&p.length===2&&isFinite(p[1])&&f(p[0]);
 const clean=b=>{const r={v:1,lists:{},vals:{}};if(!b||typeof b!=='object')b={};LISTS.forEach(k=>{r.lists[k]={};Object.entries((b.lists||{})[k]||{}).forEach(([x,p])=>{if(okId(x)&&pair(p,v=>v===0||v===1))r.lists[k][x]=[p[0],+p[1]];});});Object.entries(b.vals||{}).forEach(([k,p])=>{if(okId(k)&&!LOCAL.includes(k)&&!LISTS.includes(k)&&pair(p,()=>true))r.vals[k]=[p[0],+p[1]];});return r;};
 const newer=(a,b)=>!a?b:!b?a:b[1]>a[1]||(b[1]===a[1]&&b[0]===1)?b:a;
-const merge=(a,b)=>{const r={v:1,lists:{},vals:{}};a=clean(a);b=clean(b);LISTS.forEach(k=>{r.lists[k]={};new Set([...Object.keys(a.lists[k]),...Object.keys(b.lists[k])]).forEach(x=>r.lists[k][x]=newer(a.lists[k][x],b.lists[k][x]));});new Set([...Object.keys(a.vals),...Object.keys(b.vals)]).forEach(k=>r.vals[k]=newer(a.vals[k],b.vals[k]));return r;};
-const apply=b=>{const before=JSON.stringify([raw.get('read',[]),raw.get('solved',[]),raw.get('test',null),raw.get('goal',''),raw.get('path','')]),s={lists:b.lists,vals:{}};LISTS.forEach(k=>{const had=raw.get(k,[]),yes=Object.keys(b.lists[k]).filter(x=>b.lists[k][x][0]);raw.set(k,[...had.filter(x=>yes.includes(x)),...yes.filter(x=>!had.includes(x))]);});Object.entries(b.vals).forEach(([k,p])=>{raw.set(k,p[0]);s.vals[k]=p[1];});raw.set('stamp',s);return before!==JSON.stringify([raw.get('read',[]),raw.get('solved',[]),raw.get('test',null),raw.get('goal',''),raw.get('path','')]);};
+const merge=(a,b)=>{const r={v:1,lists:{},vals:{}};a=clean(a);b=clean(b);LISTS.forEach(k=>{r.lists[k]={};new Set([...Object.keys(a.lists[k]),...Object.keys(b.lists[k])]).forEach(x=>r.lists[k][x]=newer(a.lists[k][x],b.lists[k][x]));});new Set([...Object.keys(a.vals),...Object.keys(b.vals)]).forEach(k=>r.vals[k]=newer(a.vals[k],b.vals[k]));/* the best result of each chapter counts, whichever device it came from */const x=a.vals.quiz,y=b.vals.quiz;if(x&&y&&x[0]&&y[0]&&typeof x[0]==='object'&&typeof y[0]==='object'){const m={...x[0]};Object.entries(y[0]).forEach(([k,v])=>m[k]=Math.max(m[k]||0,v));r.vals.quiz=[m,Math.max(x[1],y[1])];}return r;};
+const seen=()=>JSON.stringify(keys().filter(k=>k!=='stop'&&k!=='last').sort().map(k=>[k,raw.get(k,null)]));
+const apply=b=>{const before=seen(),s={lists:b.lists,vals:{}};LISTS.forEach(k=>{const had=raw.get(k,[]),yes=Object.keys(b.lists[k]).filter(x=>b.lists[k][x][0]);raw.set(k,[...had.filter(x=>yes.includes(x)),...yes.filter(x=>!had.includes(x))]);});Object.entries(b.vals).forEach(([k,p])=>{raw.set(k,p[0]);s.vals[k]=p[1];});raw.set('stamp',s);return before!==seen();};
 const wipe=()=>{keys().forEach(k=>raw.set(k,null));['stamp','dirty','owner','synced'].forEach(k=>raw.set(k,null));};
 const same=(a,b)=>{const f=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((x,y)=>x[0]<y[0]?-1:1)):v);return f(a)===f(b);};
 

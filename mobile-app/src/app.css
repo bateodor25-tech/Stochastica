@@ -55,3 +55,5 @@ button,a,summary,label,.tabs,.abar{-webkit-user-select:none;user-select:none;tou
 details.grp summary,.skit details summary,#sim summary{min-height:44px;padding:8px 0;margin:0}
 /* the task comes first: a long introduction opens when you tap it */
 .head p.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden} .head p.cut::after{content:""}
+/* studying */
+.exo,.redo{scroll-margin-top:calc(var(--top) + 56px)} .study .lead{display:none} .study .pstage{padding:22px 0;gap:10px} .study .pstage h2{font-size:23px} .study section{scroll-margin-top:var(--top)} .exam .clock{top:var(--top)} .total{bottom:var(--tab)} .prob{padding:26px 0} .prob h2{font-size:22px} .scheme label{min-height:44px;padding:12px 0} .step{min-height:48px} .study .wk{padding:9px 0}

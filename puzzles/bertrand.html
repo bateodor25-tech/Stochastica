@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Bertrand’s random chord</h1><p>Draw a random chord in a circle by picking two random points on the edge.</p><p>What is the probability that it is longer than the side of the equilateral triangle inside the circle?</p><h2>Hints</h2><ul><li>Put the first point at a corner of the triangle. Where must the second one land?</li><li>The three corners cut the circle into three equal arcs.</li></ul><h2>Solution</h2><p>1/3</p><ol class="steps">
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Bertrand’s random chord</h1><p>Draw a random chord in a circle by picking two random points on the edge.</p><p>What is the probability that it is longer than the side of the equilateral triangle inside the circle?</p><h2>Hints</h2><ul><li>Put the first point at a corner of the triangle. Where must the second one land?</li><li>The three corners cut the circle into three equal arcs.</li></ul><h2>Solution</h2><p>1/3</p><ol class="steps">
 <li><p><b>Use the symmetry of the circle.</b> The question asks about the length of the chord, which does not change when you turn the picture. So turn it until the first point sits at a corner of the triangle.</p></li>
 <li><p><b>Where may the second point land?</b> The three corners cut the circle into three equal arcs. From the first corner, a chord to one of the two neighbouring arcs is shorter than a side, because it stops before the next corner. A chord to the opposite arc passes through the inside of the triangle and is longer than a side.</p></li>
 <li><p><b>Measure.</b> The second point is uniform on the circle, so the probability is the share of the circle covered by the opposite arc: <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow></semantics></math></span></div></p></li>
@@ -49,6 +49,7 @@
 <script src="../assets/js/paths.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/guide.js"></script>
+<script src="../assets/js/study.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

@@ -13,6 +13,8 @@ assets/js/library.js             every source, once
 assets/js/glossary.js            hover terms
 assets/js/puzzles, sims          puzzles and simulators (rules for simulators: docs/SIMULATORS.md)
 assets/js/level-test.js          the placement test
+assets/js/study.js, study/      hints, marks, derivations to redo, notes, the weekly plan (docs/STUDY.md)
+assets/js/study-page.js, exam.js, exams/   the page My study; one exam for each part
 assets/js/site.js, guide.js      menu, search, footer; knowledge map and the next lesson for a reader
 assets/js/stage.js               Three.js scenes for the 3D experiments, loaded only there
 assets/js/math.js, markowitz-math.js   shared maths, no DOM
