@@ -2,9 +2,9 @@
 
 Live: https://bateodor25-tech.github.io/Stochastica/ · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 70 lesson films.
+**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 80 lesson films.
 
-**In progress: a film for every lesson.** `node tools/video/status.mjs` lists the 30 that remain. Every lesson of the parts Probability and Statistics now has one. Next, proposed: numerical-methods (1.10), complex numbers and Fourier (1.11), Siegel paradox (4.6), forward rates and swaps (5.6), factor-based and risk lessons (7.6, 7.7, 7.12, 7.13, 7.14), alpha and breadth (8.3), Kalman filter (8.5), clustering (9.12).
+**In progress: a film for every lesson.** `node tools/video/status.mjs` lists the 20 that remain. The parts Mathematics, Probability, Statistics, Random processes and Money and rates are complete. The last 20: Options 6.9 to 6.13, Portfolios 7.12 to 7.14, Trading 8.3, 8.5, 8.6, 8.8, 8.9, Machine learning 9.7, 9.11, 9.12, 9.13, 9.15, 9.16, 9.17 (five agents with four each).
 
 ## How a series is made
 1. Clone the repository, then `sh tools/video/setup.sh` (about 350 MB of voice model). The scripts expect the clone at `/home/claude/stochastica`.

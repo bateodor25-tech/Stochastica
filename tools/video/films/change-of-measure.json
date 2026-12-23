@@ -1,0 +1,20 @@
+{"title":"Changing the probabilities","poster":[13,0.95],"lines":[
+["Every option formula contains a strange sentence. Assume that the share grows at the risk-free rate. No investor believes it.",0.4],
+["So how can a calculation with the wrong growth rate give the right price?",0.8],
+["It looks like a bad forecast. The possible futures stay where they are. What changes is the weight we give to each of them.",0.8],
+["Start with one coin. A share costs one hundred. It goes to one hundred and twenty with probability zero point six, or to ninety with probability zero point four. Cash earns two percent.",0.4],
+["Now look for new probabilities, so that the share also earns two percent on average. The good outcome gets zero point four, and the bad one gets zero point six.",0.8],
+["Take a call with a strike of one hundred and five. It pays fifteen, or nothing. With the new weights, its price is five point eight eight.",0.4],
+["You can check this by hand. Buy half a share, borrow forty-four point one two, and you own the same payoff. The cost is the same. The real probability was never used.",0.9],
+["A share price is moved by many coins, one after the other. Tilt every coin a little. The path drifts down, but every step keeps its size.",0.4],
+["That is why new weights move the drift, and leave the volatility alone.",0.8],
+["For a bell curve, the picture is simple. Multiply it by an exponential weight, and it slides sideways. The width stays the same.",0.8],
+["How far must it slide? Take the drift, subtract the risk-free rate, and divide by the volatility. That is the Sharpe ratio of the share.",0.4],
+["In our example, the drift is twelve percent, the rate is three, and the volatility is twenty. The shift is zero point four five.",0.8],
+["Here are the simulated paths. No path moves. The falling ones become brighter, and the rising ones fade.",0.4],
+["After one year, the plain average is one hundred and twelve point seven. The weighted average is one hundred and three, the same as money in the bank.",0.9],
+["But never read these weights as a forecast. The option model says that the share ends above one hundred and ten with probability thirty-three percent. The real probability in our example is fifty-one.",0.5],
+["And no weights can repair a wrong volatility. Paths simulated with twenty percent never turn into paths with thirty.",0.9],
+["So remember this. The paths stay where they are. Only their weights change.",0.6],
+["Now open the chapter, and slide from the real world to the pricing weights yourself.",2.2]
+]}

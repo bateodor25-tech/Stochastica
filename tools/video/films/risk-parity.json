@@ -1,0 +1,17 @@
+{"title":"Risk parity","poster":[6,0.95],"lines":[
+["A fund holds sixty percent shares and forty percent bonds, and it calls itself balanced. In a year when shares fall by a third, it loses about a fifth of its value.",0.4],
+["What the bonds did hardly matters. So in what sense was it balanced?",0.8],
+["The money was balanced. The risk was not. And splitting risk is less obvious than splitting money, because volatilities do not add up.",0.8],
+["The way out is a derivative. Ask how much the volatility of the whole portfolio changes, if you hold a little more of one asset.",0.35],
+["Multiply that by the amount you hold. This is the risk contribution. And the contributions add up exactly to the total, with nothing left over.",0.9],
+["Try it on the fund. Shares have a volatility of sixteen percent, bonds six percent, and the correlation is low. The whole portfolio moves by about ten percent a year.",0.4],
+["Of those ten points, shares bring more than nine, and bonds less than one. Ninety-two percent of the risk sits in shares.",0.9],
+["Now turn it round, and choose the risk instead of the money. Let both assets carry the same risk. For two assets the rule is short. Hold each one in proportion to one over its volatility.",0.4],
+["That means about twenty-seven percent in shares, and seventy-three percent in bonds. Now each asset brings half of the swings.",0.9],
+["With three assets or more, a short algorithm does the same job. Add commodities, and it puts sixty-one percent of the money in bonds.",0.8],
+["But this portfolio is very calm. Its volatility is only six point six percent. An investor who wants ten must borrow fifty-one cents for every euro of their own.",0.9],
+["When is equal risk the best choice? Here, only if you believe that every asset pays the same reward for its risk. The method needs no forecast, but it does need that belief.",0.8],
+["It also needs shares and bonds not to fall together. In twenty twenty-two, they did. When the correlation rises, the risk of the whole rises, and whoever borrowed to the limit has to sell.",0.9],
+["So do not ask only where the money is. Ask where the risk is.",0.6],
+["Now open the chapter, and move the money between shares and bonds yourself.",2.2]
+]}

@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.401
+A fund holds sixty percent shares and
+
+00:00:03.401 --> 00:00:07.052
+forty percent bonds, and it calls itself balanced.
+
+00:00:07.052 --> 00:00:09.315
+In a year when shares fall by a
+
+00:00:09.315 --> 00:00:12.455
+third, it loses about a fifth of its value.
+
+00:00:12.855 --> 00:00:15.063
+What the bonds did hardly matters.
+
+00:00:15.063 --> 00:00:17.207
+So in what sense was it balanced?
+
+00:00:18.007 --> 00:00:19.580
+The money was balanced.
+
+00:00:19.580 --> 00:00:20.743
+The risk was not.
+
+00:00:20.743 --> 00:00:23.410
+And splitting risk is less obvious than
+
+00:00:23.410 --> 00:00:26.967
+splitting money, because volatilities do not add up.
+
+00:00:27.767 --> 00:00:29.750
+The way out is a derivative.
+
+00:00:29.750 --> 00:00:33.291
+Ask how much the volatility of the whole portfolio
+
+00:00:33.291 --> 00:00:36.691
+changes, if you hold a little more of one asset.
+
+00:00:37.041 --> 00:00:39.650
+Multiply that by the amount you hold.
+
+00:00:39.650 --> 00:00:41.765
+This is the risk contribution.
+
+00:00:41.765 --> 00:00:46.982
+And the contributions add up exactly to the total, with nothing left over.
+
+00:00:47.882 --> 00:00:49.299
+Try it on the fund.
+
+00:00:49.299 --> 00:00:52.582
+Shares have a volatility of sixteen percent,
+
+00:00:52.582 --> 00:00:56.014
+bonds six percent, and the correlation is low.
+
+00:00:56.014 --> 00:01:00.042
+The whole portfolio moves by about ten percent a year.
+
+00:01:00.442 --> 00:01:05.468
+Of those ten points, shares bring more than nine, and bonds less than one.
+
+00:01:05.468 --> 00:01:08.592
+Ninety-two percent of the risk sits in shares.
+
+00:01:09.492 --> 00:01:13.645
+Now turn it round, and choose the risk instead of the money.
+
+00:01:13.645 --> 00:01:16.137
+Let both assets carry the same risk.
+
+00:01:16.137 --> 00:01:18.421
+For two assets the rule is short.
+
+00:01:18.421 --> 00:01:22.228
+Hold each one in proportion to one over its volatility.
+
+00:01:22.628 --> 00:01:28.200
+That means about twenty-seven percent in shares, and seventy-three percent in bonds.
+
+00:01:28.200 --> 00:01:30.920
+Now each asset brings half of the swings.
+
+00:01:31.820 --> 00:01:36.219
+With three assets or more, a short algorithm does the same job.
+
+00:01:36.219 --> 00:01:41.038
+Add commodities, and it puts sixty-one percent of the money in bonds.
+
+00:01:41.838 --> 00:01:44.245
+But this portfolio is very calm.
+
+00:01:44.245 --> 00:01:47.629
+Its volatility is only six point six percent.
+
+00:01:47.629 --> 00:01:50.412
+An investor who wants ten must borrow
+
+00:01:50.412 --> 00:01:53.721
+fifty-one cents for every euro of their own.
+
+00:01:54.621 --> 00:01:57.111
+When is equal risk the best choice?
+
+00:01:57.111 --> 00:01:59.673
+Here, only if you believe that every
+
+00:01:59.673 --> 00:02:02.519
+asset pays the same reward for its risk.
+
+00:02:02.519 --> 00:02:06.717
+The method needs no forecast, but it does need that belief.
+
+00:02:07.517 --> 00:02:11.079
+It also needs shares and bonds not to fall together.
+
+00:02:11.079 --> 00:02:13.202
+In twenty twenty-two, they did.
+
+00:02:13.202 --> 00:02:16.559
+When the correlation rises, the risk of the whole
+
+00:02:16.559 --> 00:02:20.189
+rises, and whoever borrowed to the limit has to sell.
+
+00:02:21.089 --> 00:02:23.598
+So do not ask only where the money is.
+
+00:02:23.598 --> 00:02:25.050
+Ask where the risk is.
+
+00:02:25.650 --> 00:02:30.429
+Now open the chapter, and move the money between shares and bonds yourself.
+

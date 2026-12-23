@@ -1,0 +1,73 @@
+{
+"title": "Complex numbers and Fourier",
+"poster": [
+6,
+0.95
+],
+"lines": [
+[
+"Add four random waiting times. How likely is it that the total lands more than two standard deviations above its average?",
+0.4
+],
+[
+"The bell curve has a quick answer, two point three percent. The true answer is four point two, almost twice as much.",
+0.8
+],
+[
+"To get it directly, you need the shape of the sum. You slide one shape across the other and measure the overlap, at every point. For four waits, you do it three times.",
+0.8
+],
+[
+"There is a way round. Describe a shape by the waves inside it. For that, we need a number that turns.",
+0.4
+],
+[
+"Multiply by minus one, and the number line turns by half a circle. So a quarter turn, done twice, must give minus one. That quarter turn is called i.",
+0.8
+],
+[
+"For any other angle, Euler's formula gives a point on a circle. One coordinate is the cosine, and the other is the sine.",
+0.8
+],
+[
+"Now watch a turning wheel from the side. Its height draws a wave. Put a smaller, faster wheel on its rim, then another, and the waves begin to build a square.",
+0.8
+],
+[
+"With forty wheels it is nearly perfect. But beside each jump a spike stays, about nine percent of the jump. More wheels make it thinner, never lower.",
+0.9
+],
+[
+"A probability can be wrapped round a circle too. Take the average position of all outcomes, at every speed. That is the characteristic function.",
+0.8
+],
+[
+"And here is the reward. For independent variables, the characteristic function of a sum is a product. Four equal waits become one function, raised to the power of four.",
+0.5
+],
+[
+"The power crushes everything except the part near zero. What survives is the bell curve. That is the central limit theorem, seen in waves.",
+0.8
+],
+[
+"Then one integral turns the waves back into a probability. For our four waits, nine evaluations by hand give four point two four percent. The exact answer agrees.",
+0.5
+],
+[
+"We never wrote down the shape of the sum. This is how computers price options in models whose distribution nobody can write down.",
+0.9
+],
+[
+"Two warnings. If you stop the integral too early, ripples remain. And the product needs independence. When losses come together in a crisis, it gives far too thin a tail.",
+0.9
+],
+[
+"So remember this. Random sums are hard in shapes, and easy in waves.",
+0.6
+],
+[
+"Now open the chapter, and turn the wheels yourself.",
+2.2
+]
+]
+}

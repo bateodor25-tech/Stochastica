@@ -1,0 +1,18 @@
+{"title":"Black-Litterman","poster":[11,0.95],"lines":[
+["You manage money in three share markets, and you hold one opinion. Europe will do better than people think.",0.4],
+["So you add two points to the expected return of Europe, and ask an optimiser for the best portfolio.",0.35],
+["It wants eighty-one percent in Europe. And it wants to sell Emerging markets short, although you never said a word about them.",0.8],
+["The natural reaction is to blame the opinion. But the opinion was modest. The trouble is how an optimiser reads it.",0.8],
+["Take two assets that are almost twins, with a correlation of zero point nine five. Raise the return of one by a single point. The weights jump from thirty-one percent each, to minus sixty-seven and plus one hundred and thirty-three.",0.45],
+["To the optimiser, holding one twin against the other looks nearly riskless. So a small difference between two guesses looks like free money.",0.9],
+["Fischer Black and Robert Litterman changed the starting point. Ask first what the market already believes.",0.35],
+["Take the weights that all investors hold together, and run the optimiser backwards. Out come the returns that make those weights right. Here, Europe already beats the United States by about one percent.",0.9],
+["Now write your own opinion with an error bar. Europe beats the United States by three percent, and you trust that as much as you trust the market.",0.4],
+["The blend is an average, weighted by precision. With a confidence of fifty percent, it lands exactly halfway, at about two percent.",0.9],
+["The other returns move too. If Europe is going to surprise, a related Emerging market probably will as well. So the optimiser finds no false bargain to exploit.",0.8],
+["And the result is simple. The best portfolio is the market portfolio, plus one trade in your view. Here, twenty-two point six percent of the money moves from the United States to Europe. Emerging stays at fifteen.",0.9],
+["Be careful with the word positive. Expecting six percent from Emerging sounds positive. But the market already implies seven point eight. So the correct reaction is to sell some.",0.8],
+["And the method does not find good views. Nobody can say what a confidence of fifty percent really is. A bad view becomes smaller. It does not become good.",0.9],
+["So start from the market, and move only as far as you are sure.",0.6],
+["Now open the chapter, and move the confidence in the view yourself.",2.2]
+]}

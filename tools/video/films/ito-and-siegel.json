@@ -1,0 +1,73 @@
+{
+"title": "The Siegel paradox",
+"poster": [
+8,
+0.95
+],
+"lines": [
+[
+"If the euro is expected to gain three percent against the dollar, is the dollar expected to lose three percent against the euro? It sounds obvious. It is wrong.",
+0.8
+],
+[
+"Take the smallest example. Today, one euro costs one dollar. In a year it costs one dollar twenty-five, or eighty cents, with equal chance.",
+0.4
+],
+[
+"On average, that is one point zero two five. So the euro is expected to gain two and a half percent.",
+0.4
+],
+[
+"Now turn the quote upside down. One over one point two five is exactly zero point eight. The two outcomes are the same, and so is the average. The dollar is expected to gain two and a half percent too.",
+0.8
+],
+[
+"The reason is the shape of one over S. It bends upwards. A fall of the rate lifts it by more than an equal rise pushes it down.",
+0.8
+],
+[
+"For a rate that moves all the time, Itô's lemma gives the size. The drift of one over S is the variance, minus the drift of S.",
+0.4
+],
+[
+"Take a drift of three percent and a volatility of thirty percent. The variance is nine percent. So the reciprocal is expected to grow by six percent a year.",
+0.9
+],
+[
+"After five years, the average of one over S is one point three five. If you simply invert the average of S, you get zero point eight six.",
+0.4
+],
+[
+"Twenty thousand simulated rates know nothing about calculus. Their average lands on the same line.",
+0.4
+],
+[
+"There is a common mistake here. Forget a factor of two, and you get only half the variance. It even has the right direction, so the usual check does not catch it.",
+0.9
+],
+[
+"But S times one over S is always one, so its drift must be zero. Only the full variance passes that test.",
+0.9
+],
+[
+"So is there free money for both sides? No. Count everything in dollars, and only the American expects a gain. Count in euros, and only the European does.",
+0.4
+],
+[
+"A gain in dollars and a gain in euros cannot be added.",
+0.9
+],
+[
+"For a major currency at eight percent volatility, the gap is only zero point six four percent after one year. At sixty percent volatility, it is thirty-six percent.",
+0.9
+],
+[
+"So never turn a forecast upside down. The average of one over S is not one over the average of S.",
+0.6
+],
+[
+"Now open the chapter, and move the volatility yourself.",
+2.2
+]
+]
+}

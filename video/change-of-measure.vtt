@@ -1,0 +1,164 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.033
+Every option formula contains a strange sentence.
+
+00:00:04.033 --> 00:00:07.434
+Assume that the share grows at the risk-free rate.
+
+00:00:07.434 --> 00:00:09.066
+No investor believes it.
+
+00:00:09.466 --> 00:00:13.925
+So how can a calculation with the wrong growth rate give the right price?
+
+00:00:14.725 --> 00:00:16.630
+It looks like a bad forecast.
+
+00:00:16.630 --> 00:00:19.324
+The possible futures stay where they are.
+
+00:00:19.324 --> 00:00:22.674
+What changes is the weight we give to each of them.
+
+00:00:23.474 --> 00:00:24.968
+Start with one coin.
+
+00:00:24.968 --> 00:00:26.911
+A share costs one hundred.
+
+00:00:26.911 --> 00:00:31.021
+It goes to one hundred and twenty with probability zero
+
+00:00:31.021 --> 00:00:35.280
+point six, or to ninety with probability zero point four.
+
+00:00:35.280 --> 00:00:36.999
+Cash earns two percent.
+
+00:00:37.399 --> 00:00:40.133
+Now look for new probabilities, so that
+
+00:00:40.133 --> 00:00:43.219
+the share also earns two percent on average.
+
+00:00:43.219 --> 00:00:45.883
+The good outcome gets zero point four,
+
+00:00:45.883 --> 00:00:48.407
+and the bad one gets zero point six.
+
+00:00:49.207 --> 00:00:52.423
+Take a call with a strike of one hundred and five.
+
+00:00:52.423 --> 00:00:54.224
+It pays fifteen, or nothing.
+
+00:00:54.224 --> 00:00:57.954
+With the new weights, its price is five point eight eight.
+
+00:00:58.354 --> 00:01:00.292
+You can check this by hand.
+
+00:01:00.292 --> 00:01:03.234
+Buy half a share, borrow forty-four point
+
+00:01:03.234 --> 00:01:05.889
+one two, and you own the same payoff.
+
+00:01:05.889 --> 00:01:07.396
+The cost is the same.
+
+00:01:07.396 --> 00:01:09.980
+The real probability was never used.
+
+00:01:10.880 --> 00:01:15.050
+A share price is moved by many coins, one after the other.
+
+00:01:15.050 --> 00:01:16.848
+Tilt every coin a little.
+
+00:01:16.848 --> 00:01:20.587
+The path drifts down, but every step keeps its size.
+
+00:01:20.987 --> 00:01:25.296
+That is why new weights move the drift, and leave the volatility alone.
+
+00:01:26.096 --> 00:01:28.826
+For a bell curve, the picture is simple.
+
+00:01:28.826 --> 00:01:32.988
+Multiply it by an exponential weight, and it slides sideways.
+
+00:01:32.988 --> 00:01:34.694
+The width stays the same.
+
+00:01:35.494 --> 00:01:37.045
+How far must it slide?
+
+00:01:37.045 --> 00:01:42.264
+Take the drift, subtract the risk-free rate, and divide by the volatility.
+
+00:01:42.264 --> 00:01:44.944
+That is the Sharpe ratio of the share.
+
+00:01:45.344 --> 00:01:48.555
+In our example, the drift is twelve percent,
+
+00:01:48.555 --> 00:01:52.058
+the rate is three, and the volatility is twenty.
+
+00:01:52.058 --> 00:01:54.539
+The shift is zero point four five.
+
+00:01:55.339 --> 00:01:57.413
+Here are the simulated paths.
+
+00:01:57.413 --> 00:01:58.415
+No path moves.
+
+00:01:58.415 --> 00:02:02.635
+The falling ones become brighter, and the rising ones fade.
+
+00:02:03.035 --> 00:02:07.695
+After one year, the plain average is one hundred and twelve point seven.
+
+00:02:07.695 --> 00:02:10.219
+The weighted average is one hundred and
+
+00:02:10.219 --> 00:02:12.614
+three, the same as money in the bank.
+
+00:02:13.514 --> 00:02:16.423
+But never read these weights as a forecast.
+
+00:02:16.423 --> 00:02:19.196
+The option model says that the share ends
+
+00:02:19.196 --> 00:02:23.525
+above one hundred and ten with probability thirty-three percent.
+
+00:02:23.525 --> 00:02:26.840
+The real probability in our example is fifty-one.
+
+00:02:27.340 --> 00:02:30.382
+And no weights can repair a wrong volatility.
+
+00:02:30.382 --> 00:02:35.113
+Paths simulated with twenty percent never turn into paths with thirty.
+
+00:02:36.013 --> 00:02:37.096
+So remember this.
+
+00:02:37.096 --> 00:02:39.007
+The paths stay where they are.
+
+00:02:39.007 --> 00:02:40.664
+Only their weights change.
+
+00:02:41.264 --> 00:02:43.540
+Now open the chapter, and slide from
+
+00:02:43.540 --> 00:02:46.512
+the real world to the pricing weights yourself.
+

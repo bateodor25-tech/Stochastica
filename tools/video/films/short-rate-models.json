@@ -1,0 +1,17 @@
+{"title":"Short-rate models","poster":[9,0.95],"lines":[
+["A yield curve is a photograph. But an option on a bond, or a mortgage, depends on how the curve will move. So we need a film.",0.4],
+["The obvious idea is to let thirty yields wander on their own. But that would allow free money between them.",0.8],
+["The oldest answer is to make only one thing random, the rate for the shortest loan. Everything else follows from it by averaging.",0.8],
+["Here is a small version. This year the rate is two percent. Next year it will be one percent or five percent, with equal chance.",0.4],
+["Discount along both paths, and take the average. The two-year bond costs zero point nine five one, and that is a yield of two point four nine percent a year.",0.8],
+["What is a good rule for the rate? Rates do not grow for ever, as share prices do. They return to a normal range. So we let the rate shake, and pull it back to a normal level.",0.4],
+["In our example, the rate starts at two percent, the normal level is four, and the volatility is one point two percent a year.",0.8],
+["A bond price is the average discount factor over all these paths. Do this for every maturity, and the whole curve comes out.",0.4],
+["And with this rule, the average has a formula. For ten years, the yield is three point three two percent.",0.9],
+["Now the film. Let the short rate jump from two percent to five. The two-year yield goes from two point four nine to four point seven five. The ten-year yield moves much less. The rising curve is now a falling one.",0.9],
+["Volatility adds a small surprise. Suppose rates will be two percent for ten years, or six percent, with equal chance. The yield is not four percent. It is three point eight, because the good scenario helps more than the bad one hurts.",0.9],
+["Where does the model break? It has one source of randomness, so all yields move together. An option on the difference between the ten-year and the two-year rate is priced far too low.",0.5],
+["And with three constants and dozens of bonds, the fit is never exact.",0.9],
+["So remember this. One random rate moves the whole curve, and every bond is an average over its paths.",0.6],
+["Now open the chapter, and move the rate of today yourself.",2.2]
+]}

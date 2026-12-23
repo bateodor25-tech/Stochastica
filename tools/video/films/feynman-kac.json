@@ -1,0 +1,18 @@
+{"title":"The Feynman-Kac formula","poster":[10,0.95],"lines":[
+["A contract pays one hundred if a random price stands above one hundred in one year. Today the price is one hundred and five. What is the payment worth?",0.4],
+["You can simply try it out. Imagine a thousand futures, look which of them pay, take the average, and discount it.",0.8],
+["That sounds like the only way, because the future is random. But an equation with no randomness at all, the one that describes how heat spreads through a rod, gives the same number.",0.8],
+["Why should an average obey an equation? Ask for every starting price and every moment at once. Neighbouring averages are related, because the future of one point runs through the others.",0.8],
+["Go one short step. The price moves up or down, with equal chance. So the value now is the average of its two neighbours, one step later.",0.4],
+["Try it by hand. Pay the excess of the price over one hundred. One year, four steps of ten points, no drift, and no interest.",0.4],
+["We know the payments at the end, so we average backwards. After four steps, the value at one hundred is seven point five. The exact answer is seven point nine eight.",0.9],
+["Read this rule as probability, and it is a coin flip. Read it as calculus, and it is the heat equation.",0.8],
+["So think of the payment as a temperature, hot on one side and cold on the other. The sharp step melts into a slope.",0.8],
+["The bridge also works the other way. Follow a solution of the equation along a random path, and discount it. It has no drift, so its start is the average of its end.",0.8],
+["Back to our contract, with a drift of five points, a noise of twenty, and an interest rate of five percent. The formula gives sixty-five point seven seven, and so does the equation.",0.4],
+["A thousand simulated futures come within about two point seven. To match the grid, you would need about two billion.",0.9],
+["Is the equation always better, then? No. One random quantity needs a hundred grid points per moment. Three need a million. With ten it is hopeless, and the simulation wins.",0.8],
+["And be careful. An average is not yet a price. That needs an argument about hedging or risk.",0.9],
+["So remember this. A random walk and the spreading of heat are two views of one number.",0.6],
+["Now open the chapter, and drag the price of today yourself.",2.2]
+]}

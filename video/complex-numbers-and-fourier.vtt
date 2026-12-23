@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.766
+Add four random waiting times.
+
+00:00:02.766 --> 00:00:05.315
+How likely is it that the total lands
+
+00:00:05.315 --> 00:00:08.896
+more than two standard deviations above its average?
+
+00:00:09.296 --> 00:00:13.269
+The bell curve has a quick answer, two point three percent.
+
+00:00:13.269 --> 00:00:17.040
+The true answer is four point two, almost twice as much.
+
+00:00:17.840 --> 00:00:21.092
+To get it directly, you need the shape of the sum.
+
+00:00:21.092 --> 00:00:26.100
+You slide one shape across the other and measure the overlap, at every point.
+
+00:00:26.100 --> 00:00:28.571
+For four waits, you do it three times.
+
+00:00:29.371 --> 00:00:30.783
+There is a way round.
+
+00:00:30.783 --> 00:00:33.472
+Describe a shape by the waves inside it.
+
+00:00:33.472 --> 00:00:36.027
+For that, we need a number that turns.
+
+00:00:36.427 --> 00:00:41.242
+Multiply by minus one, and the number line turns by half a circle.
+
+00:00:41.242 --> 00:00:44.962
+So a quarter turn, done twice, must give minus one.
+
+00:00:44.962 --> 00:00:47.151
+That quarter turn is called i.
+
+00:00:47.951 --> 00:00:52.310
+For any other angle, Euler's formula gives a point on a circle.
+
+00:00:52.310 --> 00:00:56.185
+One coordinate is the cosine, and the other is the sine.
+
+00:00:56.985 --> 00:00:59.644
+Now watch a turning wheel from the side.
+
+00:00:59.644 --> 00:01:01.240
+Its height draws a wave.
+
+00:01:01.240 --> 00:01:04.165
+Put a smaller, faster wheel on its rim, then
+
+00:01:04.165 --> 00:01:07.289
+another, and the waves begin to build a square.
+
+00:01:08.089 --> 00:01:10.821
+With forty wheels it is nearly perfect.
+
+00:01:10.821 --> 00:01:15.515
+But beside each jump a spike stays, about nine percent of the jump.
+
+00:01:15.515 --> 00:01:18.387
+More wheels make it thinner, never lower.
+
+00:01:19.287 --> 00:01:22.414
+A probability can be wrapped round a circle too.
+
+00:01:22.414 --> 00:01:26.193
+Take the average position of all outcomes, at every speed.
+
+00:01:26.193 --> 00:01:28.538
+That is the characteristic function.
+
+00:01:29.338 --> 00:01:30.951
+And here is the reward.
+
+00:01:30.951 --> 00:01:36.350
+For independent variables, the characteristic function of a sum is a product.
+
+00:01:36.350 --> 00:01:40.978
+Four equal waits become one function, raised to the power of four.
+
+00:01:41.478 --> 00:01:45.343
+The power crushes everything except the part near zero.
+
+00:01:45.343 --> 00:01:47.592
+What survives is the bell curve.
+
+00:01:47.592 --> 00:01:51.036
+That is the central limit theorem, seen in waves.
+
+00:01:51.836 --> 00:01:56.156
+Then one integral turns the waves back into a probability.
+
+00:01:56.156 --> 00:02:01.965
+For our four waits, nine evaluations by hand give four point two four percent.
+
+00:02:01.965 --> 00:02:03.753
+The exact answer agrees.
+
+00:02:04.253 --> 00:02:06.946
+We never wrote down the shape of the sum.
+
+00:02:06.946 --> 00:02:12.661
+This is how computers price options in models whose distribution nobody can write down.
+
+00:02:13.561 --> 00:02:14.498
+Two warnings.
+
+00:02:14.498 --> 00:02:18.172
+If you stop the integral too early, ripples remain.
+
+00:02:18.172 --> 00:02:20.694
+And the product needs independence.
+
+00:02:20.694 --> 00:02:25.593
+When losses come together in a crisis, it gives far too thin a tail.
+
+00:02:26.493 --> 00:02:27.692
+So remember this.
+
+00:02:27.692 --> 00:02:31.217
+Random sums are hard in shapes, and easy in waves.
+
+00:02:31.817 --> 00:02:35.017
+Now open the chapter, and turn the wheels yourself.
+

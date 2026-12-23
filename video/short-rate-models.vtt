@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.857
+A yield curve is a photograph.
+
+00:00:02.857 --> 00:00:04.942
+But an option on a bond, or a
+
+00:00:04.942 --> 00:00:08.178
+mortgage, depends on how the curve will move.
+
+00:00:08.178 --> 00:00:09.472
+So we need a film.
+
+00:00:09.872 --> 00:00:13.776
+The obvious idea is to let thirty yields wander on their own.
+
+00:00:13.776 --> 00:00:16.656
+But that would allow free money between them.
+
+00:00:17.456 --> 00:00:19.937
+The oldest answer is to make only one
+
+00:00:19.937 --> 00:00:22.955
+thing random, the rate for the shortest loan.
+
+00:00:22.955 --> 00:00:25.972
+Everything else follows from it by averaging.
+
+00:00:26.772 --> 00:00:28.373
+Here is a small version.
+
+00:00:28.373 --> 00:00:30.641
+This year the rate is two percent.
+
+00:00:30.641 --> 00:00:35.177
+Next year it will be one percent or five percent, with equal chance.
+
+00:00:35.577 --> 00:00:38.931
+Discount along both paths, and take the average.
+
+00:00:38.931 --> 00:00:42.984
+The two-year bond costs zero point nine five one, and that
+
+00:00:42.984 --> 00:00:46.408
+is a yield of two point four nine percent a year.
+
+00:00:47.208 --> 00:00:49.471
+What is a good rule for the rate?
+
+00:00:49.471 --> 00:00:52.694
+Rates do not grow for ever, as share prices do.
+
+00:00:52.694 --> 00:00:54.751
+They return to a normal range.
+
+00:00:54.751 --> 00:00:58.934
+So we let the rate shake, and pull it back to a normal level.
+
+00:00:59.334 --> 00:01:03.730
+In our example, the rate starts at two percent, the normal level
+
+00:01:03.730 --> 00:01:07.852
+is four, and the volatility is one point two percent a year.
+
+00:01:08.652 --> 00:01:13.078
+A bond price is the average discount factor over all these paths.
+
+00:01:13.078 --> 00:01:17.028
+Do this for every maturity, and the whole curve comes out.
+
+00:01:17.428 --> 00:01:20.268
+And with this rule, the average has a formula.
+
+00:01:20.268 --> 00:01:23.850
+For ten years, the yield is three point three two percent.
+
+00:01:24.750 --> 00:01:25.686
+Now the film.
+
+00:01:25.686 --> 00:01:29.216
+Let the short rate jump from two percent to five.
+
+00:01:29.216 --> 00:01:34.546
+The two-year yield goes from two point four nine to four point seven five.
+
+00:01:34.546 --> 00:01:37.067
+The ten-year yield moves much less.
+
+00:01:37.067 --> 00:01:39.804
+The rising curve is now a falling one.
+
+00:01:40.704 --> 00:01:43.004
+Volatility adds a small surprise.
+
+00:01:43.004 --> 00:01:45.582
+Suppose rates will be two percent for
+
+00:01:45.582 --> 00:01:48.718
+ten years, or six percent, with equal chance.
+
+00:01:48.718 --> 00:01:50.808
+The yield is not four percent.
+
+00:01:50.808 --> 00:01:53.666
+It is three point eight, because the good
+
+00:01:53.666 --> 00:01:56.662
+scenario helps more than the bad one hurts.
+
+00:01:57.562 --> 00:01:59.348
+Where does the model break?
+
+00:01:59.348 --> 00:02:03.383
+It has one source of randomness, so all yields move together.
+
+00:02:03.383 --> 00:02:06.558
+An option on the difference between the ten-year
+
+00:02:06.558 --> 00:02:09.468
+and the two-year rate is priced far too low.
+
+00:02:09.968 --> 00:02:14.554
+And with three constants and dozens of bonds, the fit is never exact.
+
+00:02:15.454 --> 00:02:16.648
+So remember this.
+
+00:02:16.648 --> 00:02:19.599
+One random rate moves the whole curve, and
+
+00:02:19.599 --> 00:02:22.409
+every bond is an average over its paths.
+
+00:02:23.009 --> 00:02:26.742
+Now open the chapter, and move the rate of today yourself.
+

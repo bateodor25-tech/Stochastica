@@ -1,0 +1,77 @@
+{
+"title": "Numerical methods",
+"poster": [
+7,
+0.95
+],
+"lines": [
+[
+"A bond pays five a year for thirty years, and a hundred at the end. Today it costs sixty. What yearly yield do you earn?",
+0.4
+],
+[
+"You would like a formula. There is none. The unknown yield sits inside thirty powers at once.",
+0.8
+],
+[
+"So a computer searches. It finds one yield where the bond is worth too much, and one where it is worth too little. The answer must lie in between.",
+0.4
+],
+[
+"It looks at the middle, keeps the half with the answer, and repeats. This is called bisection. Twelve steps bring you to a hundredth of a point. It is slow, and it cannot fail.",
+0.8
+],
+[
+"Newton's method is bolder. At your guess, draw the tangent. Follow it down to zero. That is your next guess.",
+0.4
+],
+[
+"In words, the new guess is the old guess, minus the height divided by the slope.",
+0.5
+],
+[
+"Start our bond at one percent. The first step lands at four point five. Then seven point three, then eight point six.",
+0.4
+],
+[
+"After five steps you have eight point eight four percent. Near the answer, the number of correct digits doubles at each step.",
+0.9
+],
+[
+"But start at sixty percent. Out there the curve is nearly flat, and the tangent points to a yield of minus three hundred and twelve percent. The search is over.",
+0.5
+],
+[
+"So good programs keep both. They take the Newton step if it lands inside the bracket. Otherwise they cut the bracket in half.",
+0.9
+],
+[
+"Most areas have no formula either. Join the curve by straight lines, and you have the trapezoid rule. With half the step, the error falls by four. With Simpson's rule, it falls by sixteen.",
+0.8
+],
+[
+"But with many variables, a grid gives up. For an error of one percent, this grid needs four points in one dimension, and about twenty-six billion in ten. Random points need about twelve thousand.",
+0.9
+],
+[
+"The last job is a slope. You take a small step, and see how much the function moves. Surely, the smallest step is the best?",
+0.4
+],
+[
+"It is not. The computer keeps about sixteen digits. When the step is tiny, the two values agree in nearly all of them, and the subtraction leaves mostly rounding errors.",
+0.5
+],
+[
+"So the error has a valley. For this curve, the best two-sided step is about seven millionths. Go smaller, and the answer gets worse.",
+0.9
+],
+[
+"So never trust a number without its error. Halve the step, and check that the change shrinks as promised.",
+0.6
+],
+[
+"Now open the chapter, and start the search at sixty percent yourself.",
+2.2
+]
+]
+}

@@ -1,0 +1,18 @@
+{"title":"Performance attribution","poster":[9,0.95],"lines":[
+["A fund returned eight point eight percent last year. Its benchmark, a passive mix that anybody can buy, returned seven point one. The manager says, we are good at finding companies.",0.4],
+["The client pays for that skill, and would like to know whether it exists.",0.8],
+["Two questions hide in here. Where did the extra one point seven points come from? That is arithmetic. Will it happen again? That is statistics.",0.8],
+["Begin with the arithmetic. A manager makes two kinds of decision. How much to put into each sector, and which shares to hold inside it.",0.4],
+["So change one thing at a time. Take the weights of the fund, but ordinary sector returns. The difference to the benchmark is called allocation. Then take the benchmark weights, but the shares of the manager. That difference is called selection.",0.9],
+["Look at technology. The sector returned fifteen percent, and the whole benchmark only seven point one. The fund held ten points more of it, and gained about zero point eight.",0.35],
+["But its own technology shares returned only thirteen. The picks lost as much as the sector had won.",0.8],
+["Energy fell. The fund held less of it than the benchmark, and that was worth more than half a point. Not owning something is a position too.",0.8],
+["Now add up all the sectors. One point four points came from the choice of sectors, and zero point seven five from the choice of companies. Another zero point four five was lost, because the fund held more where its picks were poor.",0.4],
+["The sum is one point seven, with nothing left over. So the manager is praised for the wrong thing.",0.9],
+["The second question is harder. Skill, or luck? Suppose a manager is truly good, by one percent a year, while the result against the benchmark swings by four percent.",0.4],
+["Watch the record grow for ten years. Even then, there is a chance of twenty-one percent that this skilled manager is behind the benchmark.",0.4],
+["To see such a skill clearly, you need sixty-one years.",0.9],
+["And out of a thousand managers without skill, about twenty-five will look brilliant by luck alone. They will be on magazine covers, and they will explain how they did it.",0.9],
+["So ask what happened. Then ask how little one record can prove.",0.6],
+["Now open the chapter, and change the weight in technology yourself.",2.2]
+]}

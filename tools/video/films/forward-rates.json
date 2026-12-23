@@ -1,0 +1,18 @@
+{"title":"Forward rates and swaps","poster":[4,0.95],"lines":[
+["In two years, your company will receive one hundred million, and it wants to lend the money for one year. You are afraid that rates will have fallen by then. Can you fix the rate today?",0.4],
+["It sounds as if somebody had to forecast the future. Nobody has to. The answer is already hidden in the curve of today.",0.8],
+["Look at the loans that you can trade today. Three years earn three point two three six percent a year. Two years cost three point zero four.",0.4],
+["Now do two things at once. Lend one hundred for three years, and borrow one hundred for two. Today, the net payment is nothing.",0.4],
+["In year two, you pay one hundred and six point two seven. In year three, you receive one hundred and ten point one nine. You have built a loan that starts in the future.",0.8],
+["In words, take three times the three-year rate, and subtract two times the two-year rate. What is left belongs to the third year. It is three point six three percent.",0.8],
+["Why can no bank quote anything else? Suppose it lends forward at three point four. You borrow there, lend forward yourself, and the profit is certain.",0.8],
+["When the curve rises, the forward sits above it. The third year must pay more than the average, to pull the average up.",0.9],
+["A second company has five years of floating interest in front of it, and wants to pay a fixed rate instead. That contract is a swap.",0.4],
+["Nobody knows the floating payments yet. But each of them is worth its forward rate, discounted.",0.8],
+["So the fair fixed rate is a weighted average of the five forwards. Here it is three point five six seven percent.",0.8],
+["At this rate, the payer expects to lose at first, and to be repaid later. The five exchanges add up to zero.",0.9],
+["Now the common mistake. Rates went up, so the payer won. No. The payer wins only if rates rise by more than the forwards had already priced in.",0.8],
+["Suppose the whole curve jumps up by one point. Then the old swap gains four point five five for every hundred.",0.9],
+["So remember this. A forward rate is a poor forecast. It is a price that you can lock in today.",0.6],
+["Now open the chapter, and move the start of the forward loan yourself.",2.2]
+]}
