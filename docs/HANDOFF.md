@@ -2,9 +2,9 @@
 
 Live: https://bateodor25-tech.github.io/Stochastica/ · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 80 lesson films.
+**Done:** 100 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, 8 simulators, level test, accounts (Supabase), phone app (APK version 3), 100 lesson films (every lesson has one).
 
-**In progress: a film for every lesson.** `node tools/video/status.mjs` lists the 20 that remain. The parts Mathematics, Probability, Statistics, Random processes and Money and rates are complete. The last 20: Options 6.9 to 6.13, Portfolios 7.12 to 7.14, Trading 8.3, 8.5, 8.6, 8.8, 8.9, Machine learning 9.7, 9.11, 9.12, 9.13, 9.15, 9.16, 9.17 (five agents with four each).
+**Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
 ## How a series is made
 1. Clone the repository, then `sh tools/video/setup.sh` (about 350 MB of voice model). The scripts expect the clone at `/home/claude/stochastica`.
@@ -18,4 +18,4 @@ Live: https://bateodor25-tech.github.io/Stochastica/ · repository bateodor25-te
 Voice stays Kokoro am_michael. About five at a time unless he says otherwise. English. Correct pronunciation of every term (vega = "veiga"). No link at the end. The films live on the site; he may upload them to YouTube himself. Be careful with usage.
 
 ## Open points for him
-Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
+He asked to leave the older films as they are, without adding "illustration" labels afterwards. An idea he has not decided on: let `build.mjs` write the theory into the HTML itself, so that search engines read it without JavaScript. Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).

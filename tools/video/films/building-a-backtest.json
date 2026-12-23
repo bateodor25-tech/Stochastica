@@ -1,0 +1,73 @@
+{
+ "title": "Building a backtest",
+ "poster": [
+  8,
+  0.95
+ ],
+ "lines": [
+  [
+   "You have an idea. Shares that did well over the last three months will do well next week. You also have ten years of prices. Would it have made money?",
+   0.8
+  ],
+  [
+   "A backtest replays the past. On every day it takes the decision that your rule would have taken, and writes down the profit. A good result then looks like proof.",
+   0.35
+  ],
+  [
+   "But a bridge with an error in its design falls down. A backtest with an error looks better, gets funded, and loses money later.",
+   0.8
+  ],
+  [
+   "So at every line of the program, there are two questions. Could I have known this? And could I have done this?",
+   0.8
+  ],
+  [
+   "The whole method is one sentence. You earn what you decided to hold yesterday, times the return of today, minus the cost of your trades.",
+   0.4
+  ],
+  [
+   "The important word is yesterday. The most common bug takes the signal from the closing price of today, and still earns the return of today.",
+   0.8
+  ],
+  [
+   "What is that worth? Take pure noise, with no skill at all. Buy the best fifth every five days, and the bug pays about eighteen percent a year. From nothing.",
+   0.8
+  ],
+  [
+   "Now take a market with a small true advantage. Fifty shares, ten years, always the ten best performers. Tested honestly, the rule beats the benchmark by three point nine points a year.",
+   0.4
+  ],
+  [
+   "Shift one single day, and the same rule shows nineteen point eight. That version would win any meeting.",
+   0.8
+  ],
+  [
+   "The second trap is the data. A list of the companies that exist today leaves out the ones that failed.",
+   0.4
+  ],
+  [
+   "In the chart of this lesson, buying the ten worst performers loses twenty-one points a year against the benchmark. With survivors only, it gains three.",
+   0.8
+  ],
+  [
+   "Third, every trade must be paid for. Our rule trades about twenty-three times its capital in a year. Before costs it is ahead by six point two points. Costs take two point three of them.",
+   0.8
+  ],
+  [
+   "One test is worth more than any other. Feed the program random prices. Before costs, the advantage must be zero, up to its error bar. If it is not, there is a bug.",
+   0.8
+  ],
+  [
+   "And even an honest result is one draw of luck. In forty such markets, the rule was ahead by one point on average, and in seventeen of them it was behind.",
+   0.9
+  ],
+  [
+   "So decide first, and earn afterwards. Count the companies that failed, and pay for every trade.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and switch the mistakes on yourself.",
+   2.2
+  ]
+ ]
+}

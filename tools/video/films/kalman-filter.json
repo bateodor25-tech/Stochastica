@@ -1,0 +1,81 @@
+{
+ "title": "The Kalman filter",
+ "poster": [
+  10,
+  0.95
+ ],
+ "lines": [
+  [
+   "There are things you want to know but can never see. The fair value of a share, or the beta of a fund. They move, and every measurement of them is noisy.",
+   0.8
+  ],
+  [
+   "So how do you follow them? The usual answer is a rolling window. Average the last sixty observations.",
+   0.35
+  ],
+  [
+   "But why sixty? And why should the observation of sixty days ago count fully, while the one a day older counts for nothing?",
+   0.8
+  ],
+  [
+   "What is missing is a rule. How much should a new measurement count, against everything you knew before?",
+   0.8
+  ],
+  [
+   "The Kalman filter works in two steps. First, it predicts. The best guess stays the same, but the truth may have moved, so the uncertainty grows.",
+   0.4
+  ],
+  [
+   "Then the measurement arrives. The distance between what you see and what you predicted is the surprise. You correct your guess by a share of that surprise.",
+   0.8
+  ],
+  [
+   "That share is called the gain. It is your own uncertainty, divided by your uncertainty plus the noise of the measurement.",
+   0.4
+  ],
+  [
+   "If you are unsure and the instrument is precise, the gain is near one. If you are sure and the instrument is poor, it is near zero, and you hardly move.",
+   0.8
+  ],
+  [
+   "Take a truth that moves by zero point two in each step, with a measurement noise of one.",
+   0.35
+  ],
+  [
+   "After the start, the gain is zero point five one, then zero point three five, then zero point two eight. Soon it settles at zero point one eight.",
+   0.8
+  ],
+  [
+   "One measurement alone has a typical error of one. The filter brings it down to zero point four two five, with nothing but the same noisy points.",
+   0.35
+  ],
+  [
+   "And the window of sixty days? Its typical error is zero point eight nine, hardly better than a single measurement.",
+   0.8
+  ],
+  [
+   "So the length of the memory is not a matter of taste. It depends on how fast the truth moves, compared with the noise. Here, it is five and a half steps.",
+   0.9
+  ],
+  [
+   "But the filter must be told both numbers, and it can be told wrong. Suppose it believes that the variance of the movement is a hundred times smaller than it is. Its error climbs back to one.",
+   0.4
+  ],
+  [
+   "The line is smooth and confident, and the truth leaves the band. The band never looks at the data.",
+   0.4
+  ],
+  [
+   "So look at the surprises. If they keep pointing the same way, the filter is lagging behind.",
+   0.9
+  ],
+  [
+   "Do not ask how long the window should be. Ask how fast the truth moves.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and change what the filter believes yourself.",
+   2.2
+  ]
+ ]
+}

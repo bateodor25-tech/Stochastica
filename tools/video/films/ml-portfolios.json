@@ -1,0 +1,16 @@
+{"title":"From forecasts to portfolios","poster":[8,0.95],"lines":[
+["You have trained a model, and every month it ranks a hundred stocks from worst to best. That sounds like a finished strategy. How much of it will reach your account?",0.4],
+["The obvious idea is to give the forecasts to an optimiser, and let it find the best weights.",0.35],
+["Take two very similar stocks. With the same forecast of eight percent, both get the same weight. Now lower one forecast to six. Suddenly the optimiser wants fifty-one percent of the first stock, and sells the second one short. A small forecast error has become a huge bet.",0.9],
+["So we build it more carefully, starting with the target. Most of a stock's movement is the market, which hits all stocks at once. We take it away, and only ask who will beat the average stock.",0.8],
+["Next, we measure the forecast. In our simulation, its correlation with the returns that follow is zero point zero four five. That is barely better than chance.",0.4],
+["But you use it on a hundred stocks, twelve times a year. The gain for each unit of risk is about the correlation, times the square root of all these bets. Twelve hundred of them give a ratio of nearly one point six.",0.9],
+["Now the weights. The best stock gets twice the average weight, and the worst gets almost none. This uses only the order of the forecasts, which is the part we trust.",0.8],
+["Here are ten years of trading, on data that the model had not seen. The opponent holds the same amount in every stock. Before costs, the model beats it by two point eight percent a year.",0.35],
+["But the ranking keeps changing. In a year, the model trades three point six times the portfolio. At a cost of twenty basis points, two point one percent is left. At sixty, only zero point six.",0.9],
+["There is a defence. Each month, move only thirty percent of the way to the new weights. Trading falls from three point six to one point three, and the ratio before costs hardly changes.",0.9],
+["One question remains. How many versions did you try? After ten attempts, the chance that this result is real is ninety-eight percent. After three hundred, it is seventy-eight.",0.4],
+["The strategy is the same, and so are the returns. Only the search was longer.",0.9],
+["So a forecast is not yet a profit. Costs and luck take their share first.",0.6],
+["Now open the chapter, and raise the trading cost yourself.",2.2]
+]}

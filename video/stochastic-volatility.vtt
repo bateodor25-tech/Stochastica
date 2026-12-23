@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:05.181
+Calm days follow calm days, and wild days follow wild days.
+
+00:00:05.181 --> 00:00:06.472
+Volatility moves.
+
+00:00:06.472 --> 00:00:11.181
+So what happens to the price of an option, once we admit that?
+
+00:00:11.581 --> 00:00:13.320
+Not much, you might think.
+
+00:00:13.320 --> 00:00:17.466
+Volatility is sometimes above its average and sometimes below.
+
+00:00:17.466 --> 00:00:21.010
+Put the average into Black-Scholes, and you are done.
+
+00:00:21.810 --> 00:00:25.486
+That answer is wrong, and Heston's model shows why.
+
+00:00:25.486 --> 00:00:28.657
+It gives the share a random path, as before.
+
+00:00:28.657 --> 00:00:32.477
+But now the volatility gets a random path of its own.
+
+00:00:33.277 --> 00:00:36.222
+In words, two forces act on the variance.
+
+00:00:36.222 --> 00:00:40.890
+A pull brings it back to its long-run level, and noise shakes it.
+
+00:00:40.890 --> 00:00:46.205
+Close to zero the noise dies away, so the variance never becomes negative.
+
+00:00:47.005 --> 00:00:48.960
+And the two shocks are linked.
+
+00:00:48.960 --> 00:00:52.284
+When the share falls, its volatility tends to rise.
+
+00:00:53.084 --> 00:00:54.994
+What does this do to prices?
+
+00:00:54.994 --> 00:01:00.246
+Mix calm worlds with wild worlds, and compare the result with one bell curve.
+
+00:01:00.246 --> 00:01:03.452
+The centre is taller, and the tails are fatter.
+
+00:01:04.252 --> 00:01:08.091
+Options far from today's price gain from the fat tails.
+
+00:01:08.091 --> 00:01:09.906
+Options at the money lose.
+
+00:01:09.906 --> 00:01:14.513
+The wings go up and the centre goes down, and there is your smile.
+
+00:01:14.913 --> 00:01:17.686
+The link between the shocks then tilts it.
+
+00:01:17.686 --> 00:01:23.233
+With a negative correlation, low strikes become dear, and high strikes become cheap.
+
+00:01:24.033 --> 00:01:26.471
+Take an example with six months to
+
+00:01:26.471 --> 00:01:29.913
+go, and an average volatility of twenty percent.
+
+00:01:29.913 --> 00:01:35.147
+For the put with strike ninety, Black-Scholes says one point seven seven.
+
+00:01:35.147 --> 00:01:37.298
+Heston says two point one two.
+
+00:01:37.698 --> 00:01:41.759
+The call with strike one hundred and ten goes the other way.
+
+00:01:41.759 --> 00:01:45.482
+It falls from two point two one to one point two three.
+
+00:01:45.482 --> 00:01:49.069
+And the expected variance is the same in both worlds.
+
+00:01:49.869 --> 00:01:51.502
+This freedom has a cost.
+
+00:01:51.502 --> 00:01:55.858
+There are now two sources of noise, and only one share to trade.
+
+00:01:55.858 --> 00:01:57.763
+The share cancels the first.
+
+00:01:57.763 --> 00:02:00.485
+For the second, you need another option.
+
+00:02:01.285 --> 00:02:03.652
+Even then, one number stays open.
+
+00:02:03.652 --> 00:02:06.162
+It is the price of volatility risk.
+
+00:02:06.162 --> 00:02:10.394
+No argument can fix it, so it must be read from the market.
+
+00:02:11.194 --> 00:02:13.106
+Where does the model break?
+
+00:02:13.106 --> 00:02:14.948
+At expiries of a few days.
+
+00:02:14.948 --> 00:02:18.348
+In a week, a smooth variance can hardly move, so
+
+00:02:18.348 --> 00:02:21.960
+the model's smile is far flatter than the real one.
+
+00:02:21.960 --> 00:02:23.589
+Jumps are needed there.
+
+00:02:24.489 --> 00:02:25.737
+So remember this.
+
+00:02:25.737 --> 00:02:29.115
+The average of volatility only sets the level.
+
+00:02:29.115 --> 00:02:31.464
+Its randomness bends the prices.
+
+00:02:32.064 --> 00:02:36.373
+Now open the chapter, and set the correlation to zero yourself.
+

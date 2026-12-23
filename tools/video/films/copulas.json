@@ -1,0 +1,17 @@
+{"title":"When things fall together","poster":[1,0.95],"lines":[
+["Here are two worlds. In both, the same two assets move with the same correlation of one half. Each asset on its own behaves in exactly the same way.",0.4],
+["Now count the days when both assets have one of their worst two percent of days. In ten years, we expect eight or nine such days in the first world. In the second, we expect seventeen.",0.4],
+["The obvious idea is that two assets and their correlation tell the whole story. They do not. So what is missing?",0.85],
+["To see it, we remove everything that belongs to one asset alone. We replace each return by its rank. A rank of two percent means that the day was among the worst two percent.",0.4],
+["Ranks carry no trace of an asset's own volatility or tails. What is left is only how the two assets move together. That pattern is called the copula.",0.85],
+["It also works in the other direction. Choose the behaviour of each asset, choose any copula as the glue, and together they make a valid world.",0.85],
+["Our first world uses the Gaussian copula. Its recipe takes two correlated numbers from a bell curve, and that is all.",0.4],
+["The second world uses the Student t copula, and it adds one step. Both numbers are divided by the same random number. Think of it as the mood of the market. In a panic it is small, and both moves are blown up at once.",0.85],
+["Now ask one question. If the first asset crashes, how likely is it that the second one crashes too? For the worst ten percent of days, the answers are thirty-two and forty percent.",0.4],
+["Go further out, to the worst day in a thousand. The Gaussian world says five percent. The other world says thirty-two.",0.4],
+["In the limit, the first answer falls to zero, and the second stays at thirty-one percent. The gap opens exactly where there are no data.",0.85],
+["The Gaussian copula was once used to price slices of large pools of loans. The safest slices lose money only when very many borrowers fail together.",0.4],
+["Then house prices fell, and defaults came together. The formula did not cause the crisis alone. But it made a hard judgement look like a calculation.",0.9],
+["So do not stop at the correlation. Ask what happens in the corner.",0.6],
+["Now open the chapter, and switch from one world to the other yourself.",2.2]
+]}

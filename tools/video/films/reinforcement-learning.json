@@ -1,0 +1,17 @@
+{"title":"Reinforcement learning","poster":[8,0.95],"lines":[
+["A trader must sell a million shares today. In the evening, the trader knows what the chosen plan cost. What another plan would have cost, nobody can say.",0.35],
+["So the only way to learn is to try, and every try costs money.",0.8],
+["We start with a simple case. Five brokers fill your orders, and one of them is best. The obvious idea is to test each one once, and then keep the winner.",0.4],
+["Usually, that is even the cheapest rule. But if the best broker has one bad first day, you may never use it again. That mistake is permanent, and it ruins the average.",0.8],
+["You can also pick a broker at random, one time in ten. On average that costs less. But the experiments never stop, even when you know the answer.",0.8],
+["A better rule is optimism. You give every broker the benefit of the doubt, and more of it where you have seen less. When the evidence is clear, the doubt shrinks, and the testing fades.",0.8],
+["After a thousand orders, never experimenting has cost six hundred and thirty-seven basis points on average. Optimism has cost two hundred and ten.",0.9],
+["Now a harder problem. What you sell today decides what is left to sell tomorrow. So every action must be judged by its consequences.",0.4],
+["The rule for this is the Bellman equation. The value of a step is what it brings now, plus the best you can still do from where it leads.",0.5],
+["Take three lots, and three periods. If you sell one now, the total cost is four point five. With two, it is five point three. With all three, it is nine. So the best start is to sell one.",0.9],
+["But what if nobody gives you the costs? Then the learner practises. After every trial, it moves its old estimate a small step towards what really happened.",0.8],
+["Here are ten lots and eight periods. After a hundred practice sales, the plan costs about seventy-seven. After ten thousand, it costs thirty-seven point four. The lowest possible cost is thirty-seven point two.",0.9],
+["Now the catch. Nobody practises ten thousand sales in the real market. It happens in a simulator. Suppose the real impact is four times larger. Then the learnt plan costs one hundred and fifteen, and plain equal slices only one hundred and seven.",0.9],
+["So the plan is as good as the simulator that taught it. And no better.",0.6],
+["Now open the chapter, and change the true impact yourself.",2.2]
+]}

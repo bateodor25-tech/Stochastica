@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.018
+There are things you want to know but can never see.
+
+00:00:04.018 --> 00:00:07.145
+The fair value of a share, or the beta of a fund.
+
+00:00:07.145 --> 00:00:10.335
+They move, and every measurement of them is noisy.
+
+00:00:11.135 --> 00:00:13.006
+So how do you follow them?
+
+00:00:13.006 --> 00:00:15.669
+The usual answer is a rolling window.
+
+00:00:15.669 --> 00:00:18.260
+Average the last sixty observations.
+
+00:00:18.610 --> 00:00:19.535
+But why sixty?
+
+00:00:19.535 --> 00:00:23.103
+And why should the observation of sixty days ago count
+
+00:00:23.103 --> 00:00:26.539
+fully, while the one a day older counts for nothing?
+
+00:00:27.339 --> 00:00:28.932
+What is missing is a rule.
+
+00:00:28.932 --> 00:00:33.590
+How much should a new measurement count, against everything you knew before?
+
+00:00:34.390 --> 00:00:36.870
+The Kalman filter works in two steps.
+
+00:00:36.870 --> 00:00:38.144
+First, it predicts.
+
+00:00:38.144 --> 00:00:40.691
+The best guess stays the same, but the
+
+00:00:40.691 --> 00:00:43.841
+truth may have moved, so the uncertainty grows.
+
+00:00:44.241 --> 00:00:46.069
+Then the measurement arrives.
+
+00:00:46.069 --> 00:00:50.669
+The distance between what you see and what you predicted is the surprise.
+
+00:00:50.669 --> 00:00:53.883
+You correct your guess by a share of that surprise.
+
+00:00:54.683 --> 00:00:56.676
+That share is called the gain.
+
+00:00:56.676 --> 00:00:59.200
+It is your own uncertainty, divided by
+
+00:00:59.200 --> 00:01:02.588
+your uncertainty plus the noise of the measurement.
+
+00:01:02.988 --> 00:01:07.831
+If you are unsure and the instrument is precise, the gain is near one.
+
+00:01:07.831 --> 00:01:10.390
+If you are sure and the instrument is
+
+00:01:10.390 --> 00:01:13.365
+poor, it is near zero, and you hardly move.
+
+00:01:14.165 --> 00:01:16.890
+Take a truth that moves by zero point two
+
+00:01:16.890 --> 00:01:19.947
+in each step, with a measurement noise of one.
+
+00:01:20.297 --> 00:01:24.018
+After the start, the gain is zero point five one,
+
+00:01:24.018 --> 00:01:28.119
+then zero point three five, then zero point two eight.
+
+00:01:28.119 --> 00:01:31.156
+Soon it settles at zero point one eight.
+
+00:01:31.956 --> 00:01:35.497
+One measurement alone has a typical error of one.
+
+00:01:35.497 --> 00:01:38.676
+The filter brings it down to zero point four
+
+00:01:38.676 --> 00:01:42.217
+two five, with nothing but the same noisy points.
+
+00:01:42.567 --> 00:01:44.544
+And the window of sixty days?
+
+00:01:44.544 --> 00:01:50.269
+Its typical error is zero point eight nine, hardly better than a single measurement.
+
+00:01:51.069 --> 00:01:54.563
+So the length of the memory is not a matter of taste.
+
+00:01:54.563 --> 00:01:58.782
+It depends on how fast the truth moves, compared with the noise.
+
+00:01:58.782 --> 00:02:01.024
+Here, it is five and a half steps.
+
+00:02:01.924 --> 00:02:06.386
+But the filter must be told both numbers, and it can be told wrong.
+
+00:02:06.386 --> 00:02:09.317
+Suppose it believes that the variance of the
+
+00:02:09.317 --> 00:02:12.447
+movement is a hundred times smaller than it is.
+
+00:02:12.447 --> 00:02:14.379
+Its error climbs back to one.
+
+00:02:14.779 --> 00:02:19.016
+The line is smooth and confident, and the truth leaves the band.
+
+00:02:19.016 --> 00:02:21.200
+The band never looks at the data.
+
+00:02:21.600 --> 00:02:23.288
+So look at the surprises.
+
+00:02:23.288 --> 00:02:27.676
+If they keep pointing the same way, the filter is lagging behind.
+
+00:02:28.576 --> 00:02:31.218
+Do not ask how long the window should be.
+
+00:02:31.218 --> 00:02:33.087
+Ask how fast the truth moves.
+
+00:02:33.687 --> 00:02:38.039
+Now open the chapter, and change what the filter believes yourself.
+

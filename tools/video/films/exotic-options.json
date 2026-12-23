@@ -1,0 +1,17 @@
+{"title":"Exotic options","poster":[4,0.95],"lines":[
+["An airline buys fuel every day. It does not care about the price on the last day of December. It cares about the average of the whole year. Which option should it buy?",0.4],
+["A plain call looks only at the last price. For the airline, that is the wrong price. Contracts made for such wishes are called exotic, and most of them depend on the path.",0.8],
+["They sound complicated, but the pictures are not. The white line is the price, and the amber line is its average so far. See how calm the average becomes.",0.4],
+["It has only about fifty-eight percent of the volatility of the final price. So a call on the average costs six point four five, where the plain call costs eleven point three five.",0.8],
+["Next, a call with a barrier. It works like a plain call, but it dies if the share touches eighty-five on the way.",0.4],
+["About half of all paths touch the barrier. So you might think that the option should cost about half.",0.8],
+["In fact, it is only eleven percent cheaper. A path that falls so far would mostly have paid nothing anyway. What you give up is worth little.",0.8],
+["The exact price comes from a mirror. In words, take the plain call, and subtract a call on a mirror share, which stands on the other side of the barrier. A small factor corrects for the drift.",0.4],
+["The mirror share stands at about seventy-two, and its call is worth one point two two. Take that away from eleven point three five, and the barrier call costs about ten point one.",0.8],
+["Two more types complete the family. A digital pays ten or nothing. A lookback lets you buy at the lowest price of the year, and such luck costs almost nineteen.",0.8],
+["Where does it go wrong? In the hedge. Take the digital, close to its end, with the share right at the strike. One tick decides between everything and nothing.",0.4],
+["With a year left, the seller holds a small part of one share. On the last day, it is three whole shares for one option. No trader hedges that.",0.8],
+["A barrier has the same problem. When the price touches it, all the sellers must sell their shares at the same moment, and that pushes the price further.",0.9],
+["So an exotic option can be drawn, and it can be priced. The danger is at the edge.",0.6],
+["Now open the chapter, and slide the barrier up yourself.",2.2]
+]}

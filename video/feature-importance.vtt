@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.841
+Your model forecasts returns, and it works well on new data.
+
+00:00:04.841 --> 00:00:07.464
+Now an investor asks what it is doing.
+
+00:00:07.464 --> 00:00:09.396
+Which of its signals matter?
+
+00:00:09.846 --> 00:00:13.223
+It is easy to print a ranked list, and to believe it.
+
+00:00:13.223 --> 00:00:15.963
+But four methods give four different lists.
+
+00:00:15.963 --> 00:00:19.467
+To judge them, we need a case where the truth is known.
+
+00:00:20.317 --> 00:00:22.628
+So invent three hundred stocks.
+
+00:00:22.628 --> 00:00:27.996
+Their returns come from Value, from Momentum, and from index membership.
+
+00:00:27.996 --> 00:00:30.158
+Then add two useless columns.
+
+00:00:30.158 --> 00:00:33.141
+One is a twin that only resembles Value.
+
+00:00:33.141 --> 00:00:34.930
+The other is pure noise.
+
+00:00:35.380 --> 00:00:38.422
+A fair score gives Value forty-two percent,
+
+00:00:38.422 --> 00:00:41.748
+and twenty-nine each to Momentum and the index.
+
+00:00:41.748 --> 00:00:44.507
+The twin and the noise deserve nothing.
+
+00:00:44.957 --> 00:00:49.908
+The first method counts how much each split helps on the training data.
+
+00:00:49.908 --> 00:00:52.558
+Pure noise gets almost eleven percent.
+
+00:00:52.558 --> 00:00:56.044
+The index, which truly matters, gets only sixteen.
+
+00:00:56.894 --> 00:00:57.194
+Why?
+
+00:00:57.194 --> 00:00:59.891
+A noise column offers many places to
+
+00:00:59.891 --> 00:01:02.888
+cut, and one of them always looks lucky.
+
+00:01:02.888 --> 00:01:05.960
+A yes or no signal offers only one place.
+
+00:01:06.810 --> 00:01:08.959
+The second method is more direct.
+
+00:01:08.959 --> 00:01:14.233
+Shuffle one column among the stocks, and see how much worse the forecasts become.
+
+00:01:14.633 --> 00:01:17.889
+Always do it on data the model has not seen.
+
+00:01:17.889 --> 00:01:20.479
+The credit for noise falls to about
+
+00:01:20.479 --> 00:01:24.105
+zero, and the index rises to thirty-nine percent.
+
+00:01:24.955 --> 00:01:27.189
+But twins still hide each other.
+
+00:01:27.189 --> 00:01:31.517
+Give a model two identical columns, and it leans half on each.
+
+00:01:31.517 --> 00:01:35.217
+Shuffle one, and the other still carries the message.
+
+00:01:35.217 --> 00:01:39.056
+Each copy scores only a quarter of the true importance.
+
+00:01:39.456 --> 00:01:42.259
+So ten versions of momentum can each look
+
+00:01:42.259 --> 00:01:46.020
+negligible, while momentum as a whole drives the model.
+
+00:01:46.020 --> 00:01:49.439
+The repair is to shuffle the whole group together.
+
+00:01:50.289 --> 00:01:52.263
+Now ask about a single stock.
+
+00:01:52.263 --> 00:01:54.851
+Why is its forecast below the average?
+
+00:01:54.851 --> 00:01:59.889
+The features produced the difference together, so we need a fair division.
+
+00:02:00.290 --> 00:02:02.122
+That is the Shapley value.
+
+00:02:02.122 --> 00:02:05.927
+In words, let the features arrive one by one in random
+
+00:02:05.927 --> 00:02:10.295
+order, pay each for what it adds, and average over all orders.
+
+00:02:10.745 --> 00:02:15.137
+For this stock, the average is minus zero point zero nine.
+
+00:02:15.137 --> 00:02:19.604
+Value and momentum pull it down, and the index pulls it up.
+
+00:02:19.604 --> 00:02:24.526
+The steps end exactly at the forecast, minus zero point two four.
+
+00:02:25.376 --> 00:02:27.144
+Where does all this break?
+
+00:02:27.144 --> 00:02:29.047
+A score describes the model.
+
+00:02:29.047 --> 00:02:31.903
+It says nothing about causes in the world.
+
+00:02:31.903 --> 00:02:35.778
+And if the model has no skill, its scores describe noise.
+
+00:02:36.628 --> 00:02:38.697
+A low score can mean useless.
+
+00:02:38.697 --> 00:02:40.767
+It can also mean replaceable.
+
+00:02:41.367 --> 00:02:45.932
+Now open the chapter, and change the correlation of the twin yourself.
+

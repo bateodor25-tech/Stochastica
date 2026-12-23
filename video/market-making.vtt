@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.857
+Someone must always be ready to buy when you want
+
+00:00:03.857 --> 00:00:06.563
+to sell, and to sell when you want to buy.
+
+00:00:06.563 --> 00:00:10.171
+This dealer quotes two prices, and earns the difference.
+
+00:00:10.171 --> 00:00:11.395
+Is that free money?
+
+00:00:11.845 --> 00:00:12.968
+It looks like it.
+
+00:00:12.968 --> 00:00:16.339
+One customer sells at the lower price, the next one
+
+00:00:16.339 --> 00:00:19.973
+buys at the higher price, and the dealer keeps the gap.
+
+00:00:20.773 --> 00:00:24.079
+But buyers and sellers do not arrive in pairs.
+
+00:00:24.079 --> 00:00:28.175
+After an hour of selling, you own a large pile of shares.
+
+00:00:28.175 --> 00:00:32.272
+Then one price move can wipe out a hundred small profits.
+
+00:00:33.122 --> 00:00:35.120
+How wide should the quotes be?
+
+00:00:35.120 --> 00:00:39.782
+The further a quote is from the middle price, the fewer orders hit it.
+
+00:00:39.782 --> 00:00:42.512
+At the middle, a hundred and forty a day.
+
+00:00:42.512 --> 00:00:44.977
+At a distance of one half, sixty-six.
+
+00:00:44.977 --> 00:00:46.575
+At one, only thirty-one.
+
+00:00:46.975 --> 00:00:52.402
+A dealer without fear wants the most profit from distance and traffic together.
+
+00:00:52.402 --> 00:00:55.974
+The answer is one fixed distance, whatever you hold.
+
+00:00:55.974 --> 00:00:57.829
+Volatility does not appear.
+
+00:00:57.829 --> 00:00:59.065
+That is a warning.
+
+00:00:59.915 --> 00:01:01.709
+What is missing is the pile.
+
+00:01:01.709 --> 00:01:05.489
+If you already hold some, the next share adds to your risk.
+
+00:01:05.489 --> 00:01:08.500
+To you, it is worth less than the market price.
+
+00:01:08.950 --> 00:01:11.023
+Here is the formula in words.
+
+00:01:11.023 --> 00:01:15.027
+Your own price is the market price, minus the shares you
+
+00:01:15.027 --> 00:01:19.531
+hold, times your fear, times the variance, times the time left.
+
+00:01:19.981 --> 00:01:23.881
+Centre both quotes on your own price, not on the market price.
+
+00:01:23.881 --> 00:01:25.328
+That is called leaning.
+
+00:01:26.178 --> 00:01:28.728
+Take a market price of one hundred.
+
+00:01:28.728 --> 00:01:32.662
+With no shares, you buy at about ninety-nine point one
+
+00:01:32.662 --> 00:01:36.524
+five, and sell at about one hundred point eight five.
+
+00:01:36.524 --> 00:01:39.511
+Each side is hit thirty-nine times a day.
+
+00:01:39.911 --> 00:01:41.625
+Now you hold one share.
+
+00:01:41.625 --> 00:01:44.681
+Both quotes move down by zero point four.
+
+00:01:44.681 --> 00:01:48.408
+Buying slows to twenty-two a day, selling rises to
+
+00:01:48.408 --> 00:01:52.135
+seventy-two, and the quotes pull you back to zero.
+
+00:01:52.985 --> 00:01:53.893
+Does it help?
+
+00:01:53.893 --> 00:01:57.036
+The page simulates two hundred and fifty days
+
+00:01:57.036 --> 00:02:00.179
+for two dealers, with the same random orders.
+
+00:02:00.179 --> 00:02:02.414
+One leans, the other never does.
+
+00:02:02.814 --> 00:02:06.115
+Leaning gives up four percent of the average profit.
+
+00:02:06.115 --> 00:02:08.781
+But it removes more than half of the risk.
+
+00:02:09.631 --> 00:02:11.421
+Where does the model break?
+
+00:02:11.421 --> 00:02:13.477
+Its customers arrive at random.
+
+00:02:13.477 --> 00:02:16.726
+Real customers sometimes know something, and they
+
+00:02:16.726 --> 00:02:19.379
+sell to you just before the price falls.
+
+00:02:19.779 --> 00:02:22.822
+So look at every trade again, one minute later.
+
+00:02:22.822 --> 00:02:24.765
+If the price fell by more than
+
+00:02:24.765 --> 00:02:27.743
+the distance you earned, the trade lost money.
+
+00:02:28.593 --> 00:02:29.989
+The money is not free.
+
+00:02:29.989 --> 00:02:33.798
+It is the price of standing ready when others want to trade.
+
+00:02:34.398 --> 00:02:38.750
+Now open the chapter, and turn up the fear of inventory yourself.
+

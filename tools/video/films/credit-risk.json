@@ -1,0 +1,17 @@
+{"title":"Credit risk","poster":[8,0.95],"lines":[
+["You lend money to a company for five years. Most likely, you earn a little more than a government bond would have paid. With a small probability, you lose half of it. How large must the little more be?",0.85],
+["The obvious idea is to charge the average loss. If one percent of such companies fail each year, and half the money is gone when they do, you need half a percent a year, only to break even.",0.85],
+["But that treats default as an accident. Why does a company fail? Robert Merton found an answer by asking what a company is.",0.5],
+["It owns assets, and it has promised to repay a debt. On the day the debt is due, there are two cases. If the assets are worth more, the lenders get their money, and the owners keep the rest.",0.35],
+["If the assets are worth less, the owners can walk away. The lenders take what is left, and the owners get nothing.",0.4],
+["Look at the line of the owners. It is a call option on the company. The lenders have sold them the right to hand over the company in place of the money.",0.85],
+["Here is an example. The assets are worth one hundred. A debt of seventy is due in five years, and the volatility is twenty-five percent.",0.4],
+["The Black-Scholes formula says that the shares are worth about forty-four. So the debt is worth about fifty-six.",0.4],
+["A riskless promise would be worth about sixty. The gap of about four is the option that the lenders have sold. It comes to an extra interest of almost one and a half percent a year.",0.85],
+["Now make the business wilder. When the volatility rises, the shares gain exactly what the debt loses.",0.85],
+["One loan is priced. But a bank holds thousands of them. If defaults were independent, the yearly loss would be almost certain, and banks could hardly fail.",0.4],
+["In truth, all companies share one economy. Take an average default rate of two percent. In a year as bad as one in a thousand, independent loans would reach three and a half percent. With shared risk, it is almost eighteen.",0.85],
+["Going from one thousand loans to ten thousand does not help. More loans spread the private luck. They cannot spread the economy.",0.9],
+["So charge the average loss as interest. And be ready to survive the shared one.",0.6],
+["Now open the chapter, and raise the shared risk between the firms yourself.",2.2]
+]}

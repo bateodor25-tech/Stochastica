@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.132
+Here are two worlds.
+
+00:00:02.132 --> 00:00:07.287
+In both, the same two assets move with the same correlation of one half.
+
+00:00:07.287 --> 00:00:11.153
+Each asset on its own behaves in exactly the same way.
+
+00:00:11.553 --> 00:00:14.337
+Now count the days when both assets have
+
+00:00:14.337 --> 00:00:17.051
+one of their worst two percent of days.
+
+00:00:17.051 --> 00:00:21.714
+In ten years, we expect eight or nine such days in the first world.
+
+00:00:21.714 --> 00:00:24.150
+In the second, we expect seventeen.
+
+00:00:24.550 --> 00:00:29.897
+The obvious idea is that two assets and their correlation tell the whole story.
+
+00:00:29.897 --> 00:00:30.709
+They do not.
+
+00:00:30.709 --> 00:00:31.995
+So what is missing?
+
+00:00:32.845 --> 00:00:37.236
+To see it, we remove everything that belongs to one asset alone.
+
+00:00:37.236 --> 00:00:39.638
+We replace each return by its rank.
+
+00:00:39.638 --> 00:00:41.833
+A rank of two percent means that
+
+00:00:41.833 --> 00:00:44.578
+the day was among the worst two percent.
+
+00:00:44.978 --> 00:00:49.259
+Ranks carry no trace of an asset's own volatility or tails.
+
+00:00:49.259 --> 00:00:53.176
+What is left is only how the two assets move together.
+
+00:00:53.176 --> 00:00:55.643
+That pattern is called the copula.
+
+00:00:56.493 --> 00:00:58.957
+It also works in the other direction.
+
+00:00:58.957 --> 00:01:02.486
+Choose the behaviour of each asset, choose any copula
+
+00:01:02.486 --> 00:01:05.816
+as the glue, and together they make a valid world.
+
+00:01:06.666 --> 00:01:09.616
+Our first world uses the Gaussian copula.
+
+00:01:09.616 --> 00:01:15.013
+Its recipe takes two correlated numbers from a bell curve, and that is all.
+
+00:01:15.413 --> 00:01:19.910
+The second world uses the Student t copula, and it adds one step.
+
+00:01:19.910 --> 00:01:23.439
+Both numbers are divided by the same random number.
+
+00:01:23.439 --> 00:01:26.068
+Think of it as the mood of the market.
+
+00:01:26.068 --> 00:01:30.219
+In a panic it is small, and both moves are blown up at once.
+
+00:01:31.069 --> 00:01:32.551
+Now ask one question.
+
+00:01:32.551 --> 00:01:35.233
+If the first asset crashes, how likely
+
+00:01:35.233 --> 00:01:37.915
+is it that the second one crashes too?
+
+00:01:37.915 --> 00:01:43.561
+For the worst ten percent of days, the answers are thirty-two and forty percent.
+
+00:01:43.961 --> 00:01:47.081
+Go further out, to the worst day in a thousand.
+
+00:01:47.081 --> 00:01:49.538
+The Gaussian world says five percent.
+
+00:01:49.538 --> 00:01:51.662
+The other world says thirty-two.
+
+00:01:52.062 --> 00:01:54.744
+In the limit, the first answer falls to
+
+00:01:54.744 --> 00:01:58.114
+zero, and the second stays at thirty-one percent.
+
+00:01:58.114 --> 00:02:01.278
+The gap opens exactly where there are no data.
+
+00:02:02.128 --> 00:02:07.756
+The Gaussian copula was once used to price slices of large pools of loans.
+
+00:02:07.756 --> 00:02:13.307
+The safest slices lose money only when very many borrowers fail together.
+
+00:02:13.707 --> 00:02:17.250
+Then house prices fell, and defaults came together.
+
+00:02:17.250 --> 00:02:20.236
+The formula did not cause the crisis alone.
+
+00:02:20.236 --> 00:02:23.918
+But it made a hard judgement look like a calculation.
+
+00:02:24.818 --> 00:02:26.980
+So do not stop at the correlation.
+
+00:02:26.980 --> 00:02:28.951
+Ask what happens in the corner.
+
+00:02:29.551 --> 00:02:33.903
+Now open the chapter, and switch from one world to the other yourself.
+

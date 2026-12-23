@@ -1,0 +1,18 @@
+{"title":"Variance swaps and the VIX","poster":[8,0.95],"lines":[
+["You are sure that markets will move a lot in the next three months. But you have no idea in which direction. What do you buy?",0.8],
+["The obvious answer is a call and a put, both with a strike of one hundred. Whichever way the share goes, one of them pays.",0.4],
+["But suppose the share drifts to one hundred and thirty. Both options have lost their sensitivity. The movement goes on, and you no longer earn from it.",0.8],
+["What you want is a contract on movement alone, a variance swap. It averages the squared return of every day, and pays you the difference from a fixed strike.",0.8],
+["What strike is fair? It looks as if we must forecast every single day. We do not. The variance of the whole path is hidden in a logarithm.",0.4],
+["In words, the total variance is twice the difference between two things. The profit from always holding one euro in shares, and the logarithm of the final price over the first.",0.4],
+["The first is simple trading. The second is one odd payoff, paid once, at the end.",0.8],
+["And here is the surprise. Every smooth payoff is a row of ordinary options. For this logarithm, the amount of each option is one divided by its strike squared.",0.4],
+["Puts go below the price, and calls go above it. What the row costs is the fair variance. No model of volatility is needed.",0.8],
+["Let us build one by hand, with three months and five strikes. Multiply each price by its weight, add them up, and take that times eight. The result is a volatility of eighteen point seven percent.",0.4],
+["With every strike, the exact answer is sixteen point nine. Our gaps were too wide. With gaps of two and a half points instead of ten, the row gives almost seventeen.",0.8],
+["You have heard of this row. Take options on the S and P five hundred, aim at exactly thirty days, and the result is the VIX.",0.8],
+["Where does it break? In a crash. When the share falls by about a fifth in one jump, the hedge brings in six percent less than the swap must pay.",0.8],
+["And the VIX is a price, more than a forecast. Variance rises when everything else falls, so buyers pay extra. The seller earns that premium in most months, and gives back years of it in a few days.",0.9],
+["So a row of options is a pure bet on movement. But the movement has to beat the price you paid.",0.6],
+["Now open the chapter, and take away the low strikes yourself.",2.2]
+]}

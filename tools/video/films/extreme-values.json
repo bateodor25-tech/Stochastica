@@ -1,0 +1,17 @@
+{"title":"Extreme value theory","poster":[10,0.95],"lines":[
+["A regulator asks a simple question. How large is the loss that is exceeded on only one day in a thousand?",0.4],
+["You have ten years of data. That is two thousand five hundred days, and only two or three of them are that bad.",0.85],
+["The obvious answer is a bell curve with the same volatility. It says three point seven percent. But look at the worst days. The bell curve dives away from them.",0.4],
+["The other obvious answer is to read history. Then nothing can ever be worse than the worst day so far.",0.85],
+["There is a third way. Sums forget where they came from, and become normal. Extremes forget it too, and they also take a standard shape.",0.5],
+["The theorem looks at losses beyond a high threshold. For almost every source, the part beyond it follows nearly the same formula, with only two numbers. One is the scale. The other is the shape, and it says how fat the tail is.",0.85],
+["So where do we put the threshold? If it is too low, ordinary days bend the fit. If it is too high, only a few points are left, and chance rules.",0.85],
+["Let us use the worst five percent, which is one hundred and twenty-five days. The threshold is a loss of one point seven percent, and the fitted shape is about zero point three eight.",0.4],
+["Now follow the curve out to one day in a thousand. It says six point four percent. The truth, in this simulated world, is six point five.",0.85],
+["The board wants more. How bad is one day in ten thousand? The curve answers, fourteen point eight percent. That is worse than anything in the data.",0.4],
+["But look at the error bar. It is plus or minus eleven and a half. The range is so wide that the range is the message.",0.85],
+["And such ranges are still too optimistic. For one day in a thousand, we repeated the experiment on four hundred simulated decades. The range missed the truth fifty-five times, and every time the estimate was too low.",0.85],
+["There is one more warning. Real bad days come in clusters. A hundred and twenty-five bad days in fifty clusters tell you about as much as fifty separate ones.",0.9],
+["So the theorem lets you look a little beyond the data. Always show how dim the view is.",0.6],
+["Now open the chapter, and move the threshold yourself.",2.2]
+]}

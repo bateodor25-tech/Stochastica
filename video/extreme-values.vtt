@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.320
+A regulator asks a simple question.
+
+00:00:03.320 --> 00:00:05.490
+How large is the loss that is
+
+00:00:05.490 --> 00:00:08.409
+exceeded on only one day in a thousand?
+
+00:00:08.809 --> 00:00:10.549
+You have ten years of data.
+
+00:00:10.549 --> 00:00:13.321
+That is two thousand five hundred days, and
+
+00:00:13.321 --> 00:00:15.835
+only two or three of them are that bad.
+
+00:00:16.685 --> 00:00:21.055
+The obvious answer is a bell curve with the same volatility.
+
+00:00:21.055 --> 00:00:23.531
+It says three point seven percent.
+
+00:00:23.531 --> 00:00:25.497
+But look at the worst days.
+
+00:00:25.497 --> 00:00:28.119
+The bell curve dives away from them.
+
+00:00:28.519 --> 00:00:31.446
+The other obvious answer is to read history.
+
+00:00:31.446 --> 00:00:35.237
+Then nothing can ever be worse than the worst day so far.
+
+00:00:36.087 --> 00:00:37.461
+There is a third way.
+
+00:00:37.461 --> 00:00:40.864
+Sums forget where they came from, and become normal.
+
+00:00:40.864 --> 00:00:44.791
+Extremes forget it too, and they also take a standard shape.
+
+00:00:45.291 --> 00:00:48.928
+The theorem looks at losses beyond a high threshold.
+
+00:00:48.928 --> 00:00:51.935
+For almost every source, the part beyond it
+
+00:00:51.935 --> 00:00:55.781
+follows nearly the same formula, with only two numbers.
+
+00:00:55.781 --> 00:00:56.970
+One is the scale.
+
+00:00:56.970 --> 00:01:00.886
+The other is the shape, and it says how fat the tail is.
+
+00:01:01.736 --> 00:01:03.987
+So where do we put the threshold?
+
+00:01:03.987 --> 00:01:07.056
+If it is too low, ordinary days bend the fit.
+
+00:01:07.056 --> 00:01:11.422
+If it is too high, only a few points are left, and chance rules.
+
+00:01:12.272 --> 00:01:17.526
+Let us use the worst five percent, which is one hundred and twenty-five days.
+
+00:01:17.526 --> 00:01:21.006
+The threshold is a loss of one point seven percent,
+
+00:01:21.006 --> 00:01:24.622
+and the fitted shape is about zero point three eight.
+
+00:01:25.022 --> 00:01:28.716
+Now follow the curve out to one day in a thousand.
+
+00:01:28.716 --> 00:01:31.007
+It says six point four percent.
+
+00:01:31.007 --> 00:01:34.997
+The truth, in this simulated world, is six point five.
+
+00:01:35.847 --> 00:01:37.312
+The board wants more.
+
+00:01:37.312 --> 00:01:39.753
+How bad is one day in ten thousand?
+
+00:01:39.753 --> 00:01:43.100
+The curve answers, fourteen point eight percent.
+
+00:01:43.100 --> 00:01:45.890
+That is worse than anything in the data.
+
+00:01:46.290 --> 00:01:48.103
+But look at the error bar.
+
+00:01:48.103 --> 00:01:50.754
+It is plus or minus eleven and a half.
+
+00:01:50.754 --> 00:01:54.311
+The range is so wide that the range is the message.
+
+00:01:55.161 --> 00:01:58.121
+And such ranges are still too optimistic.
+
+00:01:58.121 --> 00:02:00.215
+For one day in a thousand, we
+
+00:02:00.215 --> 00:02:04.402
+repeated the experiment on four hundred simulated decades.
+
+00:02:04.402 --> 00:02:07.578
+The range missed the truth fifty-five times,
+
+00:02:07.578 --> 00:02:10.466
+and every time the estimate was too low.
+
+00:02:11.316 --> 00:02:13.130
+There is one more warning.
+
+00:02:13.130 --> 00:02:15.293
+Real bad days come in clusters.
+
+00:02:15.293 --> 00:02:18.922
+A hundred and twenty-five bad days in fifty clusters
+
+00:02:18.922 --> 00:02:22.132
+tell you about as much as fifty separate ones.
+
+00:02:23.032 --> 00:02:26.448
+So the theorem lets you look a little beyond the data.
+
+00:02:26.448 --> 00:02:28.472
+Always show how dim the view is.
+
+00:02:29.072 --> 00:02:32.528
+Now open the chapter, and move the threshold yourself.
+

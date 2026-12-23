@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.678
+Profit fell less than feared.
+
+00:00:02.678 --> 00:00:04.655
+Profit feared less than fell.
+
+00:00:04.655 --> 00:00:08.406
+The words are the same, and only the order has changed.
+
+00:00:08.406 --> 00:00:10.452
+How can a model read an order?
+
+00:00:10.852 --> 00:00:13.603
+The obvious idea is a separate input for
+
+00:00:13.603 --> 00:00:16.630
+each of the last two hundred and fifty days.
+
+00:00:16.630 --> 00:00:20.619
+With sixteen neurons, that is about four thousand weights.
+
+00:00:20.619 --> 00:00:23.026
+And what the model learns about day
+
+00:00:23.026 --> 00:00:26.328
+seventeen, it must learn again for day eighteen.
+
+00:00:27.128 --> 00:00:30.264
+So a recurrent network reads one day at a time.
+
+00:00:30.264 --> 00:00:34.668
+It carries a state along, and uses the same weights at every step.
+
+00:00:34.668 --> 00:00:38.405
+For any length, two hundred and eighty-eight are enough.
+
+00:00:39.205 --> 00:00:40.276
+But it forgets.
+
+00:00:40.276 --> 00:00:42.775
+At every step, the influence of the
+
+00:00:42.775 --> 00:00:45.703
+past is multiplied by a number below one.
+
+00:00:45.703 --> 00:00:49.701
+After twenty steps, only three ten-thousandths are left.
+
+00:00:50.051 --> 00:00:53.015
+The training signal fades on the same road, so
+
+00:00:53.015 --> 00:00:56.173
+the network never learns to use the distant past.
+
+00:00:56.523 --> 00:00:58.558
+A larger weight does not help.
+
+00:00:58.558 --> 00:01:03.307
+The state gets stuck at its limits, and the past vanishes even faster.
+
+00:01:04.108 --> 00:01:06.136
+One answer is a memory cell.
+
+00:01:06.136 --> 00:01:10.845
+It changes by adding, and a forget gate decides how much to keep.
+
+00:01:10.845 --> 00:01:13.670
+With the gate at zero point nine seven,
+
+00:01:13.670 --> 00:01:17.147
+more than half is still there after twenty days.
+
+00:01:18.047 --> 00:01:19.944
+The other answer is attention.
+
+00:01:19.944 --> 00:01:22.537
+The model keeps every past day, and today
+
+00:01:22.537 --> 00:01:25.635
+looks straight back at the days that resemble it.
+
+00:01:26.035 --> 00:01:27.305
+Think of a library.
+
+00:01:27.305 --> 00:01:31.382
+You arrive with a question, compare it with the label on each
+
+00:01:31.382 --> 00:01:35.592
+book, and take home a mix, mostly from the books that fit best.
+
+00:01:36.392 --> 00:01:37.878
+Here is an example.
+
+00:01:37.878 --> 00:01:41.789
+Today is turbulent, with a size of one point five.
+
+00:01:41.789 --> 00:01:44.449
+Three past days have sizes of two,
+
+00:01:44.449 --> 00:01:47.656
+minus a half, and minus zero point eight.
+
+00:01:48.006 --> 00:01:52.668
+The first one fits best, and gets ninety-six percent of the weight.
+
+00:01:52.668 --> 00:01:57.191
+On the day after it, the market moved by one point eight percent.
+
+00:01:57.191 --> 00:01:59.974
+So the forecast is one point seven five.
+
+00:02:00.324 --> 00:02:03.087
+How long ago that day was plays no role.
+
+00:02:03.987 --> 00:02:06.706
+But a forecast must never see tomorrow.
+
+00:02:06.706 --> 00:02:08.937
+So a mask hides every later day.
+
+00:02:08.937 --> 00:02:11.795
+Without it, day sixteen consults the rest
+
+00:02:11.795 --> 00:02:14.374
+of a storm that has not happened yet.
+
+00:02:15.174 --> 00:02:16.882
+Does it work in markets?
+
+00:02:16.882 --> 00:02:19.870
+Text models learn from trillions of words.
+
+00:02:19.870 --> 00:02:23.285
+One index has seven hundred and twenty months in
+
+00:02:23.285 --> 00:02:27.270
+sixty years, and a large model memorises them with ease.
+
+00:02:27.670 --> 00:02:31.832
+Volatility, order books and news give it more to learn from.
+
+00:02:31.832 --> 00:02:36.203
+For returns, a twelve-month average is still the model to beat.
+
+00:02:37.103 --> 00:02:38.435
+So look back freely.
+
+00:02:38.435 --> 00:02:39.834
+But never look ahead.
+
+00:02:40.434 --> 00:02:44.274
+Now open the chapter, and choose the day that asks yourself.
+

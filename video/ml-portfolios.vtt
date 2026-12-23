@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.262
+You have trained a model, and every month
+
+00:00:03.262 --> 00:00:06.073
+it ranks a hundred stocks from worst to best.
+
+00:00:06.073 --> 00:00:08.385
+That sounds like a finished strategy.
+
+00:00:08.385 --> 00:00:10.822
+How much of it will reach your account?
+
+00:00:11.222 --> 00:00:14.141
+The obvious idea is to give the forecasts to
+
+00:00:14.141 --> 00:00:17.259
+an optimiser, and let it find the best weights.
+
+00:00:17.609 --> 00:00:19.696
+Take two very similar stocks.
+
+00:00:19.696 --> 00:00:24.445
+With the same forecast of eight percent, both get the same weight.
+
+00:00:24.445 --> 00:00:26.604
+Now lower one forecast to six.
+
+00:00:26.604 --> 00:00:30.418
+Suddenly the optimiser wants fifty-one percent of the
+
+00:00:30.418 --> 00:00:33.584
+first stock, and sells the second one short.
+
+00:00:33.584 --> 00:00:36.822
+A small forecast error has become a huge bet.
+
+00:00:37.722 --> 00:00:41.356
+So we build it more carefully, starting with the target.
+
+00:00:41.356 --> 00:00:46.028
+Most of a stock's movement is the market, which hits all stocks at once.
+
+00:00:46.028 --> 00:00:50.051
+We take it away, and only ask who will beat the average stock.
+
+00:00:50.851 --> 00:00:52.960
+Next, we measure the forecast.
+
+00:00:52.960 --> 00:00:56.545
+In our simulation, its correlation with the returns
+
+00:00:56.545 --> 00:00:59.427
+that follow is zero point zero four five.
+
+00:00:59.427 --> 00:01:01.817
+That is barely better than chance.
+
+00:01:02.217 --> 00:01:06.128
+But you use it on a hundred stocks, twelve times a year.
+
+00:01:06.128 --> 00:01:08.851
+The gain for each unit of risk is about
+
+00:01:08.851 --> 00:01:12.832
+the correlation, times the square root of all these bets.
+
+00:01:12.832 --> 00:01:17.022
+Twelve hundred of them give a ratio of nearly one point six.
+
+00:01:17.922 --> 00:01:19.015
+Now the weights.
+
+00:01:19.015 --> 00:01:24.276
+The best stock gets twice the average weight, and the worst gets almost none.
+
+00:01:24.276 --> 00:01:29.058
+This uses only the order of the forecasts, which is the part we trust.
+
+00:01:29.858 --> 00:01:34.496
+Here are ten years of trading, on data that the model had not seen.
+
+00:01:34.496 --> 00:01:37.956
+The opponent holds the same amount in every stock.
+
+00:01:37.956 --> 00:01:42.594
+Before costs, the model beats it by two point eight percent a year.
+
+00:01:42.944 --> 00:01:45.281
+But the ranking keeps changing.
+
+00:01:45.281 --> 00:01:50.107
+In a year, the model trades three point six times the portfolio.
+
+00:01:50.107 --> 00:01:54.933
+At a cost of twenty basis points, two point one percent is left.
+
+00:01:54.933 --> 00:01:57.195
+At sixty, only zero point six.
+
+00:01:58.095 --> 00:01:59.411
+There is a defence.
+
+00:01:59.411 --> 00:02:04.053
+Each month, move only thirty percent of the way to the new weights.
+
+00:02:04.053 --> 00:02:06.893
+Trading falls from three point six to one
+
+00:02:06.893 --> 00:02:10.703
+point three, and the ratio before costs hardly changes.
+
+00:02:11.603 --> 00:02:13.013
+One question remains.
+
+00:02:13.013 --> 00:02:15.026
+How many versions did you try?
+
+00:02:15.026 --> 00:02:20.396
+After ten attempts, the chance that this result is real is ninety-eight percent.
+
+00:02:20.396 --> 00:02:23.148
+After three hundred, it is seventy-eight.
+
+00:02:23.548 --> 00:02:26.871
+The strategy is the same, and so are the returns.
+
+00:02:26.871 --> 00:02:28.702
+Only the search was longer.
+
+00:02:29.602 --> 00:02:31.909
+So a forecast is not yet a profit.
+
+00:02:31.909 --> 00:02:34.488
+Costs and luck take their share first.
+
+00:02:35.088 --> 00:02:38.926
+Now open the chapter, and raise the trading cost yourself.
+

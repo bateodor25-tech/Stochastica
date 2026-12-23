@@ -1,0 +1,18 @@
+{"title":"Market making and inventory","poster":[9,0.95],"lines":[
+["Someone must always be ready to buy when you want to sell, and to sell when you want to buy. This dealer quotes two prices, and earns the difference. Is that free money?",0.45],
+["It looks like it. One customer sells at the lower price, the next one buys at the higher price, and the dealer keeps the gap.",0.8],
+["But buyers and sellers do not arrive in pairs. After an hour of selling, you own a large pile of shares. Then one price move can wipe out a hundred small profits.",0.85],
+["How wide should the quotes be? The further a quote is from the middle price, the fewer orders hit it. At the middle, a hundred and forty a day. At a distance of one half, sixty-six. At one, only thirty-one.",0.4],
+["A dealer without fear wants the most profit from distance and traffic together. The answer is one fixed distance, whatever you hold. Volatility does not appear. That is a warning.",0.85],
+["What is missing is the pile. If you already hold some, the next share adds to your risk. To you, it is worth less than the market price.",0.45],
+["Here is the formula in words. Your own price is the market price, minus the shares you hold, times your fear, times the variance, times the time left.",0.45],
+["Centre both quotes on your own price, not on the market price. That is called leaning.",0.85],
+["Take a market price of one hundred. With no shares, you buy at about ninety-nine point one five, and sell at about one hundred point eight five. Each side is hit thirty-nine times a day.",0.4],
+["Now you hold one share. Both quotes move down by zero point four. Buying slows to twenty-two a day, selling rises to seventy-two, and the quotes pull you back to zero.",0.85],
+["Does it help? The page simulates two hundred and fifty days for two dealers, with the same random orders. One leans, the other never does.",0.4],
+["Leaning gives up four percent of the average profit. But it removes more than half of the risk.",0.85],
+["Where does the model break? Its customers arrive at random. Real customers sometimes know something, and they sell to you just before the price falls.",0.4],
+["So look at every trade again, one minute later. If the price fell by more than the distance you earned, the trade lost money.",0.85],
+["The money is not free. It is the price of standing ready when others want to trade.",0.6],
+["Now open the chapter, and turn up the fear of inventory yourself.",2.2]
+]}

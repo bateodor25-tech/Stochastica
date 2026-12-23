@@ -1,0 +1,18 @@
+{"title":"Which features matter","poster":[4,0.95],"lines":[
+["Your model forecasts returns, and it works well on new data. Now an investor asks what it is doing. Which of its signals matter?",0.45],
+["It is easy to print a ranked list, and to believe it. But four methods give four different lists. To judge them, we need a case where the truth is known.",0.85],
+["So invent three hundred stocks. Their returns come from Value, from Momentum, and from index membership. Then add two useless columns. One is a twin that only resembles Value. The other is pure noise.",0.45],
+["A fair score gives Value forty-two percent, and twenty-nine each to Momentum and the index. The twin and the noise deserve nothing.",0.45],
+["The first method counts how much each split helps on the training data. Pure noise gets almost eleven percent. The index, which truly matters, gets only sixteen.",0.85],
+["Why? A noise column offers many places to cut, and one of them always looks lucky. A yes or no signal offers only one place.",0.85],
+["The second method is more direct. Shuffle one column among the stocks, and see how much worse the forecasts become.",0.4],
+["Always do it on data the model has not seen. The credit for noise falls to about zero, and the index rises to thirty-nine percent.",0.85],
+["But twins still hide each other. Give a model two identical columns, and it leans half on each. Shuffle one, and the other still carries the message. Each copy scores only a quarter of the true importance.",0.4],
+["So ten versions of momentum can each look negligible, while momentum as a whole drives the model. The repair is to shuffle the whole group together.",0.85],
+["Now ask about a single stock. Why is its forecast below the average? The features produced the difference together, so we need a fair division.",0.4],
+["That is the Shapley value. In words, let the features arrive one by one in random order, pay each for what it adds, and average over all orders.",0.45],
+["For this stock, the average is minus zero point zero nine. Value and momentum pull it down, and the index pulls it up. The steps end exactly at the forecast, minus zero point two four.",0.85],
+["Where does all this break? A score describes the model. It says nothing about causes in the world. And if the model has no skill, its scores describe noise.",0.85],
+["A low score can mean useless. It can also mean replaceable.",0.6],
+["Now open the chapter, and change the correlation of the twin yourself.",2.2]
+]}

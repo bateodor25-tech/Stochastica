@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:05.169
+You have two thousand stocks, and you suspect that they form families.
+
+00:00:05.169 --> 00:00:07.659
+But nobody has written down the answer.
+
+00:00:07.659 --> 00:00:09.255
+Which belongs with which?
+
+00:00:09.705 --> 00:00:12.642
+It sounds like an easy job for a computer.
+
+00:00:12.642 --> 00:00:15.229
+The trouble is that an algorithm will
+
+00:00:15.229 --> 00:00:18.515
+always return groups, even when there are none.
+
+00:00:19.365 --> 00:00:22.034
+The simplest method is called k means.
+
+00:00:22.034 --> 00:00:26.458
+Put down a few centres, and give each stock to the nearest one.
+
+00:00:26.458 --> 00:00:30.039
+Then move each centre to the average of its stocks.
+
+00:00:30.039 --> 00:00:32.848
+Repeat until no stock changes its group.
+
+00:00:33.298 --> 00:00:37.743
+In words, it makes the total squared distance to the centres small.
+
+00:00:37.743 --> 00:00:42.255
+Neither step can raise that cost, so the method must come to a stop.
+
+00:00:43.105 --> 00:00:45.819
+Try it by hand with six volatilities.
+
+00:00:45.819 --> 00:00:49.706
+Ten, twelve, fourteen, thirty, thirty-two, and forty.
+
+00:00:49.706 --> 00:00:52.640
+The two centres start at ten and twelve.
+
+00:00:53.040 --> 00:00:56.294
+The cost begins at fifteen hundred and twelve.
+
+00:00:56.294 --> 00:00:59.336
+After two rounds, the centres sit at twelve
+
+00:00:59.336 --> 00:01:02.802
+and thirty-four, and the cost is only sixty-four.
+
+00:01:03.652 --> 00:01:06.713
+But where it stops depends on where it starts.
+
+00:01:06.713 --> 00:01:09.575
+A good start ends at a cost of eighty-nine.
+
+00:01:09.575 --> 00:01:12.703
+An unlucky start puts two centres in one cloud,
+
+00:01:12.703 --> 00:01:15.897
+and it stays at three hundred and one, for ever.
+
+00:01:16.297 --> 00:01:20.837
+So spread the first centres out, run several starts, and keep the cheapest.
+
+00:01:21.687 --> 00:01:23.747
+How many groups should there be?
+
+00:01:23.747 --> 00:01:27.931
+The cost cannot choose, because it always falls when you add one.
+
+00:01:27.931 --> 00:01:29.282
+So look for the bend.
+
+00:01:29.282 --> 00:01:30.827
+Here, it comes at three.
+
+00:01:31.677 --> 00:01:34.138
+This method also wants round groups.
+
+00:01:34.138 --> 00:01:37.762
+On long thin clouds it cuts straight across, and only
+
+00:01:37.762 --> 00:01:41.590
+eighty-one percent of the stocks end in the right group.
+
+00:01:41.990 --> 00:01:45.332
+A mixture model learns the shape of each group, and
+
+00:01:45.332 --> 00:01:49.198
+it gives every stock soft labels instead of full certainty.
+
+00:01:49.198 --> 00:01:51.492
+Now ninety-eight percent are right.
+
+00:01:52.342 --> 00:01:54.580
+Often, all you have is returns.
+
+00:01:54.580 --> 00:01:57.252
+Then similar means highly correlated.
+
+00:01:57.252 --> 00:02:02.234
+Join the two closest stocks, then the next closest, and a tree grows.
+
+00:02:02.234 --> 00:02:04.545
+Stocks of one sector join first.
+
+00:02:05.395 --> 00:02:06.609
+Watch the units.
+
+00:02:06.609 --> 00:02:10.325
+Put volatility in decimals beside market value in
+
+00:02:10.325 --> 00:02:14.042
+millions, and the distance is market value alone.
+
+00:02:14.042 --> 00:02:15.635
+So standardise first.
+
+00:02:16.485 --> 00:02:20.266
+And remember that groups come back whether or not they exist.
+
+00:02:20.266 --> 00:02:23.612
+Cluster the first half of the history, then the second
+
+00:02:23.612 --> 00:02:26.959
+half, and see whether the same stocks end up together.
+
+00:02:27.809 --> 00:02:30.229
+The machine will always find groups.
+
+00:02:30.229 --> 00:02:32.246
+You must ask if they are real.
+
+00:02:32.846 --> 00:02:37.454
+Now open the chapter, and move through the steps of the algorithm yourself.
+

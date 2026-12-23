@@ -1,0 +1,77 @@
+{
+ "title": "Optimal execution",
+ "poster": [
+  9,
+  0.95
+ ],
+ "lines": [
+  [
+   "You have decided to sell a million shares of a fifty dollar stock. On paper, that is fifty million dollars. How do you turn it into money?",
+   0.8
+  ],
+  [
+   "The obvious way is to sell everything now. But only a few buyers wait at the best price, so you walk far down the book.",
+   0.4
+  ],
+  [
+   "Or you go slowly, a little every hour for a week. Your impact is small. But for a week you own shares that you no longer want, and the price can fall.",
+   0.8
+  ],
+  [
+   "So two costs pull in opposite directions. Impact punishes haste. Timing risk punishes patience.",
+   0.8
+  ],
+  [
+   "Impact has two parts. One is permanent. Your selling tells the market something, and the price stays lower for good. In our example this costs one hundred and twenty-five thousand dollars, whatever you do.",
+   0.4
+  ],
+  [
+   "The other part is temporary. If you sell two hundred thousand shares in one day, you get fifty cents less for each of them. Then the book refills. Only this part rewards patience.",
+   0.8
+  ],
+  [
+   "Now the risk. It is proportional to the square of what you still hold. So it is largest at the start, and that is when it pays to hurry.",
+   0.8
+  ],
+  [
+   "Almgren and Chriss put a price on that risk. They looked for the schedule with the smallest sum of expected cost, plus the price of risk times the variance.",
+   0.8
+  ],
+  [
+   "The answer is a curve. You sell fast while the position is large, and slowly when little is left.",
+   0.35
+  ],
+  [
+   "With five days, you sell about four hundred and fifty-eight thousand shares on the first day, and only sixty-two thousand on the last.",
+   0.8
+  ],
+  [
+   "Compare that with five equal slices. They cost six hundred thousand dollars on average, with an uncertainty of more than a million.",
+   0.35
+  ],
+  [
+   "The curve costs two hundred and forty-nine thousand more. In return, it removes four hundred and thirty-seven thousand of uncertainty.",
+   0.9
+  ],
+  [
+   "Which one is right? That depends on the price you put on risk. With no fear, the curve becomes a straight line, and equal slices win. With great fear, nearly everything goes on the first day.",
+   0.4
+  ],
+  [
+   "And if the price falls on the second day? In this model, you keep the plan.",
+   0.8
+  ],
+  [
+   "The curve is exact, but its inputs are not. Measured impact grows more slowly than the model assumes. So use it to compare schedules, more than to predict a bill.",
+   0.8
+  ],
+  [
+   "Hurry while you hold a lot. Slow down when little is left.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and change the fear of price moves yourself.",
+   2.2
+  ]
+ ]
+}

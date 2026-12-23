@@ -1,0 +1,77 @@
+{
+ "title": "Alpha, skill and breadth",
+ "poster": [
+  11,
+  0.95
+ ],
+ "lines": [
+  [
+   "Two managers want your money. The first makes four big calls a year, and is right in sixty percent of them.",
+   0.35
+  ],
+  [
+   "The second holds a hundred small positions, renews them every month, and is right fifty-one times in a hundred. Who is better?",
+   0.8
+  ],
+  [
+   "Sixty beats fifty-one, so the first one looks better. But that only counts how often each manager is right. It forgets how often each manager plays.",
+   0.8
+  ],
+  [
+   "Start with skill. Give every asset a score before the month begins, and afterwards compare the scores with the results. Their correlation is called the information coefficient.",
+   0.35
+  ],
+  [
+   "The first manager has zero point two, which is enormous. The second has only zero point zero four.",
+   0.8
+  ],
+  [
+   "Now count the bets. Every bet brings the same small expected gain, so the gains add up in proportion to their number. The noise partly cancels, and grows only like the square root.",
+   0.8
+  ],
+  [
+   "That is the fundamental law. The information ratio, which is the extra return divided by its risk, is about skill times the square root of the number of independent bets.",
+   0.4
+  ],
+  [
+   "Four bets turn a skill of zero point two into a ratio of zero point four. Twelve hundred bets turn zero point zero four into one point three nine.",
+   0.8
+  ],
+  [
+   "So the first manager has a losing year with a chance of thirty-four percent. For the second, it is eight percent.",
+   0.9
+  ],
+  [
+   "But everything rests on the word independent. If you like all banks today, then forty bank positions are one bet on banks.",
+   0.4
+  ],
+  [
+   "Suppose the results of any two bets have a correlation of two percent. You cannot see that by eye. Yet a hundred positions now count as about thirty-four.",
+   0.8
+  ],
+  [
+   "The ratio falls from one point three nine to zero point eight. And however many positions you add, it stays below zero point nine eight.",
+   0.8
+  ],
+  [
+   "Time plays the same trick. A signal that takes three months to change gives about four rounds a year, however often you look at it.",
+   0.8
+  ],
+  [
+   "Then comes the bill. Follow the signal completely every day, and costs exceed the profit. Close only a tenth of the gap each day, and you lose a little of the signal, but save most of the cost.",
+   0.4
+  ],
+  [
+   "What remains is a ratio of zero point four eight. The second manager is still ahead, but the wide margin has become a narrow one.",
+   0.9
+  ],
+  [
+   "So skill counts in full, and breadth by its square root. Only bets that are truly different count.",
+   0.6
+  ],
+  [
+   "Now open the chapter, and change the correlation between the bets yourself.",
+   2.2
+  ]
+ ]
+}

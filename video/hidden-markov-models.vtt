@@ -1,0 +1,158 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.147
+The market has moods.
+
+00:00:02.147 --> 00:00:04.766
+Calm days drift, stormy days jump, and
+
+00:00:04.766 --> 00:00:07.660
+nobody rings a bell when the mood changes.
+
+00:00:07.660 --> 00:00:11.105
+How would you know tonight that a storm has begun?
+
+00:00:11.505 --> 00:00:14.584
+The obvious idea is to look at today's return.
+
+00:00:14.584 --> 00:00:18.801
+But a loss of one and a half percent can happen in either mood.
+
+00:00:19.601 --> 00:00:21.601
+The missing piece is memory.
+
+00:00:21.601 --> 00:00:26.672
+In our example, calm lasts seventy days on average, and a storm twenty.
+
+00:00:26.672 --> 00:00:29.457
+So today's mood depends on yesterday's.
+
+00:00:30.257 --> 00:00:32.355
+This is a hidden Markov model.
+
+00:00:32.355 --> 00:00:34.593
+Every evening you do two things.
+
+00:00:34.593 --> 00:00:35.852
+First you predict.
+
+00:00:35.852 --> 00:00:39.558
+You take last night's belief, and allow for a switch.
+
+00:00:39.908 --> 00:00:41.044
+Then you update.
+
+00:00:41.044 --> 00:00:44.309
+You multiply each belief by how well that mood
+
+00:00:44.309 --> 00:00:48.569
+explains today's return, and rescale to one hundred percent.
+
+00:00:49.469 --> 00:00:51.386
+Let us follow three evenings.
+
+00:00:51.386 --> 00:00:54.757
+The chance of a storm starts at twenty-two percent.
+
+00:00:54.757 --> 00:00:58.988
+The market gains half a percent, and the chance falls to eleven.
+
+00:00:59.388 --> 00:01:02.819
+On the second day it loses two and a half percent.
+
+00:01:02.819 --> 00:01:06.730
+Such a loss is thirty-seven times more likely in a storm.
+
+00:01:06.730 --> 00:01:09.543
+The belief jumps to eighty-three percent.
+
+00:01:09.943 --> 00:01:14.420
+On the third day it gains a little, and the belief slips to sixty-one.
+
+00:01:14.420 --> 00:01:15.636
+That is the filter.
+
+00:01:15.636 --> 00:01:18.194
+It uses only what you know that evening.
+
+00:01:19.094 --> 00:01:21.174
+Now look back at the first day.
+
+00:01:21.174 --> 00:01:24.126
+That evening, the answer was eleven percent.
+
+00:01:24.126 --> 00:01:28.756
+Today you also know about the big loss, and eleven becomes sixty-one.
+
+00:01:29.156 --> 00:01:30.705
+This is called smoothing.
+
+00:01:30.705 --> 00:01:33.059
+For a historian, it is the right tool.
+
+00:01:33.859 --> 00:01:36.361
+Here are five hundred simulated days.
+
+00:01:36.361 --> 00:01:38.796
+Amber is what you knew that evening.
+
+00:01:38.796 --> 00:01:42.989
+White is hindsight, and it turns first at nearly every switch.
+
+00:01:43.389 --> 00:01:46.877
+It looks brilliant, because it has seen the days that follow.
+
+00:01:47.677 --> 00:01:49.075
+What is that worth?
+
+00:01:49.075 --> 00:01:53.491
+Suppose you go to cash when a storm is more likely than not.
+
+00:01:53.491 --> 00:01:57.760
+Always invested, the Sharpe ratio is zero point three six.
+
+00:01:57.760 --> 00:02:00.925
+With the filter, it is zero point nine six.
+
+00:02:01.275 --> 00:02:04.295
+With hindsight, it is one point three one.
+
+00:02:04.295 --> 00:02:08.610
+The extra zero point three five is money that never existed.
+
+00:02:09.510 --> 00:02:10.955
+And here is the trap.
+
+00:02:10.955 --> 00:02:14.051
+Most software gives you hindsight by default.
+
+00:02:14.051 --> 00:02:17.561
+So cut off the last hundred days, and run it again.
+
+00:02:17.561 --> 00:02:21.001
+If an earlier day changes, you were looking ahead.
+
+00:02:21.801 --> 00:02:23.721
+There is a second weak spot.
+
+00:02:23.721 --> 00:02:27.355
+The model can learn its own numbers from the returns.
+
+00:02:27.355 --> 00:02:29.960
+It finds the volatilities fairly well.
+
+00:02:29.960 --> 00:02:34.485
+But the average return in a storm comes out three times too large.
+
+00:02:35.385 --> 00:02:37.001
+So trade on the filter.
+
+00:02:37.001 --> 00:02:38.407
+The rest is history.
+
+00:02:39.007 --> 00:02:41.322
+Now open the chapter, and make the
+
+00:02:41.322 --> 00:02:44.319
+storms almost as quiet as the calm yourself.
+

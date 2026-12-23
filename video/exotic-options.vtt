@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.806
+An airline buys fuel every day.
+
+00:00:02.806 --> 00:00:06.949
+It does not care about the price on the last day of December.
+
+00:00:06.949 --> 00:00:10.006
+It cares about the average of the whole year.
+
+00:00:10.006 --> 00:00:11.840
+Which option should it buy?
+
+00:00:12.240 --> 00:00:15.184
+A plain call looks only at the last price.
+
+00:00:15.184 --> 00:00:18.058
+For the airline, that is the wrong price.
+
+00:00:18.058 --> 00:00:21.493
+Contracts made for such wishes are called exotic,
+
+00:00:21.493 --> 00:00:24.016
+and most of them depend on the path.
+
+00:00:24.816 --> 00:00:28.373
+They sound complicated, but the pictures are not.
+
+00:00:28.373 --> 00:00:30.696
+The white line is the price, and
+
+00:00:30.696 --> 00:00:33.382
+the amber line is its average so far.
+
+00:00:33.382 --> 00:00:35.777
+See how calm the average becomes.
+
+00:00:36.177 --> 00:00:41.456
+It has only about fifty-eight percent of the volatility of the final price.
+
+00:00:41.456 --> 00:00:44.624
+So a call on the average costs six point four
+
+00:00:44.624 --> 00:00:48.636
+five, where the plain call costs eleven point three five.
+
+00:00:49.436 --> 00:00:51.258
+Next, a call with a barrier.
+
+00:00:51.258 --> 00:00:53.469
+It works like a plain call, but it
+
+00:00:53.469 --> 00:00:56.657
+dies if the share touches eighty-five on the way.
+
+00:00:57.057 --> 00:00:59.596
+About half of all paths touch the barrier.
+
+00:00:59.596 --> 00:01:03.102
+So you might think that the option should cost about half.
+
+00:01:03.902 --> 00:01:06.733
+In fact, it is only eleven percent cheaper.
+
+00:01:06.733 --> 00:01:10.881
+A path that falls so far would mostly have paid nothing anyway.
+
+00:01:10.881 --> 00:01:13.054
+What you give up is worth little.
+
+00:01:13.854 --> 00:01:16.193
+The exact price comes from a mirror.
+
+00:01:16.193 --> 00:01:19.636
+In words, take the plain call, and subtract a call on
+
+00:01:19.636 --> 00:01:23.664
+a mirror share, which stands on the other side of the barrier.
+
+00:01:23.664 --> 00:01:26.133
+A small factor corrects for the drift.
+
+00:01:26.534 --> 00:01:29.992
+The mirror share stands at about seventy-two, and
+
+00:01:29.992 --> 00:01:32.533
+its call is worth one point two two.
+
+00:01:32.533 --> 00:01:35.638
+Take that away from eleven point three five,
+
+00:01:35.638 --> 00:01:38.955
+and the barrier call costs about ten point one.
+
+00:01:39.755 --> 00:01:42.176
+Two more types complete the family.
+
+00:01:42.176 --> 00:01:44.251
+A digital pays ten or nothing.
+
+00:01:44.251 --> 00:01:47.225
+A lookback lets you buy at the lowest price
+
+00:01:47.225 --> 00:01:50.614
+of the year, and such luck costs almost nineteen.
+
+00:01:51.414 --> 00:01:52.845
+Where does it go wrong?
+
+00:01:52.845 --> 00:01:53.654
+In the hedge.
+
+00:01:53.654 --> 00:01:58.073
+Take the digital, close to its end, with the share right at the strike.
+
+00:01:58.073 --> 00:02:01.060
+One tick decides between everything and nothing.
+
+00:02:01.460 --> 00:02:05.579
+With a year left, the seller holds a small part of one share.
+
+00:02:05.579 --> 00:02:09.428
+On the last day, it is three whole shares for one option.
+
+00:02:09.428 --> 00:02:10.914
+No trader hedges that.
+
+00:02:11.714 --> 00:02:13.685
+A barrier has the same problem.
+
+00:02:13.685 --> 00:02:17.372
+When the price touches it, all the sellers must sell their
+
+00:02:17.372 --> 00:02:21.250
+shares at the same moment, and that pushes the price further.
+
+00:02:22.150 --> 00:02:25.844
+So an exotic option can be drawn, and it can be priced.
+
+00:02:25.844 --> 00:02:27.590
+The danger is at the edge.
+
+00:02:28.190 --> 00:02:31.838
+Now open the chapter, and slide the barrier up yourself.
+

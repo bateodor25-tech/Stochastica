@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.662
+Two managers want your money.
+
+00:00:02.662 --> 00:00:05.233
+The first makes four big calls a year,
+
+00:00:05.233 --> 00:00:07.804
+and is right in sixty percent of them.
+
+00:00:08.154 --> 00:00:11.872
+The second holds a hundred small positions, renews them
+
+00:00:11.872 --> 00:00:15.591
+every month, and is right fifty-one times in a hundred.
+
+00:00:15.591 --> 00:00:16.537
+Who is better?
+
+00:00:17.337 --> 00:00:21.039
+Sixty beats fifty-one, so the first one looks better.
+
+00:00:21.039 --> 00:00:24.740
+But that only counts how often each manager is right.
+
+00:00:24.740 --> 00:00:27.534
+It forgets how often each manager plays.
+
+00:00:28.334 --> 00:00:29.453
+Start with skill.
+
+00:00:29.453 --> 00:00:32.153
+Give every asset a score before the month
+
+00:00:32.153 --> 00:00:36.038
+begins, and afterwards compare the scores with the results.
+
+00:00:36.038 --> 00:00:39.726
+Their correlation is called the information coefficient.
+
+00:00:40.076 --> 00:00:44.338
+The first manager has zero point two, which is enormous.
+
+00:00:44.338 --> 00:00:47.458
+The second has only zero point zero four.
+
+00:00:48.258 --> 00:00:49.609
+Now count the bets.
+
+00:00:49.609 --> 00:00:53.093
+Every bet brings the same small expected gain, so
+
+00:00:53.093 --> 00:00:56.435
+the gains add up in proportion to their number.
+
+00:00:56.435 --> 00:01:00.843
+The noise partly cancels, and grows only like the square root.
+
+00:01:01.643 --> 00:01:03.630
+That is the fundamental law.
+
+00:01:03.630 --> 00:01:08.528
+The information ratio, which is the extra return divided by its risk,
+
+00:01:08.528 --> 00:01:13.568
+is about skill times the square root of the number of independent bets.
+
+00:01:13.968 --> 00:01:16.885
+Four bets turn a skill of zero point
+
+00:01:16.885 --> 00:01:19.802
+two into a ratio of zero point four.
+
+00:01:19.802 --> 00:01:25.637
+Twelve hundred bets turn zero point zero four into one point three nine.
+
+00:01:26.437 --> 00:01:31.330
+So the first manager has a losing year with a chance of thirty-four percent.
+
+00:01:31.330 --> 00:01:33.648
+For the second, it is eight percent.
+
+00:01:34.548 --> 00:01:37.628
+But everything rests on the word independent.
+
+00:01:37.628 --> 00:01:39.886
+If you like all banks today, then
+
+00:01:39.886 --> 00:01:42.761
+forty bank positions are one bet on banks.
+
+00:01:43.161 --> 00:01:47.954
+Suppose the results of any two bets have a correlation of two percent.
+
+00:01:47.954 --> 00:01:49.803
+You cannot see that by eye.
+
+00:01:49.803 --> 00:01:53.569
+Yet a hundred positions now count as about thirty-four.
+
+00:01:54.369 --> 00:01:58.807
+The ratio falls from one point three nine to zero point eight.
+
+00:01:58.807 --> 00:02:04.033
+And however many positions you add, it stays below zero point nine eight.
+
+00:02:04.833 --> 00:02:06.570
+Time plays the same trick.
+
+00:02:06.570 --> 00:02:10.177
+A signal that takes three months to change gives about
+
+00:02:10.177 --> 00:02:13.450
+four rounds a year, however often you look at it.
+
+00:02:14.250 --> 00:02:15.566
+Then comes the bill.
+
+00:02:15.566 --> 00:02:20.040
+Follow the signal completely every day, and costs exceed the profit.
+
+00:02:20.040 --> 00:02:23.132
+Close only a tenth of the gap each day, and you
+
+00:02:23.132 --> 00:02:26.751
+lose a little of the signal, but save most of the cost.
+
+00:02:27.151 --> 00:02:30.804
+What remains is a ratio of zero point four eight.
+
+00:02:30.804 --> 00:02:33.637
+The second manager is still ahead, but
+
+00:02:33.637 --> 00:02:36.619
+the wide margin has become a narrow one.
+
+00:02:37.519 --> 00:02:41.128
+So skill counts in full, and breadth by its square root.
+
+00:02:41.128 --> 00:02:43.770
+Only bets that are truly different count.
+
+00:02:44.370 --> 00:02:49.127
+Now open the chapter, and change the correlation between the bets yourself.
+

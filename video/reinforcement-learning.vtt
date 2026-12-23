@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.621
+A trader must sell a million shares today.
+
+00:00:03.621 --> 00:00:07.725
+In the evening, the trader knows what the chosen plan cost.
+
+00:00:07.725 --> 00:00:11.203
+What another plan would have cost, nobody can say.
+
+00:00:11.553 --> 00:00:15.911
+So the only way to learn is to try, and every try costs money.
+
+00:00:16.711 --> 00:00:18.628
+We start with a simple case.
+
+00:00:18.628 --> 00:00:22.393
+Five brokers fill your orders, and one of them is best.
+
+00:00:22.393 --> 00:00:27.048
+The obvious idea is to test each one once, and then keep the winner.
+
+00:00:27.448 --> 00:00:30.154
+Usually, that is even the cheapest rule.
+
+00:00:30.154 --> 00:00:32.453
+But if the best broker has one bad
+
+00:00:32.453 --> 00:00:35.024
+first day, you may never use it again.
+
+00:00:35.024 --> 00:00:38.541
+That mistake is permanent, and it ruins the average.
+
+00:00:39.341 --> 00:00:43.211
+You can also pick a broker at random, one time in ten.
+
+00:00:43.211 --> 00:00:45.146
+On average that costs less.
+
+00:00:45.146 --> 00:00:49.589
+But the experiments never stop, even when you know the answer.
+
+00:00:50.389 --> 00:00:52.096
+A better rule is optimism.
+
+00:00:52.096 --> 00:00:55.181
+You give every broker the benefit of the doubt,
+
+00:00:55.181 --> 00:00:57.806
+and more of it where you have seen less.
+
+00:00:57.806 --> 00:01:02.335
+When the evidence is clear, the doubt shrinks, and the testing fades.
+
+00:01:03.135 --> 00:01:06.896
+After a thousand orders, never experimenting has cost
+
+00:01:06.896 --> 00:01:10.657
+six hundred and thirty-seven basis points on average.
+
+00:01:10.657 --> 00:01:13.354
+Optimism has cost two hundred and ten.
+
+00:01:14.254 --> 00:01:15.743
+Now a harder problem.
+
+00:01:15.743 --> 00:01:19.854
+What you sell today decides what is left to sell tomorrow.
+
+00:01:19.854 --> 00:01:23.470
+So every action must be judged by its consequences.
+
+00:01:23.870 --> 00:01:26.538
+The rule for this is the Bellman equation.
+
+00:01:26.538 --> 00:01:29.206
+The value of a step is what it brings now,
+
+00:01:29.206 --> 00:01:32.446
+plus the best you can still do from where it leads.
+
+00:01:32.946 --> 00:01:35.459
+Take three lots, and three periods.
+
+00:01:35.459 --> 00:01:39.409
+If you sell one now, the total cost is four point five.
+
+00:01:39.409 --> 00:01:41.778
+With two, it is five point three.
+
+00:01:41.778 --> 00:01:43.717
+With all three, it is nine.
+
+00:01:43.717 --> 00:01:46.087
+So the best start is to sell one.
+
+00:01:46.987 --> 00:01:49.651
+But what if nobody gives you the costs?
+
+00:01:49.651 --> 00:01:51.495
+Then the learner practises.
+
+00:01:51.495 --> 00:01:53.885
+After every trial, it moves its old
+
+00:01:53.885 --> 00:01:57.368
+estimate a small step towards what really happened.
+
+00:01:58.168 --> 00:02:00.732
+Here are ten lots and eight periods.
+
+00:02:00.732 --> 00:02:05.503
+After a hundred practice sales, the plan costs about seventy-seven.
+
+00:02:05.503 --> 00:02:09.278
+After ten thousand, it costs thirty-seven point four.
+
+00:02:09.278 --> 00:02:12.910
+The lowest possible cost is thirty-seven point two.
+
+00:02:13.810 --> 00:02:14.836
+Now the catch.
+
+00:02:14.836 --> 00:02:18.867
+Nobody practises ten thousand sales in the real market.
+
+00:02:18.867 --> 00:02:20.773
+It happens in a simulator.
+
+00:02:20.773 --> 00:02:24.071
+Suppose the real impact is four times larger.
+
+00:02:24.071 --> 00:02:27.809
+Then the learnt plan costs one hundred and fifteen,
+
+00:02:27.809 --> 00:02:31.474
+and plain equal slices only one hundred and seven.
+
+00:02:32.374 --> 00:02:35.808
+So the plan is as good as the simulator that taught it.
+
+00:02:35.808 --> 00:02:36.682
+And no better.
+
+00:02:37.282 --> 00:02:41.186
+Now open the chapter, and change the true impact yourself.
+

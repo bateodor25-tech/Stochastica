@@ -1,0 +1,20 @@
+{"title":"Hidden Markov models","poster":[11, 0.95],"lines":[
+["The market has moods. Calm days drift, stormy days jump, and nobody rings a bell when the mood changes. How would you know tonight that a storm has begun?", 0.4],
+["The obvious idea is to look at today's return. But a loss of one and a half percent can happen in either mood.", 0.8],
+["The missing piece is memory. In our example, calm lasts seventy days on average, and a storm twenty. So today's mood depends on yesterday's.", 0.8],
+["This is a hidden Markov model. Every evening you do two things. First you predict. You take last night's belief, and allow for a switch.", 0.35],
+["Then you update. You multiply each belief by how well that mood explains today's return, and rescale to one hundred percent.", 0.9],
+["Let us follow three evenings. The chance of a storm starts at twenty-two percent. The market gains half a percent, and the chance falls to eleven.", 0.4],
+["On the second day it loses two and a half percent. Such a loss is thirty-seven times more likely in a storm. The belief jumps to eighty-three percent.", 0.4],
+["On the third day it gains a little, and the belief slips to sixty-one. That is the filter. It uses only what you know that evening.", 0.9],
+["Now look back at the first day. That evening, the answer was eleven percent. Today you also know about the big loss, and eleven becomes sixty-one.", 0.4],
+["This is called smoothing. For a historian, it is the right tool.", 0.8],
+["Here are five hundred simulated days. Amber is what you knew that evening. White is hindsight, and it turns first at nearly every switch.", 0.4],
+["It looks brilliant, because it has seen the days that follow.", 0.8],
+["What is that worth? Suppose you go to cash when a storm is more likely than not. Always invested, the Sharpe ratio is zero point three six. With the filter, it is zero point nine six.", 0.35],
+["With hindsight, it is one point three one. The extra zero point three five is money that never existed.", 0.9],
+["And here is the trap. Most software gives you hindsight by default. So cut off the last hundred days, and run it again. If an earlier day changes, you were looking ahead.", 0.8],
+["There is a second weak spot. The model can learn its own numbers from the returns. It finds the volatilities fairly well. But the average return in a storm comes out three times too large.", 0.9],
+["So trade on the filter. The rest is history.", 0.6],
+["Now open the chapter, and make the storms almost as quiet as the calm yourself.", 2.2]
+]}

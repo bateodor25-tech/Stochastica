@@ -1,0 +1,18 @@
+{"title":"Support vector machines","poster":[7,0.95],"lines":[
+["You have a list of stocks, each with two features, and you know which ones beat the market. A straight line separates the winners from the losers. Which line should you trust?",0.45],
+["It seems any line will do. None of them makes a mistake on the old data. But they disagree about the next stock.",0.85],
+["So choose the line with the most room. Widen it into a street, until the street touches both groups. The widest empty street wins, because it leaves the most room for small changes.",0.45],
+["Here are three stocks. Two winners stand at three, and a loser stands at one. The border runs halfway between them, at two, and the street is two units wide.",0.85],
+["Now look at which points matter. Only those at the edge of the street hold it in place. They are called the support vectors. Delete all the others, and nothing changes.",0.85],
+["Real groups overlap, and no street is empty. So each point that stands in the street, or on the wrong side, must pay. The further it goes, the more it pays. Points safely on their own side pay nothing.",0.45],
+["In words, the machine keeps the street wide, and adds a price for every violation.",0.45],
+["You set that price. At a price of one, the street is zero point eight one wide, and twenty-four of the eighty stocks hold it.",0.4],
+["Raise the price to one hundred, and the street narrows to zero point four four. Lower it to one twentieth, and it widens to two.",0.85],
+["But sometimes a line is the wrong shape. Here the winners sit in the middle, with losers all around them. A straight border is wrong for about forty-five percent of new stocks.",0.4],
+["There is a trick. Give every point new coordinates, such as its features squared. In that richer space, one flat cut is enough.",0.45],
+["And you never have to go there. The method only uses products of points, so a small formula, called a kernel, replaces them. The same calculation now draws a curve.",0.4],
+["The error on new stocks falls to fourteen percent. Most of what is left is noise.",0.85],
+["Be careful with this power. A border that is flexible enough can separate any set of points without a mistake, even coin tosses. So choose the settings on data kept aside.",0.85],
+["Trust the widest street. It rests on a few points at the edge, and the rest could be deleted.",0.6],
+["Now open the chapter, and change the price of standing in the street yourself.",2.2]
+]}

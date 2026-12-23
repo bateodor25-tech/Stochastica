@@ -1,0 +1,18 @@
+{"title":"Clustering","poster":[3,0.95],"lines":[
+["You have two thousand stocks, and you suspect that they form families. But nobody has written down the answer. Which belongs with which?",0.45],
+["It sounds like an easy job for a computer. The trouble is that an algorithm will always return groups, even when there are none.",0.85],
+["The simplest method is called k means. Put down a few centres, and give each stock to the nearest one. Then move each centre to the average of its stocks. Repeat until no stock changes its group.",0.45],
+["In words, it makes the total squared distance to the centres small. Neither step can raise that cost, so the method must come to a stop.",0.85],
+["Try it by hand with six volatilities. Ten, twelve, fourteen, thirty, thirty-two, and forty. The two centres start at ten and twelve.",0.4],
+["The cost begins at fifteen hundred and twelve. After two rounds, the centres sit at twelve and thirty-four, and the cost is only sixty-four.",0.85],
+["But where it stops depends on where it starts. A good start ends at a cost of eighty-nine. An unlucky start puts two centres in one cloud, and it stays at three hundred and one, for ever.",0.4],
+["So spread the first centres out, run several starts, and keep the cheapest.",0.85],
+["How many groups should there be? The cost cannot choose, because it always falls when you add one. So look for the bend. Here, it comes at three.",0.85],
+["This method also wants round groups. On long thin clouds it cuts straight across, and only eighty-one percent of the stocks end in the right group.",0.4],
+["A mixture model learns the shape of each group, and it gives every stock soft labels instead of full certainty. Now ninety-eight percent are right.",0.85],
+["Often, all you have is returns. Then similar means highly correlated. Join the two closest stocks, then the next closest, and a tree grows. Stocks of one sector join first.",0.85],
+["Watch the units. Put volatility in decimals beside market value in millions, and the distance is market value alone. So standardise first.",0.85],
+["And remember that groups come back whether or not they exist. Cluster the first half of the history, then the second half, and see whether the same stocks end up together.",0.85],
+["The machine will always find groups. You must ask if they are real.",0.6],
+["Now open the chapter, and move through the steps of the algorithm yourself.",2.2]
+]}

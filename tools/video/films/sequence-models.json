@@ -1,0 +1,19 @@
+{"title":"Sequences and attention","poster":[7, 0.95],"lines":[
+["Profit fell less than feared. Profit feared less than fell. The words are the same, and only the order has changed. How can a model read an order?", 0.4],
+["The obvious idea is a separate input for each of the last two hundred and fifty days. With sixteen neurons, that is about four thousand weights. And what the model learns about day seventeen, it must learn again for day eighteen.", 0.8],
+["So a recurrent network reads one day at a time. It carries a state along, and uses the same weights at every step. For any length, two hundred and eighty-eight are enough.", 0.8],
+["But it forgets. At every step, the influence of the past is multiplied by a number below one. After twenty steps, only three ten-thousandths are left.", 0.35],
+["The training signal fades on the same road, so the network never learns to use the distant past.", 0.35],
+["A larger weight does not help. The state gets stuck at its limits, and the past vanishes even faster.", 0.8],
+["One answer is a memory cell. It changes by adding, and a forget gate decides how much to keep. With the gate at zero point nine seven, more than half is still there after twenty days.", 0.9],
+["The other answer is attention. The model keeps every past day, and today looks straight back at the days that resemble it.", 0.4],
+["Think of a library. You arrive with a question, compare it with the label on each book, and take home a mix, mostly from the books that fit best.", 0.8],
+["Here is an example. Today is turbulent, with a size of one point five. Three past days have sizes of two, minus a half, and minus zero point eight.", 0.35],
+["The first one fits best, and gets ninety-six percent of the weight. On the day after it, the market moved by one point eight percent. So the forecast is one point seven five.", 0.35],
+["How long ago that day was plays no role.", 0.9],
+["But a forecast must never see tomorrow. So a mask hides every later day. Without it, day sixteen consults the rest of a storm that has not happened yet.", 0.8],
+["Does it work in markets? Text models learn from trillions of words. One index has seven hundred and twenty months in sixty years, and a large model memorises them with ease.", 0.4],
+["Volatility, order books and news give it more to learn from. For returns, a twelve-month average is still the model to beat.", 0.9],
+["So look back freely. But never look ahead.", 0.6],
+["Now open the chapter, and choose the day that asks yourself.", 2.2]
+]}

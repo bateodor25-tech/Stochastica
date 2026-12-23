@@ -1,0 +1,17 @@
+{"title":"Finite differences","poster":[6,0.6],"lines":[
+["Some options have no formula. Let the holder of a put exercise early, and the famous one is gone. But the equation behind it is still true. So can a computer solve the equation directly?",0.8],
+["It can. Cut the price into small steps, cut the time into small steps, and you have a table. One edge is known already, because at the end the option is worth its payoff.",0.4],
+["From there, you walk backwards from expiry. In words, each new value is a weighted sum of three old neighbours. One below, one in the same place, and one above.",0.8],
+["Try it by hand, for a put with strike one hundred. Take five prices and two time steps. After half a year, the value at one hundred is about one point nine. After a full year, it is about three point four.",0.4],
+["The true price is seven point four six. Four price steps are absurdly few. With sixty, the same arithmetic comes very close.",0.8],
+["So a finer price grid is better, and you would expect the same of any grid. Now keep the sixty price steps, and take one hundred and twenty time steps.",0.4],
+["The table explodes. The values swing between plus and minus, and grow beyond all bounds.",0.8],
+["Why? No single step makes a large error. But every step takes a tiny error, flips its sign, and makes it bigger.",0.8],
+["The rule is this. A typical move of the share must not be longer than one step of the grid. Here you need two hundred and eighteen time steps. And twice as many price steps need four times as many time steps.",0.8],
+["There is a cure. Use the new neighbours instead of the old ones. All new values must then be found together. That costs hardly more, and nothing can grow, however long the step.",0.8],
+["Better still, take the average of both methods, which is called Crank-Nicolson. When you halve its time step, the error falls to a quarter.",0.8],
+["Early exercise is now easy. At each point, compare the value with the payoff, and keep the larger. The American put costs seven point nine six.",0.8],
+["But a grid has limits. With three or more random factors, it needs too many points, and simulation takes over.",0.9],
+["So when the formula is gone, the equation still gives the price. Just mind the size of your steps.",0.6],
+["Now open the chapter, and lower the number of time steps yourself.",2.2]
+]}

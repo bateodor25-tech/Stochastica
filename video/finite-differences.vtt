@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.799
+Some options have no formula.
+
+00:00:02.799 --> 00:00:07.648
+Let the holder of a put exercise early, and the famous one is gone.
+
+00:00:07.648 --> 00:00:10.616
+But the equation behind it is still true.
+
+00:00:10.616 --> 00:00:13.945
+So can a computer solve the equation directly?
+
+00:00:14.745 --> 00:00:15.233
+It can.
+
+00:00:15.233 --> 00:00:17.955
+Cut the price into small steps, cut the
+
+00:00:17.955 --> 00:00:21.025
+time into small steps, and you have a table.
+
+00:00:21.025 --> 00:00:23.607
+One edge is known already, because at
+
+00:00:23.607 --> 00:00:26.329
+the end the option is worth its payoff.
+
+00:00:26.729 --> 00:00:29.661
+From there, you walk backwards from expiry.
+
+00:00:29.661 --> 00:00:34.230
+In words, each new value is a weighted sum of three old neighbours.
+
+00:00:34.230 --> 00:00:37.503
+One below, one in the same place, and one above.
+
+00:00:38.303 --> 00:00:41.899
+Try it by hand, for a put with strike one hundred.
+
+00:00:41.899 --> 00:00:44.487
+Take five prices and two time steps.
+
+00:00:44.487 --> 00:00:49.377
+After half a year, the value at one hundred is about one point nine.
+
+00:00:49.377 --> 00:00:52.829
+After a full year, it is about three point four.
+
+00:00:53.229 --> 00:00:56.161
+The true price is seven point four six.
+
+00:00:56.161 --> 00:00:58.718
+Four price steps are absurdly few.
+
+00:00:58.718 --> 00:01:02.402
+With sixty, the same arithmetic comes very close.
+
+00:01:03.202 --> 00:01:05.622
+So a finer price grid is better, and
+
+00:01:05.622 --> 00:01:08.177
+you would expect the same of any grid.
+
+00:01:08.177 --> 00:01:13.219
+Now keep the sixty price steps, and take one hundred and twenty time steps.
+
+00:01:13.619 --> 00:01:14.961
+The table explodes.
+
+00:01:14.961 --> 00:01:19.763
+The values swing between plus and minus, and grow beyond all bounds.
+
+00:01:20.563 --> 00:01:20.837
+Why?
+
+00:01:20.837 --> 00:01:23.233
+No single step makes a large error.
+
+00:01:23.233 --> 00:01:28.094
+But every step takes a tiny error, flips its sign, and makes it bigger.
+
+00:01:28.894 --> 00:01:30.066
+The rule is this.
+
+00:01:30.066 --> 00:01:32.547
+A typical move of the share must not
+
+00:01:32.547 --> 00:01:35.028
+be longer than one step of the grid.
+
+00:01:35.028 --> 00:01:38.473
+Here you need two hundred and eighteen time steps.
+
+00:01:38.473 --> 00:01:42.953
+And twice as many price steps need four times as many time steps.
+
+00:01:43.753 --> 00:01:44.810
+There is a cure.
+
+00:01:44.810 --> 00:01:47.916
+Use the new neighbours instead of the old ones.
+
+00:01:47.916 --> 00:01:50.758
+All new values must then be found together.
+
+00:01:50.758 --> 00:01:55.251
+That costs hardly more, and nothing can grow, however long the step.
+
+00:01:56.051 --> 00:02:01.081
+Better still, take the average of both methods, which is called Crank-Nicolson.
+
+00:02:01.081 --> 00:02:04.838
+When you halve its time step, the error falls to a quarter.
+
+00:02:05.638 --> 00:02:07.619
+Early exercise is now easy.
+
+00:02:07.619 --> 00:02:12.756
+At each point, compare the value with the payoff, and keep the larger.
+
+00:02:12.756 --> 00:02:15.985
+The American put costs seven point nine six.
+
+00:02:16.785 --> 00:02:18.289
+But a grid has limits.
+
+00:02:18.289 --> 00:02:20.817
+With three or more random factors, it
+
+00:02:20.817 --> 00:02:24.166
+needs too many points, and simulation takes over.
+
+00:02:25.066 --> 00:02:29.393
+So when the formula is gone, the equation still gives the price.
+
+00:02:29.393 --> 00:02:31.624
+Just mind the size of your steps.
+
+00:02:32.224 --> 00:02:36.470
+Now open the chapter, and lower the number of time steps yourself.
+

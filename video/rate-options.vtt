@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.271
+A company has borrowed ten million at a floating rate.
+
+00:00:04.271 --> 00:00:06.189
+The rate for one year of that
+
+00:00:06.189 --> 00:00:08.570
+loan will be set two years from now.
+
+00:00:08.570 --> 00:00:11.281
+Today, the forward rate is three percent.
+
+00:00:11.681 --> 00:00:16.056
+The treasurer can live with three and a half percent, but not with six.
+
+00:00:16.056 --> 00:00:18.521
+What does it cost to fix only a ceiling?
+
+00:00:19.371 --> 00:00:22.037
+It is a call option on an interest rate.
+
+00:00:22.037 --> 00:00:26.636
+So the obvious idea is to use the Black-Scholes formula, and be done.
+
+00:00:27.036 --> 00:00:28.889
+Two things stand in the way.
+
+00:00:28.889 --> 00:00:32.197
+The option pays more when rates are high, and that
+
+00:00:32.197 --> 00:00:35.506
+is exactly when money in the future is worth less.
+
+00:00:35.506 --> 00:00:38.748
+The payoff and the discount factor move together.
+
+00:00:39.148 --> 00:00:41.878
+And a rate is not something you can buy.
+
+00:00:41.878 --> 00:00:44.950
+Nobody can hold three percent in a portfolio.
+
+00:00:45.800 --> 00:00:48.392
+One good idea removes both problems.
+
+00:00:48.392 --> 00:00:50.840
+We stop counting in today's money.
+
+00:00:50.840 --> 00:00:52.856
+We count in a bond that pays
+
+00:00:52.856 --> 00:00:55.304
+one on the same day as the option.
+
+00:00:55.704 --> 00:00:59.114
+In that currency, there is nothing left to discount.
+
+00:00:59.114 --> 00:01:01.343
+And the forward rate has no drift.
+
+00:01:01.343 --> 00:01:03.704
+On average, it ends where it starts.
+
+00:01:04.554 --> 00:01:06.709
+Now the formula looks familiar.
+
+00:01:06.709 --> 00:01:10.185
+The price is the loan, times the bond price, times
+
+00:01:10.185 --> 00:01:14.425
+the Black-Scholes average with the interest rate set to zero.
+
+00:01:14.825 --> 00:01:16.506
+But watch the two dates.
+
+00:01:16.506 --> 00:01:20.638
+The volatility runs for two years, until the rate is known.
+
+00:01:20.638 --> 00:01:24.980
+The discounting runs for three years, until the money is paid.
+
+00:01:25.830 --> 00:01:28.360
+Let us price the treasurer's ceiling.
+
+00:01:28.360 --> 00:01:32.052
+With a volatility of about thirty percent, the average
+
+00:01:32.052 --> 00:01:35.129
+payoff is a third of one percent of the loan.
+
+00:01:35.129 --> 00:01:38.684
+The three-year bond costs about zero point nine two.
+
+00:01:39.084 --> 00:01:41.444
+Now multiply both by ten million.
+
+00:01:41.444 --> 00:01:45.164
+The ceiling costs about thirty thousand six hundred.
+
+00:01:46.014 --> 00:01:47.746
+Here is where it breaks.
+
+00:01:47.746 --> 00:01:51.210
+Black's formula takes the logarithm of the rate.
+
+00:01:51.210 --> 00:01:54.457
+In the euro area, short rates were below zero
+
+00:01:54.457 --> 00:01:58.065
+for years, and a negative number has no logarithm.
+
+00:01:58.465 --> 00:02:00.390
+An older idea still works.
+
+00:02:00.390 --> 00:02:03.204
+Let the rate move by absolute amounts,
+
+00:02:03.204 --> 00:02:06.017
+so that it follows a plain bell curve.
+
+00:02:06.817 --> 00:02:09.843
+We set both models to agree at three percent.
+
+00:02:09.843 --> 00:02:15.155
+At the treasurer's strike, Black says about thirty-one hundredths of a percent.
+
+00:02:15.155 --> 00:02:17.374
+The bell curve says twenty-seven.
+
+00:02:17.774 --> 00:02:20.745
+At a strike of six percent, Black says three
+
+00:02:20.745 --> 00:02:24.188
+point six, and the bell curve says zero point four.
+
+00:02:24.188 --> 00:02:28.441
+Far from the forward, the choice of model is most of the price.
+
+00:02:29.341 --> 00:02:32.794
+So measure in the bond that pays on the option's day.
+
+00:02:32.794 --> 00:02:35.335
+Then choose the distribution with care.
+
+00:02:35.935 --> 00:02:40.821
+Now open the chapter, and move the strike far away from the forward yourself.
+

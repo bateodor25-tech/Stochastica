@@ -1,0 +1,17 @@
+{"title":"Stochastic volatility","poster":[7,0.95],"lines":[
+["Calm days follow calm days, and wild days follow wild days. Volatility moves. So what happens to the price of an option, once we admit that?",0.4],
+["Not much, you might think. Volatility is sometimes above its average and sometimes below. Put the average into Black-Scholes, and you are done.",0.8],
+["That answer is wrong, and Heston's model shows why. It gives the share a random path, as before. But now the volatility gets a random path of its own.",0.8],
+["In words, two forces act on the variance. A pull brings it back to its long-run level, and noise shakes it. Close to zero the noise dies away, so the variance never becomes negative.",0.8],
+["And the two shocks are linked. When the share falls, its volatility tends to rise.",0.8],
+["What does this do to prices? Mix calm worlds with wild worlds, and compare the result with one bell curve. The centre is taller, and the tails are fatter.",0.8],
+["Options far from today's price gain from the fat tails. Options at the money lose. The wings go up and the centre goes down, and there is your smile.",0.4],
+["The link between the shocks then tilts it. With a negative correlation, low strikes become dear, and high strikes become cheap.",0.8],
+["Take an example with six months to go, and an average volatility of twenty percent. For the put with strike ninety, Black-Scholes says one point seven seven. Heston says two point one two.",0.4],
+["The call with strike one hundred and ten goes the other way. It falls from two point two one to one point two three. And the expected variance is the same in both worlds.",0.8],
+["This freedom has a cost. There are now two sources of noise, and only one share to trade. The share cancels the first. For the second, you need another option.",0.8],
+["Even then, one number stays open. It is the price of volatility risk. No argument can fix it, so it must be read from the market.",0.8],
+["Where does the model break? At expiries of a few days. In a week, a smooth variance can hardly move, so the model's smile is far flatter than the real one. Jumps are needed there.",0.9],
+["So remember this. The average of volatility only sets the level. Its randomness bends the prices.",0.6],
+["Now open the chapter, and set the correlation to zero yourself.",2.2]
+]}
