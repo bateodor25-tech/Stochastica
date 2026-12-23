@@ -31,6 +31,7 @@ tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, 
 video/, tools/video/             the lesson films and how they are made (docs/VIDEOS.md)
 mobile-app/                      the phone app: a layer over the same pages (see its README)
 tests/run.mjs                    maths checks, one *.test.mjs per part
+tests/browser.mjs                pages reached by a click and opened directly, and their buttons (needs Playwright; run it after any change to the interface)
 ```
 
 After any change: `node tools/build.mjs && node tools/check.mjs && node tests/run.mjs`.
