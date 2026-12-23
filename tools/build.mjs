@@ -8,10 +8,10 @@ const SITE=Q.site,dates=JSON.parse(fs.readFileSync(path.join(root,'tools/video/d
 /* The text of a page, for search engines and readers that do not run JavaScript. The page's own script replaces it at once, and until then it is hidden (class js).
    Formulas are MathML here, which is short and needs no fonts. */
 const v=load(true),R=v.Q,kt=v.katex.renderToString;v.katex.renderToString=(x,o)=>kt(x,{...o,output:'mathml'}).replace(/<annotation[\s\S]*?<\/annotation>/g,'');
-const link=(h,t)=>`<a href="${h}">${t}</a>`,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,menu=up=>`<nav>${[['index.html','Stochastica'],['manual.html','Manual'],['paths/index.html','Paths'],['map.html','Knowledge map'],['simulators/index.html','Laboratory'],['puzzles/index.html','Puzzles'],['exams/index.html','Exams'],['formulas.html','Formulas'],['level-test.html','Level test'],['library.html','Library']].map(x=>link(up+x[0],x[1])).join(' ')}</nav>`;
+const web=h=>Q.tidy(h).replace(/^\.\/$/,''),link=(h,t)=>`<a href="${Q.tidy(h)}">${t}</a>`,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,menu=up=>`<nav>${[['index.html','Stochastica'],['manual.html','Manual'],['paths/index.html','Paths'],['map.html','Knowledge map'],['simulators/index.html','Laboratory'],['puzzles/index.html','Puzzles'],['exams/index.html','Exams'],['formulas.html','Formulas'],['level-test.html','Level test'],['library.html','Library']].map(x=>link(up+x[0],x[1])).join(' ')}</nav>`;
 const still=(up,f)=>{v.document.body.dataset.root=up;return`<!--text--><div class="still">${menu(up)}<main>${f(R.T)}</main></div><!--/text-->`;};
 /* o: {url, text, image, data (JSON-LD), files, call} */
-const page=(up,title,desc,files,call,o={})=>{const url=SITE+(o.url||'').replace(/(^|\/)index\.html$/,'$1'),img=SITE+(o.image||'assets/cover/site.jpg');if(o.url!==undefined&&!o.hide)urls.push(url);desc=desc.length>300?desc.slice(0,desc.lastIndexOf('. ',300)+1)||desc.slice(0,297)+'...':desc;return`<!DOCTYPE html>
+const page=(up,title,desc,files,call,o={})=>{const url=SITE+web(o.url||''),img=SITE+(o.image||'assets/cover/site.jpg');if(o.url!==undefined&&!o.hide)urls.push(url);desc=desc.length>300?desc.slice(0,desc.lastIndexOf('. ',300)+1)||desc.slice(0,297)+'...':desc;return`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,6 +19,7 @@ const page=(up,title,desc,files,call,o={})=>{const url=SITE+(o.url||'').replace(
 <title>${q(title)}</title>
 <meta name="description" content="${q(desc)}">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 ${o.hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="${o.data?'article':'website'}">
@@ -30,17 +31,18 @@ ${o.hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="$
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
+<style>html{background:#060607}</style>
+<script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('${SITE}'.indexOf('//'+l.hostname+'/')>0&&/\\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.apk","/*.mp4","/app/*","/account*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="${up}assets/vendor/vendor.css">
 <link rel="stylesheet" href="${up}assets/css/noir.css">
-${o.data?`<script type="application/ld+json">${JSON.stringify(o.data).replace(/</g,'\\u003c')}</script>\n`:''}${o.text?`<!--text--><script>document.documentElement.className='js'</script><!--/text-->\n`:''}</head>
+${o.data?`<script type="application/ld+json">${JSON.stringify(o.data).replaceAll(/"(https:\/\/[^"]+)\.html"/g,(m,a)=>a.startsWith(SITE)?`"${SITE}${web(a.slice(SITE.length)+'.html')}"`:m).replace(/</g,'\\u003c')}</script>\n`:''}${o.text?`<!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->\n`:''}</head>
 <body data-root="${up}">
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app">${o.text||'<noscript>This page draws live charts and needs JavaScript.</noscript>'}</div>
 ${['../vendor/katex.min.js',...files].map(f=>`<script src="${up}assets/${f.startsWith('../')?f.slice(3):'js/'+f}"></script>`).join('\n')}
 <script>${call}</script>
-<script>document.documentElement.classList.add('here')</script>
+<script>Q.shown()</script>
 <i id="ready" hidden></i>
 </body>
 </html>

@@ -6,26 +6,28 @@
 <title>A chessboard without two corners, a quant puzzle | Stochastica</title>
 <meta name="description" content="Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out. What is the largest number of dominoes that fit on this board?">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://learnstochastica.com/puzzles/dominoes.html">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/dominoes">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A chessboard without two corners, a quant puzzle">
 <meta property="og:description" content="Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out. What is the largest number of dominoes that fit on this board?">
-<meta property="og:url" content="https://learnstochastica.com/puzzles/dominoes.html">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/dominoes">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
+<style>html{background:#060607}</style>
+<script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.apk","/*.mp4","/app/*","/account*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
-<!--text--><script>document.documentElement.className='js'</script><!--/text-->
+<!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>A chessboard without two corners</h1><p>Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out.</p><p>What is the largest number of dominoes that fit on this board?</p><h2>Hints</h2><ul><li>31 dominoes would cover everything. Try it on a smaller board, 4 by 4 without two opposite corners.</li><li>Look at the colours of a chessboard. What colours does one domino cover?</li><li>What colour did the two corners have?</li></ul><h2>Solution</h2><p>30</p><ol class="steps">
+<div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>A chessboard without two corners</h1><p>Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out.</p><p>What is the largest number of dominoes that fit on this board?</p><h2>Hints</h2><ul><li>31 dominoes would cover everything. Try it on a smaller board, 4 by 4 without two opposite corners.</li><li>Look at the colours of a chessboard. What colours does one domino cover?</li><li>What colour did the two corners have?</li></ul><h2>Solution</h2><p>30</p><ol class="steps">
 <li><p><b>Colour the board.</b> Use the usual black and white pattern. Neighbouring squares always have different colours. So every domino, wherever it lies, covers one black and one white square.</p></li>
 <li><p><b>Look at the corners.</b> Two diagonally opposite corners have the same colour. Go from one to the other: 7 steps right and 7 steps up are 14 steps, each step changes the colour, and after an even number of steps you are back at the first colour. Say both corners were white.</p></li>
 <li><p><b>Count what is left.</b> The full board has 32 squares of each colour. Without the corners there are 32 black and 30 white squares.</p></li>
@@ -35,7 +37,7 @@
 <p><b>Both halves are needed.</b> Steps 1 to 4 show that nobody can do better than 30. Step 5 shows that 30 is possible. Either one alone would leave the question open.</p>
 <p><b>Check with a small board.</b> A 4 by 4 board without two opposite corners has 14 squares: 8 of one colour and 6 of the other. So 6 dominoes fit and 7 do not. You can confirm this with a pencil in a minute.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>62</mn><mn>2</mn></mfrac><mo>=</mo><mn>31</mn></mrow></semantics></math></span>.</span> The division gives an upper limit: no more than 31 can fit, because each covers two squares. It is a mistake to read a limit as a promise. The area is only one condition. A second one, hidden until you colour the board, is stricter. People who try for a while often say “I always end up with two squares that do not touch, I was unlucky”. It is no bad luck: the two squares left over always have the same colour.</p><h3>The bigger picture</h3><p><b>The power of an invariant.</b> The number of black squares covered minus the number of white squares covered is zero after every domino. A quantity that no move can change is called an invariant. It answers “is it possible?” without trying a single case, and here the cases would be astronomically many.</p>
 <p><b>What if the corners had different colours?</b> Then no colour argument forbids 31, and in fact it always works. Whichever black and whichever white square you remove, the rest can be covered. Walk along a closed path through all 64 squares. Removing one square of each colour cuts it into two pieces of even length, and dominoes can be laid along them.</p>
-<p><b>Invariants in finance.</b> A portfolio that is always financed only by its own trades keeps a fixed relation between value and gains. In an arbitrage argument you find a combination whose value cannot change and conclude what it must be worth today, without a forecast. <a class="ref" href="../concepts/forwards-and-arbitrage.html">Forwards and arbitrage</a> is built on this, and <a class="ref" href="../concepts/martingales.html">Martingales and fair games</a> are the version for quantities that stay constant on average.</p><p>In the manual: <a href="../concepts/forwards-and-arbitrage.html">Forwards and arbitrage</a>, <a href="../concepts/martingales.html">Martingales and fair games</a>, <a href="../concepts/counting-and-probability.html">Counting and probability</a></p></main></div><!--/text--></div>
+<p><b>Invariants in finance.</b> A portfolio that is always financed only by its own trades keeps a fixed relation between value and gains. In an arbitrage argument you find a combination whose value cannot change and conclude what it must be worth today, without a forecast. <a class="ref" href="../concepts/forwards-and-arbitrage.html">Forwards and arbitrage</a> is built on this, and <a class="ref" href="../concepts/martingales.html">Martingales and fair games</a> are the version for quantities that stay constant on average.</p><p>In the manual: <a href="../concepts/forwards-and-arbitrage">Forwards and arbitrage</a>, <a href="../concepts/martingales">Martingales and fair games</a>, <a href="../concepts/counting-and-probability">Counting and probability</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -60,7 +62,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('dominoes')</script>
-<script>document.documentElement.classList.add('here')</script>
+<script>Q.shown()</script>
 <i id="ready" hidden></i>
 </body>
 </html>

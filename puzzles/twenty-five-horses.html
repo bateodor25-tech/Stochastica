@@ -6,26 +6,28 @@
 <title>Twenty-five horses, no clock, a quant puzzle | Stochastica</title>
 <meta name="description" content="Five can race at a time. Find the three fastest with as few races as possible.">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://learnstochastica.com/puzzles/twenty-five-horses.html">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/twenty-five-horses">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Twenty-five horses, no clock, a quant puzzle">
 <meta property="og:description" content="Five can race at a time. Find the three fastest with as few races as possible.">
-<meta property="og:url" content="https://learnstochastica.com/puzzles/twenty-five-horses.html">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/twenty-five-horses">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
+<style>html{background:#060607}</style>
+<script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.apk","/*.mp4","/app/*","/account*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
-<!--text--><script>document.documentElement.className='js'</script><!--/text-->
+<!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Twenty-five horses, no clock</h1><p>There are 25 horses, all of different speed, and each always runs at its own speed. At most five can run in one race. You have no clock, so a race only tells you the order of its five horses.</p><p>What is the smallest number of races with which you are certain to find the three fastest, in the right order?</p><h2>Hints</h2><ul><li>Every horse has to run at least once. How many races is that?</li><li>Let the five winners race against each other. What do you now know about the group of the slowest winner?</li><li>A horse is out as soon as you know three that are faster. Count the horses that are still in after six races.</li></ul><h2>Solution</h2><p>7</p><ol class="steps">
+<div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Twenty-five horses, no clock</h1><p>There are 25 horses, all of different speed, and each always runs at its own speed. At most five can run in one race. You have no clock, so a race only tells you the order of its five horses.</p><p>What is the smallest number of races with which you are certain to find the three fastest, in the right order?</p><h2>Hints</h2><ul><li>Every horse has to run at least once. How many races is that?</li><li>Let the five winners race against each other. What do you now know about the group of the slowest winner?</li><li>A horse is out as soon as you know three that are faster. Count the horses that are still in after six races.</li></ul><h2>Solution</h2><p>7</p><ol class="steps">
 <li><p><b>Five races for five groups.</b> Every horse must run, or it could be the fastest without your knowing. After five races each group is in order. Call the horses of the first group A1, A2, A3, A4, A5 from fast to slow, and the others B, C, D and E in the same way.</p></li>
 <li><p><b>Race 6: the five winners.</b> Rename the groups so that the result is A1, B1, C1, D1, E1. Now A1 is the fastest of all, because it beat its own group and every other group winner.</p></li>
 <li><p><b>Strike out.</b> We look for places 2 and 3. A horse is out when three horses are known to be faster.</p>
@@ -39,7 +41,7 @@
 <p>Now suppose the winner of an earlier race also wins the last one. The plan cannot prevent this, since five unbeaten horses are left before the last race and the winner of the fifth race is among them. This champion has won at least two races. The horse that came second in one and the horse that came second in the other never met, and each has lost only to the champion. So nobody can say which is second overall. Six races cannot always give even the first two.</p>
 <p><b>Check by experiment.</b> The test of this page runs the plan on thousands of random orders and compares it with the true speeds. It is right every time.</p><h3>Why the tempting answer is wrong</h3><p>A quick answer is 6: “five races for the groups, one for the winners, and the first three of that race are the fastest”. A1 is indeed the fastest. But B1 need not be second. The fastest group may hold the three fastest horses, and then A2 and A3 beat every other winner. The other extreme is 8 or more, from people who let all second and third horses run again. They forget that the sixth race also says something about horses that were not in it.</p><h3>The bigger picture</h3><p><b>Order carries over.</b> If X beat Y and Y beat Z, then X is faster than Z, and no race is needed. All savings in this puzzle come from that. The rule holds because the speeds are fixed. With luck in the results it fails, as the dice in <a class="ref" href="circle-of-dice.html">you may choose first</a> show.</p>
 <p><b>Real contests are noisy.</b> Compare 25 fund managers by one year of returns in small groups, and a good manager may lose by chance and be struck out for ever. The more noise there is, the more often everybody should meet, and the less you can save. <a class="ref" href="../concepts/alpha-and-breadth.html">Alpha, skill and breadth</a> and <a class="ref" href="../concepts/sharpe-and-drawdown.html">Sharpe ratio and drawdowns</a> tell you how many years you would need.</p>
-<p><b>In a computer</b> this is the idea of finding the best few of a long list without sorting all of it. Sort small blocks, compare their best elements, and look only at candidates that can still win. Order books and search engines do this all day long.</p><p>In the manual: <a href="../concepts/optimization.html">Optimisation</a>, <a href="../concepts/alpha-and-breadth.html">Alpha, skill and breadth</a>, <a href="../concepts/order-book.html">The limit order book</a></p></main></div><!--/text--></div>
+<p><b>In a computer</b> this is the idea of finding the best few of a long list without sorting all of it. Sort small blocks, compare their best elements, and look only at candidates that can still win. Order books and search engines do this all day long.</p><p>In the manual: <a href="../concepts/optimization">Optimisation</a>, <a href="../concepts/alpha-and-breadth">Alpha, skill and breadth</a>, <a href="../concepts/order-book">The limit order book</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -64,7 +66,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('twenty-five-horses')</script>
-<script>document.documentElement.classList.add('here')</script>
+<script>Q.shown()</script>
 <i id="ready" hidden></i>
 </body>
 </html>

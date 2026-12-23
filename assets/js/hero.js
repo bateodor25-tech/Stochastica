@@ -12,7 +12,9 @@ function loop(cv,f){let on=true,last=0,id=0;const go=t=>{id=0;if(!on||document.h
    Point at a price: the curve is the exact distribution on that date, the number is its area above the price. */
 const SUB=8,DT=1/252;
 Q.chance=(S,lv,s,days)=>{const t=Math.max(days,.01)*DT,v=s*Math.sqrt(t);return M.cdf(-(Math.log(lv/S)+v*v/2)/v);};
-Q.market=function(cv,hv,lab,say){const c=cv.getContext('2d'),g=M.gauss(29),N=44,DAY=1.5,u=Math.sqrt(DT/SUB);let W=0,H=0,s=+hv.value,k=0,live=0,mid=0,mx=-1,my=0,glow=0,acc=0,said='',grow=calm()?1:0;
+/* from another page of the site the pictures are there at once. They only grow for somebody who arrives */
+const inside=()=>document.documentElement.classList.contains('in');
+Q.market=function(cv,hv,lab,say){const c=cv.getContext('2d'),g=M.gauss(29),N=44,DAY=1.5,u=Math.sqrt(DT/SUB);let W=0,H=0,s=+hv.value,k=0,live=0,mid=0,mx=-1,my=0,glow=0,acc=0,said='',grow=calm()||inside()?1:0;
   const day=w=>{const a=[w];for(let i=0;i<SUB;i++)a.push(a[i]+g()*u);return a;},past=[];for(let i=0,w=0;i<150;i++){past.push(day(w));w=past[i][SUB];}
   const F=84,z=Array.from({length:N},()=>Float32Array.from({length:F+1},()=>g()*Math.sqrt(DT)));let head=0;
   const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(d,0,0,d,0,0);};
@@ -79,7 +81,7 @@ precision highp float;in vec4 v;in vec2 s;out vec2 k;void main(){k=s;gl_Position
 precision highp float;in vec2 k;uniform float uF,uG;uniform vec3 uC;out vec4 o;void main(){float e=1.-smoothstep(.45,1.,abs(k.y)),z=(k.x-uF)/.09,t=.86+.14*exp(-z*z),f=smoothstep(0.,.05,k.x)*smoothstep(1.,.95,k.x);o=vec4(mix(uC,mix(uC,vec3(1.),.6),exp(-z*z)*.7)*t,1.)*e*f*uG;}`;
 const mul=(a,b)=>{const r=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s;}return r;};
 Q.surface=function(cv,{onpick,onprobe,oy:lift=.32,near=5.9}={}){const L=180;/* points of the amber line */
-  let A=0,B=0,m=0,T=8,yaw=-.62,pit=.46,pull=.2,vy=0,vp=0,ty=0,tp=0,fl=0,auto=true,hold=0,grow=calm()?1:0,asp=1,small=false,hx=0,hz=0,gx=0,gz=0,q0=0,q1=0,mouse=null,rest=0,slope=null,W0=0,H0=0,dpr=1,P,E,drag=null;
+  let A=0,B=0,m=0,T=8,yaw=-.62,pit=.46,pull=.2,vy=0,vp=0,ty=0,tp=0,fl=0,auto=true,hold=0,grow=calm()||inside()?1:0,asp=1,small=false,hx=0,hz=0,gx=0,gz=0,q0=0,q1=0,mouse=null,rest=0,slope=null,W0=0,H0=0,dpr=1,P,E,drag=null;
   /* the amber line of each model */
   const g=M.gauss(23),z1=Array.from({length:9},()=>[g(),g()]),wave=(u,s)=>{let r=0;for(let k=0;k<9;k++){const f=(k+.5)*Math.PI,q=T*(.16+.03*k);r+=(z1[k][0]*Math.cos(q)+z1[k][1]*Math.sin(q))*Math.SQRT2*Math.sin(f*u)/f;}return clamp(r*s,-.92,.92);};
   let hill=null,hillT=-1;const descend=from=>{/* gradient descent with momentum, from a new start each time, or from where you point */const th=T*.05+2.2,p=from||[.93*Math.cos(th),.93*Math.sin(th)],v=[0,0],f=H[3],e=.004,a=[p.slice()];for(let i=0;i<260;i++){const gx=(f(p[0]+e,p[1],T)-f(p[0]-e,p[1],T))/(2*e),gz=(f(p[0],p[1]+e,T)-f(p[0],p[1]-e,T))/(2*e);v[0]=.86*v[0]-.0036*gx;v[1]=.86*v[1]-.0036*gz;p[0]=clamp(p[0]+v[0],-.97,.97);p[1]=clamp(p[1]+v[1],-.97,.97);a.push(p.slice());}return a;};

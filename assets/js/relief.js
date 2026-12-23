@@ -25,7 +25,7 @@ Q.hill={f:(x,y)=>.42*((x-.25)**2+(y-.2)**2)+.3*Math.exp(-((x+.3)**2+(y-.62)**2)/
   arrives(l,low=.03){let k=0;for(let i=l.length-1;i>=0;i--){if(Q.hill.f(...l[i])-Q.hill.min>low)break;k=i;}return k;}};
 {let m=9;for(let i=0;i<=200;i++)for(let j=0;j<=200;j++)m=Math.min(m,Q.hill.f(-1+i/100,-1+j/100));Q.hill.min=m;}
 Q.terrain=(cv,step,say)=>{const c=cv.getContext('2d'),N=30,f=Q.hill.f,Z=.95;let W=0,H=0,yaw=.62,vy=0,drag=null,raf=0,last=0,on=true,t=0,run=Q.calm()?99:0,l=Q.hill.walk(step);const g=Array.from({length:N+1},(_,i)=>Array.from({length:N+1},(_,j)=>f(-1+2*i/N,-1+2*j/N)));
-  const draw=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);const cs=Math.cos(yaw),sn=Math.sin(yaw),S=Math.min(W*.31,H*.385),pt=.58,sp=Math.sin(pt),cp=Math.cos(pt),fs=W<420?12.5:14;
+  const draw=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);const cs=Math.cos(yaw),sn=Math.sin(yaw),S=Math.min(W*(W<420?.27:.31),H*.385),pt=.58,sp=Math.sin(pt),cp=Math.cos(pt),fs=W<420?12.5:14;
     const P=(x,y,z)=>{const u=x*cs+y*sn,v=-x*sn+y*cs,k=4.2/(4.2-v);return[W/2+u*S*1.16*k,H*.55+(v*sp-z*Z*cp)*S*k,v];};
     /* the floor and the axis of the error */
     const C=[[-1,-1],[1,-1],[1,1],[-1,1]],Q0=C.map(q=>P(q[0],q[1],0));c.strokeStyle='#3c3c40';c.lineWidth=1;c.beginPath();Q0.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.stroke();

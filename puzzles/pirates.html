@@ -6,26 +6,28 @@
 <title>Five pirates, a hundred coins, a quant puzzle | Stochastica</title>
 <meta name="description" content="The first to speak seems doomed. Work backwards and that seat is almost priceless.">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://learnstochastica.com/puzzles/pirates.html">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://learnstochastica.com/puzzles/pirates">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Five pirates, a hundred coins, a quant puzzle">
 <meta property="og:description" content="The first to speak seems doomed. Work backwards and that seat is almost priceless.">
-<meta property="og:url" content="https://learnstochastica.com/puzzles/pirates.html">
+<meta property="og:url" content="https://learnstochastica.com/puzzles/pirates">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
-<script>/* coming from another page of the site: keep that page until this one is ready. Otherwise show the curve while it loads */if(document.referrer.indexOf(location.origin+'/')===0)document.write('<link rel="expect" href="#ready" blocking="render">')</script>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
+<style>html{background:#060607}</style>
+<script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.apk","/*.mp4","/app/*","/account*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="../assets/vendor/vendor.css">
 <link rel="stylesheet" href="../assets/css/noir.css">
-<!--text--><script>document.documentElement.className='js'</script><!--/text-->
+<!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../exams/index.html">Exams</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Five pirates, a hundred coins</h1><p>Five pirates of strictly different rank must share 100 gold coins. The highest in rank proposes a division and all pirates vote, the proposer too. If at least half agree, it is done. If not, the proposer goes overboard and the next in rank proposes.</p><p>Every pirate thinks perfectly. Each wants first to stay on board, then to get as many coins as possible, and if all else is equal to see others go overboard. How many coins does the first proposer keep?</p><h2>Hints</h2><ul><li>Start at the end. With two pirates left, whose vote does the proposer need?</li><li>With three, one extra vote is needed. Who would get nothing if this proposal failed, and is therefore cheap?</li><li>Go on: with four pirates one extra vote is needed, with five pirates two. Always buy those who would get nothing in the next round.</li></ul><h2>Solution</h2><p>98</p><p>The first pirate cannot judge an offer without knowing what happens if it fails. So start with the smallest crew and go up. Call the pirates A, B, C, D and E, from the highest rank to the lowest.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Five pirates, a hundred coins</h1><p>Five pirates of strictly different rank must share 100 gold coins. The highest in rank proposes a division and all pirates vote, the proposer too. If at least half agree, it is done. If not, the proposer goes overboard and the next in rank proposes.</p><p>Every pirate thinks perfectly. Each wants first to stay on board, then to get as many coins as possible, and if all else is equal to see others go overboard. How many coins does the first proposer keep?</p><h2>Hints</h2><ul><li>Start at the end. With two pirates left, whose vote does the proposer need?</li><li>With three, one extra vote is needed. Who would get nothing if this proposal failed, and is therefore cheap?</li><li>Go on: with four pirates one extra vote is needed, with five pirates two. Always buy those who would get nothing in the next round.</li></ul><h2>Solution</h2><p>98</p><p>The first pirate cannot judge an offer without knowing what happens if it fails. So start with the smallest crew and go up. Call the pirates A, B, C, D and E, from the highest rank to the lowest.</p>
 <ol class="steps">
 <li><p><b>Two left, D and E.</b> D proposes and D’s own vote is one half. That is enough. D takes 100 and E gets 0.</p></li>
 <li><p><b>Three left, C, D and E.</b> C needs two votes of three, so one besides C’s own. D will get 100 if C fails, so D cannot be bought. E will get 0 if C fails, so a single coin is better for E than nothing. C offers 99, 0, 1.</p></li>
@@ -36,7 +38,7 @@
 <p><b>Why can A not keep more?</b> With 99 coins A could buy only one vote and would have two of five. A cheaper vote than one coin does not exist, and B and D want at least 100 and 2 coins.</p>
 <p><b>Check the pattern.</b> The proposer keeps 100, 100, 99, 99, 98 for crews of one to five. Every second pirate more costs one coin. You can verify each line with the one before it, and with nothing else.</p><h3>Why the tempting answer is wrong</h3><p>Two answers come from the stomach. One is 20, a fair share: “otherwise they will vote against me”. But voting against has a price. The pirates who refuse get what the next round gives them, and for C and E that is nothing. The other is 0: “I must give everything away to stay alive”. Both treat the vote as a question of feelings. An offer is good or bad only in comparison with the alternative, and the alternative can be computed.</p><h3>The bigger picture</h3><p><b>Backward induction.</b> Solve the last round, then use its result as a known number in the round before. This is the same procedure that prices an American option on a <a class="ref" href="../concepts/binomial-tree.html">The binomial tree</a>: what the option is worth if you wait is already known when you decide whether to exercise.</p>
 <p><b>What the logic hides.</b> Every pirate must reason perfectly, and must know that the others do too, and that they know it of each other. Change a little and the result breaks. If one pirate is known to refuse insults, the offer of a single coin becomes dangerous. When people play such games in experiments, tiny offers are often refused. So take the answer as a statement about the rules, and be careful with it as a forecast about people.</p>
-<p><b>Votes in real life.</b> When a company in trouble rewrites its debt, a plan passes if enough creditors in each class agree. The people who write the plan look for the class that would receive nothing otherwise, because its votes cost the least. <a class="ref" href="../concepts/credit-risk.html">Credit risk</a> explains who stands where in the queue.</p><p>In the manual: <a href="../concepts/binomial-tree.html">The binomial tree</a>, <a href="../concepts/optimization.html">Optimisation</a>, <a href="../concepts/credit-risk.html">Credit risk</a></p></main></div><!--/text--></div>
+<p><b>Votes in real life.</b> When a company in trouble rewrites its debt, a plan passes if enough creditors in each class agree. The people who write the plan look for the class that would receive nothing otherwise, because its votes cost the least. <a class="ref" href="../concepts/credit-risk.html">Credit risk</a> explains who stands where in the queue.</p><p>In the manual: <a href="../concepts/binomial-tree">The binomial tree</a>, <a href="../concepts/optimization">Optimisation</a>, <a href="../concepts/credit-risk">Credit risk</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js"></script>
 <script src="../assets/js/math.js"></script>
 <script src="../assets/js/markowitz-math.js"></script>
@@ -61,7 +63,7 @@
 <script src="../assets/js/puzzles/puzzles-3.js"></script>
 <script src="../assets/js/puzzles/puzzles-4.js"></script>
 <script>Q.puzzle('pirates')</script>
-<script>document.documentElement.classList.add('here')</script>
+<script>Q.shown()</script>
 <i id="ready" hidden></i>
 </body>
 </html>

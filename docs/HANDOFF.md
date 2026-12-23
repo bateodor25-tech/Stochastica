@@ -2,9 +2,19 @@
 
 Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, DNS points to GitHub Pages, file `CNAME`; the old address bateodor25-tech.github.io/Stochastica redirects) · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 6), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
+**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 7), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
+
+## Smooth pages, short addresses, app version 7 (late night of 23 December)
+- **Between two pages** the old page stays whole and the new one fades in over it (`::view-transition-*` in noir.css, "flow"). Before, both were half faded at the same moment and the black ground showed. Everything that must be right before a page is first seen registers with `Q.before(f)` (flow.js); the last line of every page calls `Q.shown()`. Class `in` on `<html>` means "came from another page of the site": no arrival effects for what is in view, the pictures do not grow, `#boot` is off.
+- **Pages are prepared in advance** (speculation rules, `prerender`, when the pointer rests on a link). A page must therefore not write to `Q.mem` or start anything timed just because it is loaded. What changed in the meantime is picked up through `Q.onsync`.
+- **Addresses** have no `.html`: `Q.tidy` (flow.js) shortens links on learnstochastica.com only, a line in the head shortens an old address, `build.mjs` writes short canonical links and sitemap. The source keeps full names, because the folder and the app need them. For a local test use a server that answers `/manual` with `manual.html`. The links in account emails still go to `/account.html` (`back()` in cloud.js), because that address is on the allow list of Supabase.
+- **Groups of links** are never a sentence with commas: `Q.also([[name,[links]]],down)` in site.js. Small facts of a tile stand on their own line (`.tm`).
+- **Pictures of the laboratory** (`thumb(g)` in each file of `sims/`) were drawn again from the models themselves; `Q.kit.land` draws a lit surface.
+- First page: the flat experiment is now 500 futures with where they end and the exact curve (`FAN` in home.js, tested in site.test.mjs).
+- **App:** no caption and no film on Home, "Exercises" without a number, nothing yellow between screens, strips as wide as the screen, and a layout for unfolded phones (`@media (min-width:600px)` in app.css). The knowledge map shows its small form up to 900 px.
+- **App version 7 is published**, signed like version 6. The next number is 8.
 
 ## Second round of the look, and app version 6 (night of 23 December)
 - Strips that stick (`.jump`, `.lanes`, `.exam .clock`) are as wide as the window and get their veil from `flow.js` (class `stuck`) only while they stick. A new strip of this kind goes into the same three places.
@@ -12,7 +22,7 @@ Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, 
 - Between two pages: `#boot` in every page. A line at the top from the click on, the bell curve when it takes longer than half a second or on a first visit. `rel=expect` is only written when the visitor comes from the site itself.
 - Notes: a visible button at each heading and "Write a note here" beside the contents. He had not found them when they only appeared under the pointer.
 - Pictures: `tools/thumb.py` (film), `tools/phones.py` (phones on get-app.html: real screens in a drawn phone, with room for the round corners).
-- **App version 6 is published.** Built in the cloud with build-tools 35 and platform 35 (steps of `make-apk.sh` without the signature), then signed on his computer in `_archive/sign` with `apksigner.jar` and his key. The next number is 7. The certificate must stay f954cf51.
+- **App version 6 is published.** Built in the cloud with build-tools 35 and platform 35 (steps of `make-apk.sh` without the signature), then signed on his computer in `_archive/sign` with `apksigner.jar` and his key. The certificate must stay f954cf51.
 
 ## The look (late evening of 23 December)
 He found the pages a little blank and wanted nothing left in the browser's own style, a ground that is not plain black, and movement where it fits. The version before is the branch `inainte-de-fundal`. What to know:
@@ -64,4 +74,4 @@ Every chapter ends with three questions (`assets/js/quiz/<part>.js`, rules in `d
 Voice stays Kokoro am_michael. About five at a time unless he says otherwise. English. Correct pronunciation of every term (vega = "veiga"). No link at the end. The films live on the site; he may upload them to YouTube himself. Be careful with usage.
 
 ## Open points for him
-He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: version 6 is published (built here, signed on his computer with his key, which never leaves it; next number is 7). Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
+He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: version 7 is published (built here, signed on his computer with his key, which never leaves it; next number is 8). Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).

@@ -40,7 +40,7 @@ async function once(keepalive){const t=await token();if(!t)return false;const s=
   if(!same(all,remote))try{await call('/rest/v1/progress?on_conflict=user_id',{token:t,body:{user_id:s.uid,data:all,updated_at:new Date().toISOString()},headers:{Prefer:'resolution=merge-duplicates,return=minimal'},keepalive});}catch(e){raw.set('dirty',1);throw e;}
   raw.set('synced',Date.now());say('done');if(fresh&&Q.onsync)Q.onsync();return true;}
 function sync(keepalive){if(!session())return Promise.resolve(false);if(busy){again=true;return busy;}busy=once(keepalive).catch(e=>{say(e.offline?'offline':'error');throw e;}).finally(()=>{busy=null;if(again){again=false;sync().catch(()=>{});}});return busy;}
-const back=()=>/^https?:$/.test(location.protocol)?'?redirect_to='+encodeURIComponent(location.origin+location.pathname):'';
+const back=()=>/^https?:$/.test(location.protocol)?'?redirect_to='+encodeURIComponent(location.origin+location.pathname.replace(/\/([\w-]+)$/,'/$1.html')):'';
 /* the contact form: one function on the server, nothing can be read back (docs/messages.sql) */
 Q.send=async m=>call('/rest/v1/rpc/send_message',{body:{p_topic:m.topic||'',p_name:m.name||'',p_email:m.email||'',p_body:m.body,p_page:m.page||''}});
 Q.account={on,session,sync,bundle,merge,clean,wipe,listen(f){listeners.push(f);},get state(){return state;},synced:()=>raw.get('synced',null),
@@ -56,5 +56,5 @@ Q.account={on,session,sync,bundle,merge,clean,wipe,listen(f){listeners.push(f);}
     const at=h.get('access_token'),u=await call('/auth/v1/user',{method:'GET',token:at});keep({access_token:at,refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:u});await sync().catch(()=>{});return h.get('type');},
   save(){const b=new Blob([JSON.stringify(bundle(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stochastica-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},
   load(text){let j;try{j=JSON.parse(text);}catch(e){throw new Error('This file is not a Stochastica backup.');}if(!j||j.v!==1||!j.lists)throw new Error('This file is not a Stochastica backup.');const n=clean(j);apply(merge(bundle(),n));touched();return Object.values(n.lists.read).filter(x=>x[0]).length;}};
-if(LS&&window.fetch){addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&raw.get('dirty',null)&&session())sync(true).catch(()=>{});});setTimeout(()=>{if(session()&&(raw.get('dirty',null)||Date.now()-(raw.get('synced',0)||0)>12e4))sync().catch(()=>{});},300);}
+if(LS&&window.fetch){addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&raw.get('dirty',null)&&session())sync(true).catch(()=>{});});const go=()=>setTimeout(()=>{if(session()&&(raw.get('dirty',null)||Date.now()-(raw.get('synced',0)||0)>12e4))sync().catch(()=>{});},300);if(document.prerendering)document.addEventListener('prerenderingchange',go,{once:true});else go();}
 })();
