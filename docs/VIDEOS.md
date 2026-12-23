@@ -33,5 +33,5 @@ The voice model is not in this repository: put `kokoro-v1.0.onnx` and `voices-v1
 
 ## The short film about the site
 
-`video/stochastica.mp4` (46 seconds, about 10 MB) stands on the welcome page: silent while it is in view, with sound on request. No voice: big type, one 3D camera and music at 128 beats a minute. No exact counts ("More than 100 lessons"), so new lessons do not date it.
-`tools/video/site/film.js` draws it (a pure function of time, counted in beats), `score.py` makes the music (no licence needed) and its turns are those of the picture, `render.py` does the rest: `collect` (pictures from the site), `sheet out.png 9 17 28 ...` (moments in beats, look first), `film` (about five minutes).
+`tools/video/site/film.js` draws it (62 beats at 84.8 a minute, 44 seconds, 60 pictures a second, long exposure), a pure function of time. No voice, no exact counts ("More than 100 lessons"). `render.py`: `collect` (pictures from the site), `sheet out.png 9 17 28 ...` (moments in beats; `STILL=0` shows the motion blur), `half 0` and `half 1` side by side (about 15 minutes), then `join` (music of `score.py`) or `song file.wav 15.6205 out` (a private copy with a song).
+The picture was cut to "get away (slowed)" by dxxm and Raingen, which he brought. That song is not ours: it never goes into this repository or on the site without permission of its owners. `score.py` still follows the 128 beat version and has to be written anew for this cut.
