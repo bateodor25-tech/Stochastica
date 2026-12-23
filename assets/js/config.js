@@ -4,3 +4,5 @@
 Q.cloud={url:'https://kkgssnoxckilbpdxxpki.supabase.co',key:'sb_publishable_RozgB3H-KauXk3W-VFROXA_9vpVFlT7'};
 /* The public address, with a slash at the end. The build writes it into every page (search engines, link previews), the phone app streams the films from it. */
 Q.site='https://learnstochastica.com/';
+/* Contact, shown in the footer and on about.html. One place to change it. */
+Q.mail='bateodor25@gmail.com';Q.linkedin='https://www.linkedin.com/in/baciu-teodor-finance';

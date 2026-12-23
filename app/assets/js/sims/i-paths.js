@@ -66,7 +66,7 @@ function thumbRule(p,q){const x0=Math.log(S0),L=law(p),F=p.model==='ou'?Math.exp
 
 const CSS=`.pl{position:relative}.pl-go.btn{background:var(--amber);border-color:var(--amber);color:#000;font-weight:500;width:100%;min-height:46px}.pl-go.btn:hover{background:#ffc954}
 .pl-ms{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0 0 18px}.pl-ms button{background:none;border:0;border-bottom:1px solid transparent;color:var(--dim);cursor:pointer;min-height:44px;padding:4px 0}.pl-ms button:hover{color:var(--ink)}.pl-ms button[aria-pressed=true]{color:var(--amber);border-color:var(--amber)}
-.pl-q{font:300 22px/1.3 var(--disp);margin:0 0 10px;text-wrap:balance}.pl-ab{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 18px}.pl-side .btn,.pl-deb .btn{min-height:44px}.pl .seg button,.pl summary{min-height:44px}.pl summary{display:flex;align-items:center;cursor:pointer}.pl summary::before{content:"+";width:18px;color:var(--mut)}.pl details[open]>summary::before{content:"−"}
+.pl-q{font:300 22px/1.3 var(--disp);margin:0 0 10px;text-wrap:balance}.pl-ab{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 18px}.pl-side .btn,.pl-deb .btn{min-height:44px}.pl .seg button,.pl summary{min-height:44px}.pl summary{display:flex;align-items:center;cursor:pointer}
 .pl-st{position:relative}.pl-st canvas{display:block;width:100%}.pl-st canvas+canvas{position:absolute;inset:0;pointer-events:none}
 .pl-key{scroll-margin-top:calc(var(--hd,64px) + 10px);color:var(--mut);font-size:14px;min-height:22px;margin:0 0 6px}
 .pl-deb{outline:0;border-top:1px solid var(--line);margin-top:36px;padding-top:28px;scroll-margin-top:16px}.pl-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 44px;margin:10px 0 24px}.pl-two h4{font-weight:500;margin:0 0 8px}

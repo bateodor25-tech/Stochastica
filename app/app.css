@@ -12,7 +12,7 @@ button,a,summary,label,.tabs,.abar{-webkit-user-select:none;user-select:none;tou
 /* switch under the top bar */
 .sw{position:sticky;top:var(--top);z-index:20;display:flex;background:#000;border-bottom:1px solid var(--line);margin:0 calc(-1*var(--gut));padding:0 var(--gut);gap:22px} .sw>*{background:none;border:0;padding:0;min-height:44px;display:flex;align-items:center;color:var(--dim);font-size:15.5px;border-bottom:2px solid transparent;margin-bottom:-1px} .sw>[aria-pressed=true],.sw>[aria-current]{color:var(--ink);border-color:var(--amber)}
 /* a chapter in three views */
-[data-v=explore] .theory,[data-v=explore] .src{display:none} [data-v=theory] .head,[data-v=theory] .lab,[data-v=theory] .read,[data-v=theory] #exbox,[data-v=ex] .head,[data-v=ex] .lab,[data-v=ex] .read,[data-v=ex] .prose>:not(#exbox),[data-v=ex] .side,[data-v=ex] .src{display:none}
+[data-v=explore] .theory,[data-v=explore] .src{display:none} [data-v=theory] .head,[data-v=theory] .lab,[data-v=theory] .read,[data-v=theory] #exbox,[data-v=ex] .head,[data-v=ex] .lab,[data-v=ex] .read,[data-v=ex] .prose>:not(#exbox),[data-v=ex] .side,[data-v=ex] .src,body[data-v]:not([data-v=check]) .qz,[data-v=check] .head,[data-v=check] .lab,[data-v=check] .read,[data-v=check] .theory,[data-v=check] .src{display:none}
 .theory{border:0;margin-top:0;padding-top:20px;gap:18px} .prose{font-size:16.5px;overflow-wrap:break-word} .prose h3{scroll-margin-top:calc(var(--top) + 56px);margin-top:34px;font-size:20px} #exbox>h3{margin-top:0}
 .theory .side{max-height:none;border:1px solid var(--line);border-radius:10px;padding:0 14px} .theory .side summary{list-style:none;padding:12px 0;color:var(--mut);display:flex;justify-content:space-between} .theory .side summary::-webkit-details-marker{display:none} .theory .side summary::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:5px 4px 0 0} .theory .side nav{columns:1;padding-bottom:10px} .theory .side nav a{padding:8px 0;font-size:15px;color:var(--mut)}
 .def,.thm,.eg,.trap{padding-left:14px} ol.steps>li{padding-left:28px} ol.steps>li::before{width:18px} .exo summary{padding:8px 0}
@@ -48,3 +48,10 @@ button,a,summary,label,.tabs,.abar{-webkit-user-select:none;user-select:none;tou
 /* search, map, laboratory */
 .find2{padding-top:env(safe-area-inset-top,0)} .mapp .lead{display:none} .mapbar{margin:14px 0 6px} .lanes{top:calc(var(--top) + 44px)} .mapsheet{bottom:var(--tab);z-index:25;padding-bottom:12px;max-height:48dvh} .nextbox .na{font-size:15px} .shelf>header{margin-bottom:12px} .jump{display:none}
 .phones{display:none} .appin{padding:22px 0 30px} .skit,#sim{--hd:var(--top)}
+
+/* a heading beside a text is a heading, not a box. Only the contents of a chapter are boxed */
+.theory .side:not(details){border:0;padding:0} .theory .side:not(details) h2{margin:0 0 4px;font-size:27px} .qz{border:0;margin-top:0;padding-top:20px} .qz header h2{font-size:27px} .who{gap:26px;padding-bottom:30px}
+[data-v=check] .film,[data-v=check] .filmgo,[data-v=ex] .film,[data-v=ex] .filmgo,[data-v=theory] .film,[data-v=theory] .filmgo{display:none}
+details.grp summary,.skit details summary,#sim summary{min-height:44px;padding:8px 0;margin:0}
+/* the task comes first: a long introduction opens when you tap it */
+.head p.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden} .head p.cut::after{content:""}
