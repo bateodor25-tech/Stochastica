@@ -25,6 +25,7 @@ assets/js/widgets.js            our own list to choose from, film player, progre
 assets/js/relief.js              small landscapes of lines to turn (first page, level test, 404)
 assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js holds the two public keys (docs/ACCOUNTS.md)
 assets/css/noir.css              the whole design
+assets/vendor/                   KaTeX, Three.js and the fonts (fonts/*.woff2; embedded.css holds the same fonts for a copy opened from a folder)
 tools/build.mjs                  writes the HTML shells and assets/js/index.js
 tools/covers.py                  pictures for link previews (assets/cover)
 tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, length

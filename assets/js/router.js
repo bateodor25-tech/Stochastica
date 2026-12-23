@@ -11,6 +11,7 @@ const Q=window.Q,html=document.documentElement;
 if(!window.fetch||!window.DOMParser||!/^https?:$/.test(location.protocol)||/\/(app|www)\//.test(location.pathname)||location.hostname==='appassets.androidplatform.net')return;
 
 /* ---- what a page leaves behind ---- */
+const clock=window.setTimeout.bind(window);/* a timer that belongs to no page */
 let gen=0,page=false;/* code that runs while a file loads belongs to the file, not to the page */const mine=()=>page&&!(document.currentScript&&document.currentScript.src);let heard=[],ticks=[],eyes=[],gl=[];
 [window,document,html].forEach(t=>{const add=t.addEventListener;t.addEventListener=function(n,f,o){if(mine())heard.push([t,n,f,o]);return add.call(t,n,f,o);};});
 const own=f=>{const g=gen;return typeof f==='function'?function(...a){if(g===gen)return f.apply(this,a);}:f;};
@@ -19,18 +20,21 @@ const own=f=>{const g=gen;return typeof f==='function'?function(...a){if(g===gen
 ['IntersectionObserver','ResizeObserver','MutationObserver'].forEach(k=>{const C=window[k];if(C)window[k]=class extends C{constructor(...a){super(...a);if(mine())eyes.push(this);}};});
 {const p=HTMLCanvasElement.prototype,was=p.getContext;p.getContext=function(k,...a){const c=was.call(this,k,...a);if(c&&/^webgl/.test(k)&&!gl.includes(c))gl.push(c);return c;};}
 Q.begin=()=>{page=true;};
-const leave=()=>{gen++;page=false;heard.forEach(([t,n,f,o])=>t.removeEventListener(n,f,o));ticks.forEach(clearInterval);eyes.forEach(e=>e.disconnect());document.querySelectorAll('#app video').forEach(v=>v.pause());
+const leave=()=>{/* a page that wants to save something when it is left hears it now, as it would from the browser */const bye=new Event('pagehide');heard.filter(([t,n])=>t===window&&n==='pagehide').forEach(([,,f])=>{try{f.call?f.call(window,bye):f.handleEvent(bye);}catch(e){console.warn(e);}});
+  gen++;page=false;heard.forEach(([t,n,f,o])=>t.removeEventListener(n,f,o));ticks.forEach(clearInterval);eyes.forEach(e=>e.disconnect());document.querySelectorAll('#app video').forEach(v=>v.pause());
   /* a browser keeps only a few 3D pictures alive at a time */
   gl.forEach(c=>{const x=c.getExtension('WEBGL_lose_context');if(x)x.loseContext();});heard=[];ticks=[];eyes=[];gl=[];Q.onsync=null;if(window.Tip)Tip.hide();document.querySelectorAll('dialog[open]').forEach(d=>d.close());html.classList.remove('down','off','menuon','sheeton');};
 
 /* ---- fetching: starts when the pointer rests on a link, so that a click finds everything ready ---- */
 const abs=(s,b)=>new URL(s,b).href,bare=u=>u.origin+u.pathname+u.search,have=new Set([...document.scripts].filter(s=>s.src).map(s=>s.src)),store=new Map(),fail=m=>{throw new Error(m);};
 const get=url=>{const k=bare(url),o=store.get(k);if(o&&Date.now()-o.t<3e5)return o.p;
-  const p=fetch(k,{credentials:'same-origin'}).then(async r=>{if(!r.ok||!/html/.test(r.headers.get('content-type')||''))fail(r.status);const d=new DOMParser().parseFromString(await r.text(),'text/html'),at=r.url||k,call=[...d.querySelectorAll('body script:not([src])')].map(s=>s.textContent.trim()).find(s=>/^Q\.(?!begin|shown)\w+\(/.test(s));if(!call||!d.getElementById('app'))fail('not a page of the site');
+  const stop=window.AbortController?new AbortController():null,late=stop&&clock(()=>stop.abort(),1e4);/* ten seconds without an answer: the browser tries by itself */
+  const p=fetch(k,{credentials:'same-origin',signal:stop?stop.signal:undefined}).then(async r=>{if(!r.ok||!/html/.test(r.headers.get('content-type')||''))fail(r.status);const d=new DOMParser().parseFromString(await r.text(),'text/html'),at=r.url||k,call=[...d.querySelectorAll('body script:not([src])')].map(s=>s.textContent.trim()).find(s=>/^Q\.(?!begin|shown)\w+\(/.test(s));if(!call||!d.getElementById('app'))fail('not a page of the site');
     return{at,call,title:d.title,root:d.body.dataset.root||'',head:['meta[name=description]','link[rel=canonical]','meta[name=robots]'].map(s=>[s,d.querySelector(s)]),files:[...d.querySelectorAll('body script[src]')].map(s=>abs(s.getAttribute('src'),at))};});
-  p.catch(()=>store.delete(k));store.set(k,{t:Date.now(),p});return p;};
+  p.catch(()=>store.delete(k)).then(()=>clearTimeout(late));store.set(k,{t:Date.now(),p});return p;};
 const need=p=>p.files.filter(f=>!have.has(f)),early=new Set(),warm=url=>get(url).then(p=>need(p).forEach(f=>{if(early.has(f))return;early.add(f);const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=f;document.head.append(l);})).catch(()=>{});
-const load=p=>Promise.all(need(p).map(f=>new Promise((ok,no)=>{/* the first page knows the puzzles by name only */if(Q.stub&&/\/puzzles\//.test(f)){Q.puzzles=[];Q.stub=false;}const s=document.createElement('script');s.async=false;s.src=f;s.onload=()=>{have.add(f);ok();};s.onerror=no;document.head.append(s);})));
+/* every file once, also when a second click asks for it while it is still on its way */
+const files=new Map(),load=p=>Promise.all(need(p).map(f=>{if(!files.has(f))files.set(f,new Promise((ok,no)=>{/* the first page knows the puzzles by name only */if(Q.stub&&/\/puzzles\//.test(f)){Q.puzzles=[];Q.stub=false;}const s=document.createElement('script');s.async=false;s.src=f;s.onload=()=>{have.add(f);ok();};s.onerror=()=>{files.delete(f);s.remove();no();};document.head.append(s);}));return files.get(f);}));
 
 /* ---- the line at the top, and the curve when it takes longer ---- */
 const bar=document.createElement('div');bar.id='pass';bar.setAttribute('aria-hidden','true');const say=document.createElement('p');say.className='vh';say.setAttribute('role','status');
@@ -51,7 +55,7 @@ Q.travels=e=>!!link(e);
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const u=link(e);if(!u)return;e.preventDefault();go(u);});
 let rest=0,on=null;document.addEventListener('pointerover',e=>{const u=link(e);clearTimeout(rest);on=u;if(u&&!(navigator.connection||{}).saveData)rest=setTimeout(()=>{if(on===u)warm(u);},60);});
 document.addEventListener('pointerdown',e=>{const u=link(e);if(u&&!e.button)warm(u);});
-history.scrollRestoration='manual';addEventListener('popstate',()=>{if(bare(location)===here)return;go(new URL(location.href),{back:true});});
+history.scrollRestoration='manual';addEventListener('popstate',()=>{if(bare(location)===here){/* back on the page that is still shown: whatever was being fetched is not wanted any more */turn++;stop();return;}go(new URL(location.href),{back:true});});
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('st-y',JSON.stringify([here,scrollY]));}catch(e){}});
 addEventListener('DOMContentLoaded',()=>{document.body.append(bar,say);html.classList.add('routed');
   /* a reload comes back to the same place */try{const[k,y]=JSON.parse(sessionStorage.getItem('st-y')||'[]'),n=performance.getEntriesByType('navigation')[0];if(k===here&&y&&n&&n.type!=='navigate')scrollTo({top:y,behavior:'instant'});}catch(e){}});

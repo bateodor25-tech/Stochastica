@@ -2,13 +2,13 @@
    Reveals, page changes and the reading line are pure CSS (noir.css, "flow"). Everything is off when the reader prefers less motion. */
 (function(){
 'use strict';
-const Q=window.Q,html=document.documentElement;
+const Q=window.Q,html=document.documentElement,MO=window.MutationObserver;/* kept from before router.js: these watch every page */
 /* On the web an address has no .html and no index: /manual, /paths/options, /exams/. GitHub Pages serves both forms.
    The files link to each other by their full names, so that everything also works from a folder and in the app; here the links are shortened. */
 Q.tidy=h=>{const m=/^([^?#]*)\.html([?#].*)?$/.exec(h||'');if(!m||/^[a-z]+:/i.test(h)||/(^|\/)app\//.test(m[1]))return h;return(/(^|\/)index$/.test(m[1])?m[1].slice(0,-5)||'./':m[1])+(m[2]||'');};
 const web=!!location.hostname&&(Q.site||'').includes('//'+location.hostname+'/')&&!location.pathname.startsWith('/app/'),tidy=n=>{if(!web)return;const f=a=>{const h=a.getAttribute('href'),t=Q.tidy(h);if(t!==h)a.setAttribute('href',t);};if(n.matches&&n.matches('a[href]'))f(n);if(n.querySelectorAll)n.querySelectorAll('a[href*=".html"]').forEach(f);};
 Q.short=u=>web?u.pathname.replace(/(index)?\.html$/,'')+u.search+u.hash:u.href;
-if(web){addEventListener('DOMContentLoaded',()=>new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(tidy))).observe(document.body,{childList:true,subtree:true}));}
+if(web){addEventListener('DOMContentLoaded',()=>new MO(l=>l.forEach(m=>m.addedNodes.forEach(tidy))).observe(document.body,{childList:true,subtree:true}));}
 /* what must be finished before a page is seen for the first time. The last line of every page calls Q.shown */
 const first=[()=>tidy(document)];Q.before=f=>first.push(f);Q.shown=()=>{first.forEach(f=>f());html.classList.add('here');};
 /* a page that the browser prepared in the background looks once more at what is stored, in case something changed in the meantime */
@@ -35,5 +35,5 @@ Q.spy=nav=>{if(!nav||!('IntersectionObserver'in window))return;const by={};nav.q
 /* a formula that is a little too wide becomes a little smaller. What is still too wide can be pushed aside, and its edge fades to say so */
 if('ResizeObserver'in window&&'MutationObserver'in window){const edge=e=>e.classList.toggle('toowide',e.scrollWidth-e.clientWidth-e.scrollLeft>2),fit=e=>{const w=e.clientWidth;if(!w||e._w===w&&e._f)return;e._w=w;e.style.fontSize='';const r=w/e.scrollWidth;if(r<.995){const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(f*Math.max(.76,r*.985)).toFixed(2)+'px';}edge(e);},
   ro=new ResizeObserver(l=>l.forEach(x=>fit(x.target))),seen=n=>{if(n.nodeType!==1)return;const l=[...n.querySelectorAll('.eq,.prose table,.prose pre')];if(n.matches('.eq'))l.push(n);l.forEach(e=>{if(e._e)return;e._e=1;e.addEventListener('scroll',()=>edge(e),{passive:true});if(e.matches('.eq'))ro.observe(e);else new ResizeObserver(()=>edge(e)).observe(e);});};
-  Q.before(()=>seen(document.body));addEventListener('DOMContentLoaded',()=>{seen(document.body);new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(seen))).observe(document.body,{childList:true,subtree:true});if(document.fonts)document.fonts.ready.then(()=>document.querySelectorAll('.eq').forEach(e=>{e._f=1;e._w=0;fit(e);}));});}
+  Q.before(()=>seen(document.body));addEventListener('DOMContentLoaded',()=>{seen(document.body);new MO(l=>l.forEach(m=>m.addedNodes.forEach(seen))).observe(document.body,{childList:true,subtree:true});if(document.fonts){/* a font arrives when a page first needs it, also long after the first page: measure again then */const all=()=>document.querySelectorAll('.eq').forEach(e=>{e._f=1;e._w=0;fit(e);});document.fonts.ready.then(all);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',all);}});}
 })();

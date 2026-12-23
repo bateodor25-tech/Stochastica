@@ -345,7 +345,7 @@ body:String.raw`
 <h3>A rule that pulls back: the Vasicek model</h3>
 <p>Which rule? Rates do not behave like share prices. They do not grow for ever, they return to a normal range. In 1977 Vasicek used the mean-reverting process of {{mean-reversion}}:</p>
 $$dr_t=a(b-r_t)\,dt+\sigma\,dW_t$$
-<p>Here $b$ is the normal level, $a>0$ the speed of return, $\sigma$ the volatility in rate points per year and $W$ a Brownian motion under $Q$. The solution, found there with the integrating factor $e^{at}$, is</p>
+<p>Here $b$ is the normal level, $a>0$ the speed of return, $\sigma$ the volatility in rate points per year and $W$ a Brownian motion under $Q$. In that chapter the speed was called $\kappa$ and the level $\theta$; for interest rates the letters $a$ and $b$ are usual. The solution, found there with the integrating factor $e^{at}$, is</p>
 $$r_t=b+(r_0-b)e^{-at}+\sigma\int_0^te^{-a(t-s)}\,dW_s$$
 <p>So $r_t$ is normal with mean $b+(r_0-b)e^{-at}$ and variance $\frac{\sigma^2}{2a}(1-e^{-2at})$. We need the distribution of its integral. Write</p>
 $$B(T)=\int_0^Te^{-au}\,du=\frac{1-e^{-aT}}{a}$$

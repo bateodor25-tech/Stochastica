@@ -4,6 +4,8 @@
 'use strict';
 const Q=window.Q,el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let uid=0;
+/* the observer of the browser itself: this one watches every page, so router.js must not take it back with the first page that leaves */
+const MO=window.MutationObserver;
 
 /* ---- a list to choose from. The real <select> stays in the page, hidden, and keeps the value, so the rest of the code does not know ---- */
 Q.choice=s=>{if(s._c)return;s._c=1;const id='ch'+(++uid),w=el('div','choice'),b=el('button','choice-b'),l=el('div','choice-l');b.type='button';b.setAttribute('role','combobox');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);l.hidden=true;
@@ -43,11 +45,14 @@ Q.player=(v,o={})=>{v.controls=false;const w=el('div','plr'),bar=el('div','plr-b
 /* ---- the ring: one arc for each part of the manual, filled as far as it is understood ---- */
 Q.ring=(list,mid,small='')=>{const n=list.length,R=84,C=2*Math.PI*R,gap=n>1?C*.012:0,len=C/n-gap;return`<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="${esc(String(mid).replace(/<[^>]+>/g,' '))} ${esc(small)}">${list.map((f,i)=>`<circle cx="100" cy="100" r="${R}" class="r0" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" transform="rotate(${(i*360/n-90).toFixed(2)} 100 100)"/>${f>0?`<circle cx="100" cy="100" r="${R}" class="r1" style="--l:${(len*Math.min(1,f)).toFixed(2)}px;--c:${C.toFixed(2)}px;--i:${i}" transform="rotate(${(i*360/n-90).toFixed(2)} 100 100)"/>`:''}`).join('')}<text x="100" y="${small?103:112}" class="rn">${mid}</text>${small?`<text x="100" y="127" class="rs">${small}</text>`:''}</svg>`;};
 
+/* ---- a button that asks before it does something that cannot be taken back: the first press changes its words, the second does it. A double click counts as one press ---- */
+Q.twice=(b,ask,f)=>{const was=b.textContent;let t=0;b.addEventListener('click',()=>{const n=performance.now();if(t){if(n-t>400)f();return;}t=n;b.textContent=ask;b.classList.add('sure');});b.addEventListener('blur',()=>{if(!t)return;t=0;b.textContent=was;b.classList.remove('sure');});};
+
 /* ---- things that arrive, and numbers that count, once ---- */
 const count=e=>{const to=+e.dataset.n,t0=performance.now(),go=t=>{const u=Math.min(1,(t-t0)/1100),k=1-Math.pow(1-u,3);e.textContent=Math.round(to*k).toLocaleString('en-US');if(u<1)requestAnimationFrame(go);};requestAnimationFrame(go);};
 /* coming from another page of the site, what is in view is there at once. Only what you scroll to arrives */
 const inside=()=>!!document.documentElement&&document.documentElement.classList.contains('in');let opening=inside();
 let io=null;const watch=n=>{const l=[...n.querySelectorAll('.up:not(.in),[data-n]:not([data-on])')];if(n.matches('.up:not(.in)'))l.push(n);if(!l.length)return;if(!io||Q.calm())return l.forEach(e=>{e.classList.add('in');if(e.dataset.n){e.dataset.on=1;e.textContent=(+e.dataset.n).toLocaleString('en-US');}});l.forEach(e=>{if(opening&&e.getBoundingClientRect().top<innerHeight){e.classList.add('in','now');if(e.dataset.n){e.dataset.on=1;e.textContent=(+e.dataset.n).toLocaleString('en-US');}}else io.observe(e);});};
 if(window.matchMedia&&'MutationObserver'in window){if('IntersectionObserver'in window)io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);if(e.classList.contains('up'))e.classList.add('in');if(e.dataset.n&&!e.dataset.on){e.dataset.on=1;count(e);}}),{rootMargin:'0px 0px -6% 0px'});
-  const see=n=>{if(n.nodeType!==1)return;n.querySelectorAll('select').forEach(Q.choice);if(n.matches('select')&&!n._c)Q.choice(n);watch(n);};Q.before(()=>{opening=inside();see(document.body);opening=false;});addEventListener('DOMContentLoaded',()=>{see(document.body);new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(see))).observe(document.body,{childList:true,subtree:true});});}
+  const see=n=>{if(n.nodeType!==1)return;n.querySelectorAll('select').forEach(Q.choice);if(n.matches('select')&&!n._c)Q.choice(n);watch(n);};Q.before(()=>{opening=inside();see(document.body);opening=false;});addEventListener('DOMContentLoaded',()=>{see(document.body);new MO(l=>l.forEach(m=>m.addedNodes.forEach(see))).observe(document.body,{childList:true,subtree:true});});}
 })();

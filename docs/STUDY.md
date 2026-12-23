@@ -9,7 +9,7 @@ This is a book to work through with paper, so the site helps with work, not with
 - **Plan**: hours a week, along the path or goal the reader already chose. A week is fixed on its Monday. Nothing is ever late: what is left moves to the next week.
 - **Exams** (`assets/js/exams/<part>.js`): one for each part, on paper, marked by the reader with a marking scheme. The result names the chapters to reread.
 
-Saved through `Q.mem`: `ex-<chapter>` {index or "d"+index: [2 own, 1 help, 0 again, day]}, `nt-<chapter>` {heading: {t, n, q}}, `stop`, `plan`, `exam-<part>`. One entry for each chapter, so that two devices merge chapter by chapter.
+Saved through `Q.mem`: `ex-<chapter>` {index or "d"+index: [2 own, 1 help, 0 again, day]}, `nt-<chapter>` {heading: {t, n, q}}, `stop`, `plan`, `exam-<part>`. Each note and each mark has a time of its own, so that two devices merge entry by entry (docs/ACCOUNTS.md).
 
 Changing an exercise: change its hint in the same place, keep the order (marks refer to the position), and add new exercises at the end.
 

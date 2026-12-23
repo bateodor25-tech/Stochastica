@@ -60,7 +60,7 @@ Q.bridge={
 'volatility-smile':['Fat tails and jumps are what the market pays for. The smile shows how much.','If volatility has a price for each strike, can we trade volatility itself?'],
 'variance-swaps':['A strip of options contains the whole smile. Summed up, it pays the variance.','The smile exists because volatility moves. What if we write that into the model?'],
 'stochastic-volatility':['Give volatility its own random equation, with a pull to a level, and the smile appears.','Some payoffs depend on the whole path. What does that do to their price?'],
-'exotic-options':['Barriers and averages are priced by simulation. The smile matters even more here.','Simulation struggles when the owner may exercise early. Is there a method that works backwards?'],
+'exotic-options':['Some of these payoffs have a formula, others need simulation. The smile matters even more here.','Simulation struggles when the owner may exercise early. Is there a method that works backwards?'],
 'finite-differences':['Feynman and Kac said that a price solves an equation. Here we solve it on a grid.','Shares are done. The largest option market is written on interest rates.'],
 'rate-options':['The Black-Scholes idea moves to the forward rates of Part 5.','We can price a single contract. How do we choose among all of them?'],
 'diversification':['The variance of a sum had a second term, the covariances. A portfolio lives on it.','Less risk is good, more return is good. How much of one would you give for the other?'],

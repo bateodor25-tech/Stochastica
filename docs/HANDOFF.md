@@ -1,10 +1,21 @@
-# Where the project stands (23 December 2026)
+# Where the project stands (24 December 2026)
 
 Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, DNS points to GitHub Pages, file `CNAME`; the old address bateodor25-tech.github.io/Stochastica redirects) · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
 **Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 7), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
+
+## Repairs after an audit (24 December)
+The version before is the branch `inainte-de-reparatii`. Site only: the app is still version 7. **It needs version 8**, because version 7 has the first mistake of this list in it.
+- A chapter lost its chart and controls on a second visit when the reader had stopped in the middle (study.js looked for a line that no longer exists).
+- **Two kinds of observers.** Those that watch every page (`widgets.js`, `flow.js`) use the browser's own `MutationObserver`, kept in `MO` before router.js wraps it. Everything a page creates itself is still taken back when it leaves. `leave()` first calls the page's own `pagehide` listeners.
+- router.js: every file is loaded once even with two clicks, ten seconds without an answer end in an ordinary visit, and "back, then forward" during a slow load stays on the right page.
+- Accounts: notes and marks merge entry by entry, links in emails ask before they open an account, signing out waits for a running save, wrong clocks are corrected (docs/ACCOUNTS.md, `tests/cloud.test.mjs`).
+- `Q.twice(button, words, f)` in widgets.js: a button that asks before it does something final. Used for the exam, the level test and deleting the account.
+- `Q.parse` reads a decimal comma: 0,667 is a decimal, 1,000 is a thousand.
+- Fonts are files in `assets/vendor/fonts`; only Epilogue and Geist are fetched in advance. First picture on a slow phone line (simulated): about 1.1 s instead of 3.4 s. A copy opened from a folder uses `embedded.css`. A page may meet a KaTeX font for the first time long after the first visit, so whatever depends on the width of a formula listens to `loadingdone`.
+- **`node tests/browser.mjs`** is new: pages reached by a click and opened directly, with their buttons. Run it after any change to the interface.
 
 ## One document for the whole site, and the launch on the first page (24 December, after midnight)
 - **He still saw a dark moment between pages**, although films of it here showed none: with ordinary visits the browser decides what stands on the screen in between. So the site now does what large sites do: `assets/js/router.js` fetches the next page while the old one stays, and puts its content in place in one step. The line at the top (`#pass`) runs from the click to the change, the curve joins it after 0.7 s. A direct visit, a reload, the app, a folder and search engines do not use it, and any failure ends in an ordinary visit.

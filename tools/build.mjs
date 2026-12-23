@@ -33,8 +33,11 @@ ${o.hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="$
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('${SITE}'.indexOf('//'+l.hostname+'/')>0&&/\\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
+<link rel="preload" href="${up}assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/vendor/vendor.css">
 <link rel="stylesheet" href="${up}assets/css/noir.css">
+<script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="${up}assets/vendor/embedded.css">')</script>
 ${o.data?`<script type="application/ld+json">${JSON.stringify(o.data).replaceAll(/"(https:\/\/[^"]+)\.html"/g,(m,a)=>a.startsWith(SITE)?`"${SITE}${web(a.slice(SITE.length)+'.html')}"`:m).replace(/</g,'\\u003c')}</script>\n`:''}${o.text?`<!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->\n`:''}</head>
 <body data-root="${up}">
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
