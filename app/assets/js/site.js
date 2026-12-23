@@ -5,7 +5,7 @@
 const Q=window.Q,root=()=>document.body.dataset.root||'',$=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 /* key for "you are here", address, name, what it is */
 const MENU=[['Learn',[['c','manual.html','Manual','Every chapter, in the order of the book'],['w','paths/index.html','Paths','The chapters for one goal, in the right order'],['m','map.html','Knowledge map','What each idea is built on, and what it opens'],['t','level-test.html','Level test','Where to start, and what you can skip'],['l','library.html','Library','The books and papers behind it all']]],
- ['Practice',[['s','simulators/index.html','Laboratory','Decide, live with the result, read the debrief'],['3','simulators/index.html#3d','3D experiments','Ideas that a flat picture hides'],['p','puzzles/index.html','Puzzles','Interview questions you can test yourself'],['f','formulas.html','Formulas','One sheet, searchable, printable']]]];
+ ['Practice',[['s','simulators/index.html','Laboratory','Decide and see what happens. With experiments in 3D'],['p','puzzles/index.html','Puzzles','Interview questions you can test yourself'],['f','formulas.html','Formulas','One sheet, searchable, printable']]]];
 Q.menuList=MENU;
 /* the rooms of the laboratory */
 Q.labs=[{id:'desk',name:'Trading desk',blurb:'Quote, hedge, buy and sell while the clock runs.'},{id:'risk',name:'Portfolios and risk',blurb:'Decisions that take years to answer.'},{id:'model',name:'Models and data',blurb:'Build it, test it, and find out if you fooled yourself.'},{id:'3d',name:'Experiments in 3D',blurb:'Ideas with three quantities. Turn them, cut them, walk on them.'},{id:'skill',name:'Games of skill',blurb:'Short rounds for a quick head and a cool one.'}];
