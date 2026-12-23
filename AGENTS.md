@@ -16,7 +16,7 @@ assets/js/level-test.js          the placement test
 assets/js/math.js, markowitz-math.js   shared maths, no DOM
 assets/js/plot.js                canvas plotter
 assets/js/lab.js, pages.js       page builders: chapters and puzzles; welcome, manual, formulas, library, simulators
-assets/js/hero.js                the 3D surface (index.html) and the fan of paths (manual.html)
+assets/js/hero.js                the 3D surface (index.html) and the live share with its possible futures (manual.html)
 assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js holds the two public keys (docs/ACCOUNTS.md)
 assets/css/noir.css              the whole design
 tools/build.mjs                  writes the HTML shells and assets/js/index.js

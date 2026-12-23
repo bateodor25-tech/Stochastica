@@ -30,3 +30,8 @@ tools/video/kit.js            shared drawing tools
 
 No web address, price or date appears in a film, so it never has to be made again when one of them changes.
 The voice model is not in this repository: put `kokoro-v1.0.onnx` and `voices-v1.0.bin` in a folder and set `KOKORO` to it.
+
+## The short film about the site
+
+`video/stochastica.mp4` (52 seconds, 6.4 MB) stands on the welcome page: silent while it is in view, with sound on request. No voice: big type and music.
+`tools/video/site/film.js` draws it (a pure function of time), `score.py` makes the music from sines, saws and noise (no licence needed), `render.py` does the rest: `collect` (pictures and counts from the site), `sheet out.png 1.5 3 ...` (look first), `film` (about a minute). The counts of lessons, puzzles and simulators come from the site: run `collect` and `film` again when they change. "Nine parts" is written by hand.

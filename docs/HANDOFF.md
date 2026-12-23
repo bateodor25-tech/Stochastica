@@ -6,6 +6,9 @@ Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, 
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## The interface (23 December)
+He asked for more flow, same colours, neither loaded nor bare, and fast. The version before is kept as the branch `interfata-veche` (50bec86); "da inapoi interfata" means going back to it, whole or in part. What moves: `assets/js/flow.js` (header, letters that light up under the pointer, dots, contents marker) and the block "flow" in `noir.css`; `assets/js/home.js` (film, sample chapter, goals, map); `hero.js` (`Q.surface` with a reading under the pointer, `Q.market`: a live share with its possible futures, which replaced a slow drawing of 170 paths). Everything stops with "prefers reduced motion" and when it is out of view. Do not name a class `top`: the labels of the sliders use it.
+
 ## Being found (23 December)
 `tools/build.mjs` writes into every page: the full text in plain HTML with MathML (block `<!--text-->`, hidden as soon as JavaScript runs, left out of the phone app), canonical address, link preview, structured data, and it writes `sitemap.xml`, `robots.txt` and `404.html`. The public address stands once, in `assets/js/config.js` (`Q.site`). Preview pictures: `python3 tools/covers.py` makes the missing ones in `assets/cover`. The owner still has to register the site in Google Search Console and send the sitemap; the verification file goes next to index.html.
 
