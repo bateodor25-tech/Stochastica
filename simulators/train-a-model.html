@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the signal, a simulator | Stochastica</title>
+<meta name="description" content="You have twelve years of an invented market and twenty features. A few of them say a little about the next ten days. Train as many models as you like, then open twelve sealed years. Once.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://learnstochastica.com/simulators/train-a-model.html">
+<meta property="og:site_name" content="Stochastica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find the signal, a simulator">
+<meta property="og:description" content="You have twelve years of an invented market and twenty features. A few of them say a little about the next ten days. Train as many models as you like, then open twelve sealed years. Once.">
+<meta property="og:url" content="https://learnstochastica.com/simulators/train-a-model.html">
+<meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="expect" href="#ready" blocking="render">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
+<link rel="stylesheet" href="../assets/vendor/vendor.css">
+<link rel="stylesheet" href="../assets/css/noir.css">
+<!--text--><script>document.documentElement.className='js'</script><!--/text-->
+</head>
+<body data-root="../">
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Find the signal</h1><p>You have twelve years of an invented market and twenty features. A few of them say a little about the next ten days. Train as many models as you like, then open twelve sealed years. Once.</p><h2>How to play</h2><ul><li>Choose the features, the model and how much freedom it gets. Press the amber button. The score is the correlation between the forecast and what happened: 0 is a coin, 1 is perfect.</li><li>Choose how the model is checked. The strip shows which days teach and which days check. This choice matters more than the model.</li><li>Every try adds a dot. Amber is the score in your check, blue the score on days the model has already seen. The dashed line shows what the best of so many blind guesses would reach.</li><li>Open the sealed years with one model, or walk away if you think there is nothing. Then see what was real, what leaked and what was luck.</li></ul><h2>How it works</h2>
+<h3>The market we made</h3>
+<p>Each feature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow></semantics></math></span> is a slow wave: tomorrow’s value is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>j</mi></msub></mrow></semantics></math></span> times today’s plus fresh noise. Some forget in three days and some remember for months. The daily return is a small mix of a few features plus noise of 1%. The model must forecast the sum of the next <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>10</mn></mrow></semantics></math></span> returns, written <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></semantics></math></span>.</span> Because we wrote the recipe, we know the best forecast. A feature with weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub></mrow></semantics></math></span> today has expected value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>j</mi><mi>h</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub></mrow></semantics></math></span> after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow></semantics></math></span> days, so</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>b</mi><mi>j</mi></msub><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>+</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msubsup><mi>ϕ</mi><mi>j</mi><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mtext> </mtext><msub><mi>x</mi><mrow><mi>j</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>b</mi><mi>j</mi></msub><mtext> </mtext><mfrac><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ϕ</mi><mi>j</mi><mi>H</mi></msubsup></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>j</mi></msub></mrow></mfrac><mtext> </mtext><msub><mi>x</mi><mrow><mi>j</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub></mrow></semantics></math></span></div>
+<p>The correlation of this forecast with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></semantics></math></span> is the highest score that any model can reach. It is 0.26 in the easy level and 0.16 in the real one. That sounds poor. In markets it would be excellent.</p>
+
+<h3>Why the score on seen days means nothing</h3>
+<p>A model with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow></semantics></math></span> free weights can always bend towards the noise. Fit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow></semantics></math></span> useless features to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span> independent days and the squared correlation on those days is about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi mathvariant="normal">/</mi><mi>n</mi></mrow></semantics></math></span> on average, with nothing real behind it. Here neighbouring targets share nine of their ten returns, so 3,000 days hold the information of only a few hundred independent ones, and the false fit is far larger. Trees can bend even more: with full freedom they reach about 0.75 on seen days in a market where the truth allows 0.26.</p>
+
+<h3>How a check can leak</h3>
+<p>A fair exam uses questions that the student has not seen. Take day <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow></semantics></math></span> and day <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></semantics></math></span>.</span> Their targets are</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>10</mn></mrow></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>y</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>10</mn></mrow></msub><mo>+</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>11</mn></mrow></msub></mrow></semantics></math></span></div>
+<p>Nine of ten terms are the same, so without any signal the correlation between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub></mrow></semantics></math></span> is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mi>k</mi><mn>10</mn></mfrac></mrow></semantics></math></span>.</span> In a <b>random split</b> four fifths of the neighbours of every checked day are in the learning set. Slow features have nearly the same values on neighbouring days. So the model can recognise “that week” and repeat its result. This is memory, and in real use the future is not there to be remembered.</p>
+<p><b>Walk-forward</b> learns from the past only and checks the next half year. One small leak is left: the last ten days of learning have targets that reach into the checked block. A <b>gap</b> of ten days removes them (<a class="ref" href="../concepts/time-series-validation.html">Validation in time</a>). In this market the gap changes little. The random split changes everything.</p>
+
+<h3>The luck of many tries</h3>
+<p>Suppose a forecast is worthless. Its score in the check is still not zero. For two series with memory, Bartlett’s formula gives the variance</p>
+<div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>ρ</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>≈</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><msup><mi>ϕ</mi><mi>k</mi></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>k</mi><mn>10</mn></mfrac></mstyle><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow></semantics></math></span></div>
+<div class="eg"><p><b>With numbers.</b> For a forecast with memory <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0.95</mn></mrow></semantics></math></span> the bracket is 8.5. Walk-forward checks <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2,000</mn></mrow></semantics></math></span> days, so the standard error is <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>8.5</mn><mi mathvariant="normal">/</mi><mn>2000</mn></mrow></msqrt><mo>=</mo><mn>0.065</mn></mrow></semantics></math></span>.</span> The best of ten independent worthless models lies about 1.54 standard errors above zero, at 0.10. The best of fifty lies 2.25 above, at 0.15. In the real level that is nearly the score of a perfect forecast.</p></div>
+<p>Your tries are not independent, since they share data and features. So the dashed line is a little too strict. The direction is right: the more you try, the higher the bar must be (<a class="ref" href="../concepts/backtest-overfitting.html">Backtest overfitting</a>).</p>
+
+<h3>How to do it well</h3>
+<ul><li><b>Fix the exam before you study.</b> Use walk-forward with a gap at least as long as the horizon.</li><li><b>Prefer the simple model until the data force you.</b> With a weak signal, a strong penalty often wins. A free model spends its freedom on noise.</li><li><b>Count your tries,</b> including the ones you did not like. Choosing features by their bars is a try too, because the bars have seen the days you check.</li><li><b>Open the test once.</b> After you have looked, it is learning data.</li></ul>
+<div class="trap"><p><b>Common mistake.</b> “The model scored 0.6 in cross-validation, so even if half of it is luck we have 0.3.” A leak is not a tax on a true score. Switch to trees with full freedom and a random split: the check shows about 0.6, and the true score is about 0.1. The high number tells you about the exam, not about the model.</p></div>
+
+<h3>From score to money</h3>
+<p>The trader in the debrief holds the forecast, scaled to a typical size of one and at most two, and pays 0.05% of every change in position. A fast feature can have a fine score and still lose, because its forecast turns every few days. The ratio after costs is the number that would pay your salary, and twelve years measure it only within about <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mn>12</mn></msqrt><mo>=</mo><mn>0.29</mn></mrow></semantics></math></span>.</span></p>
+
+<h3>What is simplified</h3>
+<p>The market is ours and its rules never change. Real signals fade when others find them. Features are independent of each other here and rarely so in practice. Costs do not grow with the size of the trade.</p><p>In the manual: <a href="../concepts/time-series-validation.html">Validation in time</a>, <a href="../concepts/backtest-overfitting.html">Backtest overfitting</a>, <a href="../concepts/regularization.html">Regularisation: ridge, lasso, elastic net</a>, <a href="../concepts/gradient-boosting.html">Gradient boosting</a>, <a href="../concepts/learning-from-data.html">Learning from data</a></p></main></div><!--/text--></div>
+<script src="../assets/vendor/katex.min.js"></script>
+<script src="../assets/js/math.js"></script>
+<script src="../assets/js/markowitz-math.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/lab.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/bridges.js"></script>
+<script src="../assets/js/manual.js"></script>
+<script src="../assets/js/library.js"></script>
+<script src="../assets/js/glossary.js"></script>
+<script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
+<script src="../assets/js/flow.js"></script>
+<script src="../assets/js/index.js"></script>
+<script src="../assets/js/pages.js"></script>
+<script src="../assets/js/puzzles-count.js"></script>
+<script src="../assets/js/sims/n-train.js"></script>
+<script>Q.sim('train-a-model')</script>
+<i id="ready" hidden></i>
+</body>
+</html>
