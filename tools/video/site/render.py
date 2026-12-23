@@ -22,6 +22,7 @@ def collect():
             g.goto(U+u);g.wait_for_timeout(500);g.add_style_tag(content='.grid{grid-template-columns:760px!important}');g.wait_for_timeout(200)
             for i,x in enumerate(ids):save(f'{W}/{k}{i}.png',g.evaluate("id=>{const c=document.querySelector(`canvas[data-i=\"${id}\"]`);c._d();return c.toDataURL()}",x))
         g.goto(U+'index.html');g.wait_for_timeout(500);json.dump(g.evaluate("({films:Q.pages().filter(Q.filmOf),puzzles:Q.puzzles.length,sims:Q.sims.length,parts:Q.parts.map(p=>[p.name,p.pages.length])})"),open(W+'/data.json','w'))
+        d=json.load(open(W+'/data.json'));g.goto(U+'formulas.html');g.wait_for_timeout(800);d.update(g.evaluate("(()=>{const n=Q.pages(),x=i=>n.indexOf(i);return{nodes:n.map(i=>Q.parts.findIndex(p=>p.pages.includes(i))),edges:n.flatMap(i=>((Q.theories[i]||{}).needs||[]).map(k=>[x(k),x(i)])).filter(e=>e[0]>=0),path:Q.paths.find(p=>p.id==='options').stages.flatMap(s=>s[1].map(v=>x(v[0])))}})()"));json.dump(d,open(W+'/data.json','w'));print(len(d['nodes']),len(d['edges']),d['path'])
         g=page(p,1600,400,3);g.set_content(f'<!DOCTYPE html><link rel=stylesheet href="{U}assets/vendor/vendor.css"><script src="{U}assets/vendor/katex.min.js"></script><body style="margin:0;background:transparent"><span id=x style="display:inline-block;color:#f2f2f2;font-size:44px;padding:10px"></span>');g.wait_for_function('window.katex')
         for i,s in enumerate(STEPS):g.evaluate("async s=>{katex.render(s,document.getElementById('x'),{displayMode:false});await document.fonts.ready}",r'\displaystyle '+s);g.wait_for_timeout(250);g.evaluate("c=>document.getElementById('x').style.color=c",COL[i]);g.locator('#x').screenshot(path=f'{W}/k{i}.png',omit_background=True)
     from PIL import Image
@@ -35,9 +36,9 @@ def sheet(out,ts):
         I.save(out)
 def half(j,parts=2):
     with sync_playwright() as p:
-        g=ready(p);a,z=round(LEN*FPS)*j//parts,round(LEN*FPS)*(j+1)//parts;tmp=f'{W}/tmp{j}.mp4';f=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-vf','scale=out_range=tv,format=yuv420p','-c:v','libx264','-crf','21','-preset','medium','-g','60','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
+        g=ready(p);a,z=round(LEN*FPS)*j//parts,round(LEN*FPS)*(j+1)//parts;tmp=f'{W}/tmp{parts}_{j}.mp4';f=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-vf','scale=out_range=tv,format=yuv420p','-c:v','libx264','-crf','21','-preset','medium','-g','60','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
         for i in range(a,z):f.stdin.write(base64.b64decode(g.evaluate("t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.93).slice(23)}",i/FPS)))
-        f.stdin.close();assert f.wait()==0;os.rename(tmp,f'{W}/h{j}.mp4')
+        f.stdin.close();assert f.wait()==0;os.rename(tmp,f'{W}/h{j}.mp4' if parts==2 else f'{W}/q{parts}_{j}.mp4')
 def film():
     q=[subprocess.Popen([sys.executable,__file__,'half',str(j)]) for j in(0,1)];assert not any([x.wait() for x in q]);join()
 def join(song=None,at=0.,o=None,rate='1650k'):
@@ -48,4 +49,4 @@ def join(song=None,at=0.,o=None,rate='1650k'):
     ff('-f','concat','-safe','0','-i','l.txt',*V,'-pass','1','-an','-f','null','-')
     ff('-f','concat','-safe','0','-i','l.txt',*snd,'-map','0:v','-map','1:a',*V,'-pass','2','-af',af+',aresample=44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',o+'.mp4')
     ff('-ss','7.6','-i',o+'.mp4','-frames:v','1','-vf','scale=1280:-1','-q:v','4',o+'.jpg');print(round(os.path.getsize(o+'.mp4')/1e6,1),'MB')
-a=sys.argv;{'collect':collect,'sheet':lambda:sheet(a[2],[float(x) for x in a[3:]]),'half':lambda:half(int(a[2])),'film':film,'join':join,'song':lambda:join(a[2],float(a[3]),a[4],'6M')}[a[1]]()
+a=sys.argv;{'collect':collect,'sheet':lambda:sheet(a[2],[float(x) for x in a[3:]]),'half':lambda:half(int(a[2]),int(a[3]) if len(a)>3 else 2),'film':film,'join':join,'song':lambda:join(a[2],float(a[3]),a[4],'6M')}[a[1]]()
