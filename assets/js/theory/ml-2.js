@@ -635,7 +635,7 @@ body:String.raw`
 <li><p><b>The rule.</b> At time $t$ use the broker with the largest <b>upper confidence bound</b> $$\text{UCB}_k=\bar x_k+\sigma\sqrt{\frac{2\ln t}{n_k}}$$ A broker is chosen because it looks good or because we know little about it. Both are good reasons.</p></li>
 <li><p><b>Why bad brokers are dropped.</b> Suppose all averages are within their margins. If broker $k$ is chosen, its bound is at least that of the best one, so $\mu_k+2u_k\ge\bar x_k+u_k\ge\mu^*$. Hence $2u_k\ge\Delta_k$, which rearranges to $$n_k\le\frac{8\sigma^2\ln t}{\Delta_k^2}$$ After that many trials it is not chosen again until $\ln t$ has grown.</p></li>
 </ol>
-<div class="thm"><p><b>Result.</b> The regret of UCB grows like $\ln T$ and not like $T$. Auer, Cesa-Bianchi and Fischer give the full proof, which also adds up the rare cases in which a margin fails.</p></div>
+<div class="thm"><p><b>Result.</b> The regret of UCB grows like $\ln T$ and not like $T$. Auer, Cesa-Bianchi and Fischer give the full proof for rewards between 0 and 1, with a margin that is twice as wide as ours for the same noise. An error then has the probability $t^{-4}$ instead of $\frac1t$, and all the rare cases in which a margin fails cost no more than a constant together.</p></div>
 <table><tr><th>After 1,000 orders, 80 runs</th><th>Average regret</th><th>Median</th><th>Worst run</th></tr>
 <tr><td>Never experiment</td><td>637</td><td>34</td><td>2,494</td></tr>
 <tr><td>10% experiments</td><td>274</td><td>175</td><td>1,285</td></tr>
