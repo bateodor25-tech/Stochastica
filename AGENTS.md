@@ -11,8 +11,10 @@ assets/js/theory/<part>.js       the written chapters of a part (same)
 assets/js/paths.js               the learning paths: ordered walks through the chapters
 assets/js/library.js             every source, once
 assets/js/glossary.js            hover terms
-assets/js/puzzles, sims          puzzles and simulators
+assets/js/puzzles, sims          puzzles and simulators (rules for simulators: docs/SIMULATORS.md)
 assets/js/level-test.js          the placement test
+assets/js/site.js, guide.js      menu, search, footer; knowledge map and the next lesson for a reader
+assets/js/stage.js               Three.js scenes for the 3D experiments, loaded only there
 assets/js/math.js, markowitz-math.js   shared maths, no DOM
 assets/js/plot.js                canvas plotter
 assets/js/lab.js, pages.js       page builders: chapters and puzzles; welcome, manual, formulas, library, simulators
@@ -29,4 +31,4 @@ tests/run.mjs                    maths checks, one *.test.mjs per part
 
 After any change: `node tools/build.mjs && node tools/check.mjs && node tests/run.mjs`.
 
-Hard rules: works from `file://` (classic scripts, no CDN; the only network calls are in cloud.js and only when accounts are switched on); no framework; never edit generated HTML in `concepts/`, `puzzles/`, `simulators/`, `assets/js/index.js` or `assets/js/puzzles-count.js` by hand; save reader data only through `Q.mem.set`, so that it syncs; seeded random numbers only; every formula has an independent check.
+Hard rules: works from `file://` (classic scripts, no CDN; the only network calls are in cloud.js and only when accounts are switched on); no framework; never edit generated HTML in `concepts/`, `puzzles/`, `simulators/`, `assets/js/index.js`, `assets/js/search-index.js` or `assets/js/puzzles-count.js` by hand; save reader data only through `Q.mem.set`, so that it syncs; seeded random numbers only; every formula has an independent check.
