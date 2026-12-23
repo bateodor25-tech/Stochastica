@@ -3,7 +3,7 @@
 @view-transition{navigation:auto} ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%;overscroll-behavior-y:none} body{padding:var(--top) env(safe-area-inset-right,0) calc(var(--tab) + 8px) env(safe-area-inset-left,0);-webkit-tap-highlight-color:transparent}
 button,a,summary,label,.tabs,.abar{-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.nav,footer,.crumb{display:none!important}
+.hdr,.readline,footer,.crumb{display:none!important}
 /* bars */
 .abar{position:fixed;inset:0 0 auto;z-index:30;height:var(--top);padding:env(safe-area-inset-top,0) 6px 0;background:#000;display:flex;align-items:center;gap:4px;view-transition-name:abar} .abar b{flex:1;font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px} .abar b small{color:var(--dim);font-size:14px;font-weight:400;margin-right:6px}
 .abar a,.abar button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--mut);flex:none} .abar .on{color:var(--amber)} .abar.root b{font:500 18px var(--disp);padding:3px 0 0 12px}

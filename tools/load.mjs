@@ -2,7 +2,7 @@
 import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import{fileURLToPath}from'node:url';
 export const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const parts=['math','probability','statistics','processes','rates','options','risk','trading','ml'];
-export const engine=['math.js','markowitz-math.js','plot.js','lab.js','config.js','cloud.js','bridges.js','manual.js','library.js','glossary.js','paths.js'];
+export const engine=['math.js','markowitz-math.js','plot.js','lab.js','config.js','cloud.js','bridges.js','manual.js','library.js','glossary.js','paths.js','flow.js'];
 const has=f=>fs.existsSync(path.join(root,'assets/js',f));
 /* a part may be split over several files: ml.js, ml-2.js */
 const ls=d=>fs.readdirSync(path.join(root,'assets/js',d)).filter(f=>f.endsWith('.js')).sort();

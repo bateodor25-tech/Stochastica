@@ -30,6 +30,8 @@ ${o.hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="$
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="expect" href="#ready" blocking="render">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.(apk|mp4)"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="${up}assets/vendor/vendor.css">
 <link rel="stylesheet" href="${up}assets/css/noir.css">
 ${o.data?`<script type="application/ld+json">${JSON.stringify(o.data).replace(/</g,'\\u003c')}</script>\n`:''}${o.text?`<!--text--><script>document.documentElement.className='js'</script><!--/text-->\n`:''}</head>
@@ -37,6 +39,7 @@ ${o.data?`<script type="application/ld+json">${JSON.stringify(o.data).replace(/<
 <div id="app">${o.text||'<noscript>This page draws live charts and needs JavaScript.</noscript>'}</div>
 ${['../vendor/katex.min.js',...files].map(f=>`<script src="${up}assets/${f.startsWith('../')?f.slice(3):'js/'+f}"></script>`).join('\n')}
 <script>${call}</script>
+<i id="ready" hidden></i>
 </body>
 </html>
 `;};

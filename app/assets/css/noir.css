@@ -137,10 +137,10 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 .needs{font-size:14px!important;margin-top:10px!important;color:var(--dim)!important} .needs .ref{color:var(--mut)}
 .head>div>p{color:var(--mut);font-size:16px;max-width:56ch}
 .theory{display:grid;grid-template-columns:230px minmax(0,72ch);gap:24px clamp(32px,6vw,96px);margin-top:clamp(48px,6vw,88px);padding-top:32px;border-top:1px solid var(--line)}
-.theory .side{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto} .theory .side h2{font-size:30px;line-height:1.15;margin-bottom:16px}
+.theory .side{position:sticky;top:calc(var(--hd) + 24px);transition:top .3s;align-self:start;max-height:calc(100vh - 48px);overflow:auto} .theory .side h2{font-size:30px;line-height:1.15;margin-bottom:16px}
 .theory .side nav a{display:block;color:var(--dim);font-size:14px;line-height:1.4;padding:5px 0} .theory .side nav a:hover{color:var(--ink)}
 .prose{color:#d9d9d9;font-size:16.5px;line-height:1.7}
-.prose h3{font:500 21px/1.3 var(--body);color:var(--ink);margin:44px 0 12px;scroll-margin-top:20px} .prose>h3:first-child{margin-top:0}
+.prose h3{font:500 21px/1.3 var(--body);color:var(--ink);margin:44px 0 12px;scroll-margin-top:84px} .prose>h3:first-child{margin-top:0}
 .prose h4{font:500 16.5px/1.4 var(--body);color:var(--ink);margin:26px 0 8px}
 .prose p{margin:0 0 14px;max-width:none;color:inherit} .prose p+p{margin-top:0} .prose b{color:var(--ink);font-weight:500}
 .prose ul,.prose ol{margin:0 0 16px;padding-left:22px} .prose li{margin-bottom:8px} .prose .dim,.dim{color:var(--dim)}
@@ -202,7 +202,7 @@ ol.steps{counter-reset:s;list-style:none;padding:0} ol.steps>li{counter-incremen
 .route{padding:clamp(56px,8vw,112px) 0 40px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px clamp(24px,4vw,64px)} .route h2,.trio h2{font-size:32px;line-height:1.15;margin-bottom:12px} .route header p,.trio p{color:var(--mut);max-width:36ch}
 .leg{display:grid;grid-template-columns:52px minmax(0,1fr) 190px;gap:0 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)} .leg:last-child{border-bottom:1px solid var(--line)} .leg .num{font:500 24px/1 var(--body);color:var(--dim)} .leg b{display:block;font:200 25px/1.25 var(--disp)} .leg small{color:var(--mut);font-size:14px} .leg .cnt{color:var(--dim);font-size:14px;text-align:right} .leg .cnt i{display:block;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--amber) var(--p),var(--line) var(--p))} .leg:hover b,.leg:hover .num{color:var(--amber)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,64px);padding:56px 0 88px} .trio .btn{margin-top:20px}
-.jump{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px 24px;overflow-x:auto;scrollbar-width:none;padding:15px 0;border-top:1px solid var(--line);color:var(--mut)} .jump a{white-space:nowrap} .jump a:hover{color:var(--amber)} .chap{scroll-margin-top:52px} .jump+.chap{border-top:1px solid var(--line)}
+.jump{position:sticky;top:var(--hd);transition:top .3s;z-index:5;background:var(--bg);display:flex;gap:6px 24px;overflow-x:auto;scrollbar-width:none;padding:15px 0;border-top:1px solid var(--line);color:var(--mut)} .jump a{white-space:nowrap} .jump a:hover{color:var(--amber)} .chap{scroll-margin-top:112px} .jump+.chap{border-top:1px solid var(--line)}
 
 /* formula sheet that folds */
 .tools{display:flex;flex-wrap:wrap;gap:6px 20px} .fp{border-top:1px solid var(--line)} .fp:last-child{border-bottom:1px solid var(--line);margin-bottom:80px} .fp[hidden],.fc[hidden]{display:none}
@@ -250,3 +250,27 @@ ol.steps{counter-reset:s;list-style:none;padding:0} ol.steps>li{counter-incremen
 .waygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px} .waygrid a{border-top:1px solid var(--line);padding:16px 0 24px} .waygrid b{display:block;font:200 22px/1.25 var(--disp);margin-bottom:4px} .waygrid small{color:var(--mut);font-size:14px;line-height:1.5} .waygrid a:hover b{color:var(--amber)} .ways .btn{margin-top:20px}
 @media (max-width:980px){.pstage{grid-template-columns:minmax(0,1fr)} .waygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.waygrid{grid-template-columns:minmax(0,1fr)} .waygrid a{padding:13px 0 15px} .step{grid-template-columns:28px minmax(0,1fr)} .step .cnt{grid-column:2;text-align:left}}
+
+/* ---- flow: how things move ---- */
+:root{--hd:64px} .down{--hd:0px}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:gone .14s ease both} ::view-transition-new(root){animation:come .3s cubic-bezier(.2,.7,.2,1) both} @keyframes gone{to{opacity:0}} @keyframes come{from{opacity:0;transform:translateY(10px)}}
+.hdr{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid transparent;transition:transform .3s cubic-bezier(.3,.7,.2,1),border-color .3s;view-transition-name:hdr} .off .hdr{border-color:var(--line)} .down .hdr{transform:translateY(-101%)}
+.nav a{transition:color .15s} .nav .menu a{position:relative;padding:4px 0} .nav .menu a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--amber);view-transition-name:mark}
+.btn{transition:background-color .15s,border-color .15s,transform .15s} .btn:active{transform:scale(.97)} .tile canvas,.tile h3,.leg b,.step b{transition:border-color .2s,color .15s,opacity .2s} .side nav a{transition:color .2s} .theory .side nav a.here{color:var(--amber)}
+.readline{display:none}
+.dots{display:flex;flex-wrap:wrap;gap:4px} .dots .dot{display:block;width:20px;height:20px;position:relative} .dots .dot::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#3a3a3a;transition:transform .18s,background-color .18s} .dots .dot.on::before{background:var(--amber)} .dots .dot.now::before{background:#000;box-shadow:0 0 0 2px var(--amber)} .dots .dot.on.now::before{background:var(--amber)} .dots a.dot:hover::before,.dots a.dot:focus-visible::before{transform:scale(1.5);background:var(--ink)}
+.fin .dots{display:inline-flex;vertical-align:middle;gap:0;margin-right:12px} .pager.ready a:last-child{color:var(--amber)}
+@media (prefers-reduced-motion:no-preference){
+ .dots .dot.pop::before{animation:pop .5s cubic-bezier(.3,1.6,.5,1)} @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.9)}}
+ @supports (animation-timeline:view()){
+  .rise,.chap>div:first-child,.shelf>header,.pstage,.read>section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,220px)} @keyframes rise{from{opacity:0;transform:translateY(26px)}}
+  .readline{display:block;position:fixed;inset:0 0 auto;height:2px;z-index:21;background:var(--amber);transform-origin:0 0;animation:line linear both;animation-timeline:scroll()} @keyframes line{from{transform:scaleX(0)}}}
+ .intro h1 span{display:inline-block;animation:word .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*45ms + 80ms)} @keyframes word{from{opacity:0;transform:translateY(.45em)}} .intro #hello,.intro .row{animation:word .7s .55s cubic-bezier(.2,.7,.2,1) both}
+ .views .seg button[aria-pressed=true]{border-color:var(--line2);position:relative} .views .seg button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:var(--amber);transform-origin:0 0;animation:line 11.6s linear both} .views.held .seg button[aria-pressed=true]::after{animation:none}
+ .panel.in>*{animation:word .4s cubic-bezier(.2,.7,.2,1) both} .panel.in>:nth-child(2){animation-delay:50ms} .panel.in>:nth-child(3){animation-delay:100ms}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+@media print{.hdr,.readline{display:none} .rise,.chap>div,.shelf>header,.pstage,.read>section{animation:none!important}}
+
+.hdr+.welcome{margin-top:-65px;padding-top:65px}
+@media (max-width:640px){:root{--hd:88px} .down{--hd:0px} .hdr+.welcome{margin-top:-89px;padding-top:89px}}
