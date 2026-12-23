@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>When the hands meet</h1><p>At midnight the hour hand and the minute hand of a clock lie on top of each other. Watch the clock until just before the next midnight, 24 hours later.</p><p>How often do the two hands lie exactly on top of each other, the first midnight included?</p><h2>Hints</h2><ul><li>In one hour the minute hand makes a full turn and the hour hand one twelfth of a turn. How much does the minute hand gain?</li><li>The hands meet each time the minute hand has gained a full turn on the hour hand.</li><li>In 12 hours the minute hand makes 12 turns and the hour hand 1. How many turns has it gained?</li></ul><h2>Solution</h2><p>22</p><p>Do not chase the single meetings. Look at how fast one hand runs away from the other.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>When the hands meet</h1><p>At midnight the hour hand and the minute hand of a clock lie on top of each other. Watch the clock until just before the next midnight, 24 hours later.</p><p>How often do the two hands lie exactly on top of each other, the first midnight included?</p><h2>Hints</h2><ul><li>In one hour the minute hand makes a full turn and the hour hand one twelfth of a turn. How much does the minute hand gain?</li><li>The hands meet each time the minute hand has gained a full turn on the hour hand.</li><li>In 12 hours the minute hand makes 12 turns and the hour hand 1. How many turns has it gained?</li></ul><h2>Solution</h2><p>22</p><p>Do not chase the single meetings. Look at how fast one hand runs away from the other.</p>
 <ol class="steps">
 <li><p><b>Speeds.</b> In 12 hours the minute hand makes 12 full turns and the hour hand makes 1. So the minute hand gains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>11</mn></mrow></semantics></math></span> turns.</p></li>
 <li><p><b>When do they meet?</b> They start together at midnight. They lie on top of each other again exactly when the minute hand has gained one full turn, then two, then three. In 12 hours it gains 11 turns, so after the start there are 11 meetings. The last of them is at noon.</p></li>
@@ -46,6 +46,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

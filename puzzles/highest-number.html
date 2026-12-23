@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The highest number you saw</h1><p>A factory has numbered its machines from 1 to 100. You see 5 different machines at random and write down the largest number among them.</p><p>What is this largest number on average?</p><h2>Hints</h2><ul><li>Mark the five machines you saw on the line from 1 to 100. How many machines did you not see?</li><li>The 95 unseen machines fall into six groups: below the smallest, between neighbours, and above the largest.</li><li>By symmetry the six groups are equally large on average.</li></ul><h2>Solution</h2><p>84.17</p><p>Think about the machines you did <em>not</em> see. How many of them have a number above your largest?</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>The highest number you saw</h1><p>A factory has numbered its machines from 1 to 100. You see 5 different machines at random and write down the largest number among them.</p><p>What is this largest number on average?</p><h2>Hints</h2><ul><li>Mark the five machines you saw on the line from 1 to 100. How many machines did you not see?</li><li>The 95 unseen machines fall into six groups: below the smallest, between neighbours, and above the largest.</li><li>By symmetry the six groups are equally large on average.</li></ul><h2>Solution</h2><p>84.17</p><p>Think about the machines you did <em>not</em> see. How many of them have a number above your largest?</p>
 <ol class="steps">
 <li><p><b>Cut the line.</b> The five numbers you saw divide the other 95 into six groups: those below your smallest number, those in the four spaces between, and those above your largest. Some groups can be empty.</p></li>
 <li><p><b>All groups have the same average size.</b> Take one unseen machine and look at it together with your five. In a random draw each of the six is equally likely to be the largest of them, the second largest, and so on. So the unseen machine is above all five with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></semantics></math></span>,</span> and it falls in any other group with the same probability.</p></li>
@@ -48,6 +48,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

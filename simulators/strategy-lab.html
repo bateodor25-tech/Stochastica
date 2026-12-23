@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Strategy lab</h1><p>You get four years of prices from a market whose nature is hidden. Build a trading rule, tune it as much as you like, then decide once: trade it, or walk away. The next two years give the answer.</p><h2>How to play</h2><ul><li>Choose a rule and move its settings. The charts show when it holds a position and what it would have earned after costs. Every combination you look at is counted as a try.</li><li>Open the table of all settings if you want to see where the good results lie. It is quick, and it adds dozens of tries.</li><li>Press “Compare with pure noise” to repeat exactly your tries on 60 markets that contain nothing. It shows how good a useless search looks.</li><li>Decide. Trade it live, or walk away. You have one chance per market, and then the type of the market is revealed.</li></ul><h2>How it works</h2>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Strategy lab</h1><p>You get four years of prices from a market whose nature is hidden. Build a trading rule, tune it as much as you like, then decide once: trade it, or walk away. The next two years give the answer.</p><h2>How to play</h2><ul><li>Choose a rule and move its settings. The charts show when it holds a position and what it would have earned after costs. Every combination you look at is counted as a try.</li><li>Open the table of all settings if you want to see where the good results lie. It is quick, and it adds dozens of tries.</li><li>Press “Compare with pure noise” to repeat exactly your tries on 60 markets that contain nothing. It shows how good a useless search looks.</li><li>Decide. Trade it live, or walk away. You have one chance per market, and then the type of the market is revealed.</li></ul><h2>How it works</h2>
 <h3>Three markets</h3>
 <p>All three move about 16% a year, so you cannot tell them apart by how wild they look.</p>
 <ul>
@@ -71,17 +71,13 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/pages.js"></script>
-<script src="../assets/js/sims/a-options-desk.js"></script>
-<script src="../assets/js/sims/b-orderbook.js"></script>
-<script src="../assets/js/sims/c-execution.js"></script>
+<script src="../assets/js/puzzles-count.js"></script>
 <script src="../assets/js/sims/d-strategy.js"></script>
-<script src="../assets/js/sims/e-portfolio.js"></script>
-<script src="../assets/js/sims/f-kelly-game.js"></script>
-<script src="../assets/js/sims/g-make-a-market.js"></script>
-<script src="../assets/js/sims/h-mental-math.js"></script>
 <script>Q.sim('strategy-lab')</script>
 <i id="ready" hidden></i>
 </body>

@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Three points on a circle</h1><p>Three points are placed at random on a circle.</p><p>What is the probability that some half of the circle contains all of them?</p><h2>Hints</h2><ul><li>Pick one point and ask: are all the others within half a turn clockwise of it?</li><li>Can that be true for two different points at once?</li></ul><h2>Solution</h2><p>3/4</p><p>The difficulty is that the half circle is not fixed in advance: any half will do. We need a way to count that never counts the same success twice.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Three points on a circle</h1><p>Three points are placed at random on a circle.</p><p>What is the probability that some half of the circle contains all of them?</p><h2>Hints</h2><ul><li>Pick one point and ask: are all the others within half a turn clockwise of it?</li><li>Can that be true for two different points at once?</li></ul><h2>Solution</h2><p>3/4</p><p>The difficulty is that the half circle is not fixed in advance: any half will do. We need a way to count that never counts the same success twice.</p>
 <ol class="steps">
 <li><p><b>Find a marker.</b> If all three points fit in some half circle, walk clockwise through it. One of the points comes first, and the other two follow within half a turn. Call that point the leader.</p></li>
 <li><p><b>Chance that a given point leads.</b> Fix point 1. Each other point lies within half a turn clockwise of it with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>,</span> independently. Both do so with probability <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></semantics></math></span>.</span></p></li>
@@ -49,6 +49,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

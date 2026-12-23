@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Execution desk</h1><p>A fund has decided to sell. Your job is to do it today. Sell fast and your own order pushes the price down. Sell slowly and the market has all day to move against you. You decide slice by slice.</p><h2>How to play</h2><ul><li>The day has 13 slices of half an hour. In each one choose how much of the order to sell. The text under the slider weighs the two sides: what selling costs now, and what waiting can cost by the next slice.</li><li>Press the button to trade. The price moves by chance and by your own pressure, and the next slice begins. In the last slice the rest must go.</li><li>At the end you see your shortfall split into cost and luck, next to three other sellers who traded on exactly the same price shocks.</li><li>Play several days. The account keeps the average of your luck and of your avoidable cost, and they behave very differently.</li></ul><h2>How it works</h2>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><h1>Execution desk</h1><p>A fund has decided to sell. Your job is to do it today. Sell fast and your own order pushes the price down. Sell slowly and the market has all day to move against you. You decide slice by slice.</p><h2>How to play</h2><ul><li>The day has 13 slices of half an hour. In each one choose how much of the order to sell. The text under the slider weighs the two sides: what selling costs now, and what waiting can cost by the next slice.</li><li>Press the button to trade. The price moves by chance and by your own pressure, and the next slice begins. In the last slice the rest must go.</li><li>At the end you see your shortfall split into cost and luck, next to three other sellers who traded on exactly the same price shocks.</li><li>Play several days. The account keeps the average of your luck and of your avoidable cost, and they behave very differently.</li></ul><h2>How it works</h2>
 <h3>What is being measured</h3>
 <p>When the order arrives the price is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub></mrow></semantics></math></span>.</span> On paper the sale is worth <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><msub><mi>S</mi><mn>0</mn></msub></mrow></semantics></math></span>,</span> where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow></semantics></math></span> is the number of shares. In reality you receive less. The difference is the <b>implementation shortfall</b>, a measure proposed by Perold in 1988:</p>
 <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>shortfall</mtext><mo>=</mo><mi>X</mi><msub><mi>S</mi><mn>0</mn></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>n</mi><mi>k</mi></msub><mtext> </mtext><msub><mover accent="true"><mi>S</mi><mo>~</mo></mover><mi>k</mi></msub></mrow></semantics></math></span></div>
@@ -77,17 +77,13 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/pages.js"></script>
-<script src="../assets/js/sims/a-options-desk.js"></script>
-<script src="../assets/js/sims/b-orderbook.js"></script>
+<script src="../assets/js/puzzles-count.js"></script>
 <script src="../assets/js/sims/c-execution.js"></script>
-<script src="../assets/js/sims/d-strategy.js"></script>
-<script src="../assets/js/sims/e-portfolio.js"></script>
-<script src="../assets/js/sims/f-kelly-game.js"></script>
-<script src="../assets/js/sims/g-make-a-market.js"></script>
-<script src="../assets/js/sims/h-mental-math.js"></script>
 <script>Q.sim('execution')</script>
 <i id="ready" hidden></i>
 </body>

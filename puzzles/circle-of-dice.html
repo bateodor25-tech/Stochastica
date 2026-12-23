@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>You may choose first</h1><p>Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1. Your opponent politely chooses a die first. Then you choose one of the others. Both roll, and the higher number wins.</p><p>If you choose well, how often do you win, whichever die the opponent took?</p><h2>Hints</h2><ul><li>Compare the dice in pairs. A against B is easy, because B always shows 3.</li><li>Do not look for the best die. Look for a die that beats the one on the table.</li><li>A beats B, B beats C, C beats D. Now compare D with A.</li></ul><h2>Solution</h2><p>2/3</p><p>The natural plan is to find the strongest die. Compare them in pairs first and you will see why that plan fails.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>You may choose first</h1><p>Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1. Your opponent politely chooses a die first. Then you choose one of the others. Both roll, and the higher number wins.</p><p>If you choose well, how often do you win, whichever die the opponent took?</p><h2>Hints</h2><ul><li>Compare the dice in pairs. A against B is easy, because B always shows 3.</li><li>Do not look for the best die. Look for a die that beats the one on the table.</li><li>A beats B, B beats C, C beats D. Now compare D with A.</li></ul><h2>Solution</h2><p>2/3</p><p>The natural plan is to find the strongest die. Compare them in pairs first and you will see why that plan fails.</p>
 <ol class="steps">
 <li><p><b>A against B.</b> B always shows 3. A wins when it shows a 4, on four faces out of six: <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>4</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span>.</span></p></li>
 <li><p><b>B against C.</b> B shows 3 and wins when C shows a 2, again on four faces out of six: <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span>.</span></p></li>
@@ -48,6 +48,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

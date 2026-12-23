@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Four socks in the dark</h1><p>A drawer holds five pairs of socks. Every pair has a different colour, and the ten socks lie loose. In the dark you take four socks at random.</p><p>What is the probability that at least two of them form a pair?</p><h2>Hints</h2><ul><li>“At least one pair” covers several cases. What is the opposite?</li><li>The opposite is that all four have different colours. Take the socks one at a time.</li><li>After the first sock, 9 are left and 8 of them do not match it.</li></ul><h2>Solution</h2><p>13/21</p><p>With four socks you may get one pair or two. The opposite is a single clean case: no pair at all, so four different colours. Find that and subtract from 1.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Four socks in the dark</h1><p>A drawer holds five pairs of socks. Every pair has a different colour, and the ten socks lie loose. In the dark you take four socks at random.</p><p>What is the probability that at least two of them form a pair?</p><h2>Hints</h2><ul><li>“At least one pair” covers several cases. What is the opposite?</li><li>The opposite is that all four have different colours. Take the socks one at a time.</li><li>After the first sock, 9 are left and 8 of them do not match it.</li></ul><h2>Solution</h2><p>13/21</p><p>With four socks you may get one pair or two. The opposite is a single clean case: no pair at all, so four different colours. Find that and subtract from 1.</p>
 <ol class="steps">
 <li><p><b>First sock.</b> Any sock is fine.</p></li>
 <li><p><b>Second sock.</b> Nine socks are left. One of them is the partner of the first, the other 8 are safe: <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>8</mn><mn>9</mn></mfrac></mrow></semantics></math></span>.</span></p></li>
@@ -48,6 +48,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

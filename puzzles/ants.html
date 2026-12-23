@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Ants on a triangle</h1><p>An ant sits on each corner of a triangle. All start walking at once along an edge, each choosing left or right at random, at the same speed.</p><p>What is the probability that no two ants collide?</p><h2>Hints</h2><ul><li>When exactly do two ants meet?</li><li>They avoid each other only if all walk the same way round.</li></ul><h2>Solution</h2><p>1/4</p><ol class="steps">
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>Ants on a triangle</h1><p>An ant sits on each corner of a triangle. All start walking at once along an edge, each choosing left or right at random, at the same speed.</p><p>What is the probability that no two ants collide?</p><h2>Hints</h2><ul><li>When exactly do two ants meet?</li><li>They avoid each other only if all walk the same way round.</li></ul><h2>Solution</h2><p>1/4</p><ol class="steps">
 <li><p><b>Write down what is random.</b> Each ant chooses one of two directions. Along the triangle that means clockwise or anticlockwise. There are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow></semantics></math></span> combinations, all equally likely because the choices are independent and fair.</p></li>
 <li><p><b>When do two ants meet?</b> They walk at the same speed. If all go the same way round, every gap between them stays constant and nobody ever meets.</p></li>
 <li><p><b>What if they do not all agree?</b> Then, going round the loop, there is some corner with a clockwise ant whose next neighbour in the clockwise direction walks anticlockwise. These two start at the two ends of the same edge and walk towards each other. They collide in the middle of it.</p></li>
@@ -45,6 +45,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>

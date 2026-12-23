@@ -24,7 +24,7 @@
 <!--text--><script>document.documentElement.className='js'</script><!--/text-->
 </head>
 <body data-root="../">
-<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../simulators/index.html">Simulators</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>A coin on the tiles</h1><p>A floor is covered with square tiles of 4 cm. You drop a coin with a diameter of 2 cm at random.</p><p>What is the probability that it lies completely inside one tile and touches no line?</p><h2>Hints</h2><ul><li>A coin is a circle, but its position is a single point: its centre.</li><li>How far must the centre stay away from every line?</li><li>The allowed places for the centre form a smaller square inside the tile. How long is its side?</li></ul><h2>Solution</h2><p>1/4</p><p>A coin covers infinitely many points. To make the problem small, describe its position by the one point that decides everything.</p>
+<div id="app"><!--text--><div class="still"><nav><a href="../index.html">Stochastica</a> <a href="../manual.html">Manual</a> <a href="../paths/index.html">Paths</a> <a href="../map.html">Knowledge map</a> <a href="../simulators/index.html">Laboratory</a> <a href="../puzzles/index.html">Puzzles</a> <a href="../formulas.html">Formulas</a> <a href="../level-test.html">Level test</a> <a href="../library.html">Library</a></nav><main><p><a href="index.html">Puzzles</a></p><h1>A coin on the tiles</h1><p>A floor is covered with square tiles of 4 cm. You drop a coin with a diameter of 2 cm at random.</p><p>What is the probability that it lies completely inside one tile and touches no line?</p><h2>Hints</h2><ul><li>A coin is a circle, but its position is a single point: its centre.</li><li>How far must the centre stay away from every line?</li><li>The allowed places for the centre form a smaller square inside the tile. How long is its side?</li></ul><h2>Solution</h2><p>1/4</p><p>A coin covers infinitely many points. To make the problem small, describe its position by the one point that decides everything.</p>
 <ol class="steps">
 <li><p><b>Replace the coin by its centre.</b> Once the centre is known, the whole coin is known. Dropping the coin at random means that the centre is uniform over the floor, and because all tiles are alike we may look at one tile only.</p></li>
 <li><p><b>Translate the condition.</b> The coin has radius 1 cm. It misses a line exactly when its centre is more than 1 cm away from that line.</p></li>
@@ -47,6 +47,8 @@
 <script src="../assets/js/library.js"></script>
 <script src="../assets/js/glossary.js"></script>
 <script src="../assets/js/paths.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/guide.js"></script>
 <script src="../assets/js/flow.js"></script>
 <script src="../assets/js/index.js"></script>
 <script src="../assets/js/puzzles/cats.js"></script>
