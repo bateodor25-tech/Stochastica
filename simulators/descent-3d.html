@@ -18,9 +18,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.ico" sizes="32x32">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="../favicon.ico?v=296fbce6" sizes="32x32">
+<link rel="icon" href="../favicon.svg?v=296fbce6" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png?v=296fbce6" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
@@ -41,7 +41,7 @@
 <div class="trap"><p><b>Common mistake.</b> The loss explodes, and the model is blamed. Nine times out of ten the step is above <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi>L</mi></mrow></semantics></math></span> somewhere on the way. Divide it by ten and try again before you change anything else. The reverse mistake is quieter: a loss that falls slowly and smoothly often means that the step is far too small.</p></div>
 <h3>What changes with real models</h3><p>Nobody computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow></semantics></math></span> for a network with a million parameters, and the slope is measured on a small batch of data, so it is noisy. People raise the step until the loss becomes unstable, take a part of that, and lower it over time. The reasoning is the one on this page. The three landscapes are made up by us so that each shows one difficulty alone.</p><p>In the manual: <a href="../concepts/gradient-descent">Gradient descent</a>, <a href="../concepts/optimization">Optimisation</a>, <a href="../concepts/neural-networks">Neural networks</a>, <a href="../concepts/eigenvalues">Eigenvalues</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js?v=fa140498"></script>
-<script src="../assets/dist/engine.js?v=b3eb9a26"></script>
+<script src="../assets/dist/engine.js?v=ad1b9e2f"></script>
 <script src="../assets/dist/pages.js?v=621c233a"></script>
 <script src="../assets/dist/lists.js?v=ba88e5fa"></script>
 <script src="../assets/dist/sims/0-kit.js?v=b165bd66"></script>

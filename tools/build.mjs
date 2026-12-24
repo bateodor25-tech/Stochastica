@@ -1,8 +1,10 @@
 /* Writes everything that is generated: the pages, the lists (assets/js/index.js, search-index.js) and the joined, smaller files that the pages load (assets/dist, see pack.mjs).
    Run it after every change:   node tools/build.mjs */
-import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import{root,parts,engine,concepts,theory,sims,puzzles,filesOf,load}from'./load.mjs';import{marks,clear,pack,sheet,keep,src}from'./pack.mjs';import{picture}from'./pics.mjs';import words from'./search-words.mjs';
+import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import crypto from 'node:crypto';import{root,parts,engine,concepts,theory,sims,puzzles,filesOf,load}from'./load.mjs';import{marks,clear,pack,sheet,keep,src}from'./pack.mjs';import{picture}from'./pics.mjs';import words from'./search-words.mjs';
 const w=load(),{Q}=w,here=f=>fs.existsSync(path.join(root,'assets/js',f));
 const plain=s=>s.replace(/<[^>]+>/g,' ').replace(/\$[^$]*\$/g,'').replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g,'$1').replace(/\{\{[^|}]+\|([^}]+)\}\}/g,'$1').replace(/\s+/g,' ').trim(),q=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+/* the mark of the icon in its address: browsers keep an old icon for weeks when the address stays the same */
+const ICON=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'favicon.svg'))).digest('hex').slice(0,8);
 const SITE=Q.site,dates=JSON.parse(fs.readFileSync(path.join(root,'tools/video/dates.json'),'utf8')),pic=id=>fs.existsSync(path.join(root,`assets/cover/${id}.jpg`))?`assets/cover/${id}.jpg`:'assets/cover/site.jpg',urls=[];
 /* The text of a page, for search engines and readers that do not run JavaScript. The page's own script replaces it at once, and until then it is hidden (class js).
    Formulas are MathML here, which is short and needs no fonts. */
@@ -35,9 +37,9 @@ ${o.hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="$
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`}
-<link rel="icon" href="${up}favicon.ico" sizes="32x32">
-<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${up}favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="${up}favicon.ico?v=${ICON}" sizes="32x32">
+<link rel="icon" href="${up}favicon.svg?v=${ICON}" type="image/svg+xml">
+<link rel="icon" href="${up}favicon-96.png?v=${ICON}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('${SITE}'.indexOf('//'+l.hostname+'/')>0&&/\\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>

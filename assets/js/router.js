@@ -10,6 +10,9 @@
 const Q=window.Q,html=document.documentElement;
 if(!window.fetch||!window.DOMParser||!/^https?:$/.test(location.protocol)||/\/(app|www)\//.test(location.pathname)||location.hostname==='appassets.androidplatform.net')return;
 
+/* the icons are named relative to the first page: from another folder the same words would lead nowhere */
+document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(l=>{l.href=l.href;});
+
 /* ---- what a page leaves behind ---- */
 const clock=window.setTimeout.bind(window);/* a timer that belongs to no page */
 let gen=0,page=false;/* code that runs while a file loads belongs to the file, not to the page */const mine=()=>page&&!(document.currentScript&&document.currentScript.src);let heard=[],ticks=[],eyes=[],gl=[];
