@@ -71,3 +71,4 @@ details.grp summary,.skit details summary,#sim summary{min-height:44px;padding:8
  .pt2>summary,.row2{grid-template-columns:52px minmax(0,1fr) auto} .pt2 .can{padding-left:60px} .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px} .stg{grid-template-columns:repeat(2,minmax(0,1fr))} .stg>.c,.stg>:first-child{grid-column:1/-1}
  .shelf .grid.wide:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))} .film .shot{width:200px}}
 .acc .more,.acc .more:hover{color:inherit;text-decoration:none}
+.notice{bottom:calc(var(--tab) + 12px)} .phones{display:none}

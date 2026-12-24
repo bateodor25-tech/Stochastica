@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
     private static final int SAVE = 1, OPEN = 2;
     private static final Map<String, String> TYPES = new HashMap<>();
-    static { TYPES.put("html", "text/html"); TYPES.put("js", "text/javascript"); TYPES.put("css", "text/css"); TYPES.put("png", "image/png"); TYPES.put("jpg", "image/jpeg"); TYPES.put("webmanifest", "application/manifest+json"); }
+    static { TYPES.put("html", "text/html"); TYPES.put("js", "text/javascript"); TYPES.put("css", "text/css"); TYPES.put("png", "image/png"); TYPES.put("jpg", "image/jpeg"); TYPES.put("webp", "image/webp"); TYPES.put("woff2", "font/woff2"); TYPES.put("svg", "image/svg+xml"); TYPES.put("webmanifest", "application/manifest+json"); }
     private WebView web;
     private String pending;
     private ValueCallback<Uri[]> chosen;

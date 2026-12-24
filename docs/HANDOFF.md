@@ -2,12 +2,19 @@
 
 Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, DNS points to GitHub Pages, file `CNAME`; the old address bateodor25-tech.github.io/Stochastica redirects) · repository bateodor25-tech/Stochastica (branch main, GitHub Pages) · owner's folder: `quant-site` on his computer (same files, plus `_archive` and `mobile-app/android/signing`, which are private and never go to the repository).
 
-**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 7), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
+**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 8), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## App version 8 (24 December)
+It holds everything the site has today, both repairs after the audit included. The version before is the branch `inainte-de-aplicatia-8`. **The next number is 9.** The certificate is f954cf51, as before, so it installs over version 7 and keeps the progress.
+- Built with `KEY=… PASS=… SDK=… mobile-app/tools/make-apk.sh 8` (build-tools 35.0.1, platform 35). The key and its password stand outside the repository and never enter it.
+- `make-www.mjs` now copies `assets/dist` only and empties `www` first. `app/` is `www` plus the APK: replace the whole folder, do not copy over it, or files of an older version stay behind.
+- The version for iPhone asks for fresh files when it updates (`cache:'reload'` in sw.js). Tried from version 7 to 8, then without a connection.
+- Not tried: a real phone.
+
 ## Lighter pages, keyboard, phone (24 December, second part of the audit)
-The version before is the branch `inainte-de-pasul-2`. Site only, the app is still version 7.
+The version before is the branch `inainte-de-pasul-2`.
 - **The pages load `assets/dist`, not `assets/js`.** The build joins and shrinks the sources (`tools/pack.mjs`) and writes a mark of the content into every address (`?v=…`). So nothing changes on the page until `node tools/build.mjs` has run, and `assets/dist` is committed. A new file of the engine goes into the list in `build.mjs`. A file that is fetched later goes through `Q.js('dist/…')`, which knows its mark.
 - **An open tab and a new version:** router.js compares the marks. If the next page asks for another version of a file that is already loaded, it is an ordinary visit.
 - **Lists are light:** titles and lines come from `dist/lists.js` (`Q.list`), formulas from `dist/formulas.js`, sources from `dist/library.js`. The small pictures are recorded once in the build (`tools/pics.mjs`) and replayed by `pics.js`, fetched a group at a time. `Q.puzzles` and `Q.sims` hold only what the page itself needs. Compressed: formulas 1024 KB before, 329 after; puzzles 463 and 191; manual 529 and 189, with 8 requests instead of 48.
@@ -21,7 +28,7 @@ The version before is the branch `inainte-de-pasul-2`. Site only, the app is sti
 - **Number rows** (`.nums`, `.stats`): three in a row on a narrow screen, two when there are four. A new row with another count: look at it at 390 and 768 px.
 
 ## Repairs after an audit (24 December)
-The version before is the branch `inainte-de-reparatii`. Site only: the app is still version 7. **It needs version 8**, because version 7 has the first mistake of this list in it.
+The version before is the branch `inainte-de-reparatii`. The app has these repairs since version 8.
 - A chapter lost its chart and controls on a second visit when the reader had stopped in the middle (study.js looked for a line that no longer exists).
 - **Two kinds of observers.** Those that watch every page (`widgets.js`, `flow.js`) use the browser's own `MutationObserver`, kept in `MO` before router.js wraps it. Everything a page creates itself is still taken back when it leaves. `leave()` first calls the page's own `pagehide` listeners.
 - router.js: every file is loaded once even with two clicks, ten seconds without an answer end in an ordinary visit, and "back, then forward" during a slow load stays on the right page.
@@ -108,4 +115,4 @@ Every chapter ends with three questions (`assets/js/quiz/<part>.js`, rules in `d
 Voice stays Kokoro am_michael. About five at a time unless he says otherwise. English. Correct pronunciation of every term (vega = "veiga"). No link at the end. The films live on the site; he may upload them to YouTube himself. Be careful with usage.
 
 ## Open points for him
-He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: version 7 is published (built here, signed on his computer with his key, which never leaves it; next number is 8). Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
+He asked to leave the older films as they are, without adding "illustration" labels afterwards. Phone app: version 8 is published; next number is 9. Keep a safe copy of the signing folder. Try a real registration and the app on a phone. Listen to a few films: nobody has judged the voice by ear except him. Two additions without a new source: the Basel move to expected shortfall (extreme-values / value-at-risk) and the later Fama-French factors (factor-models).
