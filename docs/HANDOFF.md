@@ -65,7 +65,7 @@ He found the pages a little blank and wanted nothing left in the browser's own s
 - **Own controls** (`widgets.js`): every `<select>` is turned into our list by itself, with search when it is long; `Q.player` for films; ticks, folding arrows, writing fields in CSS. Use the plain elements, the look follows.
 - **Movement**: class `up` (arrives once, `--i` for the order), `data-n` (counts), `Q.ring`. All of it stops with "prefers reduced motion".
 - **First page**: hero with the invitation to register, what it is, film with a picture (`tools/thumb.py`), level test, paths, two landscapes with one slider each, map, the invitation, app. On the right the names of the sections; on a phone one button to the next section. He does not want explanations or tasks in the laboratory section.
-- **Contact form** (`about.html#contact`): Supabase function `send_message`, table `messages`, only readable in the dashboard (`docs/messages.sql`). At most 30 messages an hour. Nobody is notified yet when one arrives. "Ask us about it" in the notes leads there with the section filled in.
+- **Contact form** (`about.html#contact`): Supabase function `send_message`, table `messages`, only readable in the dashboard (`docs/messages.sql`). At most five messages an hour from one sender and 300 from everybody. Nobody is notified yet when one arrives. "Ask us about it" in the notes leads there with the section filled in.
 - A class named `open` on its own made the menu jump: `.drop.open` uses it. Do not style `.open` alone.
 
 ## Studying (night of 23 December)

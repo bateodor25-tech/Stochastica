@@ -1,7 +1,8 @@
 -- Stochastica: one row of progress per reader. Run once in the Supabase SQL editor.
+-- (The limit for one reader was 200 KB until 24 December 2026, migration progress_up_to_1_mb.)
 create table if not exists public.progress (
   user_id    uuid primary key references auth.users (id) on delete cascade,
-  data       jsonb not null default '{}'::jsonb check (pg_column_size(data) < 200000),
+  data       jsonb not null default '{}'::jsonb check (pg_column_size(data) < 1000000),
   updated_at timestamptz not null default now()
 );
 

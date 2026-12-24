@@ -25,7 +25,7 @@ What is an entry
 - Everything else (goal, path, plan, the place where you stopped, the result of an exam, the level test) is one value: the newest one wins as a whole.
 
 Limits
-- One account holds about 200 KB (the check in `accounts.sql`). When a notebook grows larger, the site says so and keeps the changes in the browser.
+- One account holds about 1 MB (the check in `accounts.sql`). When a notebook grows larger, the site says so and keeps the changes in the browser.
 - When the browser itself has no room, the reader is told, and the time of the change is not kept either, so an old text never covers a newer one.
 - If the same note is changed on two devices before they meet, the later text stays and the earlier one is gone.
 - A copy saved by an older version (the app up to version 7) has no times for single entries. Where both copies have an entry, the one from the chapter that was changed last stays; a note deleted in such an app can come back.
