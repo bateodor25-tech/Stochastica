@@ -9,7 +9,7 @@ const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 /* late(address) gives the milliseconds to wait before an answer */
 let late=()=>0;const srv=http.createServer(async(q,r)=>{const u=decodeURIComponent(new URL(q.url,'http://x').pathname);let f=path.join(root,u);if(u.endsWith('/'))f+='index.html';else if(!path.extname(f)&&fs.existsSync(f+'.html'))f+='.html';await new Promise(k=>setTimeout(k,late(u)));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404,{'content-type':'text/html'});return r.end('<h1>404</h1>');}r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
 await new Promise(k=>srv.listen(0,'127.0.0.1',k));const at=`http://learnstochastica.com:${srv.address().port}`;
-const b=await chromium.launch({args:['--host-resolver-rules=MAP learnstochastica.com 127.0.0.1, MAP *.supabase.co ~NOTFOUND']});let n=0,bad=0;
+const b=await chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP learnstochastica.com 127.0.0.1, MAP *.supabase.co ~NOTFOUND']});let n=0,bad=0;
 const yes=(name,v,more='')=>{n++;if(!v)bad++;console.log(`${v?'ok  ':'FAIL'} ${name}${v?'':' '+more}`);};
 /* one reader with an empty browser. page.errs collects what goes wrong on the page; cloud answers for the account server */
 const reader=async(o={})=>{const c=await b.newContext({viewport:{width:1280,height:900},...o});await c.route(/supabase\.co/,r=>o.cloud?o.cloud(r):r.abort());const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));p.open=async u=>{await p.goto(at+u);await p.waitForSelector('#ready',{state:'attached'});};
