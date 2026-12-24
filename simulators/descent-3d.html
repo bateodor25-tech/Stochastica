@@ -40,7 +40,7 @@
 <div class="trap"><p><b>Common mistake.</b> The loss explodes, and the model is blamed. Nine times out of ten the step is above <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi>L</mi></mrow></semantics></math></span> somewhere on the way. Divide it by ten and try again before you change anything else. The reverse mistake is quieter: a loss that falls slowly and smoothly often means that the step is far too small.</p></div>
 <h3>What changes with real models</h3><p>Nobody computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow></semantics></math></span> for a network with a million parameters, and the slope is measured on a small batch of data, so it is noisy. People raise the step until the loss becomes unstable, take a part of that, and lower it over time. The reasoning is the one on this page. The three landscapes are made up by us so that each shows one difficulty alone.</p><p>In the manual: <a href="../concepts/gradient-descent">Gradient descent</a>, <a href="../concepts/optimization">Optimisation</a>, <a href="../concepts/neural-networks">Neural networks</a>, <a href="../concepts/eigenvalues">Eigenvalues</a></p></main></div><!--/text--></div>
 <script src="../assets/vendor/katex.min.js?v=fa140498"></script>
-<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/engine.js?v=b3eb9a26"></script>
 <script src="../assets/dist/pages.js?v=621c233a"></script>
 <script src="../assets/dist/lists.js?v=ba88e5fa"></script>
 <script src="../assets/dist/sims/0-kit.js?v=b165bd66"></script>
