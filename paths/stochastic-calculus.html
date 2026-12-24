@@ -4,52 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stochastic calculus: a path in 16 chapters | Stochastica</title>
-<meta name="description" content="You like mathematics and want to see where Black-Scholes comes from. Afterwards you can work with Brownian motion, use Itô’s lemma with confidence, and move between probabilities and equations.">
+<meta name="description" content="You like mathematics and want to see where Black-Scholes comes from. 16 chapters, in the right order.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/paths/stochastic-calculus">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Stochastic calculus: a path in 16 chapters">
-<meta property="og:description" content="You like mathematics and want to see where Black-Scholes comes from. Afterwards you can work with Brownian motion, use Itô’s lemma with confidence, and move between probabilities and equations.">
+<meta property="og:description" content="You like mathematics and want to see where Black-Scholes comes from. 16 chapters, in the right order.">
 <meta property="og:url" content="https://learnstochastica.com/paths/stochastic-calculus">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","name":"Stochastic calculus","description":"You like mathematics and want to see where Black-Scholes comes from. Afterwards you can work with Brownian motion, use Itô’s lemma with confidence, and move between probabilities and equations.","itemListElement":[{"@type":"ListItem","position":1,"name":"From coin flips to Brownian motion","url":"https://learnstochastica.com/concepts/random-walk"},{"@type":"ListItem","position":2,"name":"Martingales and fair games","url":"https://learnstochastica.com/concepts/martingales"},{"@type":"ListItem","position":3,"name":"The stochastic integral","url":"https://learnstochastica.com/concepts/stochastic-integral"},{"@type":"ListItem","position":4,"name":"Itô’s lemma","url":"https://learnstochastica.com/concepts/ito-lemma"},{"@type":"ListItem","position":5,"name":"Geometric Brownian motion","url":"https://learnstochastica.com/concepts/geometric-brownian-motion"},{"@type":"ListItem","position":6,"name":"The Siegel paradox","url":"https://learnstochastica.com/concepts/ito-and-siegel"},{"@type":"ListItem","position":7,"name":"Differential equations","url":"https://learnstochastica.com/concepts/differential-equations"},{"@type":"ListItem","position":8,"name":"Mean reversion","url":"https://learnstochastica.com/concepts/mean-reversion"},{"@type":"ListItem","position":9,"name":"Fat tails","url":"https://learnstochastica.com/concepts/fat-tails"},{"@type":"ListItem","position":10,"name":"Jump diffusion","url":"https://learnstochastica.com/concepts/jump-diffusion"},{"@type":"ListItem","position":11,"name":"Changing the probabilities","url":"https://learnstochastica.com/concepts/change-of-measure"},{"@type":"ListItem","position":12,"name":"The Black‑Scholes formula","url":"https://learnstochastica.com/concepts/black-scholes"},{"@type":"ListItem","position":13,"name":"Numerical methods","url":"https://learnstochastica.com/concepts/numerical-methods"},{"@type":"ListItem","position":14,"name":"The Feynman-Kac formula","url":"https://learnstochastica.com/concepts/feynman-kac"},{"@type":"ListItem","position":15,"name":"Implied volatility and the smile","url":"https://learnstochastica.com/concepts/volatility-smile"},{"@type":"ListItem","position":16,"name":"Stochastic volatility: the Heston model","url":"https://learnstochastica.com/concepts/stochastic-volatility"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paths","item":"https://learnstochastica.com/paths/"},{"@type":"ListItem","position":2,"name":"Stochastic calculus","item":"https://learnstochastica.com/paths/stochastic-calculus"}]}]}</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><h1>Stochastic calculus</h1><p>You like mathematics and want to see where Black-Scholes comes from. Afterwards you can work with Brownian motion, use Itô’s lemma with confidence, and move between probabilities and equations.</p><h2>A path that never stops shaking</h2><ul><li>1. <a href="../concepts/random-walk">From coin flips to Brownian motion</a>. Flip faster, step smaller, and a new object appears.</li><li>2. <a href="../concepts/martingales">Martingales and fair games</a>. Fair games, the centre of the whole theory.</li><li>3. <a href="../concepts/stochastic-integral">The stochastic integral</a>. Add up profits along such a path.</li><li>4. <a href="../concepts/ito-lemma">Itô’s lemma</a>. The extra term that ordinary calculus does not have.</li></ul><h2>Three processes to know</h2><ul><li>5. <a href="../concepts/geometric-brownian-motion">Geometric Brownian motion</a>. The model of a share.</li><li>6. <a href="../concepts/ito-and-siegel">The Siegel paradox</a>. A first surprise from the extra term.</li><li>7. <a href="../concepts/differential-equations">Differential equations</a>. The same equations without chance, for comparison.</li><li>8. <a href="../concepts/mean-reversion">Mean reversion</a>. The model of a spread or a rate.</li><li>9. <a href="../concepts/fat-tails">Fat tails</a>. What smooth paths cannot do.</li><li>10. <a href="../concepts/jump-diffusion">Jump diffusion</a>. So let them jump.</li></ul><h2>Two worlds, one price</h2><ul><li>11. <a href="../concepts/change-of-measure">Changing the probabilities</a>. Keep the paths, change their weights.</li><li>12. <a href="../concepts/black-scholes">The Black‑Scholes formula</a>. The first great use.</li><li>13. <a href="../concepts/numerical-methods">Numerical methods</a>. How to solve what has no formula.</li><li>14. <a href="../concepts/feynman-kac">The Feynman-Kac formula</a>. Averages over paths and equations are the same thing.</li></ul><h2>Further</h2><ul><li>15. <a href="../concepts/volatility-smile">Implied volatility and the smile</a>. What constant volatility gets wrong.</li><li>16. <a href="../concepts/stochastic-volatility">Stochastic volatility: the Heston model</a>. Give volatility its own path.</li></ul><h2>Practise</h2><ul><li><a href="../puzzles/touching-the-line">Did it ever touch the line?</a></li><li><a href="../puzzles/gamblers-ruin">Gambler’s ruin</a></li><li><a href="../puzzles/heads-heads">Waiting for heads, heads</a></li><li><a href="../puzzles/there-and-back">There and back again</a></li><li><a href="../simulators/options-desk">Options desk</a></li><li><a href="../simulators/path-lab">The path laboratory</a></li><li><a href="../simulators/density-3d">From paths to a density</a></li></ul></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.pathPage('stochastic-calculus',{"names":{"touching-the-line":"Did it ever touch the line?","gamblers-ruin":"Gambler’s ruin","heads-heads":"Waiting for heads, heads","there-and-back":"There and back again","options-desk":"Options desk","path-lab":"The path laboratory","density-3d":"From paths to a density"},"leans":["linear-regression","time-series","binomial-tree","black-scholes-greeks"]})</script>
 <script>Q.shown()</script>

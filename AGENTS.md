@@ -26,15 +26,20 @@ assets/js/relief.js              small landscapes of lines to turn (first page, 
 assets/js/cloud.js, account.js   saved progress, merging, sign in; config.js holds the two public keys (docs/ACCOUNTS.md)
 assets/css/noir.css              the whole design
 assets/vendor/                   KaTeX, Three.js and the fonts (fonts/*.woff2; embedded.css holds the same fonts for a copy opened from a folder)
-tools/build.mjs                  writes the HTML shells and assets/js/index.js
+assets/js/first.js               first in the engine: a tab from before assets/dist opens the page again
+assets/js/pics.js                replays the small pictures of the lists, recorded in the build
+assets/dist/                     what the pages really load: joined, minified, with a mark of the content in the address (generated)
+tools/build.mjs                  writes the HTML shells, assets/js/index.js and assets/dist (tools/pack.mjs joins and shrinks, tools/pics.mjs records the pictures; esbuild comes from package.json and installs itself on the first run)
+tools/posters.py                 the pictures of the films as WebP
 tools/covers.py                  pictures for link previews (assets/cover)
 tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, length
 video/, tools/video/             the lesson films and how they are made (docs/VIDEOS.md)
 mobile-app/                      the phone app: a layer over the same pages (see its README)
 tests/run.mjs                    maths checks, one *.test.mjs per part
+tests/pages.test.mjs             the generated pages as files: descriptions, icons, missing or outdated files
 tests/browser.mjs                pages reached by a click and opened directly, and their buttons (needs Playwright; run it after any change to the interface)
 ```
 
 After any change: `node tools/build.mjs && node tools/check.mjs && node tests/run.mjs`.
 
-Hard rules: works from `file://` (classic scripts, no CDN; the only network calls are in cloud.js and only when accounts are switched on); no framework; never edit generated HTML in `concepts/`, `puzzles/`, `simulators/`, `assets/js/index.js`, `assets/js/search-index.js` or `assets/js/puzzles-count.js` by hand; save reader data only through `Q.mem.set`, so that it syncs; seeded random numbers only; every formula has an independent check.
+Hard rules: works from `file://` (classic scripts, no CDN; the only network calls are in cloud.js and only when accounts are switched on); no framework; never edit generated HTML in `concepts/`, `puzzles/`, `simulators/`, `assets/dist/`, `assets/js/index.js` or `assets/js/search-index.js` by hand; save reader data only through `Q.mem.set`, so that it syncs; seeded random numbers only; every formula has an independent check.

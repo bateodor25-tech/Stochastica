@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You may choose first, a quant puzzle | Stochastica</title>
-<meta name="description" content="Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1. Your opponent politely chooses a die first. Then you choose one of the others. Both roll, and the higher number wins. If you choose well, how often do you win, whichever die the opponent took?">
+<meta name="description" content="Four odd dice and a generous offer. Should you accept it? Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/circle-of-dice">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You may choose first, a quant puzzle">
-<meta property="og:description" content="Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1. Your opponent politely chooses a die first. Then you choose one of the others. Both roll, and the higher number wins. If you choose well, how often do you win, whichever die the opponent took?">
+<meta property="og:description" content="Four odd dice and a generous offer. Should you accept it? Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/circle-of-dice">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>You may choose first</h1><p>Four dice have unusual faces. A: 4 4 4 4 0 0. B: 3 3 3 3 3 3. C: 6 6 2 2 2 2. D: 5 5 5 1 1 1. Your opponent politely chooses a die first. Then you choose one of the others. Both roll, and the higher number wins.</p><p>If you choose well, how often do you win, whichever die the opponent took?</p><h2>Hints</h2><ul><li>Compare the dice in pairs. A against B is easy, because B always shows 3.</li><li>Do not look for the best die. Look for a die that beats the one on the table.</li><li>A beats B, B beats C, C beats D. Now compare D with A.</li></ul><h2>Solution</h2><p>2/3</p><p>The natural plan is to find the strongest die. Compare them in pairs first and you will see why that plan fails.</p>
 <ol class="steps">
@@ -41,30 +44,10 @@
 <p><b>Check by counting squares.</b> A pair of dice has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>36</mn></mrow></semantics></math></span> equally likely results. In each of the four pairs of the circle the winner has 24 of them, and <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>24</mn><mn>36</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span>.</span> Run the experiment and the table in the middle fills in.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is “at most one half”: the opponent chooses first and will take the best die. That needs a best die to exist. We are used to orderings in which A above B and B above C imply A above C. Heights and prices behave like that. “Wins more often than” does not. The step that fails is to assume a ranking where there is only a set of pairwise duels. Choosing first is a disadvantage here, exactly as in rock, paper, scissors when you must show your hand first.</p><h3>The bigger picture</h3><p><b>Winning often is not the same as winning much.</b> The average faces are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.67</mn></mrow></semantics></math></span> for A, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow></semantics></math></span> for B, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.33</mn></mrow></semantics></math></span> for C and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow></semantics></math></span> for D. B beats C two times in three. But play for the <em>difference</em> in points and C gains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.33</mn></mrow></semantics></math></span> per roll from B, because its rare wins are large (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow></semantics></math></span> against <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow></semantics></math></span>)</span> and its losses small (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow></semantics></math></span> against <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow></semantics></math></span>).</span> A strategy with a hit rate of 33% can be the one that makes the money.</p>
 <p><b>Averages do give a ranking.</b> If each result is a sum of money and you add them up, the higher average is better in the long run and no circle can appear. Circles come from counting wins and forgetting sizes. So be careful with statements such as “fund A beat fund B in seven years out of ten”.</p>
 <p><b>The value of going second.</b> Your whole advantage comes from seeing the opponent’s choice before making your own. Traders pay for that position. A dealer who may look at an order for a moment before accepting it holds the same right that you have at this table. The dice were designed by the statistician Bradley Efron.</p><p>In the manual: <a href="../concepts/random-variables">Random variables and expectation</a>, <a href="../concepts/conditional-probability">Conditional probability</a>, <a href="../concepts/fat-tails">Fat tails</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-2.js?v=876b5ac6"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('circle-of-dice')</script>
 <script>Q.shown()</script>

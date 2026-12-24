@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How far from the bull’s-eye?, a quant puzzle | Stochastica</title>
-<meta name="description" content="A dart lands anywhere on the board. The middle is lonelier than you think.">
+<meta name="description" content="A dart lands anywhere on the board. The middle is lonelier than you think. A dart hits a round board with radius 1.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/dart-from-the-centre">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How far from the bull’s-eye?, a quant puzzle">
-<meta property="og:description" content="A dart lands anywhere on the board. The middle is lonelier than you think.">
+<meta property="og:description" content="A dart lands anywhere on the board. The middle is lonelier than you think. A dart hits a round board with radius 1.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/dart-from-the-centre">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>How far from the bull’s-eye?</h1><p>A dart hits a round board with radius 1. Every spot on the board is equally likely.</p><p>How far from the centre does it land on average?</p><h2>Hints</h2><ul><li>Cut the board into thin rings around the centre. Do all rings of the same width have the same area?</li><li>A ring at distance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow></semantics></math></span> has a circumference of <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></semantics></math></span>.</span> Its share of the board is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi></mrow></semantics></math></span>.</span></li><li>Average the distance with these shares: <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>r</mi><mo>⋅</mo><mn>2</mn><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi></mrow></semantics></math></span>.</span></li></ul><h2>Solution</h2><p>2/3</p><p>“Every spot equally likely” is a statement about areas. So first find out how much area lies at each distance.</p>
 <ol class="steps">
@@ -39,30 +42,10 @@
 <p><b>A third way, with two random numbers.</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>R</mi><mo>≤</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></semantics></math></span> is also the probability that two independent uniform numbers are both at most <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow></semantics></math></span>.</span> So the distance behaves like the <em>larger</em> of two uniform numbers, whose average is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span>.</span> That also gives a quick way to program it: take the larger of two random numbers as the distance.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>:</span> “distances run from 0 to 1”. It would be right if every distance were equally likely. Switch the picture to that version: the darts crowd in the middle, and the density near the centre is clearly too high. Many simulation programs contain exactly this mistake. To pick a random point in a circle you must take the <em>square root</em> of a uniform number as the distance, because the area grows with the square of the radius.</p><h3>The bigger picture</h3><p><b>Finding <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow></semantics></math></span> with darts.</b> Put the board into a square with side 2. A random point of the square hits the board with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac></mrow></semantics></math></span>,</span> so four times the share of hits estimates <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow></semantics></math></span>.</span> How many darts do you need for a typical error of <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.01</mn></mrow></semantics></math></span>?</span> One dart has the variance <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>0.1685</mn></mrow></semantics></math></span>,</span> and the estimate multiplies by 4, so the error is <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><msqrt><mfrac><mn>0.1685</mn><mi>n</mi></mfrac></msqrt><mo>=</mo><mn>0.01</mn></mrow></semantics></math></span></div> and <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≈</mo><mn>27,000</mn></mrow></semantics></math></span>.</span> One more correct digit costs 100 times as many darts. That is the usual price of simulation, see <a class="ref" href="../concepts/law-of-large-numbers.html">The law of large numbers</a> and <a class="ref" href="../concepts/monte-carlo-pricing.html">Monte Carlo pricing</a>.</p>
 <p><b>Higher dimensions again.</b> In a ball the average distance is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></semantics></math></span>,</span> and in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> dimensions <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>k</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></semantics></math></span>.</span> With many dimensions almost everything is near the surface.</p>
 <p><b>In risk.</b> Take two independent factors that both follow a bell curve. The most likely single point is “nothing happened in either”. Yet the most likely distance from it is one standard deviation, because there is more room there. A completely quiet day in many markets at once is rare, although quiet is the most likely state of each.</p><p>In the manual: <a href="../concepts/integrals">Integrals</a>, <a href="../concepts/distributions">The distributions you will meet</a>, <a href="../concepts/monte-carlo-pricing">Monte Carlo pricing</a>, <a href="../concepts/law-of-large-numbers">The law of large numbers</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-4.js?v=9e74f63c"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('dart-from-the-centre')</script>
 <script>Q.shown()</script>

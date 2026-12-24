@@ -1,0 +1,26 @@
+/* The small pictures on the lists (manual, puzzles, laboratory), drawn once here and written down as lines, dots and boxes.
+   A list then shows its pictures without the code and the texts of the pages behind them. assets/js/pics.js draws them again.
+   A picture is [[what, colour, opacity, width, dashes, shapes], …], in quarters of a pixel on a sheet 260 wide.
+   Shapes are numbers in letters: see `put` here and `get` in pics.js. */
+const U=4,W=260,TOL=.3,A=[...Array(95)].map((_,i)=>String.fromCharCode(32+i)).filter(c=>!'"\\<'.includes(c)).join('');/* 92 letters */
+const put=v=>{v=Math.round(v);v=v<0?-2*v-1:2*v;if(v<60)return A[v];v-=60;if(v<31*92)return A[60+Math.floor(v/92)]+A[v%92];v-=31*92;return A[91]+A[Math.floor(v/8464)%92]+A[Math.floor(v/92)%92]+A[v%92];};
+/* leaves out the points that lie on the line between their neighbours (Douglas and Peucker) */
+const thin=p=>{if(p.length<3)return p;const keep=new Uint8Array(p.length),todo=[[0,p.length-1]];keep[0]=keep[p.length-1]=1;while(todo.length){const[a,b]=todo.pop();let far=0,at=-1;const[x,y]=p[a],dx=p[b][0]-x,dy=p[b][1]-y,l=dx*dx+dy*dy;for(let i=a+1;i<b;i++){const u=l?Math.max(0,Math.min(1,((p[i][0]-x)*dx+(p[i][1]-y)*dy)/l)):0,d=Math.hypot(p[i][0]-x-u*dx,p[i][1]-y-u*dy);if(d>far){far=d;at=i;}}if(far>TOL){keep[at]=1;todo.push([a,at],[at,b]);}}return p.filter((_,i)=>keep[i]);};
+const TAU=2*Math.PI,r2=x=>+(+x).toFixed(2);
+function sheet(){const out=[],stack=[];let s={fillStyle:'#000',strokeStyle:'#000',lineWidth:1,globalAlpha:1,font:'',textAlign:'start',textBaseline:'alphabetic',dash:[],clip:null},path=[],last=null;
+  const H=W*.625,inside=b=>{const c=s.clip||[0,0,W,H];return b[2]>=c[0]-3&&b[0]<=c[0]+c[2]+3&&b[3]>=c[1]-3&&b[1]<=c[1]+c[3]+3;},sub=(x,y)=>path.push({p:[[x,y]]}),end=()=>path[path.length-1];
+  const shapes=()=>path.map(q=>{if(q.c){const[x,y,r]=q.c;return inside([x-r,y-r,x+r,y+r])?put(2)+put(x*U)+put(y*U)+put(r*U*2):'';}if(q.r){const[x,y,w,h]=q.r;return inside([Math.min(x,x+w),Math.min(y,y+h),Math.max(x,x+w),Math.max(y,y+h)])?put(3)+put(x*U)+put(y*U)+put((x+w)*U)+put((y+h)*U):'';}
+    const xs=q.p.map(a=>a[0]),ys=q.p.map(a=>a[1]);if(q.p.length<2||!inside([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]))return'';let a=0,b=0;const t=thin(q.p).map(([x,y])=>{const X=Math.round(x*U),Y=Math.round(y*U),z=put(X-a)+put(Y-b);a=X;b=Y;return z;});return put(t.length*4+(q.z?1:0))+t.join('');}).join('');
+  const draw=(k,sh)=>{if(!sh||!(s.globalAlpha>0))return;const col=k==='s'?s.strokeStyle:s.fillStyle,clip=s.clip?s.clip.map(r2).join():'',key=[k,col,s.globalAlpha,k==='s'?s.lineWidth:0,k==='s'?s.dash:'',clip].join('|');if(last&&last.key===key)last.sh.push(sh);else out.push(last={key,k,col,a:r2(s.globalAlpha),w:k==='s'?r2(s.lineWidth):0,d:k==='s'?s.dash:[],clip,sh:[sh]});};
+  const f={setTransform(){},clearRect(){},save(){stack.push({...s});},restore(){if(stack.length)s=stack.pop();},beginPath(){path=[];},moveTo:sub,lineTo(x,y){if(!path.length||!end().p)return sub(x,y);if(isFinite(x)&&isFinite(y))end().p.push([x,y]);},closePath(){if(path.length&&end().p)end().z=1;},
+    arc(x,y,r,a,b,ccw){if(Math.abs(b-a)>=TAU-1e-6){const e=path.length&&end();if(e&&e.p&&e.p.length===1)path.pop();path.push({c:[x,y,r]});return;}const n=Math.max(4,Math.ceil(Math.abs(b-a)*8)),q=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;q.push([x+r*Math.cos(t),y+r*Math.sin(t)]);}if(ccw&&b>a)throw new Error('arc against the clock is not written down');path.length&&end().p?end().p.push(...q):path.push({p:q});},
+    rect(x,y,w,h){path.push({r:[x,y,w,h]});},clip(){if(path.length!==1||!path[0].r)throw new Error('only a box can cut');s.clip=path[0].r;},stroke(){draw('s',shapes());},fill(){draw('f',shapes());},
+    fillRect(x,y,w,h){const p=path;path=[{r:[x,y,w,h]}];draw('f',shapes());path=p;},strokeRect(x,y,w,h){const p=path;path=[{r:[x,y,w,h]}];draw('s',shapes());path=p;},setLineDash(d){s.dash=[...d];},measureText:t=>({width:String(t).length*7}),
+    fillText(t,x,y){out.push({key:'',k:'t',col:s.fillStyle,a:r2(s.globalAlpha),clip:'',text:[String(t),r2(x),r2(y),s.font,s.textAlign,s.textBaseline]});last=null;}};
+  const ctx=new Proxy({},{get:(_,k)=>k in f?f[k]:k in s?s[k]:typeof k==='string'?()=>{throw new Error('a picture uses '+k+', which tools/pics.mjs cannot write down yet');}:undefined,set(_,k,v){if(k==='lineJoin'||k==='lineCap'||k in s){if(k in s)s[k]=v;return true;}throw new Error('a picture sets '+k+', which tools/pics.mjs cannot write down yet');}});
+  /* the cut is written only when it changes */
+  return{cv:{clientWidth:W,style:{},getContext:()=>ctx,width:0,height:0},done(){let c='';return out.flatMap(o=>{const l=[];if(o.clip!==c){c=o.clip;l.push(c?['c',...c.split(',').map(Number)]:['c']);}l.push(o.k==='t'?['t',o.col,o.a,o.text]:['f'===o.k?'f':'s',o.col,o.a,o.w,o.d.length?o.d:0,o.sh.length>1?o.sh:o.sh[0]]);return l;});}};}
+/* kind: a chapter, a puzzle or a simulator. The same picture that the page itself would begin with */
+export function picture({Q,Plot},s,kind){const x=sheet(),g=new Plot(x.cv,{thumb:true}).begin();
+  if(kind==='sim')s.thumb(g);else{const P={...Q.defaults(s),seed:s.seed||1,...(s.thumb||{})};if(kind==='puz'){const st=Q.fresh(s,P,7);if(s.trial)Q.run(s,P,st,s.tn||1);s.draw(g,P,st,false);}else s.charts[s.tc||0].draw(g,P,s.compute?s.compute(P):{});}
+  return x.done();}

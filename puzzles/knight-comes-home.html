@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The knight comes home, a quant puzzle | Stochastica</title>
-<meta name="description" content="A lost knight hops over an empty board. When does it see its corner again?">
+<meta name="description" content="A lost knight hops over an empty board. When does it see its corner again? A knight stands on a corner square of an empty chessboard.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/knight-comes-home">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The knight comes home, a quant puzzle">
-<meta property="og:description" content="A lost knight hops over an empty board. When does it see its corner again?">
+<meta property="og:description" content="A lost knight hops over an empty board. When does it see its corner again? A knight stands on a corner square of an empty chessboard.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/knight-comes-home">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>The knight comes home</h1><p>A knight stands on a corner square of an empty chessboard. Every move it chooses one of its legal knight moves at random, all equally likely.</p><p>After how many moves does it return to its corner for the first time, on average?</p><h2>Hints</h2><ul><li>Do not follow one trip. Imagine that the knight walks for a million moves. What share of the time is it on the corner?</li><li>If it is on a square for one move in every 168, then the average gap between visits is 168. So find the share.</li><li>The share of a square is proportional to the number of moves that start there. A corner has 2. Add up all 64 squares.</li></ul><h2>Solution</h2><p>168</p><p>There are 64 unknown waiting times, linked by 64 equations. A detour through the long run avoids all of them.</p>
 <ol class="steps">
@@ -43,30 +46,10 @@
 <p><b>Check on something tiny.</b> Three squares in a row, with a token that moves to a neighbour. The degrees are 1, 2, 1, total 4. From an end the formula says <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>4</mn><mn>1</mn></mfrac><mo>=</mo><mn>4</mn></mrow></semantics></math></span>.</span> Directly: step to the middle, then home with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span> and otherwise to the far end and back to the middle. The number of such double steps is 2 on average, so 4 moves. It agrees.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is 64: “there are 64 squares, so each is visited once in 64 moves”. That would be right if all squares were equally busy, as they are for a rook, which has 14 moves from anywhere. A knight in a corner has only two doors, and the squares in the middle have eight. The corner is one of the loneliest places on the board. The other trap is to start writing equations: that works, but it takes a computer to find what one line of counting gives.</p><h3>The bigger picture</h3><p><b>Other homes and other pieces.</b> A square with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow></semantics></math></span> moves is seen again after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>336</mn><mi>d</mi></mfrac></mrow></semantics></math></span> moves: 112 for a square with three moves, 42 in the middle. For a king the total is 420 and the corner has 3 moves, so it needs 140. For a rook the answer is 64 from every square.</p>
 <p><b>The average hides a wide spread.</b> Half the trips from the corner are much shorter than 168, and a few go on for a thousand moves. Look at how slowly the running average settles.</p>
 <p><b>Where this idea earns money.</b> Search engines rank pages by the share of time a random surfer spends on them. In a model of market regimes the same share tells you how often the market is in a crisis, and one divided by it how long the wait between crises is: a state with a share of 2% returns on average after 50 periods. <a class="ref" href="../concepts/markov-chains.html">Markov chains and regimes</a> calls it the stationary distribution, and <a class="ref" href="../concepts/hidden-markov-models.html">Hidden Markov models</a> estimates it from prices.</p><p>In the manual: <a href="../concepts/markov-chains">Markov chains and regimes</a>, <a href="../concepts/hidden-markov-models">Hidden Markov models</a>, <a href="../concepts/law-of-large-numbers">The law of large numbers</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-4.js?v=9e74f63c"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('knight-comes-home')</script>
 <script>Q.shown()</script>

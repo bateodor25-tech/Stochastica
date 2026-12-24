@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When the hands meet, a quant puzzle | Stochastica</title>
-<meta name="description" content="A clock runs for a whole day. How often does one hand cover the other?">
+<meta name="description" content="A clock runs for a whole day. How often does one hand cover the other? At midnight the hour hand and the minute hand of a clock lie on top of each other.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/clock-hands">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="When the hands meet, a quant puzzle">
-<meta property="og:description" content="A clock runs for a whole day. How often does one hand cover the other?">
+<meta property="og:description" content="A clock runs for a whole day. How often does one hand cover the other? At midnight the hour hand and the minute hand of a clock lie on top of each other.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/clock-hands">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>When the hands meet</h1><p>At midnight the hour hand and the minute hand of a clock lie on top of each other. Watch the clock until just before the next midnight, 24 hours later.</p><p>How often do the two hands lie exactly on top of each other, the first midnight included?</p><h2>Hints</h2><ul><li>In one hour the minute hand makes a full turn and the hour hand one twelfth of a turn. How much does the minute hand gain?</li><li>The hands meet each time the minute hand has gained a full turn on the hour hand.</li><li>In 12 hours the minute hand makes 12 turns and the hour hand 1. How many turns has it gained?</li></ul><h2>Solution</h2><p>22</p><p>Do not chase the single meetings. Look at how fast one hand runs away from the other.</p>
 <ol class="steps">
@@ -39,30 +42,10 @@
 <p><b>Check with the picture.</b> Between midnight and 3 o’clock you find meetings at 0:00, near 1:05 and near 2:11. There is none between 11 and 12. At 10:55 the hands have just met, and the next meeting falls exactly on 12.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is 24, one meeting per hour. That would be right if the hour hand stood still. But it runs away from the minute hand, so each meeting takes a little more than an hour: 65.45 minutes instead of 60. Over 12 hours the small delays add up to one full hour, and one meeting is lost. The other typical answer is 23, from people who notice that there is no meeting between 11 and 12 but take it off only once.</p><h3>The bigger picture</h3><p><b>Relative speed.</b> Two things move and you care about their difference. Then sit down on one of them and let only the other one move. On the hour hand you see the minute hand come by 11 times in 12 hours. The same step gives other answers at once. The hands are exactly opposite 22 times a day, and they form a right angle 44 times, because each of the 22 gained turns contains two right angles.</p>
 <p><b>Two rhythms in data.</b> Two cycles with frequencies 12 and 1 meet with frequency 11, the difference. A daily and a nearly daily rhythm produce a slow third one in this way. If a pattern has a period of 5.25 days and you look every 5 days, you will see a slow wave of 105 days that nobody put there. <a class="ref" href="../concepts/complex-numbers-and-fourier.html">Complex numbers and Fourier</a> treats such cycles properly.</p>
 <p><b>Fence posts.</b> The other half of the puzzle is about the ends: is the first moment counted, is the last? The same doubt decides whether a year of daily prices gives 252 returns or 251. Write down the smallest case and count it with your fingers.</p><p>In the manual: <a href="../concepts/complex-numbers-and-fourier">Complex numbers and Fourier</a>, <a href="../concepts/sums-and-limits">Sums and limits</a>, <a href="../concepts/time-series">Time series and autocorrelation</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-3.js?v=b3bdbcd1"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('clock-hands')</script>
 <script>Q.shown()</script>

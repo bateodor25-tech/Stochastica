@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four socks in the dark, a quant puzzle | Stochastica</title>
-<meta name="description" content="Five pairs in a drawer, four socks in your hand. Do two of them match?">
+<meta name="description" content="Five pairs in a drawer, four socks in your hand. Do two of them match? A drawer holds five pairs of socks.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/socks">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Four socks in the dark, a quant puzzle">
-<meta property="og:description" content="Five pairs in a drawer, four socks in your hand. Do two of them match?">
+<meta property="og:description" content="Five pairs in a drawer, four socks in your hand. Do two of them match? A drawer holds five pairs of socks.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/socks">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Four socks in the dark</h1><p>A drawer holds five pairs of socks. Every pair has a different colour, and the ten socks lie loose. In the dark you take four socks at random.</p><p>What is the probability that at least two of them form a pair?</p><h2>Hints</h2><ul><li>“At least one pair” covers several cases. What is the opposite?</li><li>The opposite is that all four have different colours. Take the socks one at a time.</li><li>After the first sock, 9 are left and 8 of them do not match it.</li></ul><h2>Solution</h2><p>13/21</p><p>With four socks you may get one pair or two. The opposite is a single clean case: no pair at all, so four different colours. Find that and subtract from 1.</p>
 <ol class="steps">
@@ -41,30 +44,10 @@
 <p><b>Check the edges.</b> With two socks the chance is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>9</mn></mfrac></mrow></semantics></math></span>,</span> since the second must be the one partner among nine. With six socks a pair is certain, because there are only five colours. Four socks lie in between, as they should.</p><h3>Why the tempting answer is wrong</h3><p>A tempting start is to count successes directly: choose a pair in 5 ways, then any two of the other 8 socks in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>8</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>28</mn></mrow></semantics></math></span> ways, so <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>140</mn><mn>210</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span>.</span> This counts too much. A hand with two pairs appears twice, once for each pair that you may call “the pair”. There are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>5</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>10</mn></mrow></semantics></math></span> such hands, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>140</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>130</mn></mrow></semantics></math></span> gives the correct <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>130</mn><mn>210</mn></mfrac><mo>=</mo><mfrac><mn>13</mn><mn>21</mn></mfrac></mrow></semantics></math></span>.</span> Whenever a question says “at least one”, look at “none” first.</p><h3>The bigger picture</h3><p><b>The number of pairs on average.</b> Any two particular socks match with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>9</mn></mfrac></mrow></semantics></math></span>.</span> Four socks contain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>4</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>6</mn></mrow></semantics></math></span> couples, so you get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>6</mn><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span> of a pair on average. This is larger than the probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>13</mn><mn>21</mn></mfrac></mrow></semantics></math></span>,</span> because a hand with two pairs counts double in the average. It is the same <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span> that the wrong count above produced.</p>
 <p><b>The birthday problem again.</b> Colours play the role of days, and the question is whether two things fall into the same class. In <a class="ref" href="birthday.html">shared birthdays</a> the product has 23 factors, here it has four. The number of couples grows with the square of the number of things, so coincidences arrive earlier than people expect.</p>
 <p><b>In data work.</b> You try 20 signals on 10 years. Somewhere two signals will agree well in the same year. Before you call it a discovery, count how many couples were available to agree. <a class="ref" href="../concepts/backtest-overfitting.html">Backtest overfitting</a> takes this count seriously.</p><p>In the manual: <a href="../concepts/counting-and-probability">Counting and probability</a>, <a href="../concepts/conditional-probability">Conditional probability</a>, <a href="../concepts/backtest-overfitting">Backtest overfitting</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-3.js?v=b3bdbcd1"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('socks')</script>
 <script>Q.shown()</script>

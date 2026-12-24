@@ -15,13 +15,13 @@ const last=()=>{const id=Q.mem.get('last',null),all=Q.pages();return id&&all.inc
 const next=()=>last()||Q.advise().id;
 
 Q.welcome=function(){const m=document.getElementById('app');
-  const day=Math.floor(Date.now()/864e5),open=Q.puzzles.filter(p=>!Q.store.get().includes(p.id)),pz=open.length?open[day%open.length]:null;
+  const day=Math.floor(Date.now()/864e5),open=Q.list.puzzles.filter(p=>!Q.store.get().includes(p.id)),pz=open.length?open[day%open.length]:null;
   const draw=()=>{const id=next(),all=Q.pages(),k=all.filter(Q.read.has).length,w=id&&Q.where(id);document.getElementById('cards').innerHTML=`${id?`<a class="card" href="concepts/${id}.html${(s=>s&&s.id===id?'#'+s.h:'')(Q.stop())}"><small>${last()?'Continue':k?'Up next':'Start here'}, chapter ${w.n}</small><h2>${Q.meta(id).title}</h2><p>${last()||!k&&!Q.mem.get('test',null)?Q.meta(id).tease:Q.advise().why}</p><span class="prog"><i style="--p:${k/all.length*100}%"></i>${k} of ${all.length}</span></a>`:''}
     ${(i=>i&&Q.where(i)&&!Q.path.on()?`<a class="card" href="map.html#${i}"><small>Your goal</small><h2>${Q.meta(i).title}</h2><p>${(n=>n?`${n} chapter${n===1?'':'s'} to go. See the way on the map.`:'Reached. Choose the next one on the map.')(Q.wayTo(i).length)}</p></a>`:'')(Q.mem.get('goal',''))}
     ${Q.mem.get('goal','')&&!Q.path.on()?'':(w=>`<a class="card" href="paths/${w?w.id+'.html':'index.html'}"><small>${w?'Your path':'What brings you here?'}</small><h2>${w?w.name:'Choose a goal'}</h2><p>${w?`${Q.path.done(w)} of ${Q.path.ids(w).length} chapters understood.`:'Options, investing, interviews, machine learning: the chapters you need, in order.'}</p></a>`)(Q.path.on())}
     ${(n=>n?`<a class="card" href="study.html#again"><small>My study</small><h2>${n} to do again</h2><p>Exercises you wanted to come back to.</p></a>`:'')(Q.work.list().filter(x=>x.at<=Q.day.today()).length)}
     ${Q.mem.get('testrun',null)?'<a class="card" href="level-test.html"><small>Not finished yet</small><h2>Continue the level test</h2></a>':Q.mem.get('test',null)?'':'<a class="card" href="level-test.html"><small>Not sure where to start?</small><h2>Find your level</h2><p>A test that shows your gaps, what you can skip and the best first chapter.</p></a>'}
-    <a class="card" href="simulators/index.html"><small>Laboratory</small><h2>Decide, then see</h2><p>${Q.simList2.length} experiments: trade, build a portfolio, turn an idea around in 3D.</p></a>
+    <a class="card" href="simulators/index.html"><small>Laboratory</small><h2>Decide, then see</h2><p>${Q.list.sims.length} experiments: trade, build a portfolio, turn an idea around in 3D.</p></a>
     ${pz?`<a class="card" href="puzzles/${pz.id}.html"><small>Puzzle of the day</small><h2>${pz.title||'Think first'}</h2><p>${pz.tease||''}</p></a>`:''}`;};
   m.innerHTML=`<main class="wrap"><div class="sheet"><canvas id="sheet" role="img" aria-label="A turning surface. Drag sideways to rotate it."></canvas></div><div id="cards"></div></main>`;
   draw();Q.onsync=draw;Q.surface(document.getElementById('sheet'),{onpick(){},oy:.06,near:3.5});};

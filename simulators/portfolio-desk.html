@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The portfolio desk, a simulator | Stochastica</title>
-<meta name="description" content="You see five years of prices for six invented assets and must split 100,000 dollars between them. Then ten years pass. The hard part: how much of that history was luck?">
+<meta name="description" content="Five years of history, ten years to live with your choice. You decide, then a debrief shows what a careful player would have done.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/simulators/portfolio-desk">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The portfolio desk, a simulator">
-<meta property="og:description" content="You see five years of prices for six invented assets and must split 100,000 dollars between them. Then ten years pass. The hard part: how much of that history was luck?">
+<meta property="og:description" content="Five years of history, ten years to live with your choice. You decide, then a debrief shows what a careful player would have done.">
 <meta property="og:url" content="https://learnstochastica.com/simulators/portfolio-desk">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><h1>The portfolio desk</h1><p>You see five years of prices for six invented assets and must split 100,000 dollars between them. Then ten years pass. The hard part: how much of that history was luck?</p><h2>How to play</h2><ul><li>Drag the bars. They always add up to 100%, so when one grows the others make room. Press <b>hold</b> to keep a weight where it is.</li><li>Read the map: risk to the right, return upwards. The blue line shows the best mixes that the five years allow <b>on paper</b>. The thin blue bars show how much of the risk each asset brings.</li><li>Invest and live year by year. The weights drift with the prices. You may drag them back, for a fee of 0.5% of what you buy and sell.</li><li>After ten years, compare your result with four rules on the same prices, with a manager who knew the truth, and with a thousand other worlds.</li></ul><h2>How it works</h2>
 <h3>The problem on paper</h3>
@@ -61,29 +64,12 @@
 
 <h3>What is simplified</h3>
 <p>The assets, their averages and their risks are our own invention, drawn anew in every world. Returns are normal, independent from month to month, and the truth never changes. Real markets have fatter tails and a truth that moves, which makes five years of history worth even less. Selling short is free here. In reality you pay to borrow the asset. Taxes are left out.</p><p>In the manual: <a href="../concepts/efficient-frontier">The efficient frontier</a>, <a href="../concepts/covariance-estimation">Estimating a covariance matrix</a>, <a href="../concepts/risk-parity">Risk parity</a>, <a href="../concepts/black-litterman">Black-Litterman</a>, <a href="../concepts/ml-portfolios">From forecasts to portfolios</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/pages.js"></script>
-<script src="../assets/js/puzzles-count.js"></script>
-<script src="../assets/js/sims/0-kit.js"></script>
-<script src="../assets/js/sims/l-portfolio.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/pages.js?v=621c233a"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/sims/0-kit.js?v=b165bd66"></script>
+<script src="../assets/dist/sims/l-portfolio.js?v=21e6790f"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.sim('portfolio-desk')</script>
 <script>Q.shown()</script>

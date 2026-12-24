@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A hundred doors, a quant puzzle | Stochastica</title>
-<meta name="description" content="A corridor has 100 closed doors, numbered 1 to 100. Person 1 flips every door. Person 2 flips every second door: 2, 4, 6 and so on. Person 3 flips every third door, and so on until person 100. To flip means to open a closed door or close an open one. How many doors are open at the end?">
+<meta name="description" content="A hundred people walk past and flip handles. What is open at the end? A corridor has 100 closed doors, numbered 1 to 100. Person 1 flips every door.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/hundred-doors">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A hundred doors, a quant puzzle">
-<meta property="og:description" content="A corridor has 100 closed doors, numbered 1 to 100. Person 1 flips every door. Person 2 flips every second door: 2, 4, 6 and so on. Person 3 flips every third door, and so on until person 100. To flip means to open a closed door or close an open one. How many doors are open at the end?">
+<meta property="og:description" content="A hundred people walk past and flip handles. What is open at the end? A corridor has 100 closed doors, numbered 1 to 100. Person 1 flips every door.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/hundred-doors">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>A hundred doors</h1><p>A corridor has 100 closed doors, numbered 1 to 100. Person 1 flips every door. Person 2 flips every second door: 2, 4, 6 and so on. Person 3 flips every third door, and so on until person 100. To flip means to open a closed door or close an open one.</p><p>How many doors are open at the end?</p><h2>Hints</h2><ul><li>Stop following the people. Stand in front of one door and count who touches it.</li><li>Person <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> touches door <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span> exactly when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> divides <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span>.</span> An open door was touched an odd number of times.</li><li>Divisors come in pairs: 12 is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>12</mn></mrow></semantics></math></span>,</span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>6</mn></mrow></semantics></math></span> and <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>4</mn></mrow></semantics></math></span>.</span> When does a pair consist of the same number twice?</li></ul><h2>Solution</h2><p>10</p><p>Following 100 people is long. Following one door is short. So change the point of view.</p>
 <ol class="steps">
@@ -41,30 +44,10 @@
 <p><b>Check on the picture.</b> After 12 people the first 12 doors are settled, because person 13 starts at door 13. Set the slider to 12 and look at the top row and the start of the second: only 1, 4 and 9 are open.</p><h3>Why the tempting answer is wrong</h3><p>A common answer is 50: after so many flips each door should be open half the time. That treats a fixed rule as if it were a coin. Nothing here is random, and the number of flips is far from arbitrary: divisors pair up, so even counts dominate completely. Another answer is “the primes”. A prime has two divisors, 1 and itself, so it is opened once and closed once.</p><h3>The bigger picture</h3><p><b>Any length.</b> With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow></semantics></math></span> doors, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><msqrt><mi>N</mi></msqrt><mo stretchy="false">⌋</mo></mrow></semantics></math></span> stay open. With a million doors that is 1,000, one in a thousand.</p>
 <p><b>How many flips in total?</b> Person <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> makes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mfrac><mn>100</mn><mi>k</mi></mfrac><mo stretchy="false">⌋</mo></mrow></semantics></math></span> flips, and all people together make 482, so a door is touched <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.82</mn></mrow></semantics></math></span> times on average. You could also add up the divisors door by door and get the same 482. This is the trick of the solution once more: a table of people against doors can be added along the rows or along the columns.</p>
 <p><b>In practice</b> this change of view solves many problems that look long. Profit can be added up day by day or trade by trade, and the total agrees while the explanation differs. An average over many linked events becomes simple when you add over the events and not over the outcomes, as in <a class="ref" href="hats.html">ten hats in the dark</a>. And when a quantity can only flip between two states, ask for its parity before you simulate anything.</p><p>In the manual: <a href="../concepts/sums-and-limits">Sums and limits</a>, <a href="../concepts/counting-and-probability">Counting and probability</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-2.js?v=876b5ac6"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('hundred-doors')</script>
 <script>Q.shown()</script>

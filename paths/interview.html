@@ -4,52 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The quant interview: a path in 18 chapters | Stochastica</title>
-<meta name="description" content="You have an interview for a trading or quant role, and some weeks. Afterwards you can solve the usual questions on probability, games, statistics and options out loud, and give the reason for every answer.">
+<meta name="description" content="You have an interview for a trading or quant role, and some weeks. 18 chapters, in the right order.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/paths/interview">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The quant interview: a path in 18 chapters">
-<meta property="og:description" content="You have an interview for a trading or quant role, and some weeks. Afterwards you can solve the usual questions on probability, games, statistics and options out loud, and give the reason for every answer.">
+<meta property="og:description" content="You have an interview for a trading or quant role, and some weeks. 18 chapters, in the right order.">
 <meta property="og:url" content="https://learnstochastica.com/paths/interview">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","name":"The quant interview","description":"You have an interview for a trading or quant role, and some weeks. Afterwards you can solve the usual questions on probability, games, statistics and options out loud, and give the reason for every answer.","itemListElement":[{"@type":"ListItem","position":1,"name":"Counting and probability","url":"https://learnstochastica.com/concepts/counting-and-probability"},{"@type":"ListItem","position":2,"name":"Conditional probability","url":"https://learnstochastica.com/concepts/conditional-probability"},{"@type":"ListItem","position":3,"name":"Random variables and expectation","url":"https://learnstochastica.com/concepts/random-variables"},{"@type":"ListItem","position":4,"name":"Joint distributions and correlation","url":"https://learnstochastica.com/concepts/joint-and-correlation"},{"@type":"ListItem","position":5,"name":"The central limit theorem","url":"https://learnstochastica.com/concepts/central-limit-theorem"},{"@type":"ListItem","position":6,"name":"Bayesian updating","url":"https://learnstochastica.com/concepts/bayesian-updating"},{"@type":"ListItem","position":7,"name":"Markov chains and regimes","url":"https://learnstochastica.com/concepts/markov-chains"},{"@type":"ListItem","position":8,"name":"When to stop","url":"https://learnstochastica.com/concepts/optimal-stopping"},{"@type":"ListItem","position":9,"name":"From coin flips to Brownian motion","url":"https://learnstochastica.com/concepts/random-walk"},{"@type":"ListItem","position":10,"name":"Martingales and fair games","url":"https://learnstochastica.com/concepts/martingales"},{"@type":"ListItem","position":11,"name":"The Kelly criterion","url":"https://learnstochastica.com/concepts/kelly-criterion"},{"@type":"ListItem","position":12,"name":"Confidence intervals and tests","url":"https://learnstochastica.com/concepts/confidence-and-tests"},{"@type":"ListItem","position":13,"name":"Linear regression","url":"https://learnstochastica.com/concepts/linear-regression"},{"@type":"ListItem","position":14,"name":"Forwards and arbitrage","url":"https://learnstochastica.com/concepts/forwards-and-arbitrage"},{"@type":"ListItem","position":15,"name":"Option payoffs and strategies","url":"https://learnstochastica.com/concepts/option-payoffs"},{"@type":"ListItem","position":16,"name":"The binomial tree","url":"https://learnstochastica.com/concepts/binomial-tree"},{"@type":"ListItem","position":17,"name":"The Black‑Scholes formula","url":"https://learnstochastica.com/concepts/black-scholes"},{"@type":"ListItem","position":18,"name":"The Greeks","url":"https://learnstochastica.com/concepts/black-scholes-greeks"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paths","item":"https://learnstochastica.com/paths/"},{"@type":"ListItem","position":2,"name":"The quant interview","item":"https://learnstochastica.com/paths/interview"}]}]}</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><h1>The quant interview</h1><p>You have an interview for a trading or quant role, and some weeks. Afterwards you can solve the usual questions on probability, games, statistics and options out loud, and give the reason for every answer.</p><h2>Probability at speed</h2><ul><li>1. <a href="../concepts/counting-and-probability">Counting and probability</a>. Most first questions are counting in disguise.</li><li>2. <a href="../concepts/conditional-probability">Conditional probability</a>. The favourite trap: what does the new information change?</li><li>3. <a href="../concepts/random-variables">Random variables and expectation</a>. Expected value, the answer to half of all questions.</li><li>4. <a href="../concepts/joint-and-correlation">Joint distributions and correlation</a>. Sums of dependent things, and which correlations are possible.</li><li>5. <a href="../concepts/central-limit-theorem">The central limit theorem</a>. Quick estimates: how far is a hundred coin flips from fifty?</li></ul><h2>Games and decisions</h2><ul><li>6. <a href="../concepts/bayesian-updating">Bayesian updating</a>. Change your quote when somebody trades with you.</li><li>7. <a href="../concepts/markov-chains">Markov chains and regimes</a>. How long until? Write down one equation for each state.</li><li>8. <a href="../concepts/optimal-stopping">When to stop</a>. Roll again or stop: reason from the end.</li><li>9. <a href="../concepts/random-walk">From coin flips to Brownian motion</a>. Ruin, first visits and distance.</li><li>10. <a href="../concepts/martingales">Martingales and fair games</a>. The shortcut that solves many of these games in two lines.</li><li>11. <a href="../concepts/kelly-criterion">The Kelly criterion</a>. A good bet, and how much of your money to put on it.</li></ul><h2>Statistics</h2><ul><li>12. <a href="../concepts/confidence-and-tests">Confidence intervals and tests</a>. Is this strategy real? You will be asked.</li><li>13. <a href="../concepts/linear-regression">Linear regression</a>. What the slope means, and four ways it misleads.</li></ul><h2>Options</h2><ul><li>14. <a href="../concepts/forwards-and-arbitrage">Forwards and arbitrage</a>. Price by copying. Every options question starts here.</li><li>15. <a href="../concepts/option-payoffs">Option payoffs and strategies</a>. Draw the payoff, use parity.</li><li>16. <a href="../concepts/binomial-tree">The binomial tree</a>. The one-step tree, by heart.</li><li>17. <a href="../concepts/black-scholes">The Black‑Scholes formula</a>. The meaning of each part, more than the proof.</li><li>18. <a href="../concepts/black-scholes-greeks">The Greeks</a>. Signs and shapes: when is gamma largest?</li></ul><h2>Practise</h2><ul><li><a href="../puzzles/dice-reroll">Three rolls of a die</a></li><li><a href="../puzzles/one-more-roll">One more roll?</a></li><li><a href="../puzzles/secretary">The secretary problem</a></li><li><a href="../puzzles/say-red">Say “now” before a red card</a></li><li><a href="../puzzles/hundred-coins">Heads against tails</a></li><li><a href="../puzzles/customer-saw-one-die">The customer who saw one die</a></li><li><a href="../puzzles/correlation-bounds">How low can the third correlation go?</a></li><li><a href="../puzzles/straddle-in-your-head">A straddle in your head</a></li><li><a href="../simulators/make-a-market">Make me a market</a></li><li><a href="../simulators/mental-math">Mental maths</a></li><li><a href="../simulators/kelly-game">The 60% coin</a></li><li><a href="../simulators/arbitrage-hunt">Free money, maybe</a></li></ul></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.pathPage('interview',{"names":{"dice-reroll":"Three rolls of a die","one-more-roll":"One more roll?","secretary":"The secretary problem","say-red":"Say “now” before a red card","hundred-coins":"Heads against tails","customer-saw-one-die":"The customer who saw one die","correlation-bounds":"How low can the third correlation go?","straddle-in-your-head":"A straddle in your head","make-a-market":"Make me a market","mental-math":"Mental maths","kelly-game":"The 60% coin","arbitrage-hunt":"Free money, maybe"},"leans":["eigenvalues","ito-lemma","geometric-brownian-motion","change-of-measure","time-value"]})</script>
 <script>Q.shown()</script>

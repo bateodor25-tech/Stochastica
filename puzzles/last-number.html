@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The last hour on the clock, a quant puzzle | Stochastica</title>
-<meta name="description" content="A token stands on the 12 of a clock face. Every minute it moves one hour forward or one hour back, with equal chances. It stops when every number has been visited. What is the probability that 6 is the last number to be visited?">
+<meta name="description" content="A random hand visits every number. Which one comes last? A token stands on the 12 of a clock face.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/last-number">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The last hour on the clock, a quant puzzle">
-<meta property="og:description" content="A token stands on the 12 of a clock face. Every minute it moves one hour forward or one hour back, with equal chances. It stops when every number has been visited. What is the probability that 6 is the last number to be visited?">
+<meta property="og:description" content="A random hand visits every number. Which one comes last? A token stands on the 12 of a clock face.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/last-number">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>The last hour on the clock</h1><p>A token stands on the 12 of a clock face. Every minute it moves one hour forward or one hour back, with equal chances. It stops when every number has been visited.</p><p>What is the probability that 6 is the last number to be visited?</p><h2>Hints</h2><ul><li>Before the token can visit 6 it must first stand on a neighbour of 6. Start watching at that moment.</li><li>Say it reaches 5 first. For 6 to be the last number, what has to be visited before 6?</li><li>From 5, the token must reach 7 the long way round before it steps on 6. That is one step against ten.</li></ul><h2>Solution</h2><p>1/11</p><p>A walk that covers the clock can be very long. Almost all of it is irrelevant. Start the analysis at the one moment that matters.</p>
 <ol class="steps">
@@ -40,30 +43,10 @@
 <p><b>Check with a small clock.</b> With three numbers the token starts on one of them, and each of the other two is last with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span> by symmetry. The rule <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span> as well.</p><h3>Why the tempting answer is wrong</h3><p>It feels certain that 6 has the best chance, because it is furthest from the start, and that 1 has almost none, because the token is so likely to step on it in the first minute. Both observations about the beginning are right. They leave out what happens to a number that survives. If the token goes round the other side and gets as far as 2 without touching 1, then 1 is certain to be last. For 6 it is the reverse: it easily survives the beginning, and then it has two neighbours from which it can be hit. The two effects cancel exactly. The bars around the clock show it. After 10,000 walks they are all equally long.</p><h3>The bigger picture</h3><p><b>How long does it take?</b> When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> neighbouring numbers have been visited, the token stands at one end of the visited stretch. It leaves the stretch on one side or the other after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> steps on average (a fair walk starting 1 step from one exit and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow></semantics></math></span> from the other needs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mi>k</mi></mrow></semantics></math></span> steps). Adding up for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn></mrow></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mn>11</mn><mo>=</mo><mn>66</mn></mrow></semantics></math></span> minutes. The last number alone takes 11 of them.</p>
 <p><b>The tool is worth more than the puzzle.</b> Jump to the first moment at which the problem becomes simple. This is allowed because a random walk has no memory: what happens after that moment does not depend on how the token got there. The same step prices barrier options and default risk, where the first arrival at a level is all that counts.</p>
 <p><b>In markets</b> the clock is a price that wanders within a range. “It has not been at that level for months, so it will be a long time yet” sounds like insight. For a walk without memory, only the distance from the current price matters. <a class="ref" href="../concepts/random-walk.html">From coin flips to Brownian motion</a> and <a class="ref" href="../concepts/martingales.html">Martingales and fair games</a> give the general results.</p><p>In the manual: <a href="../concepts/random-walk">From coin flips to Brownian motion</a>, <a href="../concepts/martingales">Martingales and fair games</a>, <a href="../concepts/markov-chains">Markov chains and regimes</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-2.js?v=876b5ac6"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('last-number')</script>
 <script>Q.shown()</script>

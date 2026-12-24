@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last year’s champion, a quant puzzle | Stochastica</title>
-<meta name="description" content="The yearly result of a fund, compared with the average fund, is skill plus luck. Skill stays the same every year and differs between funds, with a standard deviation of 3 percentage points. Luck is new every year, with a standard deviation of 6 points. Both follow bell curves around zero.">
+<meta name="description" content="It beat the average by 10 points. What should you expect next year? The yearly result of a fund, compared with the average fund, is skill plus luck.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/last-years-champion">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Last year’s champion, a quant puzzle">
-<meta property="og:description" content="The yearly result of a fund, compared with the average fund, is skill plus luck. Skill stays the same every year and differs between funds, with a standard deviation of 3 percentage points. Luck is new every year, with a standard deviation of 6 points. Both follow bell curves around zero.">
+<meta property="og:description" content="It beat the average by 10 points. What should you expect next year? The yearly result of a fund, compared with the average fund, is skill plus luck.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/last-years-champion">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Last year’s champion</h1><p>The yearly result of a fund, compared with the average fund, is skill plus luck. Skill stays the same every year and differs between funds, with a standard deviation of 3 percentage points. Luck is new every year, with a standard deviation of 6 points. Both follow bell curves around zero.</p><p>A fund beat the average by 10 points last year. By how many points do you expect it to beat the average next year?</p><h2>Hints</h2><ul><li>The luck of last year will not come back. How much of the 10 points was probably skill?</li><li>Look at the variances. Skill has 9 and luck has 36. What share of the differences between funds comes from skill?</li><li>Skill explains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>9</mn><mn>45</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></semantics></math></span> of the differences.</li></ul><h2>Solution</h2><p>2</p><p>Next year’s luck is zero on average. So the best forecast is the part of the 10 points that was skill, and the task is to split the lead.</p>
 <ol class="steps">
@@ -40,30 +43,10 @@
 <p><b>Check the limits.</b> Without luck the slope is 1 and the lead would stay. Without skill it is 0 and last year says nothing. In the picture the funds with a lead near 10 are amber. Their second year scatters around a value far below 10.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is 10, or a little less. It treats the result as a property of the fund. But you did not pick this fund at random. You picked it because its result was high, and high results are where good luck collects. The luck is gone next year. Nobody has become worse, and nothing “pulls” the fund back: the first number was simply a poor measurement of skill.</p><h3>The bigger picture</h3><p><b>This is regression to the mean.</b> Francis Galton found it when he compared the heights of parents and children. It works in both directions: the worst funds of last year will on average be better next year. Whoever fires the worst manager and sees the next one do better has learned nothing yet.</p>
 <p><b>More years help.</b> If the lead of 10 points were an average over four years, the variance of luck would fall to <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>36</mn><mn>4</mn></mfrac><mo>=</mo><mn>9</mn></mrow></semantics></math></span>,</span> equal to skill. Then you would expect half of it, 5 points. Records should be shortened towards the average, and the shorter the record, the more. <a class="ref" href="../concepts/bayesian-updating.html">Bayesian updating</a> gives the general rule, and <a class="ref" href="../concepts/covariance-estimation.html">Estimating a covariance matrix</a> does it to a whole matrix under the name shrinkage.</p>
 <p><b>What remains is worth something.</b> The fund with the lead of 10 has more skill than average with a probability of 77%. Yet with a probability of 89% its next year will be worse than its last. Both statements are true, and advertisements mention neither.</p><p>In the manual: <a href="../concepts/bayesian-updating">Bayesian updating</a>, <a href="../concepts/linear-regression">Linear regression</a>, <a href="../concepts/covariance-estimation">Estimating a covariance matrix</a>, <a href="../concepts/joint-and-correlation">Joint distributions and correlation</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-4.js?v=9e74f63c"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('last-years-champion')</script>
 <script>Q.shown()</script>

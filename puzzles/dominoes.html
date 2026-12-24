@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A chessboard without two corners, a quant puzzle | Stochastica</title>
-<meta name="description" content="Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out. What is the largest number of dominoes that fit on this board?">
+<meta name="description" content="62 squares and dominoes that cover two each. So 31 of them? Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/dominoes">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A chessboard without two corners, a quant puzzle">
-<meta property="og:description" content="Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out. What is the largest number of dominoes that fit on this board?">
+<meta property="og:description" content="62 squares and dominoes that cover two each. So 31 of them? Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/dominoes">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>A chessboard without two corners</h1><p>Saw two diagonally opposite corner squares off an 8 by 8 chessboard. 62 squares are left. A domino covers exactly two neighbouring squares. Dominoes may lie in either direction, but they may not overlap or stick out.</p><p>What is the largest number of dominoes that fit on this board?</p><h2>Hints</h2><ul><li>31 dominoes would cover everything. Try it on a smaller board, 4 by 4 without two opposite corners.</li><li>Look at the colours of a chessboard. What colours does one domino cover?</li><li>What colour did the two corners have?</li></ul><h2>Solution</h2><p>30</p><ol class="steps">
 <li><p><b>Colour the board.</b> Use the usual black and white pattern. Neighbouring squares always have different colours. So every domino, wherever it lies, covers one black and one white square.</p></li>
@@ -40,30 +43,10 @@
 <p><b>Check with a small board.</b> A 4 by 4 board without two opposite corners has 14 squares: 8 of one colour and 6 of the other. So 6 dominoes fit and 7 do not. You can confirm this with a pencil in a minute.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>62</mn><mn>2</mn></mfrac><mo>=</mo><mn>31</mn></mrow></semantics></math></span>.</span> The division gives an upper limit: no more than 31 can fit, because each covers two squares. It is a mistake to read a limit as a promise. The area is only one condition. A second one, hidden until you colour the board, is stricter. People who try for a while often say “I always end up with two squares that do not touch, I was unlucky”. It is no bad luck: the two squares left over always have the same colour.</p><h3>The bigger picture</h3><p><b>The power of an invariant.</b> The number of black squares covered minus the number of white squares covered is zero after every domino. A quantity that no move can change is called an invariant. It answers “is it possible?” without trying a single case, and here the cases would be astronomically many.</p>
 <p><b>What if the corners had different colours?</b> Then no colour argument forbids 31, and in fact it always works. Whichever black and whichever white square you remove, the rest can be covered. Walk along a closed path through all 64 squares. Removing one square of each colour cuts it into two pieces of even length, and dominoes can be laid along them.</p>
 <p><b>Invariants in finance.</b> A portfolio that is always financed only by its own trades keeps a fixed relation between value and gains. In an arbitrage argument you find a combination whose value cannot change and conclude what it must be worth today, without a forecast. <a class="ref" href="../concepts/forwards-and-arbitrage.html">Forwards and arbitrage</a> is built on this, and <a class="ref" href="../concepts/martingales.html">Martingales and fair games</a> are the version for quantities that stay constant on average.</p><p>In the manual: <a href="../concepts/forwards-and-arbitrage">Forwards and arbitrage</a>, <a href="../concepts/martingales">Martingales and fair games</a>, <a href="../concepts/counting-and-probability">Counting and probability</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-3.js?v=b3bdbcd1"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('dominoes')</script>
 <script>Q.shown()</script>

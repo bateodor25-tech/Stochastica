@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Better at both, worse in total, a quant puzzle | Stochastica</title>
-<meta name="description" content="One trader wins more often on calm days and on stormy days. The total says the opposite.">
+<meta name="description" content="One trader wins more often on calm days and on stormy days. The total says the opposite. Two traders were measured over 100 days each.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/better-at-both">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Better at both, worse in total, a quant puzzle">
-<meta property="og:description" content="One trader wins more often on calm days and on stormy days. The total says the opposite.">
+<meta property="og:description" content="One trader wins more often on calm days and on stormy days. The total says the opposite. Two traders were measured over 100 days each.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/better-at-both">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Better at both, worse in total</h1><p>Two traders were measured over 100 days each. Anna traded 10 calm days and won on 9, and 90 stormy days and won on 45. Boris traded 90 calm days and won on 72, and 10 stormy days and won on 3.</p><p>Next year half of all days will be calm and both will trade every day. If their skill stays the same, by how many percentage points will Anna’s win rate be above that of Boris? (Use a minus sign if it will be below.)</p><h2>Hints</h2><ul><li>Work out four win rates: each trader in each kind of weather.</li><li>Anna: 90% on calm days and 50% on stormy days. Boris: 80% and 30%.</li><li>Next year both face the same mix, half and half. Average each pair.</li></ul><h2>Solution</h2><p>15</p><p>First look at the totals. Anna won on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>45</mn><mo>=</mo><mn>54</mn></mrow></semantics></math></span> days of 100, Boris on <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>75</mn></mrow></semantics></math></span>.</span> Boris seems 21 points better. Now separate the weather.</p>
 <ol class="steps">
@@ -41,30 +44,10 @@
 <p><b>Check on the picture.</b> Each trader is a straight line from the stormy win rate on the left to the calm win rate on the right. Anna’s line is above everywhere. The two records of last year are two points at different places on these lines.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>21</mn></mrow></semantics></math></span>,</span> the difference of the totals. The totals are correct numbers. They answer a different question: who won more often on the days that each happened to get? As a forecast they assume that Anna will again get nine stormy days out of ten and Boris one. Whenever two groups were measured under different conditions and the conditions matter for the result, a comparison of totals mixes the two effects and can even have the wrong sign. This is called Simpson’s paradox.</p><h3>The bigger picture</h3><p><b>Is separating always right?</b> No, and this is the deeper part. Here the weather was there first and the trader had no influence on it, so it must be held equal. Suppose instead that Anna’s own large orders <em>caused</em> the storms. Then the bad weather is part of her effect, and the total is the honest number. The table cannot tell you which story is true. You need to know what causes what.</p>
 <p><b>Where you meet it.</b> A new fund looks better than an old one because it has lived only through good years. A broker looks expensive because it receives the difficult orders. A model beats the benchmark in total and loses in every sector, because it held more of the sector that rose. <a class="ref" href="../concepts/performance-attribution.html">Performance attribution</a> takes a result apart into the mix and the skill, and it does exactly the calculation above.</p>
 <p><b>In a regression</b> the cure is to add the hidden variable. The sign of a coefficient can flip when a relevant variable enters. See <a class="ref" href="../concepts/linear-regression.html">Linear regression</a>.</p><p>In the manual: <a href="../concepts/conditional-probability">Conditional probability</a>, <a href="../concepts/performance-attribution">Performance attribution</a>, <a href="../concepts/linear-regression">Linear regression</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-3.js?v=b3bdbcd1"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('better-at-both')</script>
 <script>Q.shown()</script>

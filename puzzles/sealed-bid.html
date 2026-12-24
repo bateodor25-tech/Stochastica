@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One sealed bid, a quant puzzle | Stochastica</title>
-<meta name="description" content="Three people bid once for a painting, in sealed envelopes. The highest bid wins and pays what it says. The painting is worth 75 dollars to you.">
+<meta name="description" content="Bid high and win nothing worth having. Bid low and win nothing. Three people bid once for a painting, in sealed envelopes.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/sealed-bid">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="One sealed bid, a quant puzzle">
-<meta property="og:description" content="Three people bid once for a painting, in sealed envelopes. The highest bid wins and pays what it says. The painting is worth 75 dollars to you.">
+<meta property="og:description" content="Bid high and win nothing worth having. Bid low and win nothing. Three people bid once for a painting, in sealed envelopes.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/sealed-bid">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>One sealed bid</h1><p>Three people bid once for a painting, in sealed envelopes. The highest bid wins and pays what it says. The painting is worth 75 dollars to you. To each of your two rivals it is worth an amount between 0 and 100, all equally likely and independent, and you know that each of them bids two thirds of that amount.</p><p>What should you bid to make your average profit as large as possible?</p><h2>Hints</h2><ul><li>Your average profit is the chance of winning times what you gain if you win. Both depend on the bid.</li><li>A rival who values the painting at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow></semantics></math></span> bids <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>v</mi></mrow></semantics></math></span>.</span> You beat them when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow></semantics></math></span> is below <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn></mrow></semantics></math></span> times your bid.</li><li>You want the largest value of <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>75</mn><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></semantics></math></span>.</span></li></ul><h2>Solution</h2><p>50</p><p>A higher bid wins more often and earns less when it wins. On the chart the average profit is the <em>area</em> of the amber rectangle: its height is the chance to win, its width is what you keep. You are looking for the largest rectangle.</p>
 <ol class="steps">
@@ -41,30 +44,10 @@
 <p><b>Check the neighbours.</b> A bid of 40 earns <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>35</mn><mo>⋅</mo><mn>0.36</mn><mo>=</mo><mn>12.60</mn></mrow></semantics></math></span>,</span> and a bid of 60 earns <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>⋅</mo><mn>0.81</mn><mo>=</mo><mn>12.15</mn></mrow></semantics></math></span>.</span> Both are below <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14.06</mn></mrow></semantics></math></span>.</span></p><h3>Why the tempting answer is wrong</h3><p>The first tempting answer is 75, or just below it, “because that is what it is worth to me”. You would win often and gain nothing. Paying your full value is right in a different auction, in which the winner pays the <em>second</em> highest bid. The other is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37.5</mn></mrow></semantics></math></span>,</span> half the value. That is the best bid against <em>one</em> rival of this kind. With two rivals the chance to win falls faster when you bid less, so you have to give up less of your price.</p><h3>The bigger picture</h3><p><b>Where the two thirds come from.</b> Your best answer, 50, is two thirds of 75. The same steps for any value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow></semantics></math></span> give <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>v</mi></mrow></semantics></math></span>.</span> So if the others bid two thirds, you should too, and then nobody wants to change. Such a set of plans is called an equilibrium. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span> bidders the fraction is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mrow></semantics></math></span>:</span> one half for two bidders, 90% for ten. Competition moves the profit from the bidder to the seller.</p>
 <p><b>Does the seller prefer another auction?</b> With three uniform values the highest is 75 on average and the second highest 50. In this auction the seller receives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>⋅</mo><mn>75</mn><mo>=</mo><mn>50</mn></mrow></semantics></math></span> on average. If instead the winner paid the second highest bid, everyone would bid their true value and the seller would again receive 50. The rules look very different and the average revenue is the same. William Vickrey showed this in 1961.</p>
 <p><b>In markets.</b> A limit order is a sealed bid with a clock. A better price for you means a lower chance of being filled, and the best limit makes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mtext>gain if filled</mtext><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mtext>chance of a fill</mtext><mo stretchy="false">)</mo></mrow></semantics></math></span> as large as possible. <a class="ref" href="../concepts/market-making.html">Market making and inventory</a> uses exactly this product to set the quotes of a dealer.</p><p>In the manual: <a href="../concepts/optimization">Optimisation</a>, <a href="../concepts/market-making">Market making and inventory</a>, <a href="../concepts/order-book">The limit order book</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-2.js?v=876b5ac6"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('sealed-bid')</script>
 <script>Q.shown()</script>

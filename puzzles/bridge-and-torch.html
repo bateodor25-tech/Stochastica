@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four people, one torch, a quant puzzle | Stochastica</title>
-<meta name="description" content="Four people must cross a narrow bridge at night. They need 1, 2, 5 and 10 minutes. The bridge carries at most two at a time, and two who cross together walk at the pace of the slower one. There is one torch, and nobody may be on the bridge without it, so somebody has to bring it back each time.">
+<meta name="description" content="The fastest walker should bring everybody across. Or perhaps not. Four people must cross a narrow bridge at night. They need 1, 2, 5 and 10 minutes.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/bridge-and-torch">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Four people, one torch, a quant puzzle">
-<meta property="og:description" content="Four people must cross a narrow bridge at night. They need 1, 2, 5 and 10 minutes. The bridge carries at most two at a time, and two who cross together walk at the pace of the slower one. There is one torch, and nobody may be on the bridge without it, so somebody has to bring it back each time.">
+<meta property="og:description" content="The fastest walker should bring everybody across. Or perhaps not. Four people must cross a narrow bridge at night. They need 1, 2, 5 and 10 minutes.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/bridge-and-torch">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Four people, one torch</h1><p>Four people must cross a narrow bridge at night. They need 1, 2, 5 and 10 minutes. The bridge carries at most two at a time, and two who cross together walk at the pace of the slower one. There is one torch, and nobody may be on the bridge without it, so somebody has to bring it back each time.</p><p>What is the shortest time in which all four can reach the other side?</p><h2>Hints</h2><ul><li>If the 1-minute walker brings everybody across, it takes 19 minutes. You can do better.</li><li>The 5 and the 10 hurt most when they walk separately. What if they cross together?</li><li>If the 5 and the 10 go together, neither of them should have to bring the torch back. So who must already be waiting on the other side?</li></ul><h2>Solution</h2><p>17</p><ol class="steps">
 <li><p><b>The frame.</b> Each trip forward brings two people over and each trip back returns one. Four people therefore need three trips forward and two back.</p></li>
@@ -43,30 +46,10 @@
 <p><b>Check by listing.</b> A computer that tries every possible sequence of trips finds 17 as well. There are two plans with 17 minutes. In the other one the 2 goes back first and the 1 goes back second.</p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is 19. It follows from a rule that sounds unbeatable: every trip back should be made by the fastest person. The rule is best for each single trip and still loses for the whole. By paying 1 extra minute on one trip back, and 2 on an extra trip of the fast pair, you save the entire 5 of the third walker. A plan that is best at every step taken alone is called greedy, and greedy plans are only sometimes best in total.</p><h3>The bigger picture</h3><p><b>When does the clever plan win?</b> Call the times <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mi>d</mi></mrow></semantics></math></span>.</span> The obvious plan needs <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>+</mo><mi>d</mi></mrow></semantics></math></span>,</span> the clever one <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>3</mn><mi>b</mi><mo>+</mo><mi>d</mi></mrow></semantics></math></span>.</span> The clever plan is better when <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>b</mi><mo>&lt;</mo><mi>a</mi><mo>+</mo><mi>c</mi></mrow></semantics></math></span>.</span> Here <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>&lt;</mo><mn>6</mn></mrow></semantics></math></span>.</span> If the second walker needed 4 minutes instead of 2, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>&gt;</mo><mn>6</mn></mrow></semantics></math></span> and the escort plan would win. There is no plan that is best for all numbers.</p>
 <p><b>Overlap is money.</b> The time of a trip is the maximum of two numbers, so things that are slow should be slow together. In a data pipeline you run the two longest jobs side by side. In trading you send the two slowest orders at the same time, because the package is finished when the last leg is filled.</p>
 <p><b>Greedy against looking ahead.</b> <a class="ref" href="../concepts/optimal-execution.html">Optimal execution</a> has the same tension: selling at the best price available right now can spoil the prices you will need later. <a class="ref" href="../concepts/reinforcement-learning.html">Reinforcement learning</a> is the general theory of accepting a small cost now for a better position afterwards. Regression trees in <a class="ref" href="../concepts/decision-trees.html">Decision trees</a> go the other way. They are greedy on purpose, because the best tree is too expensive to find.</p><p>In the manual: <a href="../concepts/optimization">Optimisation</a>, <a href="../concepts/optimal-execution">Optimal execution</a>, <a href="../concepts/reinforcement-learning">Reinforcement learning</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-3.js?v=b3bdbcd1"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('bridge-and-torch')</script>
 <script>Q.shown()</script>

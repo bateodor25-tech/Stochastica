@@ -8,7 +8,8 @@ One film per chapter, about two and a half minutes, in English. It sits at the t
 
 ```
 video/<id>.mp4       the film: 1920x1080, 30 fps, about 6 MB
-video/<id>.jpg       the picture on the lesson page
+video/<id>.webp      the picture on the lesson page (python3 tools/posters.py makes it from the .jpg)
+video/<id>.jpg       the same picture for link previews, search engines and app version 7
 video/<id>.js        length and subtitles, read by the page
 video/<id>.vtt       the same subtitles, for YouTube
 video/films.json     the list of films, read by the phone app, so an installed app finds new films by itself

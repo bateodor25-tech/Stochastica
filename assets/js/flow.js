@@ -11,8 +11,10 @@ Q.short=u=>web?u.pathname.replace(/(index)?\.html$/,'')+u.search+u.hash:u.href;
 if(web){addEventListener('DOMContentLoaded',()=>new MO(l=>l.forEach(m=>m.addedNodes.forEach(tidy))).observe(document.body,{childList:true,subtree:true}));}
 /* what must be finished before a page is seen for the first time. The last line of every page calls Q.shown */
 const first=[()=>tidy(document)];Q.before=f=>first.push(f);Q.shown=()=>{first.forEach(f=>f());html.classList.add('here');};
-/* a page that the browser prepared in the background looks once more at what is stored, in case something changed in the meantime */
-if(document.prerendering){const all=()=>{try{return JSON.stringify(Object.entries(localStorage).filter(x=>x[0].startsWith('ql-')).sort());}catch(e){return'';}},was=all();document.addEventListener('prerenderingchange',()=>{if(all()!==was){if(Q.onsync)Q.onsync();else location.reload();}},{once:true});}
+/* "Skip to content" (tools/build.mjs writes it into every page) */
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.skip'))return;e.preventDefault();const t=document.querySelector('#app h1')||document.querySelector('#app main');if(t){t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView({block:'center',behavior:'instant'});}});
+/* one line at the bottom for what the reader must know wherever they are. Each message once a visit */
+const told=new Set();Q.tell=(key,html)=>{if(told.has(key)||!document.body)return;told.add(key);const o=document.querySelector('.notice');if(o)o.remove();const n=document.createElement('div');n.className='notice';n.setAttribute('role','alert');n.innerHTML=`<p>${html}</p><button type="button" class="link">Close</button>`;n.querySelector('button').onclick=()=>n.remove();document.body.append(n);};
 Q.calm=()=>!!window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* header: leaves while you read on, returns when you turn back */
 let y0=0;addEventListener('scroll',()=>{const y=scrollY,d=y-y0;if(Math.abs(d)<6)return;html.classList.toggle('down',d>0&&y>260);html.classList.toggle('off',y>8);y0=y;},{passive:true});
@@ -29,9 +31,10 @@ Q.glow=h=>{if(!h||!window.matchMedia||!matchMedia('(hover:hover)').matches)retur
 /* one dot for each chapter of a part: filled when understood, ringed when it is the one to read now */
 Q.dots=(ids,{up='',now='',links=true}={})=>`<span class="dots">${ids.map(id=>{const w=Q.where(id),t=`${w.n} ${Q.meta(id).title}`,c=`dot${Q.read.has(id)?' on':''}${id===now?' now':''}`;return links?`<a class="${c}" href="${up}concepts/${id}.html" aria-label="${t}" data-tip="${t.replace(/"/g,'&quot;')}"></a>`:`<i class="${c}"></i>`;}).join('')}</span>`;
 /* contents beside a long text: mark where you are */
-Q.spy=nav=>{if(!nav||!('IntersectionObserver'in window))return;const by={};nav.querySelectorAll('a').forEach(a=>by[a.getAttribute('href').slice(1)]=a);const on=new Set(),order=Object.keys(by),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target.id):on.delete(e.target.id));const k=order.filter(i=>on.has(i)).pop();if(k)order.forEach(i=>by[i].classList.toggle('here',i===k));},{rootMargin:'0px 0px -65% 0px'});
-  /* a heading counts from where it stands until the next one arrives */
-  order.forEach(i=>{const h=document.getElementById(i);if(h)io.observe(h);});};
+Q.spy=nav=>{if(!nav)return;const by=[...nav.querySelectorAll('a')].map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]).filter(x=>x[1]);let id=0;
+  /* the last heading that has passed the upper third of the window, in both directions; none before the first. At the very end of the page the last one in sight */
+  const set=()=>{id=0;const line=innerHeight*.35,end=innerHeight+scrollY>=document.documentElement.scrollHeight-2;let k=null;by.forEach(([a,h])=>{const t=h.getBoundingClientRect().top;if(t<(end?innerHeight:line))k=a;});by.forEach(([a])=>{const on=a===k;if(a.classList.contains('here')!==on){a.classList.toggle('here',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');}});},ask=()=>{if(!id)id=requestAnimationFrame(set);};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();};
 /* a formula that is a little too wide becomes a little smaller. What is still too wide can be pushed aside, and its edge fades to say so */
 if('ResizeObserver'in window&&'MutationObserver'in window){const edge=e=>e.classList.toggle('toowide',e.scrollWidth-e.clientWidth-e.scrollLeft>2),fit=e=>{const w=e.clientWidth;if(!w||e._w===w&&e._f)return;e._w=w;e.style.fontSize='';const r=w/e.scrollWidth;if(r<.995){const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(f*Math.max(.76,r*.985)).toFixed(2)+'px';}edge(e);},
   ro=new ResizeObserver(l=>l.forEach(x=>fit(x.target))),seen=n=>{if(n.nodeType!==1)return;const l=[...n.querySelectorAll('.eq,.prose table,.prose pre')];if(n.matches('.eq'))l.push(n);l.forEach(e=>{if(e._e)return;e._e=1;e.addEventListener('scroll',()=>edge(e),{passive:true});if(e.matches('.eq'))ro.observe(e);else new ResizeObserver(()=>edge(e)).observe(e);});};

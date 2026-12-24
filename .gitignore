@@ -3,3 +3,4 @@
 mobile-app/android/signing/
 _archive/
 mobile-app/www/
+node_modules/

@@ -14,12 +14,14 @@ const SUB=8,DT=1/252;
 Q.chance=(S,lv,s,days)=>{const t=Math.max(days,.01)*DT,v=s*Math.sqrt(t);return M.cdf(-(Math.log(lv/S)+v*v/2)/v);};
 /* from another page of the site the pictures are there at once. They only grow for somebody who arrives */
 const inside=()=>document.documentElement.classList.contains('in');
-Q.market=function(cv,hv,lab,say){const c=cv.getContext('2d'),g=M.gauss(29),N=44,DAY=1.5,u=Math.sqrt(DT/SUB);let W=0,H=0,s=+hv.value,k=0,live=0,mid=0,mx=-1,my=0,glow=0,acc=0,said='',grow=calm()||inside()?1:0;
+Q.market=function(cv,hv,lab,say){const c=cv.getContext('2d'),g=M.gauss(29),N=44,DAY=1.5,u=Math.sqrt(DT/SUB);let W=0,H=0,band=null,s=+hv.value,k=0,live=0,mid=0,mx=-1,my=0,glow=0,acc=0,said='',grow=calm()||inside()?1:0;
   const day=w=>{const a=[w];for(let i=0;i<SUB;i++)a.push(a[i]+g()*u);return a;},past=[];for(let i=0,w=0;i<150;i++){past.push(day(w));w=past[i][SUB];}
   const F=84,z=Array.from({length:N},()=>Float32Array.from({length:F+1},()=>g()*Math.sqrt(DT)));let head=0;
-  const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(d,0,0,d,0,0);};
+  const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(d,0,0,d,0,0);
+    /* on a narrow screen the picture stands between the headline and the controls, whatever their height */
+    const up=cv.getBoundingClientRect().top,h=cv.parentElement.querySelector('h1'),p=cv.parentElement.querySelector('.play');band=W<800&&h&&p?[h.getBoundingClientRect().bottom-up+30,p.getBoundingClientRect().top-up-14]:null;};
   const now=()=>{const a=past[past.length-1],q=k*SUB,i=Math.min(SUB-1,Math.floor(q));return a[i]+(a[i+1]-a[i])*(q-i);};mid=past[past.length-1][0];
-  const draw=()=>{const small=W<800,x0=small?0:W*.43,xt=x0+(W-x0)*(small?.4:.46),y0=H*(small?.55:.44),sy=H*(small?.21:.33),slot=Math.max(5,(W-xt)/54),span=.11+.86*s,w=now(),S=100*Math.exp(s*w),Y=l=>y0-(l-s*mid)/span*sy,yn=Y(s*w);
+  const draw=()=>{const small=W<800,x0=small?0:W*.43,xt=x0+(W-x0)*(small?.4:.46),y0=band?(band[0]+band[1])/2:H*.44,sy=band?Math.max(40,(band[1]-band[0])/2):H*.33,slot=Math.max(5,(W-xt)/54),span=.11+.86*s,w=now(),S=100*Math.exp(s*w),Y=l=>y0-(l-s*mid)/span*sy,yn=Y(s*w);
     c.clearRect(0,0,W,H);
     /* the past */
     const n=Math.min(past.length,Math.ceil((xt-x0)/slot)+2),bw=Math.max(2,slot*.58);
@@ -42,7 +44,7 @@ Q.market=function(cv,hv,lab,say){const c=cv.getContext('2d'),g=M.gauss(29),N=44,
         c.strokeStyle='rgba(245,184,61,.55)';c.lineWidth=1;c.beginPath();c.moveTo(Math.max(x0,0),my+.5);c.lineTo(W,my+.5);c.stroke();c.fillStyle='#f5b83d';c.beginPath();c.arc(mx,my,4.5,0,7);c.fill();
         c.font='500 16px Geist,system-ui';const tw=c.measureText(text).width,tx=Math.min(W-tw-18,Math.max(x0+8,mx-tw/2)),ty=Math.max(28,my-(small?34:20));c.fillStyle='rgba(0,0,0,.82)';c.fillRect(tx-9,ty-19,tw+18,28);c.fillStyle='#f2f2f2';c.textAlign='left';c.fillText(text,tx,ty);c.globalAlpha=1;}};
   draw.p=new Float32Array(F+2);
-  const show=()=>{lab.textContent=Math.round(hv.value*100)+'%';hv.style.setProperty('--p',((hv.value-hv.min)/(hv.max-hv.min)*100)+'%');};hv.oninput=()=>{show();if(calm()){s=+hv.value;draw();}};show();size();draw();addEventListener('resize',()=>{size();draw();});if(document.fonts)document.fonts.ready.then(draw);
+  const show=()=>{lab.textContent=Math.round(hv.value*100)+'%';hv.style.setProperty('--p',((hv.value-hv.min)/(hv.max-hv.min)*100)+'%');};hv.oninput=()=>{show();if(calm()){s=+hv.value;draw();}};show();size();draw();addEventListener('resize',()=>{size();draw();});if(document.fonts)document.fonts.ready.then(()=>{size();draw();});
   let want=0,off=0;const move=e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;want=mx>(W<800?0:W*.43)?1:0;clearTimeout(off);if(calm()){glow=want;draw();}},out=()=>{want=0;if(calm()){glow=0;draw();}};
   cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',e=>{move(e);if(e.pointerType==='touch')off=setTimeout(out,4000);});cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')out();else{clearTimeout(off);off=setTimeout(out,4000);}});
   if(calm())return;

@@ -28,7 +28,7 @@ Q.work={marks,back:v=>v[0]===2?null:v[1]+WAIT[v[0]],
 /* ---- notes. nt-<chapter>: {heading: {t: its words, n: note, q: 1 when it is not clear yet}} ---- */
 const MAXN=2000;
 Q.notes={max:MAXN,of:id=>Object.fromEntries(Object.entries(plainObj(Q.mem.get('nt-'+id,{}))).filter(([k,v])=>/^s-[a-z0-9-]{1,60}$/.test(k)&&v&&typeof v==='object'&&(v.n||v.q)).map(([k,v])=>[k,{t:String(v.t||''),n:String(v.n||'').slice(0,MAXN),q:v.q?1:0}])),
-  put(id,k,v){const o=Q.notes.of(id);if(v.n||v.q)o[k]=v;else delete o[k];Q.mem.set('nt-'+id,o);}};
+  /* false when the browser could not keep it */put(id,k,v){const o=Q.notes.of(id);if(v.n||v.q)o[k]=v;else delete o[k];return Q.mem.set('nt-'+id,o)!==false;}};
 /* where the reader stopped, if that chapter is still open */
 Q.stop=()=>{const s=Q.mem.get('stop',null);return s&&Q.where(s.id)&&!Q.read.has(s.id)&&/^(s-[a-z0-9-]{1,60}|ex)$/.test(s.h)?s:null;};
 
@@ -77,9 +77,9 @@ Q.studyOn=(id,m)=>{const pr=m.querySelector('.prose');if(!pr)return;const $=(s,r
   const w=Q.where(id),title=Q.meta(id).title;$$('h3[id^="s-"]').forEach(h=>{const k=h.id,t=h.dataset.t||h.textContent,b=document.createElement('button');b.type='button';b.className='nb';h.append(b);const p=document.createElement('div');p.className='note';h.after(p);let open=false,tm=0;
     const get=()=>Q.notes.of(id)[k]||{t,n:'',q:0},draw=()=>{const v=get(),any=v.n||v.q;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/></svg>${any?'Edit note':'Note'}`;b.setAttribute('aria-label',`${any?'Edit your note':'Write a note'}: ${t}`);b.classList.toggle('has',!!any);b.hidden=open;p.hidden=!open&&!any;
       p.innerHTML=open?`<textarea maxlength="${MAXN}" rows="3" aria-label="Your note on: ${esc(t)}" placeholder="In your own words">${esc(v.n)}</textarea><div class="help"><button type="button" class="link" data-q aria-pressed="${!!v.q}">Not clear yet</button><a class="link" data-ask href="../about.html#contact=${encodeURIComponent(`${w.n} ${title}: ${t}`)}"${v.q?'':' hidden'}>Ask us about it</a><button type="button" class="link main" data-x>Close</button></div>`:`${v.q?'<b>Not clear yet</b>':''}${v.n?`<p>${esc(v.n)}</p>`:''}`;};
-    const save=()=>{clearTimeout(tm);const a=$('textarea',p);if(a){const v=get(),n=a.value.trim();if(n!==v.n)Q.notes.put(id,k,{t,n,q:v.q});}};
+    const save=()=>{clearTimeout(tm);const a=$('textarea',p);if(a){const v=get(),n=a.value.trim();if(n!==v.n)return Q.notes.put(id,k,{t,n,q:v.q});}return true;},shut=()=>{/* a text that was not kept stays open, so that it can be copied */if(!save())return;open=false;draw();b.focus();};
     b.onclick=()=>{open=true;draw();$('textarea',p).focus({preventScroll:true});};p.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(save,700);});p.addEventListener('focusout',save);
-    p.addEventListener('keydown',e=>{if(e.key==='Escape'){save();open=false;draw();b.focus();}});p.addEventListener('click',e=>{if(e.target.closest('[data-x]')){save();open=false;draw();b.focus();}const q=e.target.closest('[data-q]');if(q){save();const v=get();v.q=v.q?0:1;Q.notes.put(id,k,{...v,t});q.setAttribute('aria-pressed',!!v.q);$('[data-ask]',p).hidden=!v.q;}});draw();});
+    p.addEventListener('keydown',e=>{if(e.key==='Escape')shut();});p.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return shut();const q=e.target.closest('[data-q]');if(q){save();const v=get();v.q=v.q?0:1;Q.notes.put(id,k,{...v,t});q.setAttribute('aria-pressed',!!v.q);$('[data-ask]',p).hidden=!v.q;}});draw();});
   /* the same from the contents at the side: a note on the section that is being read */
   const nav=m.querySelector('.theory .side');if(nav&&pr.querySelector('.nb')){const b=document.createElement('button');b.type='button';b.className='link sidenote';b.textContent='Write a note here';nav.append(b);b.onclick=()=>{const y=innerHeight*.45,l=$$('h3[id^="s-"]');let h=l[0];l.forEach(x=>{if(x.getBoundingClientRect().top<y)h=x;});h.scrollIntoView({block:'center',behavior:Q.calm()?'auto':'smooth'});const n=$('.nb',h);if(!n.hidden)n.click();};}
   /* where you stopped */

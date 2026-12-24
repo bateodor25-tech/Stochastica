@@ -30,11 +30,13 @@ const abs=(s,b)=>new URL(s,b).href,bare=u=>u.origin+u.pathname+u.search,have=new
 const get=url=>{const k=bare(url),o=store.get(k);if(o&&Date.now()-o.t<3e5)return o.p;
   const stop=window.AbortController?new AbortController():null,late=stop&&clock(()=>stop.abort(),1e4);/* ten seconds without an answer: the browser tries by itself */
   const p=fetch(k,{credentials:'same-origin',signal:stop?stop.signal:undefined}).then(async r=>{if(!r.ok||!/html/.test(r.headers.get('content-type')||''))fail(r.status);const d=new DOMParser().parseFromString(await r.text(),'text/html'),at=r.url||k,call=[...d.querySelectorAll('body script:not([src])')].map(s=>s.textContent.trim()).find(s=>/^Q\.(?!begin|shown)\w+\(/.test(s));if(!call||!d.getElementById('app'))fail('not a page of the site');
-    return{at,call,title:d.title,root:d.body.dataset.root||'',head:['meta[name=description]','link[rel=canonical]','meta[name=robots]'].map(s=>[s,d.querySelector(s)]),files:[...d.querySelectorAll('body script[src]')].map(s=>abs(s.getAttribute('src'),at))};});
+    return{at,call,title:d.title,root:d.body.dataset.root||'',css:[...d.querySelectorAll('link[rel=stylesheet]')].map(s=>abs(s.getAttribute('href'),at)),head:['meta[name=description]','link[rel=canonical]','meta[name=robots]'].map(s=>[s,d.querySelector(s)]),files:[...d.querySelectorAll('body script[src]')].map(s=>abs(s.getAttribute('src'),at))};});
   p.catch(()=>store.delete(k)).then(()=>clearTimeout(late));store.set(k,{t:Date.now(),p});return p;};
+/* the site was published again while this tab was open: a page made for other versions of the files gets a visit of its own, so that old and new code never meet */
+const path=f=>f.split('?')[0],fresh=p=>{const mine=new Map([...have,...[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href)].map(f=>[path(f),f]));if([...p.files,...p.css].some(f=>mine.has(path(f))&&mine.get(path(f))!==f))fail('a newer version of the site');return p;};
 const need=p=>p.files.filter(f=>!have.has(f)),early=new Set(),warm=url=>get(url).then(p=>need(p).forEach(f=>{if(early.has(f))return;early.add(f);const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=f;document.head.append(l);})).catch(()=>{});
 /* every file once, also when a second click asks for it while it is still on its way */
-const files=new Map(),load=p=>Promise.all(need(p).map(f=>{if(!files.has(f))files.set(f,new Promise((ok,no)=>{/* the first page knows the puzzles by name only */if(Q.stub&&/\/puzzles\//.test(f)){Q.puzzles=[];Q.stub=false;}const s=document.createElement('script');s.async=false;s.src=f;s.onload=()=>{have.add(f);ok();};s.onerror=()=>{files.delete(f);s.remove();no();};document.head.append(s);}));return files.get(f);}));
+const files=new Map(),load=p=>Promise.all(need(p).map(f=>{if(!files.has(f))files.set(f,new Promise((ok,no)=>{const s=document.createElement('script');s.async=false;s.src=f;s.onload=()=>{have.add(f);ok();};s.onerror=()=>{files.delete(f);s.remove();no();};document.head.append(s);}));return files.get(f);}));
 
 /* ---- the line at the top, and the curve when it takes longer ---- */
 const bar=document.createElement('div');bar.id='pass';bar.setAttribute('aria-hidden','true');const say=document.createElement('p');say.className='vh';say.setAttribute('role','status');
@@ -43,11 +45,11 @@ let slow=0;const start=()=>{bar.className='';void bar.offsetWidth;bar.className=
 /* ---- the change itself ---- */
 const spots=new Map();let turn=0,here=bare(location);
 async function go(url,{back=false}={}){const me=++turn;start();
-  try{const p=await get(url);await load(p);if(me!==turn)return;/* another link was clicked meanwhile */
+  try{const p=fresh(await get(url));await load(p);if(me!==turn)return;/* another link was clicked meanwhile */
     spots.set(here,scrollY);leave();if(!back)history.pushState(null,'',Q.short?Q.short(url):url.href);here=bare(location);
     document.title=p.title;p.head.forEach(([s,n])=>{const o=document.head.querySelector(s);if(o)o.remove();if(n)document.head.append(document.importNode(n,true));});document.body.dataset.root=p.root;html.classList.add('in');scrollTo({top:0,behavior:'instant'});page=true;(0,eval)(p.call);Q.shown();
     const y=back?spots.get(here):0,h=decodeURIComponent(url.hash.slice(1)),e=h&&document.getElementById(h);if(y)scrollTo({top:y,behavior:'instant'});else if(e&&scrollY<2)e.scrollIntoView({behavior:'instant'});dispatchEvent(new Event('scroll'));
-    stop();say.textContent=p.title.replace(/ \| Stochastica$/,'');if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
+    stop();/* the keyboard and a screen reader go on from the new page: from the place the address names, or from the title. Not when the page itself has already chosen a field */const f=document.activeElement;if(!f||f===document.body||!f.closest('#app')){const t=!y&&e||document.querySelector('#app h1');if(f&&f!==document.body)f.blur();if(t){if(!t.matches('a,button,input,select,textarea,[tabindex]'))t.tabIndex=-1;t.focus({preventScroll:true});say.textContent='';}else say.textContent=p.title.replace(/ \| Stochastica$/,'');}
   }catch(e){if(me!==turn)return;if(e instanceof Error&&e.message&&!/^\d+$/.test(e.message))console.warn('Ordinary visit instead:',e.message);if(back||bare(location)===bare(url))location.reload();else location.href=url.href;}}
 
 const link=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download')||a.origin!==location.origin||/\.(?!html$)\w+$|\/app\//.test(a.pathname)||a.pathname===location.pathname&&a.search===location.search)return null;return new URL(a.href);};

@@ -25,6 +25,7 @@ for id in sys.argv[1:]:
     open(f'{out}/{id}.js','w').write(f"Q.cue('{id}',{T:.1f},"+json.dumps(cues,ensure_ascii=False,separators=(',',':'))+');\n')
     i,f=json.load(open(f'{here}/films/{id}.json'))['poster'];l=J['lines'][i];p=l['start']+(l['end']-l['start'])*f
     run('ffmpeg','-v','error','-y','-ss',f'{p:.2f}','-i',f'{out}/{id}.mp4','-frames:v','1','-vf','scale=640:-1','-q:v','4',f'{out}/{id}.jpg')
+    run('python3',f'{here}/../posters.py',id)
     dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{out}/{id}.mp4'],capture_output=True,text=True).stdout)
     # an almost empty screen for more than a second and a half means a scene starts too late
     e=subprocess.run(['ffmpeg','-hide_banner','-i',f'{out}/{id}.mp4','-an','-vf','scale=480:-1,blackdetect=d=1.5:pix_th=0.12:pic_th=0.9995','-f','null','-'],capture_output=True,text=True).stderr

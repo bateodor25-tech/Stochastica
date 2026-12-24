@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three cards in a hat, a quant puzzle | Stochastica</title>
-<meta name="description" content="A hat holds three cards. One is white on both sides, one is black on both sides, and one is white on one side and black on the other. You draw a card with your eyes closed and lay it on the table. The side facing up is white. What is the probability that the other side is white too?">
+<meta name="description" content="You see one white side. What is on the back? A hat holds three cards. A quant puzzle with an experiment, hints and a full solution.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/three-cards">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Three cards in a hat, a quant puzzle">
-<meta property="og:description" content="A hat holds three cards. One is white on both sides, one is black on both sides, and one is white on one side and black on the other. You draw a card with your eyes closed and lay it on the table. The side facing up is white. What is the probability that the other side is white too?">
+<meta property="og:description" content="You see one white side. What is on the back? A hat holds three cards. A quant puzzle with an experiment, hints and a full solution.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/three-cards">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Three cards in a hat</h1><p>A hat holds three cards. One is white on both sides, one is black on both sides, and one is white on one side and black on the other. You draw a card with your eyes closed and lay it on the table. The side facing up is white.</p><p>What is the probability that the other side is white too?</p><h2>Hints</h2><ul><li>You did not only draw a card. You also drew which side lies up.</li><li>Number the sides. There are six, and before you look each is equally likely to face up.</li><li>Three sides are white. For how many of these three is the back white?</li></ul><h2>Solution</h2><p>2/3</p><p>The black card is out. Two cards are left, and it is tempting to call it a coin toss. The way to see the truth is to count sides, because a side is what you saw.</p>
 <ol class="steps">
@@ -40,30 +43,10 @@
 <p><b>A third way, without looking.</b> Two of the three cards have the same colour on both sides. If you always say “the back is like the front”, you are right for exactly these two cards, so in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span> of all draws. By symmetry this holds for a white front just as for a black one.</p>
 <p><b>Check the slider.</b> With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow></semantics></math></span> white cards and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow></semantics></math></span> mixed ones, the white sides number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi><mo>+</mo><mi>m</mi></mrow></semantics></math></span> and the answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>w</mi></mrow><mrow><mn>2</mn><mi>w</mi><mo>+</mo><mi>m</mi></mrow></mfrac></mrow></semantics></math></span>.</span> The black card never matters.</p><h3>Why the tempting answer is wrong</h3><p>Almost everybody says <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>:</span> “it is the white card or the mixed card, and both were equally likely”. They <em>were</em> equally likely. Then you saw something that one of them shows twice as often as the other. The mixed card had a chance to show black and did not take it, and this silence counts against it. Striking out impossible cases is only half of the work. The cases that stay must be weighed again by how well each predicted what you saw.</p><h3>The bigger picture</h3><p><b>An old puzzle.</b> Joseph Bertrand published it in 1889 with three boxes that hold two gold coins, two silver coins, and one of each. It has the same skeleton as <a class="ref" href="monty-hall.html">Monty Hall</a>: there the host sometimes has a choice of doors and sometimes has none, and here a card sometimes has a choice of colours and sometimes has none.</p>
 <p><b>With traders.</b> One trader makes money every month, one never does, and one does so in half of the months. You look at one month of an unknown trader and it was a gain. By the same weights it is the first trader with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></semantics></math></span> and the third with <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></semantics></math></span>.</span> A gain next month has the chance <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>⋅</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac></mrow></semantics></math></span>.</span> One good month already moves you from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span> to <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>5</mn><mn>6</mn></mfrac></mrow></semantics></math></span>,</span> because in this story traders differ enormously. When they hardly differ, one good month means almost nothing. The strength of the evidence depends on how different the candidates are. <a class="ref" href="../concepts/bayesian-updating.html">Bayesian updating</a> makes this precise.</p><p>In the manual: <a href="../concepts/conditional-probability">Conditional probability</a>, <a href="../concepts/bayesian-updating">Bayesian updating</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-3.js?v=b3bdbcd1"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('three-cards')</script>
 <script>Q.shown()</script>

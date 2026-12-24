@@ -6,6 +6,20 @@ Live: https://learnstochastica.com/ (domain bought at Namecheap on 23 December, 
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## Lighter pages, keyboard, phone (24 December, second part of the audit)
+The version before is the branch `inainte-de-pasul-2`. Site only, the app is still version 7.
+- **The pages load `assets/dist`, not `assets/js`.** The build joins and shrinks the sources (`tools/pack.mjs`) and writes a mark of the content into every address (`?v=…`). So nothing changes on the page until `node tools/build.mjs` has run, and `assets/dist` is committed. A new file of the engine goes into the list in `build.mjs`. A file that is fetched later goes through `Q.js('dist/…')`, which knows its mark.
+- **An open tab and a new version:** router.js compares the marks. If the next page asks for another version of a file that is already loaded, it is an ordinary visit.
+- **Lists are light:** titles and lines come from `dist/lists.js` (`Q.list`), formulas from `dist/formulas.js`, sources from `dist/library.js`. The small pictures are recorded once in the build (`tools/pics.mjs`) and replayed by `pics.js`, fetched a group at a time. `Q.puzzles` and `Q.sims` hold only what the page itself needs. Compressed: formulas 1024 KB before, 329 after; puzzles 463 and 191; manual 529 and 189, with 8 requests instead of 48.
+- **KaTeX** is loaded only where a page has formulas. `tex()` writes an error to the console when it is missing.
+- **Keyboard:** after a change of page the focus is on the title or on the place the address names. "Skip to content" is the first stop on every page. While the menu of the phone is open, everything behind it is `inert`.
+- **`Q.tell(key, html)`** (flow.js): one line at the bottom for what the reader must know wherever they are. Used when the browser has no room left and when the notebook is larger than the account can hold. `Q.mem.set` answers false when nothing was kept, and the note then stays open.
+- **Contact form:** an unfinished message waits in this browser (`draft`, never synced).
+- **Search engines:** real icons in the root, descriptions of at most 155 characters made of whole sentences (`brief` in build.mjs stops the build above that), plain text for about, privacy, get-app and level-test. `/concepts/` leads to the manual.
+- **3D on a phone:** the main button brings the figure back into sight (`R.show` in stage.js).
+- **First page on a phone:** the floating button waits until nothing lies under it (`over`, `settle` in home.js).
+- **Number rows** (`.nums`, `.stats`): three in a row on a narrow screen, two when there are four. A new row with another count: look at it at 390 and 768 px.
+
 ## Repairs after an audit (24 December)
 The version before is the branch `inainte-de-reparatii`. Site only: the app is still version 7. **It needs version 8**, because version 7 has the first mistake of this list in it.
 - A chapter lost its chart and controls on a second visit when the reader had stopped in the middle (study.js looked for a line that no longer exists).
@@ -19,7 +33,7 @@ The version before is the branch `inainte-de-reparatii`. Site only: the app is s
 
 ## One document for the whole site, and the launch on the first page (24 December, after midnight)
 - **He still saw a dark moment between pages**, although films of it here showed none: with ordinary visits the browser decides what stands on the screen in between. So the site now does what large sites do: `assets/js/router.js` fetches the next page while the old one stays, and puts its content in place in one step. The line at the top (`#pass`) runs from the click to the change, the curve joins it after 0.7 s. A direct visit, a reload, the app, a folder and search engines do not use it, and any failure ends in an ordinary visit.
-- **What this asks of new code:** a page may listen to window and document, use timers and observers freely after `Q.begin()`; router.js takes them back when the page leaves. Code at the top of a file runs once and stays. A file must not count on being loaded again, nor on being the only one: `Q.sims` and `Q.puzzles` may already hold more (use `Q.simIds` for the order; `Q.stub` marks the list of names on the first page). A timer that must survive a change keeps the browser's own `setTimeout`, as cloud.js does. No element may have the id `pass`.
+- **What this asks of new code:** a page may listen to window and document, use timers and observers freely after `Q.begin()`; router.js takes them back when the page leaves. Code at the top of a file runs once and stays. A file must not count on being loaded again, nor on being the only one: `Q.sims` and `Q.puzzles` may already hold more (use `Q.simIds` for the order). A timer that must survive a change keeps the browser's own `setTimeout`, as cloud.js does. No element may have the id `pass`.
 - **How it was checked:** 75 pages reached by clicking and opened directly show the same words, title and pictures, without errors; back, forward, reload and scroll places work; no dark frame in films of the change, with a fast and a slow server.
 - The prepared pages of the browser (speculation rules) are gone; router.js fetches when the pointer rests on a link.
 - **First page, flat experiment:** `launch` in home.js. 100, 250 or 500 futures walk through the year and fall into the bars, then the exact curve is drawn. No slider: he wanted small buttons and a new launch at each click.
@@ -28,7 +42,7 @@ The version before is the branch `inainte-de-reparatii`. Site only: the app is s
 
 ## Smooth pages, short addresses, app version 7 (late night of 23 December)
 - **Between two pages** the old page stays whole and the new one fades in over it (`::view-transition-*` in noir.css, "flow"). Before, both were half faded at the same moment and the black ground showed. Everything that must be right before a page is first seen registers with `Q.before(f)` (flow.js); the last line of every page calls `Q.shown()`. Class `in` on `<html>` means "came from another page of the site": no arrival effects for what is in view, the pictures do not grow, `#boot` is off.
-- **Pages are prepared in advance** (speculation rules, `prerender`, when the pointer rests on a link). A page must therefore not write to `Q.mem` or start anything timed just because it is loaded. What changed in the meantime is picked up through `Q.onsync`.
+- Pages prepared in advance by the browser (speculation rules, `prerender`) were used for one night and are gone: router.js fetches the next page itself. What changed in another tab or on another device is picked up through `Q.onsync`.
 - **Addresses** have no `.html`: `Q.tidy` (flow.js) shortens links on learnstochastica.com only, a line in the head shortens an old address, `build.mjs` writes short canonical links and sitemap. The source keeps full names, because the folder and the app need them. For a local test use a server that answers `/manual` with `manual.html`. The links in account emails still go to `/account.html` (`back()` in cloud.js), because that address is on the allow list of Supabase.
 - **Groups of links** are never a sentence with commas: `Q.also([[name,[links]]],down)` in site.js. Small facts of a tile stand on their own line (`.tm`).
 - **Pictures of the laboratory** (`thumb(g)` in each file of `sims/`) were drawn again from the models themselves; `Q.kit.land` draws a lit surface.

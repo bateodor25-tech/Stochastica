@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Did it ever touch the line?, a quant puzzle | Stochastica</title>
-<meta name="description" content="A price moves up or down by 1 dollar every day, with equal chances. You receive a prize if the price stands 4 dollars above its start on at least one of the next 10 days, wherever it goes afterwards. What is the probability that you get the prize?">
+<meta name="description" content="The price ended below the line. Was it ever above? A price moves up or down by 1 dollar every day, with equal chances.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/touching-the-line">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Did it ever touch the line?, a quant puzzle">
-<meta property="og:description" content="A price moves up or down by 1 dollar every day, with equal chances. You receive a prize if the price stands 4 dollars above its start on at least one of the next 10 days, wherever it goes afterwards. What is the probability that you get the prize?">
+<meta property="og:description" content="The price ended below the line. Was it ever above? A price moves up or down by 1 dollar every day, with equal chances.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/touching-the-line">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>Did it ever touch the line?</h1><p>A price moves up or down by 1 dollar every day, with equal chances. You receive a prize if the price stands 4 dollars above its start on at least one of the next 10 days, wherever it goes afterwards.</p><p>What is the probability that you get the prize?</p><h2>Hints</h2><ul><li>Paths that end at 4 or above have touched the line for sure. The difficult ones touched it and came back.</li><li>Take a path that touched the line and ended below it. From the first touch on, swap every up with every down. Where does it end now?</li><li>For every path that touched and ended below 4 there is exactly one that ended above 4. So the answer is <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mn>10</mn></msub><mo>≥</mo><mn>4</mn><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mn>10</mn></msub><mo>&gt;</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></semantics></math></span>.</span></li></ul><h2>Solution</h2><p>29/128</p><p>It is easy to say where a walk ends and hard to say where it has been. A mirror turns the hard question into the easy one.</p>
 <ol class="steps">
@@ -41,30 +44,10 @@
 <p><b>Check a small case.</b> A line at 1 and two days: the paths are UU, UD, DU, DD. Two of them stand on 1 after the first day, and DU ends at 0 without reaching it. So <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>.</span> The formula: the end is never exactly 1, and above 1 there is one path, so <span class="nw w"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>.</span></p><h3>Why the tempting answer is wrong</h3><p>The tempting answer is <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17.2</mn><mi mathvariant="normal">%</mi></mrow></semantics></math></span>,</span> the probability of <em>ending</em> at 4 or higher. It leaves out 56 paths that had the prize and walked away from it. These are as many as the paths that end above the line, so the mistake is large. A question with the words “ever”, “at some time” or “the worst moment” is about the whole path, and the last day cannot answer it.</p><h3>The bigger picture</h3><p><b>The rule of two.</b> For small steps and many days the paths that end exactly on the line hardly matter, and the chance of touching a level is about twice the chance of ending beyond it. Traders know this in the following form: an option that pays when a level is touched costs roughly twice as much as one that pays when the price ends beyond that level. <a class="ref" href="../concepts/exotic-options.html">Exotic options</a> prices both.</p>
 <p><b>Turn it round for risk.</b> If there is a 5% chance of being down by a certain amount at the end of the year, there is roughly a 10% chance of being down by that amount at some moment during the year. Whoever has to explain losses along the way, or meet a margin call, lives with the second number.</p>
 <p><b>Where the mirror fails.</b> The argument needs ups and downs that are equally likely. With a drift the reflected path has a different probability and needs a correction factor, which <a class="ref" href="../concepts/change-of-measure.html">Changing the probabilities</a> supplies. In real prices jumps can leap over the line, and then even the first step of the argument breaks.</p><p>In the manual: <a href="../concepts/random-walk">From coin flips to Brownian motion</a>, <a href="../concepts/exotic-options">Exotic options</a>, <a href="../concepts/change-of-measure">Changing the probabilities</a>, <a href="../concepts/value-at-risk">Value at Risk and expected shortfall</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-4.js?v=9e74f63c"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('touching-the-line')</script>
 <script>Q.shown()</script>

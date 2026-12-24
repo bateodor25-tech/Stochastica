@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The bus is always late, a quant puzzle | Stochastica</title>
-<meta name="description" content="The gaps between buses are 5 or 15 minutes, equally often and in random order. So a bus comes every 10 minutes on average. You walk to the stop at a random moment, without looking at a timetable. How long do you wait on average?">
+<meta name="description" content="A bus every ten minutes on average. Your wait is longer than five. The gaps between buses are 5 or 15 minutes, equally often and in random order.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://learnstochastica.com/puzzles/late-bus">
 <meta property="og:site_name" content="Stochastica">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The bus is always late, a quant puzzle">
-<meta property="og:description" content="The gaps between buses are 5 or 15 minutes, equally often and in random order. So a bus comes every 10 minutes on average. You walk to the stop at a random moment, without looking at a timetable. How long do you wait on average?">
+<meta property="og:description" content="A bus every ten minutes on average. Your wait is longer than five. The gaps between buses are 5 or 15 minutes, equally often and in random order.">
 <meta property="og:url" content="https://learnstochastica.com/puzzles/late-bus">
 <meta property="og:image" content="https://learnstochastica.com/assets/cover/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M3 24C10 24 11 7 16 7s6 17 13 17' fill='none' stroke='%23f5b83d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html{background:#060607}</style>
 <script>/* the address without .html. Coming from another page of the site: that page stays until this one is ready */(function(l,h){if('https://learnstochastica.com/'.indexOf('//'+l.hostname+'/')>0&&/\.html$/.test(l.pathname)&&l.pathname.indexOf('/app/'))history.replaceState(null,'',l.pathname.replace(/(index)?\.html$/,'')+l.search+l.hash);if(document.referrer.indexOf(l.origin+'/')===0){h.classList.add('in');document.write('<link rel="expect" href="#ready" blocking="render">')}})(location,document.documentElement)</script>
 <link rel="preload" href="../assets/vendor/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/vendor/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/vendor.css">
-<link rel="stylesheet" href="../assets/css/noir.css">
+<link rel="stylesheet" href="../assets/dist/site.css?v=c702bcbd">
 <script>/* from a folder: the fonts inside one file */if(location.protocol==='file:')document.write('<link rel="stylesheet" href="../assets/vendor/embedded.css">')</script>
 <!--text--><script>document.documentElement.classList.add('js')</script><!--/text-->
 </head>
 <body data-root="../">
+<a class="skip" href="#app">Skip to content</a>
 <div id="boot" aria-hidden="true"><i></i><svg viewBox="0 0 120 60"><path pathLength="1" d="M4 54C34 54 40 6 60 6s26 48 56 48"/></svg></div>
 <div id="app"><!--text--><div class="still"><nav><a href="../">Stochastica</a> <a href="../manual">Manual</a> <a href="../paths/">Paths</a> <a href="../map">Knowledge map</a> <a href="../simulators/">Laboratory</a> <a href="../puzzles/">Puzzles</a> <a href="../exams/">Exams</a> <a href="../formulas">Formulas</a> <a href="../level-test">Level test</a> <a href="../library">Library</a></nav><main><p><a href="./">Puzzles</a></p><h1>The bus is always late</h1><p>The gaps between buses are 5 or 15 minutes, equally often and in random order. So a bus comes every 10 minutes on average. You walk to the stop at a random moment, without looking at a timetable.</p><p>How long do you wait on average?</p><h2>Hints</h2><ul><li>Half of the gaps are long. Is half of the <em>time</em> spent in long gaps?</li><li>In 20 minutes with one gap of each kind, 15 minutes belong to the long gap.</li><li>You land in a long gap with probability <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></semantics></math></span>.</span> Inside a gap you are at a random place.</li></ul><h2>Solution</h2><p>6.25</p><ol class="steps">
 <li><p><b>In which gap do you arrive?</b> Short and long gaps are equally common, but long gaps fill more of the day. Of every 20 minutes, on average 5 belong to a short gap and 15 to a long one. You arrive at a random moment, so a moment counts in proportion to time: <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>long</mtext><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>15</mn><mn>20</mn></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo separator="true">,</mo><mspace width="1em"/><mi>P</mi><mo stretchy="false">(</mo><mtext>short</mtext><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow></semantics></math></span></div></p></li>
@@ -40,30 +43,10 @@
 <p>Irregularity alone makes you wait, with the average gap unchanged. If the buses come completely at random (exponential gaps, <span class="nw"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>m</mi></mrow></semantics></math></span>),</span> you wait a full 10 minutes, no matter how long ago the last bus left.</p>
 <p><b>The same bias elsewhere.</b> Ask students how large their class is and the average answer is above the true average class, because large classes contain more students to ask. The average investor sits in a fund far larger than the average fund. Sampling people and sampling things give different averages.</p>
 <p><b>In markets.</b> Trades arrive in bursts with quiet stretches between them. If your order goes in at a random moment, it probably lands in a quiet stretch, so the wait for the next trade is longer than the average time between trades suggests. A backtest that assumes a fill after “half the average gap” is too optimistic. The <a class="ref" href="../concepts/order-book.html">The limit order book</a> page shows where orders wait, and <a class="ref" href="../concepts/volatility-clustering.html">Volatility clustering and GARCH</a> shows why activity comes in bursts.</p><p>In the manual: <a href="../concepts/random-variables">Random variables and expectation</a>, <a href="../concepts/distributions">The distributions you will meet</a>, <a href="../concepts/order-book">The limit order book</a></p></main></div><!--/text--></div>
-<script src="../assets/vendor/katex.min.js"></script>
-<script src="../assets/js/math.js"></script>
-<script src="../assets/js/markowitz-math.js"></script>
-<script src="../assets/js/plot.js"></script>
-<script src="../assets/js/lab.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/cloud.js"></script>
-<script src="../assets/js/bridges.js"></script>
-<script src="../assets/js/manual.js"></script>
-<script src="../assets/js/library.js"></script>
-<script src="../assets/js/glossary.js"></script>
-<script src="../assets/js/paths.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/guide.js"></script>
-<script src="../assets/js/study.js"></script>
-<script src="../assets/js/flow.js"></script>
-<script src="../assets/js/widgets.js"></script>
-<script src="../assets/js/router.js"></script>
-<script src="../assets/js/index.js"></script>
-<script src="../assets/js/puzzles/cats.js"></script>
-<script src="../assets/js/puzzles/puzzles.js"></script>
-<script src="../assets/js/puzzles/puzzles-2.js"></script>
-<script src="../assets/js/puzzles/puzzles-3.js"></script>
-<script src="../assets/js/puzzles/puzzles-4.js"></script>
+<script src="../assets/vendor/katex.min.js?v=fa140498"></script>
+<script src="../assets/dist/engine.js?v=66b1963f"></script>
+<script src="../assets/dist/lists.js?v=ba88e5fa"></script>
+<script src="../assets/dist/puzzles/puzzles-2.js?v=876b5ac6"></script>
 <script>Q.begin&&Q.begin()</script>
 <script>Q.puzzle('late-bus')</script>
 <script>Q.shown()</script>

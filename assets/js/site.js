@@ -23,13 +23,14 @@ Q.also=(rows,down)=>{const l=rows.filter(r=>r&&r[1].length);return l.length?`<dl
 /* ---- menus: open on hover with a mouse, on click with anything ---- */
 if(document.addEventListener&&window.matchMedia){
  const set=(d,v)=>{d.classList.toggle('open',v);d.firstElementChild.setAttribute('aria-expanded',v);},shut=x=>document.querySelectorAll('.drop.open').forEach(d=>d!==x&&set(d,false)),big=()=>matchMedia('(min-width:861px)').matches;let t=0;
- const burger=v=>{const b=$('.burger');if(!b)return;b.setAttribute('aria-expanded',v);document.documentElement.classList.toggle('menuon',v);};
+ const burger=v=>{const b=$('.burger');if(!b)return;b.setAttribute('aria-expanded',v);document.documentElement.classList.toggle('menuon',v);/* what lies behind the open menu cannot be reached with the keyboard */document.querySelectorAll('#app>*').forEach(e=>{if(!e.matches('.hdr'))e.inert=!!v;});};
+ matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)burger(false);});
  document.addEventListener('click',e=>{const b=e.target.closest('.drop>button'),g=e.target.closest('.burger');if(g)return burger(g.getAttribute('aria-expanded')!=='true');
    if(b){const d=b.parentElement;if(!big())return;/* a mouse has already opened it by pointing, so its click must not close it */const v=!d.classList.contains('open')||e.pointerType==='mouse';shut(d);set(d,v);return;}if(!e.target.closest('.pop'))shut();if(e.target.closest('.menu a'))burger(false);if(e.target.closest('[data-find]')){e.preventDefault();Q.find();}});
  document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!big()||!e.target.closest)return;const d=e.target.closest('.drop');clearTimeout(t);if(d){if(!d.classList.contains('open')){shut(d);set(d,true);}}else if($('.drop.open'))t=setTimeout(shut,220);});
  document.addEventListener('keydown',e=>{const typing=e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');
    if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)||e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey){e.preventDefault();return Q.find();}
-   if(e.key==='Escape'){const d=$('.drop.open');if(d){set(d,false);d.firstElementChild.focus();}burger(false);}
+   if(e.key==='Escape'){const d=$('.drop.open');if(d){set(d,false);d.firstElementChild.focus();}if(document.documentElement.classList.contains('menuon')){burger(false);$('.burger').focus();}}
    const d=e.target.closest&&e.target.closest('.drop');if(d&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();if(big())set(d,true);const l=[...d.querySelectorAll('.pop a')],i=l.indexOf(document.activeElement);l[(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length].focus();}});
  document.addEventListener('focusout',e=>{const d=e.target.closest&&e.target.closest('.drop');if(d&&big()&&!d.contains(e.relatedTarget)&&e.relatedTarget)set(d,false);});}
 
@@ -51,7 +52,7 @@ Q.lookup=(list,q,max=24)=>{const p=plain(q);if(!p)return[];const ws=p.split(' ')
 
 const KIND={c:'Chapter',f:'Formula',s:'Laboratory',p:'Puzzle',g:'Meaning',w:'Path',t:'Page'};
 let dlg=null,list=[],at=0;
-const load=()=>new Promise((ok,no)=>{if(Q.found)return ok();const s=document.createElement('script');s.src=root()+'assets/js/search-index.js';s.onload=()=>ok();s.onerror=no;document.head.appendChild(s);});
+const load=()=>Q.found?Promise.resolve():Q.js('dist/search-index.js');
 Q.find=(q='')=>{
   if(!dlg){dlg=document.createElement('dialog');dlg.className='find2';dlg.setAttribute('aria-label','Search');dlg.innerHTML=`<form method="dialog"><label>${GLASS}<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="An idea, a formula, a puzzle" aria-label="Search the site" role="combobox" aria-expanded="true" aria-controls="hits"></label><button value="x" aria-label="Close">Close</button></form><div id="hits" role="listbox" aria-label="Results"></div>`;document.body.appendChild(dlg);
     const i=$('input',dlg),h=$('#hits',dlg),mark=()=>{const l=[...h.querySelectorAll('a')];l.forEach((a,j)=>{a.setAttribute('aria-selected',j===at);if(j===at){i.setAttribute('aria-activedescendant',a.id);a.scrollIntoView({block:'nearest'});}});};

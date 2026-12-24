@@ -1,0 +1,8 @@
+{
+  "name": "stochastica",
+  "private": true,
+  "description": "Only for the tools: esbuild makes the files in assets/dist smaller. The site itself has no dependencies.",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
