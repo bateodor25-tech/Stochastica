@@ -31,6 +31,7 @@ assets/js/pics.js                replays the small pictures of the lists, record
 assets/dist/                     what the pages really load: joined, minified, with a mark of the content in the address (generated)
 tools/build.mjs                  writes the HTML shells, assets/js/index.js and assets/dist (tools/pack.mjs joins and shrinks, tools/pics.mjs records the pictures; esbuild comes from package.json and installs itself on the first run)
 tools/posters.py                 the pictures of the films as WebP
+tools/icons.mjs                  the mark, and every icon of the site and the app made from it
 tools/covers.py                  pictures for link previews (assets/cover)
 tools/check.mjs [part]           content checks: LaTeX, links, limits, presets, length
 video/, tools/video/             the lesson films and how they are made (docs/VIDEOS.md)

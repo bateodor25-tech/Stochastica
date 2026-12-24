@@ -9,7 +9,7 @@ The whole site as an app: a bar at the bottom, chapters in three views (Explore,
 **After changing the site**, from the site folder:
 
     node mobile-app/tools/make-www.mjs                 # refreshes www
-    SDK=/path/to/sdk mobile-app/tools/make-apk.sh 9    # refreshes www and builds the APK; raise the number each time
+    SDK=/path/to/sdk mobile-app/tools/make-apk.sh 10   # refreshes www and builds the APK; raise the number each time
 
 - `src/` app layout, home screen, icons. Edit here, never in `www/` (generated).
 - `android/` the Android shell: one Java file.

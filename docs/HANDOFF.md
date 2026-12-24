@@ -4,12 +4,15 @@ Live: https://learnstochastica.com/ (GitHub Pages from the branch main, file `CN
 
 **What is published:** everything except the list in `_config.yml` (docs, tests, tools, mobile-app and the files about the project). A new folder that is not part of the site goes into that list. GitHub Pages builds with Jekyll for this, so no file of the site may begin with `_`, `.` or `#`, and no page with three dashes (`tests/pages.test.mjs` looks). The repository itself is public: nothing private belongs in it. The licences of the fonts and of KaTeX are published as `assets/vendor/LICENSES.txt`.
 
-**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 8), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
+**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 9), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## The mark, and app version 9 (24 December)
+A normal density in the yellow of the site with its right tail cut off in white, on black. `node tools/icons.mjs` draws it from the formula and writes every icon: tab, search engines, iPhone, Android (also the one-colour icon of Android 13). Below 100 pixels it uses a larger form whose edges lie on whole pixels. Never edit an icon by hand. The version before is the branch `inainte-de-sigla`. App version 9 differs from version 8 only in its icon. **The next number is 10.** Search engines need days or weeks before they show a new icon.
+
 ## App version 8 (24 December)
-It holds everything the site has today, both repairs after the audit included. The version before is the branch `inainte-de-aplicatia-8`. **The next number is 9.** The certificate is f954cf51, as before, so it installs over version 7 and keeps the progress.
+It holds everything the site has today, both repairs after the audit included. The version before is the branch `inainte-de-aplicatia-8`. The certificate is f954cf51, as before, so it installs over version 7 and keeps the progress.
 - Built with `KEY=… PASS=… SDK=… mobile-app/tools/make-apk.sh 8` (build-tools 35.0.1, platform 35). The key and its password stand outside the repository and never enter it.
 - `make-www.mjs` now copies `assets/dist` only and empties `www` first. `app/` is `www` plus the APK: replace the whole folder, do not copy over it, or files of an older version stay behind.
 - The version for iPhone asks for fresh files when it updates (`cache:'reload'` in sw.js). Tried from version 7 to 8, then without a connection.
