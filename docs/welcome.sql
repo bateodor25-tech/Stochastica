@@ -1,5 +1,6 @@
 -- The email that thanks a new reader. The database sends it through Resend when an account is made.
 -- Needs the key of Resend in the Vault of Supabase under the name resend_key (Integrations, Vault, Add new secret). Never write the key into a file.
+-- (Switched on on 24 December 2026 as the migration welcome_email. To switch it off: drop trigger welcome_reader on auth.users;)
 -- Without the key, or when anything fails, no email leaves and the account is made as usual.
 create extension if not exists pg_net with schema extensions;
 
