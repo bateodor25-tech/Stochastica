@@ -8,6 +8,9 @@ Live: https://learnstochastica.com/ (GitHub Pages from the branch main, file `CN
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
 
+## Emails (24 December)
+Own texts for a new password and for thanking a new reader: `docs/emails`, `docs/welcome.sql` (tried on a local database: without a key nothing leaves, an error never stops an account from being made, at most 50 a day). The page behind a link in an email shows the address on a line of its own (`.mailof`); a long one used to run into the box beside it.
+
 ## A film made again, and app version 10 (24 December)
 The film of ml-portfolios said that a result has a 98% chance of being real. It now says what the deflated Sharpe ratio means, as the chapter does. An app plays the films from the site but took the subtitles from itself, so a film made again had the old words under it. Since version 10 the app takes the subtitles and the length from the site, and its own copy only when the site does not answer. **A film can now be made again without a new app. The next number is 11.** Versions 7 to 9 show the old subtitles in the last half minute of that one film.
 

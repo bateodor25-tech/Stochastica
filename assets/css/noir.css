@@ -193,7 +193,7 @@ ol.steps{counter-reset:s;list-style:none;padding:0} ol.steps>li{counter-incremen
 @media (max-width:640px){.fpart .pf{grid-template-columns:minmax(0,1fr) auto} .fpart .pf.key{display:none}}
 
 /* account */
-.acc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,120px);padding-top:clamp(28px,5vw,64px);padding-bottom:88px;align-items:start} .acc h1{font-size:clamp(38px,5vw,72px);line-height:1.04;margin-bottom:22px} .acc p{max-width:52ch} .acc p+p{margin-top:10px} .acc>div>p:first-of-type{font-size:18px;color:#d0d0d0}
+.acc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,120px);padding-top:clamp(28px,5vw,64px);padding-bottom:88px;align-items:start} .acc h1{font-size:clamp(38px,5vw,72px);line-height:1.04;margin-bottom:22px} .acc p{max-width:52ch} .acc h1,.acc p{overflow-wrap:anywhere} .acc .mailof{max-width:none;font-size:clamp(18px,1.8vw,22px);line-height:1.4;color:var(--ink)} .acc p+p{margin-top:10px} .acc>div>p:first-of-type{font-size:18px;color:#d0d0d0}
 .acc form h2{font-size:30px;margin:22px 0 18px} .acc fieldset{border:0;padding:0;margin:0;min-width:0} .acc fieldset[disabled]{opacity:.45} .acc .seg button{font-size:16px} .acc .row{align-items:center;gap:10px 22px;margin-top:22px}
 .fld{margin-bottom:18px} .fld label{display:block;color:var(--mut);font-size:14px} .fld input{width:100%;background:none;border:0;border-bottom:1px solid var(--line2);padding:8px 2px;font-size:18px;border-radius:0} .fld input:focus{border-color:var(--amber);outline:0} .fld input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 9999s}
 .acc a.pf:hover span:first-child{color:var(--amber)} .acc .pf{grid-template-columns:170px minmax(0,1fr) 76px}

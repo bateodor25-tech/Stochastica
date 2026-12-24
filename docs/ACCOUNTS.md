@@ -10,6 +10,7 @@ This copy already points to the Supabase project (step 1 and step 5 are done). T
    - **Simple:** turn *Confirm email* off. New readers are in at once. Password reset by email will not work.
    - **Complete:** keep it on and connect your own email sender (custom SMTP). The sender that comes with Supabase only writes to members of your own Supabase team, so readers would never get the link.
    - **What this site does:** its own sender (Resend, domain `mail.learnstochastica.com`, region Ireland) is entered in Supabase under Emails, SMTP Settings, and *Confirm email* stays off, so new readers are in at once and a password can still be reset. The key of Resend stands only in Supabase. Keep click and open tracking off in Resend: it rewrites the links. The privacy page names Resend.
+   - **Texts of the emails:** `docs/emails/new-password.html` goes into Authentication, Emails, *Reset password*. `docs/emails/welcome.html` thanks a new reader; `docs/welcome.sql` sends it (run it once, after the key stands in the Vault as `resend_key`).
 4. In **Authentication**, **URL Configuration**, set *Site URL* to the address of your `account.html` and add the same address to *Redirect URLs*. Only needed for the links in emails.
 5. In the project's API settings copy the **Project URL** and the **publishable** key (or the older **anon** key) into `assets/js/config.js`. Never use a `secret` or `service_role` key there.
 6. Open `account.html` and register. In **Table Editor**, `progress`, one row should appear.
