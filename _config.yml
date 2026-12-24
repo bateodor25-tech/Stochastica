@@ -7,5 +7,6 @@ exclude:
   - node_modules
   - AGENTS.md
   - README.md
+  - LICENSE
   - package.json
   - package-lock.json
