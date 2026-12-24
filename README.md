@@ -12,4 +12,4 @@ A quant manual you can move: 103 chapters in 9 parts, nine learning paths, a kno
 
 **Extend it:** read `AGENTS.md` and `docs/AUTHORING.md`.
 
-`mobile-app/` is the phone app, `app/` its published web version. Accounts are explained in `docs/ACCOUNTS.md`. Fonts and the formula engine are listed in `docs/THIRD-PARTY.md`.
+`mobile-app/` is the phone app, `app/` its published web version. Accounts are explained in `docs/ACCOUNTS.md`. Fonts and the formula engine are listed in `assets/vendor/LICENSES.txt`.

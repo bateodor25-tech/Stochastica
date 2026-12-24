@@ -40,6 +40,8 @@ tests/pages.test.mjs             the generated pages as files: descriptions, ico
 tests/browser.mjs                pages reached by a click and opened directly, and their buttons (needs Playwright; run it after any change to the interface)
 ```
 
+`_config.yml` lists what stays in the repository and is not published on the site.
+
 After any change: `node tools/build.mjs && node tools/check.mjs && node tests/run.mjs`.
 
 Hard rules: works from `file://` (classic scripts, no CDN; the only network calls are in cloud.js and only when accounts are switched on); no framework; never edit generated HTML in `concepts/`, `puzzles/`, `simulators/`, `assets/dist/`, `assets/js/index.js` or `assets/js/search-index.js` by hand; save reader data only through `Q.mem.set`, so that it syncs; seeded random numbers only; every formula has an independent check.
