@@ -4,15 +4,18 @@ Live: https://learnstochastica.com/ (GitHub Pages from the branch main, file `CN
 
 **What is published:** everything except the list in `_config.yml` (docs, tests, tools, mobile-app and the files about the project). A new folder that is not part of the site goes into that list. GitHub Pages builds with Jekyll for this, so no file of the site may begin with `_`, `.` or `#`, and no page with three dashes (`tests/pages.test.mjs` looks). The repository itself is public: nothing private belongs in it. The licences of the fonts and of KaTeX are published as `assets/vendor/LICENSES.txt`.
 
-**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 10), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
+**Done:** 103 chapters (theory revised into one ordered story, see "One ordered story" in AUTHORING.md), 100 puzzles, a laboratory of 20 (eight older simulators audited, six new ones, six 3D experiments with Three.js), level test (108 questions, measured), accounts (Supabase), phone app (APK version 11), 103 lesson films (every lesson has one), nine learning paths, nine exams, a hint for each of the 468 exercises, and the page My study.
 
 **Finished on 23 December: a film for every lesson** (`node tools/video/status.mjs`). If a chapter changes its numbers, its film must be made again. The films take about 540 MB; GitHub Pages allows about 1 GB for a site.
+
+## Accounts put right, and app version 11 (26 December)
+Deleting an account now empties the browser too, so that nothing goes into the next account opened there; a begun test or exam goes as well. A link for a new password asked for in the app works (`first.js`, `back()` in cloud.js). Version 11 of the app has all of this. **The next number is 12.**
 
 ## Emails (24 December)
 Own texts for a new password and for thanking a new reader: `docs/emails`, `docs/welcome.sql` (tried on a local database: without a key nothing leaves, an error never stops an account from being made, at most 50 a day). The page behind a link in an email shows the address on a line of its own (`.mailof`); a long one used to run into the box beside it.
 
 ## A film made again, and app version 10 (24 December)
-The film of ml-portfolios said that a result has a 98% chance of being real. It now says what the deflated Sharpe ratio means, as the chapter does. An app plays the films from the site but took the subtitles from itself, so a film made again had the old words under it. Since version 10 the app takes the subtitles and the length from the site, and its own copy only when the site does not answer. **A film can now be made again without a new app. The next number is 11.** Versions 7 to 9 show the old subtitles in the last half minute of that one film.
+The film of ml-portfolios said that a result has a 98% chance of being real. It now says what the deflated Sharpe ratio means, as the chapter does. An app plays the films from the site but took the subtitles from itself, so a film made again had the old words under it. Since version 10 the app takes the subtitles and the length from the site, and its own copy only when the site does not answer. **A film can now be made again without a new app.** Versions 7 to 9 show the old subtitles in the last half minute of that one film.
 
 ## The mark, and app version 9 (24 December)
 A normal density in the yellow of the site with its right tail cut off in white, on black. `node tools/icons.mjs` draws it from the formula and writes every icon: tab, search engines, iPhone, Android (also the one-colour icon of Android 13). Below 100 pixels it uses a larger form whose edges lie on whole pixels. Never edit an icon by hand. The version before is the branch `inainte-de-sigla`. App version 9 differs from version 8 only in its icon. Search engines need days or weeks before they show a new icon.
